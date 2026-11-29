@@ -628,3 +628,16 @@ Fecha: 2026-11-28
 - **Protección al importar CSV (`importCsvBtn`)**:
   - Evita que futuras importaciones CSV sin descripción completa o con nombre igual al `catalogName` pisen la descripción completa existente del producto o de `COMPLETO`.
 Archivos: data/stock-products.json, index.html, NOTASDEVER.MD
+
+### #049 - Pestaña exclusiva 📊 Reportes (KPIs, filtros, consulta universal y exportación selectiva Excel/Sheets)
+Fecha: 2026-11-29
+- **Nueva sección `📊 Reportes` en el panel de administrador (`#adminSectionReportes`, solo visible logueado como admin)**:
+  - **8 KPIs e informes interactivos** (`computeReportsDataset`): **Total ventas**, **Clientes a cobrar** (con acceso directo a cuenta corriente), **Pedidos entregados**, **Pedidos para armar** (`PARA_ARMAR` + `EN_ESPERA`), **Pedidos armados (listos)**, **Pedidos cobrados**, **Próximas fechas de cobro** (semaforización `Vencido` / `Hoy` / `En N días` / `Próximo`) y **Ventas por marca** (ranking con barras de participación, unidades, pedidos y `%`).
+  - **Filtros globales en tiempo real**: búsqueda libre (`#repSearch`), rango de fechas (`#repDateFrom`, `#repDateTo`) con atajos (`Todo`, `Hoy`, `Últimos 7 días`, `Este mes`, `Mes anterior`) y filtro por **Vendedor** (`#repVendedorFilter`), además de captura opcional de `Vendedor` en carrito (`#saleVendedor`) y Depósito (`#depNewVendedor`, `#depOrderVendedor`).
+- **🔎 Consulta universal (`runUniversalQuery`)**:
+  - Buscador transversal sobre Stock/Productos, Ventas/Pedidos, Clientes/Cta. Cte., Cobros y Movimientos de Stock con atajos de 1 clic (`Stock bajo`, `Sin stock`, `Deudores`, `Cobros vencidos`, `Sin armar`, `Top vendidos`).
+- **📥 Exportación selectiva a Excel / Google Sheets (`#reportsExportOverlay`, `buildMultiSheetXlsxBytes`, `buildReportsTsv`)**:
+  - Permite elegir por checkbox qué reportes exportar y descargar un `.xlsx` multi-hoja (respetando filtros activos) o copiar las tablas formateadas para pegar en Google Sheets.
+- **Backend Google Apps Script (`apps-script/Code.gs`)**:
+  - Agregada columna opcional `VENDEDOR` en `VENTAS` (`handleRegisterSale_`, `handleSaveOrderPacking_`, `handleGetOrders_`) y nuevo endpoint `getReportsData` (`handleGetReportsData_`) que devuelve clientes, órdenes, `COBROS` y últimos `MOVIMIENTOS_STOCK` en una sola llamada (con fallback automático si aún corre una versión anterior).
+Archivos: apps-script/Code.gs, index.html, NOTASDEVER.MD

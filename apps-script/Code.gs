@@ -28,7 +28,7 @@ const HEADERS = {
     'CONDICION', 'MEDIO_PAGO', 'ESTADO', 'NOTA',
     'ESTADO_DEPOSITO', 'FECHA_ARMADO', 'FECHA_ENTREGA',
     'FECHA_COBRO_ACORDADA', 'DEVOLUCIONES_JSON', 'TOTAL_DEVOLUCIONES',
-    'SALDO_ANTERIOR', 'SALDO_ANTERIOR_DESC'
+    'SALDO_ANTERIOR', 'SALDO_ANTERIOR_DESC', 'VENDEDOR'
   ],
   VENTAS_DETALLE: [
     'ID_VENTA', 'FECHA', 'CATALOGO', 'EAN', 'DESCRIPCION',
@@ -621,6 +621,7 @@ function handleRegisterSale_(body) {
     const fechaArmado = estadoDeposito === 'LISTO' ? fecha : '';
     const devs = Array.isArray(body.devoluciones) ? body.devoluciones : [];
     const totalDevoluciones = round2_(body.totalDevoluciones);
+    const vendedor = String(body.vendedor || '').trim();
 
     const saleId = makeId_(ss, 'V', now);
 
@@ -630,7 +631,7 @@ function handleRegisterSale_(body) {
       clienteName, subtotal, descBulto, total, pagado, saldoVenta,
       condicion, medioPago, estado, nota,
       estadoDeposito, fechaArmado, '', '', JSON.stringify(devs), totalDevoluciones,
-      saldoAnterior, saldoAnteriorDesc
+      saldoAnterior, saldoAnteriorDesc, vendedor
     ]);
 
     const deductions = Array.isArray(body.stockDeductions) ? body.stockDeductions : [];
@@ -695,6 +696,7 @@ function handleRegisterSale_(body) {
       fechaArmado: fechaArmado,
       saldoAnterior: saldoAnterior,
       saldoAnteriorDesc: saldoAnteriorDesc,
+      vendedor: vendedor,
       clientBalance: clientBalance
     };
   } finally {
@@ -798,6 +800,7 @@ function handleGetOrders_(ss) {
       fechaArmado: String(v.FECHA_ARMADO || '').trim(),
       fechaEntrega: String(v.FECHA_ENTREGA || '').trim(),
       fechaCobroAcordada: String(v.FECHA_COBRO_ACORDADA || '').trim(),
+      vendedor: String(v.VENDEDOR || '').trim(),
       devoluciones: devoluciones,
       items: items
     });
@@ -859,6 +862,10 @@ function handleSaveOrderPacking_(body) {
     row[19] = totalDevoluciones;
     row[20] = saldoAnterior;
     row[21] = saldoAnteriorDesc;
+    const vendedor = body.vendedor !== undefined
+      ? String(body.vendedor || '').trim()
+      : String(row[22] || '').trim();
+    row[22] = vendedor;
     ventasSh.getRange(rowIdx, 1, 1, HEADERS.VENTAS.length).setValues([row]);
 
     const items = Array.isArray(body.items) ? body.items : [];
@@ -926,6 +933,7 @@ function handleSaveOrderPacking_(body) {
       saldoAnteriorDesc: saldoAnteriorDesc || 'SALDO ANTERIOR',
       saldoVenta: saldoVenta,
       estado: estado,
+      vendedor: vendedor,
       clientBalance: clientBalance
     };
   } finally {
@@ -1191,6 +1199,52 @@ function handleSyncStockSnapshot_(body) {
   }
 }
 
+function handleGetReportsData_(ss) {
+  const clientsPayload = getClientsPayload_(ss);
+  const ordersPayload = handleGetOrders_(ss);
+  const cobrosRaw = readSheetObjects_(ss, SHEET_NAMES.COBROS);
+  const cobros = [];
+  for (let i = cobrosRaw.length - 1; i >= 0; i--) {
+    const c = cobrosRaw[i];
+    cobros.push({
+      idCobro: String(c.ID_COBRO || '').trim(),
+      fecha: String(c.FECHA || '').trim(),
+      codigo: String(c.COD_CLIENTE || '').trim(),
+      cliente: String(c.CLIENTE || '').trim(),
+      idVenta: String(c.ID_VENTA || '').trim(),
+      monto: round2_(c.MONTO),
+      medioPago: String(c.MEDIO_PAGO || '').trim(),
+      nota: String(c.NOTA || '').trim()
+    });
+  }
+  const movRaw = readSheetObjects_(ss, SHEET_NAMES.MOVIMIENTOS_STOCK);
+  const movLimit = 1000;
+  const movimientosStock = [];
+  for (let i = movRaw.length - 1; i >= 0 && movimientosStock.length < movLimit; i--) {
+    const m = movRaw[i];
+    movimientosStock.push({
+      fecha: String(m.FECHA || '').trim(),
+      tipo: String(m.TIPO || '').trim(),
+      referencia: String(m.REFERENCIA || '').trim(),
+      catalogo: String(m.CATALOGO || '').trim(),
+      ean: String(m.EAN || '').trim(),
+      descripcion: String(m.DESCRIPCION || '').trim(),
+      cantidad: round2_(m.CANTIDAD),
+      stockAnterior: toNum_(m.STOCK_ANTERIOR),
+      stockNuevo: toNum_(m.STOCK_NUEVO),
+      cliente: String(m.CLIENTE || '').trim()
+    });
+  }
+  return {
+    ok: true,
+    clients: clientsPayload.clients || [],
+    summary: clientsPayload.summary || { totalClients: 0, debtorsCount: 0, totalDeuda: 0 },
+    orders: ordersPayload.orders || [],
+    cobros: cobros,
+    movimientosStock: movimientosStock
+  };
+}
+
 function doGet(e) {
   try {
     const p = (e && e.parameter) || {};
@@ -1199,6 +1253,7 @@ function doGet(e) {
     if (p.action === 'getClients') return jsonOut_(handleGetClients_(ss));
     if (p.action === 'getClientLedger') return jsonOut_(handleGetClientLedger_(ss, p));
     if (p.action === 'getOrders') return jsonOut_(handleGetOrders_(ss));
+    if (p.action === 'getReportsData') return jsonOut_(handleGetReportsData_(ss));
     return jsonOut_({
       ok: true,
       spreadsheetName: ss.getName(),
@@ -1232,6 +1287,7 @@ function doPost(e) {
     if (action === 'registerPayment') return jsonOut_(handleRegisterPayment_(body));
     if (action === 'syncStockSnapshot') return jsonOut_(handleSyncStockSnapshot_(body));
     if (action === 'getOrders') return jsonOut_(handleGetOrders_(ss));
+    if (action === 'getReportsData') return jsonOut_(handleGetReportsData_(ss));
     if (action === 'saveOrderPacking') return jsonOut_(handleSaveOrderPacking_(body));
     if (action === 'confirmDelivery') return jsonOut_(handleConfirmDelivery_(body));
     if (action === 'reopenOrderToPacking') return jsonOut_(handleReopenOrder_(body));
