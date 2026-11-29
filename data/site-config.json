@@ -74,6 +74,17 @@
       "text": "#000000",
       "headerBg": "#ffffff",
       "btnCart": "#0008ff"
+    },
+    "active": {
+      "mode": "dark",
+      "accent": "#000000",
+      "btnPrimary": "#a8fff9",
+      "highlight": "#000000",
+      "bg": "#ffffff",
+      "card": "#e0f7ff",
+      "text": "#000000",
+      "headerBg": "#ffffff",
+      "btnCart": "#2b00ff"
     }
   },
   "remito": {
