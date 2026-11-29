@@ -653,3 +653,17 @@ Fecha: 2026-11-29
   - Nuevo endpoint `registerDebt` (`handleRegisterDebt_`) que asienta un movimiento `D-...` con `CATALOGO = 'DEUDA_MANUAL'` y `ESTADO_DEPOSITO = 'DEUDA_MANUAL'` en `VENTAS` (reflejado automáticamente en `CLIENTES` sin tocar fórmulas y excluido de Depósito y KPIs de pedidos).
   - En `👥 Clientes`: botón directo **➕ Sumar deuda** por cliente y selector dual en cuenta corriente (`💵 Registrar cobro / entrega` | `➕ Registrar deuda / agregar saldo`) con monto, concepto, fecha de cobro acordada opcional y nota; badge `Deuda / Saldo` en el historial.
 Archivos: apps-script/Code.gs, index.html, NOTASDEVER.MD
+
+### #051 - Roles de usuario (`Admin`, `Vendedor`, `Cliente`, `Depósito`), restricción de catálogo `COMPLETO` y pestaña `🔐 Usuarios`
+Fecha: 2026-11-29
+- **Catálogo `COMPLETO` restringido por sesión (`index.html`)**:
+  - Sin iniciar sesión (o con rol `Cliente` / `Depósito`), la web muestra únicamente el catálogo **`EN STOCK`**. El catálogo **`COMPLETO`** solo se habilita al iniciar sesión como **`Admin`** o **`Vendedor`** (`canViewCompleteCatalog`), y al cerrar sesión vuelve automáticamente a `EN STOCK`.
+- **Usuarios base + gestión en `🔐 Usuarios` (`data/users.json`, `#adminSectionUsers`)**:
+  - Credenciales integradas: `admin` / `editor2026` (rol `Admin`) y `VENDEDOR` / `vende2026` (rol `Vendedor`).
+  - Nueva pestaña exclusiva de Administrador **🔐 Usuarios** para crear, editar, activar/desactivar y eliminar usuarios con nombre, clave (almacenada con hash SHA-256 en `data/users.json` y respaldada en `localStorage`) y rol (`Admin`, `Vendedor`, `Cliente` vinculado a un cliente de `CLIENTES`, o `Depósito`).
+- **Flujos por rol (`sheetsApi`, header, carrito y `#myAccountOverlay`)**:
+  - **Admin**: control total del sistema.
+  - **Vendedor**: accede a `COMPLETO` y `EN STOCK`, puede registrar clientes nuevos (`➕ Nuevo cliente`) y cerrar ventas a cualquier cliente desde el carrito.
+  - **Cliente**: accede solo a `EN STOCK`, puede consultar todos sus datos y saldo en **📋 Mi cuenta y saldo** (`#myAccountOverlay`) y enviar pedidos únicamente a su nombre desde el carrito.
+  - **Depósito**: accede únicamente al módulo **🏭 Depósito** sin acceso al resto de pestañas administrativas.
+Archivos: data/users.json, index.html, NOTASDEVER.MD

@@ -1337,6 +1337,35 @@
   .ledger-mode-btn.active-debt{background:rgba(217,119,6,.16);border-color:rgba(217,119,6,.45);color:#b45309;}
   [data-tab-theme=""] .ledger-mode-btn.active-pay,[data-tab-theme="oscuro"] .ledger-mode-btn.active-pay{color:#73bd89;}
   .ledger-type.debt{background:rgba(217,119,6,.18);color:#b45309;}
+
+  /* ---------- USUARIOS, ROLES & PORTAL CLIENTE ---------- */
+  .usr-form-box{
+    background:var(--bg-soft);border:1px solid var(--border);border-radius:14px;
+    padding:16px;margin-bottom:16px;display:flex;flex-direction:column;gap:10px;
+  }
+  .usr-card{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+    padding:12px 14px;border:1px solid var(--border);border-radius:12px;background:var(--card);margin-bottom:8px;
+  }
+  .usr-role-badge{
+    display:inline-flex;align-items:center;gap:4px;padding:2px 9px;border-radius:999px;
+    font-size:.69rem;font-weight:800;text-transform:uppercase;letter-spacing:.3px;
+  }
+  .usr-role-badge.role-admin{background:rgba(124,58,237,.16);color:#6d28d9;border:1px solid rgba(124,58,237,.35);}
+  .usr-role-badge.role-vendedor{background:rgba(37,99,235,.15);color:#2563eb;border:1px solid rgba(37,99,235,.35);}
+  .usr-role-badge.role-cliente{background:rgba(22,163,74,.16);color:#15803d;border:1px solid rgba(22,163,74,.38);}
+  .usr-role-badge.role-deposito{background:rgba(217,119,6,.18);color:#b45309;border:1px solid rgba(217,119,6,.4);}
+  [data-tab-theme=""] .usr-role-badge.role-cliente,[data-tab-theme="oscuro"] .usr-role-badge.role-cliente{color:#73bd89;}
+  [data-tab-theme=""] .usr-role-badge.role-admin,[data-tab-theme="oscuro"] .usr-role-badge.role-admin{color:#c4b5fd;}
+  .myacc-data-grid{
+    display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px;margin-bottom:14px;
+  }
+  .myacc-data-item{
+    background:var(--bg-soft);border:1px solid var(--border);border-radius:10px;padding:8px 10px;
+    display:flex;flex-direction:column;gap:2px;
+  }
+  .myacc-data-item small{font-size:.66rem;text-transform:uppercase;color:var(--text-dim);font-weight:700;}
+  .myacc-data-item span{font-size:.82rem;font-weight:700;color:var(--text);word-break:break-word;}
 </style>
 </head>
 <body>
@@ -1355,8 +1384,10 @@
       <span class="cart-badge" id="cartBadge">0</span>
     </button>
     <div class="counter" id="counter"></div>
-    <span class="admin-logged-pill" id="adminLoggedPill" style="display:none;" title="Sesión de administrador activa">👤 Admin</span>
-    <button class="icon-btn" id="adminIconBtn" title="Panel de administración" aria-label="Panel de administración">
+    <span class="admin-logged-pill" id="adminLoggedPill" style="display:none;cursor:pointer;" title="Sesión activa">👤 Admin</span>
+    <button type="button" class="btn btn-gold btn-auto" id="headerQuickActionBtn" style="display:none;margin:0;padding:6px 11px;font-size:.75rem;"></button>
+    <button type="button" class="btn btn-close btn-auto" id="headerLogoutBtn" style="display:none;margin:0;padding:6px 10px;font-size:.74rem;">Salir</button>
+    <button class="icon-btn" id="adminIconBtn" title="Iniciar sesión / Panel" aria-label="Iniciar sesión / Panel">
       <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
     </button>
   </div>
@@ -1467,8 +1498,8 @@
   <div class="modal" style="max-width:380px;">
     <button class="modal-close" id="loginClose" aria-label="Cerrar">✕</button>
     <div class="login-form">
-      <h2>Panel de administración</h2>
-      <p>Ingresá tus credenciales para gestionar el catálogo.</p>
+      <h2>Iniciar sesión</h2>
+      <p>Ingresá con tu usuario y contraseña (Admin, Vendedor, Cliente o Depósito).</p>
       <div class="field">
         <label>Usuario</label>
         <input type="text" id="loginUser" autocomplete="username">
@@ -1498,6 +1529,7 @@
       <button class="admin-subnav-btn" data-section="clients">👥 Clientes</button>
       <button class="admin-subnav-btn" data-section="deposito">🏭 Depósito</button>
       <button class="admin-subnav-btn" data-section="reportes">📊 Reportes</button>
+      <button class="admin-subnav-btn" data-section="users">🔐 Usuarios</button>
       <button class="admin-subnav-btn" data-section="addproduct">Agregar producto</button>
       <button class="admin-subnav-btn" data-section="tabs">Pestañas</button>
       <button class="admin-subnav-btn" data-section="appearance">🎨 Personalización</button>
@@ -2019,6 +2051,82 @@
         <div id="repContentView"></div>
       </div>
 
+      <!-- ---------- SECCIÓN USUARIOS Y ROLES (SOLO ADMIN) ---------- -->
+      <div class="admin-section" id="adminSectionUsers" style="display:none;">
+        <div class="toggle-all-row">
+          <div>
+            <div class="admin-section-title" style="margin:0;">🔐 Usuarios y Roles</div>
+            <div style="font-size:.76rem;color:var(--text-dim);margin-top:2px;">Creá cuentas con acceso diferenciado: Admin, Vendedor, Cliente o Depósito.</div>
+          </div>
+          <button type="button" class="btn btn-gray btn-auto" id="usrRefreshClientsBtn" style="margin:0;padding:8px 12px;font-size:.78rem;">🔄 Sincronizar clientes</button>
+        </div>
+
+        <div class="usr-form-box">
+          <strong style="font-size:.9rem;" id="usrFormTitle">➕ Crear / editar usuario</strong>
+          <input type="hidden" id="usrEditId" value="">
+          <div class="field-row">
+            <div class="field">
+              <label for="usrUsername">Nombre de usuario *</label>
+              <input type="text" id="usrUsername" class="price-input" placeholder="Ej: juan_perez" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="usrPassword">Clave / Contraseña <span id="usrPassHint" style="font-weight:400;color:var(--text-dim);">*</span></label>
+              <input type="password" id="usrPassword" class="price-input" placeholder="Ingresá clave..." autocomplete="new-password">
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="usrRole">Rol / Nivel de acceso *</label>
+              <select id="usrRole" class="price-input">
+                <option value="vendedor">Vendedor — Catálogo COMPLETO + EN STOCK, vender y crear clientes</option>
+                <option value="cliente">Cliente — Solo EN STOCK, pedir a su nombre y ver su saldo/datos</option>
+                <option value="deposito">Depósito — Solo accede a la pestaña Depósito</option>
+                <option value="admin">Admin — Control total</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="usrDisplayName">Nombre visible / alias (opcional)</label>
+              <input type="text" id="usrDisplayName" class="price-input" placeholder="Ej: Juan (Vendedor zona sur)">
+            </div>
+          </div>
+
+          <div id="usrClientLinkWrap" style="display:none;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:12px;">
+            <strong style="font-size:.82rem;display:block;margin-bottom:8px;">👤 Vincular usuario al cliente ya registrado en CLIENTES *</strong>
+            <div class="field-row">
+              <div class="field">
+                <label for="usrClientSearch">Buscar en CLIENTES</label>
+                <input type="text" id="usrClientSearch" class="price-input" placeholder="🔍 Filtrar cliente...">
+              </div>
+              <div class="field">
+                <label for="usrClientSelect">Elegir cliente registrado</label>
+                <select id="usrClientSelect" class="price-input"></select>
+              </div>
+            </div>
+            <div class="field-row" style="margin-top:8px;">
+              <div class="field">
+                <label for="usrClientCode">Código de cliente</label>
+                <input type="text" id="usrClientCode" class="price-input" placeholder="Ej: 103">
+              </div>
+              <div class="field">
+                <label for="usrClientName">Nombre / Razón social del cliente *</label>
+                <input type="text" id="usrClientName" class="price-input" placeholder="Ej: KIOSCO GAMMA">
+              </div>
+            </div>
+          </div>
+
+          <label class="sale-stock-check"><input type="checkbox" id="usrEnabled" checked> Usuario activo (habilitado para iniciar sesión)</label>
+
+          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+            <button type="button" class="btn btn-whatsapp btn-auto" id="usrSaveBtn">💾 Guardar usuario</button>
+            <button type="button" class="btn btn-close btn-auto" id="usrCancelEditBtn" style="display:none;">Cancelar edición</button>
+            <span class="admin-note" id="usrFormStatus" style="margin:0;"></span>
+          </div>
+        </div>
+
+        <div class="admin-section-title" style="margin-bottom:8px;">Usuarios configurados (<span id="usersCount">0</span>)</div>
+        <div id="usersList"></div>
+      </div>
+
       <!-- ---------- SECCIÓN PRODUCTOS ---------- -->
       <div class="admin-section" id="adminSectionProducts" style="display:none;">
         <div class="toggle-all-row">
@@ -2523,6 +2631,43 @@
   </div>
 </div>
 
+<!-- ================= MODAL MI CUENTA Y SALDO (ROL CLIENTE) ================= -->
+<div class="overlay" id="myAccountOverlay">
+  <div class="modal" style="max-width:650px;">
+    <button class="modal-close" id="myAccClose" aria-label="Cerrar">✕</button>
+    <div class="admin-body">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-right:34px;">
+        <div>
+          <h2 id="myAccTitle" style="margin:0;">📋 Mi cuenta</h2>
+          <p class="admin-note" id="myAccSub" style="margin:4px 0 0;"></p>
+        </div>
+        <button type="button" class="btn btn-gray btn-auto" id="myAccRefreshBtn" style="margin:0;padding:7px 11px;font-size:.78rem;">🔄 Actualizar saldo</button>
+      </div>
+
+      <div class="ledger-summary-grid" style="margin-top:12px;">
+        <div class="clients-kpi-card">
+          <span class="clients-kpi-lbl">Total compras / cargos</span>
+          <span class="clients-kpi-val" id="myAccTotalVentas">$ 0</span>
+        </div>
+        <div class="clients-kpi-card">
+          <span class="clients-kpi-lbl">Total pagos / cobros</span>
+          <span class="clients-kpi-val ok" id="myAccTotalCobros">$ 0</span>
+        </div>
+        <div class="clients-kpi-card">
+          <span class="clients-kpi-lbl">Saldo actual</span>
+          <span class="clients-kpi-val" id="myAccSaldo">$ 0</span>
+        </div>
+      </div>
+
+      <div class="admin-section-title" style="margin-bottom:8px;">Mis datos de cliente</div>
+      <div class="myacc-data-grid" id="myAccInfoGrid"></div>
+
+      <div class="admin-section-title" style="margin-bottom:8px;">Historial de movimientos</div>
+      <div class="ledger-list" id="myAccLedgerList"></div>
+    </div>
+  </div>
+</div>
+
 <!-- ================= MODAL VISTA PREVIA REMITO (SOLO ADMIN) ================= -->
 <div class="overlay" id="remitoPreviewOverlay">
   <div class="modal" style="max-width:900px;">
@@ -2744,13 +2889,14 @@
       </div>
       <div class="cart-admin-sale" id="cartAdminSaleBox" style="display:none;">
         <div class="cart-admin-sale-head">
-          <strong>🧾 Registrar venta y cuenta corriente (Admin)</strong>
+          <strong id="saleBoxTitle">🧾 Registrar venta y cuenta corriente</strong>
         </div>
         <div id="saleNotConfiguredHint" class="admin-note" style="display:none;margin:0;color:var(--danger);">
-          ⚠ Conectá Google Sheets en <b>Admin → General</b> para elegir clientes y registrar ventas.
+          ⚠ Conectá Google Sheets en <b>Admin → General</b> para operar pedidos y clientes.
         </div>
+        <div id="saleClientLockedBanner" class="sale-debt-banner clean" style="display:none;"></div>
         <div id="saleControlsWrap">
-          <div class="field"><label for="saleClientSearch">Cliente *</label>
+          <div class="field" id="saleClientFieldWrap"><label for="saleClientSearch">Cliente *</label>
             <input type="text" id="saleClientSearch" class="price-input" placeholder="🔍 Filtrar cliente por nombre o código..." style="margin-bottom:6px;">
             <div class="sale-client-row">
               <select id="saleClientSelect" class="price-input"></select>
@@ -2759,7 +2905,7 @@
             </div>
           </div>
           <div class="sale-debt-banner clean" id="saleClientDebtBanner" style="display:none;margin-top:8px;"></div>
-          <div class="field-row" style="margin-top:8px;">
+          <div class="field-row" id="salePaymentRowWrap" style="margin-top:8px;">
             <div class="field"><label for="salePaymentMode">Condición de pago</label>
               <select id="salePaymentMode" class="price-input">
                 <option value="cc">Cuenta corriente (fiado / queda deuda)</option>
@@ -2782,15 +2928,15 @@
           </div>
           <div class="field-row" style="margin-top:8px;">
             <div class="field">
-              <label for="saleNote">Nota de la venta (opcional)</label>
+              <label for="saleNote">Nota de la venta / pedido (opcional)</label>
               <input type="text" id="saleNote" class="price-input" placeholder="Ej: Entrega jueves">
             </div>
-            <div class="field">
+            <div class="field" id="saleVendedorWrap">
               <label for="saleVendedor">Vendedor (opcional)</label>
               <input type="text" id="saleVendedor" class="price-input" list="vendedoresDatalist" placeholder="Ej: Ezequiel">
             </div>
           </div>
-          <div style="margin-top:10px;">
+          <div id="saleDeductStockWrap" style="margin-top:10px;">
             <label class="sale-stock-check"><input type="checkbox" id="saleDeductStock" checked> Descontar stock automáticamente en catálogo <b>EN STOCK</b></label>
             <div class="sale-stock-preview" id="saleStockPreview" style="margin-top:6px;"></div>
           </div>
@@ -2814,6 +2960,10 @@ const DEFAULT_GH_REPO = "ezequielzero/catalogo-distre";
 const DEFAULT_GH_BRANCH = "main";
 const ADMIN_USER = "admin";
 const ADMIN_PASS = "editor2026";
+const VENDEDOR_USER = "VENDEDOR";
+const VENDEDOR_PASS = "vende2026";
+const USERS_PATH = "data/users.json";
+const ROLE_LABELS = { admin: 'Admin', vendedor: 'Vendedor', cliente: 'Cliente', deposito: 'Depósito' };
 // Nota: esta es una protección simple del lado del cliente, pensada para
 // evitar ediciones accidentales, no para seguridad real (el código fuente
 // es visible para cualquiera que inspeccione la página).
@@ -3225,7 +3375,7 @@ const CATALOGS = {
   stock: { id:'stock', name:'EN STOCK', productsPath:'data/stock-products.json', cartKey:'distre_cart_stock', overridesKey:'distre_overrides_stock' }
 };
 const CATALOG_IDS = ['completo', 'stock'];
-let activeCatalog = 'completo';
+let activeCatalog = 'stock';
 
 const TAB_REGISTRY = {
   algabo: { id:'algabo', name:'ALGABO' }
@@ -3295,9 +3445,212 @@ const overridesByCatalog = { completo: {}, stock: {} }; // Respaldo local (legac
 const cartsByCatalog = { completo: {}, stock: {} };     // { ean: qty } por catálogo
 let whatsappNumber = DEFAULT_WHATSAPP;
 let isAdmin = false;
+let currentUser = null;
+let customUsers = [];
 let currentModalEan = null;
 let activeTab = 'algabo';
 let activeSubcat = 'Todos';
+
+function sha256Hex(ascii){
+  const rightRotate = (value, amount) => (value >>> amount) | (value << (32 - amount));
+  const utf8 = unescape(encodeURIComponent(String(ascii ?? '')));
+  const mathPow = Math.pow;
+  const maxWord = mathPow(2, 32);
+  let result = '';
+  const words = [];
+  const asciiBitLength = utf8.length * 8;
+  const hash = sha256Hex._h || [];
+  const k = sha256Hex._k || [];
+  if(!hash.length){
+    let primeCounter = 0;
+    const isComposite = {};
+    for(let candidate = 2; primeCounter < 64; candidate++){
+      if(!isComposite[candidate]){
+        for(let i = 0; i < 313; i += candidate) isComposite[i] = candidate;
+        hash[primeCounter] = (mathPow(candidate, .5) * maxWord) | 0;
+        k[primeCounter++] = (mathPow(candidate, 1 / 3) * maxWord) | 0;
+      }
+    }
+    sha256Hex._h = hash;
+    sha256Hex._k = k;
+  }
+  const h = hash.slice(0, 8);
+  const str = utf8 + '\x80';
+  const paddedLen = str.length;
+  for(let i = 0; i < paddedLen; i++){
+    words[i >> 2] |= str.charCodeAt(i) << (((3 - i) % 4) * 8);
+  }
+  const lenWords = ((paddedLen + 8 + 63) >> 6) << 4;
+  while(words.length < lenWords) words.push(0);
+  words[lenWords - 2] = Math.floor(asciiBitLength / maxWord);
+  words[lenWords - 1] = asciiBitLength | 0;
+  for(let j = 0; j < words.length; j += 16){
+    const w = words.slice(j, j + 16);
+    const oldHash = h.slice(0);
+    for(let i = 0; i < 64; i++){
+      if(i >= 16){
+        const w15 = w[i - 15], w2 = w[i - 2];
+        const s0 = rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3);
+        const s1 = rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10);
+        w[i] = (w[i - 16] + s0 + w[i - 7] + s1) | 0;
+      }
+      const ch = (h[4] & h[5]) ^ (~h[4] & h[6]);
+      const maj = (h[0] & h[1]) ^ (h[0] & h[2]) ^ (h[1] & h[2]);
+      const S1 = rightRotate(h[4], 6) ^ rightRotate(h[4], 11) ^ rightRotate(h[4], 25);
+      const S0 = rightRotate(h[0], 2) ^ rightRotate(h[0], 13) ^ rightRotate(h[0], 22);
+      const temp1 = (h[7] + S1 + ch + k[i] + w[i]) | 0;
+      const temp2 = (S0 + maj) | 0;
+      h.unshift((temp1 + temp2) | 0);
+      h.pop();
+      h[4] = (h[4] + temp1) | 0;
+    }
+    for(let i = 0; i < 8; i++) h[i] = (h[i] + oldHash[i]) | 0;
+  }
+  for(let i = 0; i < 8; i++){
+    for(let j = 3; j >= 0; j--){
+      const b = (h[i] >> (j * 8)) & 255;
+      result += (b < 16 ? '0' : '') + b.toString(16);
+    }
+  }
+  return result;
+}
+
+const BUILTIN_USERS = [
+  { id: 'builtin-admin', username: ADMIN_USER, displayName: 'Administrador', role: 'admin', passwordHash: sha256Hex(ADMIN_PASS), enabled: true, builtIn: true },
+  { id: 'builtin-vendedor', username: VENDEDOR_USER, displayName: 'Vendedor', role: 'vendedor', passwordHash: sha256Hex(VENDEDOR_PASS), enabled: true, builtIn: true }
+];
+
+function getCurrentRole(){ return currentUser ? currentUser.role : null; }
+function canViewCompleteCatalog(){ const r = getCurrentRole(); return r === 'admin' || r === 'vendedor'; }
+function canSellToAnyClient(){ const r = getCurrentRole(); return r === 'admin' || r === 'vendedor'; }
+function canCreateClient(){ const r = getCurrentRole(); return r === 'admin' || r === 'vendedor'; }
+function canAccessDeposito(){ const r = getCurrentRole(); return r === 'admin' || r === 'deposito'; }
+function canPlaceSelfOrder(){ return getCurrentRole() === 'cliente'; }
+function canViewOwnAccount(){ return getCurrentRole() === 'cliente'; }
+function canAccessAdminSection(section){
+  const r = getCurrentRole();
+  if(r === 'admin') return true;
+  if(r === 'deposito') return section === 'deposito';
+  return false;
+}
+function getAllUsers(){
+  return [...BUILTIN_USERS, ...(Array.isArray(customUsers) ? customUsers : [])];
+}
+function authenticateCredentials(username, password){
+  const cleanUser = String(username || '').trim().toLowerCase();
+  const passStr = String(password ?? '');
+  if(!cleanUser || !passStr) return null;
+  const passHash = sha256Hex(passStr);
+  const found = getAllUsers().find(u =>
+    u && u.enabled !== false && String(u.username || '').trim().toLowerCase() === cleanUser
+  );
+  if(!found) return null;
+  const ok = found.passwordHash ? (found.passwordHash === passHash) : (found.password === passStr);
+  if(!ok) return null;
+  return {
+    id: found.id,
+    username: found.username,
+    displayName: found.displayName || found.username,
+    role: found.role,
+    clientCode: found.clientCode || '',
+    clientName: found.clientName || '',
+    builtIn: !!found.builtIn
+  };
+}
+function saveSessionUser(u){
+  try{
+    if(u) sessionStorage.setItem('distre_session_user', JSON.stringify(u));
+    else sessionStorage.removeItem('distre_session_user');
+  }catch(e){}
+}
+function restoreSessionUser(){
+  try{
+    const raw = sessionStorage.getItem('distre_session_user');
+    if(!raw) return;
+    const parsed = JSON.parse(raw);
+    if(!parsed || !parsed.username) return;
+    const live = getAllUsers().find(u =>
+      u && u.enabled !== false && String(u.username || '').trim().toLowerCase() === String(parsed.username).trim().toLowerCase()
+    );
+    if(!live){ saveSessionUser(null); return; }
+    currentUser = {
+      id: live.id,
+      username: live.username,
+      displayName: live.displayName || live.username,
+      role: live.role,
+      clientCode: live.clientCode || '',
+      clientName: live.clientName || '',
+      builtIn: !!live.builtIn
+    };
+    isAdmin = (currentUser.role === 'admin');
+  }catch(e){}
+}
+function saveCustomUsersToStorage(){
+  storageSet('distre_custom_users', JSON.stringify(customUsers));
+}
+async function loadCustomUsers(){
+  let localList = [];
+  try{
+    const raw = storageGet('distre_custom_users', '[]');
+    const parsed = JSON.parse(raw);
+    if(Array.isArray(parsed)) localList = parsed;
+  }catch(e){}
+  try{
+    const res = await fetch('./' + USERS_PATH + '?t=' + Date.now(), { cache: 'no-store' });
+    if(res.ok){
+      const data = await res.json();
+      const repoUsers = Array.isArray(data.users) ? data.users : [];
+      const byId = new Map();
+      repoUsers.forEach(u => { if(u && u.username) byId.set(String(u.id || u.username.toLowerCase()), u); });
+      localList.forEach(u => {
+        if(!u || !u.username) return;
+        const k = String(u.id || u.username.toLowerCase());
+        if(!byId.has(k)) byId.set(k, u);
+      });
+      customUsers = [...byId.values()];
+      saveCustomUsersToStorage();
+      return;
+    }
+  }catch(e){}
+  customUsers = localList;
+}
+async function loadCustomUsersData(){
+  const existing = await githubGetFile(USERS_PATH);
+  if(!existing) return { data: { users: [] }, sha: null };
+  let data;
+  try{ data = JSON.parse(base64ToUtf8(existing.content)); }catch(e){ data = { users: [] }; }
+  if(!Array.isArray(data.users)) data.users = [];
+  return { data, sha: existing.sha };
+}
+async function saveCustomUsersData(data, sha, message){
+  const contentBase64 = utf8ToBase64(JSON.stringify(data, null, 2) + '\n');
+  await githubPutFile(USERS_PATH, contentBase64, message, sha);
+}
+async function updateCustomUsers(mutate, message, maxRetries = 3){
+  const gh = getGithubConfig();
+  if(gh.repo && gh.token){
+    let lastError;
+    for(let attempt = 0; attempt < maxRetries; attempt++){
+      try{
+        const { data, sha } = await loadCustomUsersData();
+        const result = mutate(data) || data;
+        await saveCustomUsersData(result, sha, message);
+        customUsers = Array.isArray(result.users) ? result.users : [];
+        saveCustomUsersToStorage();
+        return { syncedGithub: true, data: result };
+      }catch(e){
+        lastError = e;
+        if(!isShaConflictError(e) || attempt >= maxRetries - 1) throw e;
+      }
+    }
+    throw lastError;
+  }
+  const localData = { users: customUsers.map(u => ({ ...u })) };
+  const result = mutate(localData) || localData;
+  customUsers = Array.isArray(result.users) ? result.users : [];
+  saveCustomUsersToStorage();
+  return { syncedGithub: false, data: result };
+}
 
 function getCatalogCart(catalogId = activeCatalog){
   if(!cartsByCatalog[catalogId]) cartsByCatalog[catalogId] = {};
@@ -3336,8 +3689,15 @@ function isSheetsConfigured(){
   const cfg = getSheetsConfig();
   return !!(cfg.url && cfg.apiKey);
 }
+const ROLE_SHEETS_ACTIONS = {
+  vendedor: new Set(['getClients', 'createClient', 'registerSale', 'getClientLedger']),
+  cliente: new Set(['getClientLedger', 'registerSale']),
+  deposito: new Set(['getOrders', 'getClients', 'createClient', 'registerSale', 'saveOrderPacking', 'confirmDelivery', 'reopenOrderToPacking', 'cancelOrder', 'registerPayment', 'getClientLedger'])
+};
 async function sheetsApi(action, payload = {}){
-  if(!isAdmin) throw new Error('Solo disponible en modo administrador.');
+  const role = getCurrentRole();
+  const allowed = role === 'admin' || (ROLE_SHEETS_ACTIONS[role] && ROLE_SHEETS_ACTIONS[role].has(action));
+  if(!allowed) throw new Error('No tenés permisos para realizar esta acción.');
   const { url, apiKey } = getSheetsConfig();
   if(!url || !apiKey) throw new Error('Configurá la URL y clave de Google Sheets en Admin → General.');
   const res = await fetch(url, {
@@ -3355,8 +3715,45 @@ async function sheetsApi(action, payload = {}){
   return data;
 }
 function syncAdminAuthUI(){
+  isAdmin = (getCurrentRole() === 'admin');
   const pill = document.getElementById('adminLoggedPill');
-  if(pill) pill.style.display = isAdmin ? '' : 'none';
+  const quickBtn = document.getElementById('headerQuickActionBtn');
+  const logoutHdrBtn = document.getElementById('headerLogoutBtn');
+  const iconBtn = document.getElementById('adminIconBtn');
+  const role = getCurrentRole();
+  if(pill){
+    if(role){
+      const labelByRole = {
+        admin: '👤 Admin',
+        vendedor: `🧑‍💼 ${currentUser.displayName || currentUser.username}`,
+        cliente: `🛒 ${currentUser.clientName || currentUser.displayName || currentUser.username}`,
+        deposito: `🏭 ${currentUser.displayName || currentUser.username}`
+      };
+      pill.textContent = labelByRole[role] || '👤 Sesión';
+      pill.style.display = '';
+    } else {
+      pill.style.display = 'none';
+    }
+  }
+  if(quickBtn){
+    if(role === 'vendedor'){
+      quickBtn.textContent = '➕ Nuevo cliente';
+      quickBtn.style.display = '';
+    } else if(role === 'cliente'){
+      quickBtn.textContent = '📋 Mi cuenta y saldo';
+      quickBtn.style.display = '';
+    } else if(role === 'deposito'){
+      quickBtn.textContent = '🏭 Abrir Depósito';
+      quickBtn.style.display = '';
+    } else {
+      quickBtn.style.display = 'none';
+    }
+  }
+  if(logoutHdrBtn) logoutHdrBtn.style.display = role ? '' : 'none';
+  if(iconBtn){
+    iconBtn.title = role === 'admin' ? 'Panel de administración' : (role === 'deposito' ? 'Abrir Depósito' : (role ? 'Sesión activa' : 'Iniciar sesión'));
+  }
+  if(typeof syncCatalogUI === 'function') syncCatalogUI();
   if(typeof cartOverlay !== 'undefined' && cartOverlay && cartOverlay.classList.contains('open') && typeof renderCartModal === 'function'){
     renderCartModal();
   }
@@ -3911,8 +4308,15 @@ async function updateCustomTabs(mutate, message, maxRetries = 3){
    CAMBIO DE CATÁLOGO (COMPLETO / EN STOCK)
    ====================================================== */
 function syncCatalogUI(){
+  const allowComp = canViewCompleteCatalog();
+  if(!allowComp && activeCatalog === 'completo'){
+    activeCatalog = 'stock';
+  }
   const info = getActiveCatalogInfo();
   document.querySelectorAll('[data-catalog]').forEach(btn => {
+    if(btn.dataset.catalog === 'completo'){
+      btn.style.display = allowComp ? '' : 'none';
+    }
     const active = btn.dataset.catalog === activeCatalog;
     btn.classList.toggle('active', active);
     btn.setAttribute('aria-selected', active ? 'true' : 'false');
@@ -3938,6 +4342,10 @@ function syncCatalogUI(){
 
 function setActiveCatalog(catalogId, opts = {}){
   if(!CATALOGS[catalogId]) return false;
+  if(catalogId === 'completo' && !canViewCompleteCatalog()){
+    if(!opts.silent) showToast('Iniciá sesión como Admin o Vendedor para ver el catálogo COMPLETO.');
+    return false;
+  }
   if(catalogId === activeCatalog && !opts.force) return true;
   if(!opts.force && isAdmin && adminPage.classList.contains('open') && typeof getPendingCount === 'function' && getPendingCount() > 0){
     const targetName = CATALOGS[catalogId].name;
@@ -4286,13 +4694,29 @@ const remitoConfigOverlay = document.getElementById('remitoConfigOverlay');
 const deliveryOverlay = document.getElementById('deliveryOverlay');
 const cancelOrderOverlay = document.getElementById('cancelOrderOverlay');
 const reportsExportOverlay = document.getElementById('reportsExportOverlay');
+const myAccountOverlay = document.getElementById('myAccountOverlay');
 
 document.getElementById('adminIconBtn').addEventListener('click', () => {
-  if(isAdmin){ openAdminPanel(); }
+  const role = getCurrentRole();
+  if(role === 'admin' || role === 'deposito'){ openAdminPanel(); }
+  else if(role === 'vendedor'){ openClientFormModal(); }
+  else if(role === 'cliente'){ openMyAccountModal(); }
   else{
     openOverlayEl(loginOverlay);
     document.getElementById('loginUser').focus();
   }
+});
+document.getElementById('adminLoggedPill')?.addEventListener('click', () => {
+  const role = getCurrentRole();
+  if(role === 'admin' || role === 'deposito') openAdminPanel();
+  else if(role === 'cliente') openMyAccountModal();
+  else if(role === 'vendedor') openClientFormModal();
+});
+document.getElementById('headerQuickActionBtn')?.addEventListener('click', () => {
+  const role = getCurrentRole();
+  if(role === 'vendedor') openClientFormModal();
+  else if(role === 'cliente') openMyAccountModal();
+  else if(role === 'deposito') openAdminPanel('deposito');
 });
 document.getElementById('loginClose').addEventListener('click', () => closeOverlayEl(loginOverlay));
 
@@ -4300,14 +4724,30 @@ function attemptLogin(){
   const u = document.getElementById('loginUser').value.trim();
   const p = document.getElementById('loginPass').value;
   const errorEl = document.getElementById('loginError');
-  if(u === ADMIN_USER && p === ADMIN_PASS){
-    isAdmin = true;
+  const user = authenticateCredentials(u, p);
+  if(user){
+    currentUser = user;
+    isAdmin = (user.role === 'admin');
+    saveSessionUser(user);
     syncAdminAuthUI();
     errorEl.style.display = 'none';
     document.getElementById('loginUser').value = '';
     document.getElementById('loginPass').value = '';
     closeOverlayEl(loginOverlay);
-    openAdminPanel();
+    if(user.role === 'admin'){
+      openAdminPanel('general');
+    } else if(user.role === 'deposito'){
+      if(activeCatalog !== 'stock') setActiveCatalog('stock', { force: true });
+      openAdminPanel('deposito');
+    } else if(user.role === 'vendedor'){
+      buildFilters();
+      renderGrid();
+      showToast(`👋 Sesión iniciada como Vendedor (${user.displayName || user.username}). Catálogo COMPLETO habilitado.`);
+    } else if(user.role === 'cliente'){
+      if(activeCatalog !== 'stock') setActiveCatalog('stock', { force: true });
+      else { buildFilters(); renderGrid(); }
+      showToast(`👋 Bienvenido ${user.clientName || user.displayName || user.username}`);
+    }
   }else{
     errorEl.style.display = 'block';
   }
@@ -4317,29 +4757,53 @@ document.getElementById('loginPass').addEventListener('keydown', (e) => { if(e.k
 document.getElementById('loginUser').addEventListener('keydown', (e) => { if(e.key === 'Enter') attemptLogin(); });
 
 /* ======================================================
-   PANEL ADMIN (página completa)
+   PANEL ADMIN / DEPÓSITO (página completa)
    ====================================================== */
 const adminPage = document.getElementById('adminPage');
 
-function openAdminPanel(){
-  document.getElementById('adminWhatsapp').value = whatsappNumber;
-  const gh = getGithubConfig();
-  document.getElementById('ghRepo').value = gh.repo;
-  document.getElementById('ghBranch').value = gh.branch;
-  document.getElementById('ghToken').value = gh.token;
-  const sh = getSheetsConfig();
-  const shUrlEl = document.getElementById('sheetsApiUrl');
-  const shKeyEl = document.getElementById('sheetsApiKey');
-  if(shUrlEl) shUrlEl.value = sh.url;
-  if(shKeyEl) shKeyEl.value = sh.apiKey;
+function openAdminPanel(initialSection = null){
+  const role = getCurrentRole();
+  if(role !== 'admin' && role !== 'deposito') return;
+  if(isAdmin){
+    document.getElementById('adminWhatsapp').value = whatsappNumber;
+    const gh = getGithubConfig();
+    document.getElementById('ghRepo').value = gh.repo;
+    document.getElementById('ghBranch').value = gh.branch;
+    document.getElementById('ghToken').value = gh.token;
+    const sh = getSheetsConfig();
+    const shUrlEl = document.getElementById('sheetsApiUrl');
+    const shKeyEl = document.getElementById('sheetsApiKey');
+    if(shUrlEl) shUrlEl.value = sh.url;
+    if(shKeyEl) shKeyEl.value = sh.apiKey;
+  }
+  const headH2 = adminPage.querySelector('.admin-sidebar-head h2');
+  const headP = adminPage.querySelector('.admin-sidebar-head p');
+  if(headH2) headH2.textContent = role === 'deposito' ? '🏭 Módulo Depósito' : 'Panel de administración';
+  if(headP) headP.textContent = role === 'deposito' ? 'Armado de pedidos, remitos y entregas.' : 'Gestioná el catálogo, los productos y la configuración de la web.';
+
+  document.querySelectorAll('.admin-subnav-btn').forEach(btn => {
+    btn.style.display = canAccessAdminSection(btn.dataset.section) ? '' : 'none';
+  });
+  const footerCfgActions = adminPage.querySelector('.admin-actions');
+  if(footerCfgActions) footerCfgActions.style.display = isAdmin ? '' : 'none';
+  const mainNote = adminPage.querySelector('.admin-main-inner > h2');
+  const mainSub = adminPage.querySelector('.admin-main-inner > .admin-note');
+  if(mainNote) mainNote.textContent = role === 'deposito' ? '🏭 Depósito — Armado y Entregas' : 'Panel de administración';
+  if(mainSub) mainSub.style.display = isAdmin ? '' : 'none';
+
   syncAdminAuthUI();
   syncCatalogUI();
-  renderAdminList();
-  renderTabs();
-  populateCategorySelect();
-  renderAdminTabList();
-  renderAppearancePanel();
-  switchAdminSection('general');
+  if(isAdmin){
+    renderAdminList();
+    renderTabs();
+    populateCategorySelect();
+    renderAdminTabList();
+    renderAppearancePanel();
+  }
+  const defaultSec = initialSection && canAccessAdminSection(initialSection)
+    ? initialSection
+    : (role === 'deposito' ? 'deposito' : 'general');
+  switchAdminSection(defaultSec);
   adminPage.classList.add('open');
   document.body.style.overflow = 'hidden';
   window.scrollTo(0, 0);
@@ -4355,13 +4819,23 @@ function closeAdminPage(){
   document.body.style.overflow = '';
   return true;
 }
-document.getElementById('adminBackBtn').addEventListener('click', closeAdminPage);
-document.getElementById('logoutBtn').addEventListener('click', () => {
-  if(!closeAdminPage()) return;
+function performLogout(){
+  if(adminPage.classList.contains('open')){
+    if(!closeAdminPage()) return;
+  }
+  if(typeof myAccountOverlay !== 'undefined' && myAccountOverlay?.classList.contains('open')){
+    closeOverlayEl(myAccountOverlay);
+  }
+  currentUser = null;
   isAdmin = false;
+  saveSessionUser(null);
   syncAdminAuthUI();
+  setActiveCatalog('stock', { force: true, silent: true });
   showToast('Sesión cerrada');
-});
+}
+document.getElementById('adminBackBtn').addEventListener('click', closeAdminPage);
+document.getElementById('logoutBtn').addEventListener('click', performLogout);
+document.getElementById('headerLogoutBtn')?.addEventListener('click', performLogout);
 
 /* Sub-navegación del panel admin */
 const ADMIN_SECTION_IDS = {
@@ -4371,18 +4845,23 @@ const ADMIN_SECTION_IDS = {
   clients: 'adminSectionClients',
   deposito: 'adminSectionDeposito',
   reportes: 'adminSectionReportes',
+  users: 'adminSectionUsers',
   addproduct: 'adminSectionAddProduct',
   tabs: 'adminSectionTabs',
   appearance: 'adminSectionAppearance',
   importcsv: 'adminSectionImportCsv'
 };
 function switchAdminSection(section){
-  if(!isAdmin) return;
+  if(!canAccessAdminSection(section)) return;
   document.querySelectorAll('.admin-subnav-btn').forEach(b => b.classList.toggle('active', b.dataset.section === section));
-  Object.values(ADMIN_SECTION_IDS).forEach(id => { document.getElementById(id).style.display = 'none'; });
-  document.getElementById(ADMIN_SECTION_IDS[section]).style.display = '';
+  Object.values(ADMIN_SECTION_IDS).forEach(id => {
+    const el = document.getElementById(id);
+    if(el) el.style.display = 'none';
+  });
+  const targetEl = document.getElementById(ADMIN_SECTION_IDS[section]);
+  if(targetEl) targetEl.style.display = '';
   const catBar = document.getElementById('adminCatalogBar');
-  if(catBar) catBar.style.display = (section === 'reportes') ? 'none' : '';
+  if(catBar) catBar.style.display = (!isAdmin || section === 'reportes' || section === 'users') ? 'none' : '';
   if(section === 'appearance') renderAppearancePanel();
   if(section === 'products') renderAdminList();
   if(section === 'clients' && typeof renderClientsSection === 'function'){
@@ -4396,6 +4875,10 @@ function switchAdminSection(section){
   if(section === 'reportes' && typeof renderReportesSection === 'function'){
     renderReportesSection();
     loadReportsData(false);
+  }
+  if(section === 'users' && typeof renderUsersSection === 'function'){
+    renderUsersSection();
+    if(isSheetsConfigured()) loadClientsFromSheets(false);
   }
   if(section === 'scanstock'){
     renderScanLog();
@@ -5479,7 +5962,7 @@ document.getElementById('syncStockSheetsBtn')?.addEventListener('click', async (
 });
 
 async function loadClientsFromSheets(force = false){
-  if(!isAdmin || !isSheetsConfigured()) return [];
+  if(!(isAdmin || canSellToAnyClient() || canAccessDeposito()) || !isSheetsConfigured()) return [];
   if(clientsLoadPromise) return clientsLoadPromise;
   if(clientsLoaded && !force) return clientsCache;
   clientsLoading = true;
@@ -5602,7 +6085,7 @@ document.getElementById('goSheetsConfigBtn')?.addEventListener('click', () => sw
 document.getElementById('openNewClientBtn')?.addEventListener('click', () => openClientFormModal());
 
 function openClientFormModal(onCreated = null){
-  if(!isAdmin){ showToast('Solo disponible como administrador'); return; }
+  if(!(canCreateClient() || canAccessDeposito())){ showToast('Iniciá sesión como Admin o Vendedor para registrar clientes'); return; }
   if(!isSheetsConfigured()){ showToast('Primero configurá Google Sheets en Admin → General'); return; }
   clientFormOnCreated = onCreated;
   ['cfCliente','cfNombre','cfLocalidad','cfZona','cfDireccion','cfTelefono','cfCuit','cfMedioPago','cfRemitoFactura'].forEach(id => {
@@ -5947,12 +6430,14 @@ function updateSaleStockPreview(entries){
 function renderCartAdminSaleSection(entries){
   const box = document.getElementById('cartAdminSaleBox');
   const statusEl = document.getElementById('saleStatus');
-  if(statusEl && !isAdmin){
+  const canSell = canSellToAnyClient();
+  const isSelfClient = canPlaceSelfOrder();
+  if(statusEl && !canSell && !isSelfClient){
     statusEl.textContent = '';
     statusEl.style.display = 'none';
   }
   if(!box) return;
-  if(!isAdmin || !entries || entries.length === 0){
+  if((!canSell && !isSelfClient) || !entries || entries.length === 0){
     box.style.display = 'none';
     return;
   }
@@ -5961,8 +6446,54 @@ function renderCartAdminSaleSection(entries){
   const configured = isSheetsConfigured();
   const hint = document.getElementById('saleNotConfiguredHint');
   const controls = document.getElementById('saleControlsWrap');
+  const titleEl = document.getElementById('saleBoxTitle');
+  const lockedBanner = document.getElementById('saleClientLockedBanner');
+  const clientFieldWrap = document.getElementById('saleClientFieldWrap');
+  const payRowWrap = document.getElementById('salePaymentRowWrap');
+  const partialWrap = document.getElementById('salePartialWrap');
+  const vendWrap = document.getElementById('saleVendedorWrap');
+  const deductWrap = document.getElementById('saleDeductStockWrap');
+  const regBtn = document.getElementById('registerSaleBtn');
+
   if(hint) hint.style.display = configured ? 'none' : '';
   if(controls) controls.style.display = configured ? '' : 'none';
+
+  if(isSelfClient){
+    if(titleEl) titleEl.textContent = '📦 Confirmar mi pedido';
+    if(regBtn) regBtn.textContent = '✅ Enviar pedido a mi nombre';
+    if(lockedBanner){
+      const cCode = currentUser.clientCode ? `#${currentUser.clientCode} · ` : '';
+      const cName = currentUser.clientName || currentUser.displayName || currentUser.username;
+      lockedBanner.style.display = '';
+      lockedBanner.textContent = `👤 Pedido a nombre de: ${cCode}${cName}`;
+    }
+    if(clientFieldWrap) clientFieldWrap.style.display = 'none';
+    if(payRowWrap) payRowWrap.style.display = 'none';
+    if(partialWrap) partialWrap.style.display = 'none';
+    if(vendWrap) vendWrap.style.display = 'none';
+    if(deductWrap) deductWrap.style.display = 'none';
+    if(configured){
+      const debtEl = document.getElementById('saleClientDebtBanner');
+      if(debtEl) debtEl.style.display = 'none';
+    }
+    return;
+  }
+
+  if(titleEl) titleEl.textContent = getCurrentRole() === 'vendedor' ? '🧾 Registrar venta (Vendedor)' : '🧾 Registrar venta y cuenta corriente (Admin)';
+  if(regBtn) regBtn.textContent = '✅ Cerrar venta y registrar';
+  if(lockedBanner) lockedBanner.style.display = 'none';
+  if(clientFieldWrap) clientFieldWrap.style.display = '';
+  if(payRowWrap) payRowWrap.style.display = '';
+  if(vendWrap) vendWrap.style.display = '';
+  const hasGhToken = !!(getGithubConfig().token);
+  const showDeduct = isAdmin || hasGhToken;
+  if(deductWrap) deductWrap.style.display = showDeduct ? '' : 'none';
+  const deductChk = document.getElementById('saleDeductStock');
+  if(deductChk && !showDeduct) deductChk.checked = false;
+  const vendInp = document.getElementById('saleVendedor');
+  if(vendInp && getCurrentRole() === 'vendedor' && !vendInp.value.trim()){
+    vendInp.value = currentUser.displayName || currentUser.username;
+  }
   updateSaleStockPreview(entries);
   if(configured){
     if(!clientsLoaded && !clientsLoading) loadClientsFromSheets(false);
@@ -6014,61 +6545,78 @@ document.getElementById('salePaymentMode')?.addEventListener('change', e => {
 document.getElementById('saleDeductStock')?.addEventListener('change', () => updateSaleStockPreview(getCartEntries()));
 
 document.getElementById('registerSaleBtn')?.addEventListener('click', async () => {
-  if(!isAdmin){ showToast('Solo disponible como administrador'); return; }
+  const canSell = canSellToAnyClient();
+  const isSelfClient = canPlaceSelfOrder();
+  if(!canSell && !isSelfClient){ showToast('Iniciá sesión para registrar un pedido'); return; }
   const entries = getCartEntries();
   if(entries.length === 0){ showToast('Tu carrito está vacío'); return; }
   const statusEl = document.getElementById('saleStatus');
   const btn = document.getElementById('registerSaleBtn');
-  const client = findClientByKey(document.getElementById('saleClientSelect')?.value || '');
   const setSaleStatus = (msg) => {
     if(!statusEl) return;
     statusEl.textContent = msg || '';
     statusEl.style.display = msg ? '' : 'none';
   };
 
-  if(!client){ setSaleStatus('❌ Seleccioná un cliente o creá uno nuevo.'); return; }
-
-  const order = buildOrderData(entries);
-  const mode = document.getElementById('salePaymentMode')?.value || 'cc';
-  let pagado = 0;
-  let condicion = 'CUENTA CORRIENTE';
-  if(mode === 'paid'){
-    pagado = order.total;
-    condicion = 'CONTADO';
-  } else if(mode === 'partial'){
-    const rawPag = parseFloat(document.getElementById('salePaidAmount')?.value);
-    if(!Number.isFinite(rawPag) || rawPag < 0 || rawPag > order.total){
-      setSaleStatus(`❌ Ingresá un monto abonado entre 0 y ${formatPrice(order.total)}.`);
-      return;
-    }
-    pagado = rawPag;
-    condicion = 'PARCIAL';
+  let client;
+  if(isSelfClient){
+    client = {
+      rowIndex: null,
+      codigo: currentUser.clientCode || '',
+      cliente: currentUser.clientName || currentUser.displayName || currentUser.username
+    };
+  } else {
+    client = findClientByKey(document.getElementById('saleClientSelect')?.value || '');
+    if(!client){ setSaleStatus('❌ Seleccioná un cliente o creá uno nuevo.'); return; }
   }
 
-  const deductChecked = !!document.getElementById('saleDeductStock')?.checked;
+  const order = buildOrderData(entries);
+  let pagado = 0;
+  let condicion = 'CUENTA CORRIENTE';
+  let medioPago = 'Cuenta Corriente';
+  let deductChecked = false;
+  let saleVendedor = 'PORTAL CLIENTE';
+
+  if(!isSelfClient){
+    const mode = document.getElementById('salePaymentMode')?.value || 'cc';
+    if(mode === 'paid'){
+      pagado = order.total;
+      condicion = 'CONTADO';
+    } else if(mode === 'partial'){
+      const rawPag = parseFloat(document.getElementById('salePaidAmount')?.value);
+      if(!Number.isFinite(rawPag) || rawPag < 0 || rawPag > order.total){
+        setSaleStatus(`❌ Ingresá un monto abonado entre 0 y ${formatPrice(order.total)}.`);
+        return;
+      }
+      pagado = rawPag;
+      condicion = 'PARCIAL';
+    }
+    medioPago = document.getElementById('salePaymentMethod')?.value || 'Cuenta Corriente';
+    deductChecked = !!document.getElementById('saleDeductStock')?.checked && (isAdmin || !!getGithubConfig().token);
+    saleVendedor = document.getElementById('saleVendedor')?.value.trim() || (getCurrentRole() === 'vendedor' ? (currentUser.displayName || currentUser.username) : '');
+  }
   const { matched } = deductChecked ? computeStockDeductionsForEntries(entries) : { matched: [] };
 
-  const saleVendedor = document.getElementById('saleVendedor')?.value.trim() || '';
-  setSaleStatus('Registrando venta en Google Sheets...');
+  setSaleStatus(isSelfClient ? 'Enviando pedido...' : 'Registrando venta en Google Sheets...');
   btn.disabled = true;
   try{
     const res = await sheetsApi('registerSale', {
       catalogName: getActiveCatalogInfo().name,
-      client: { rowIndex: client.rowIndex, codigo: client.codigo, cliente: client.cliente },
+      client: { rowIndex: client.rowIndex || null, codigo: client.codigo, cliente: client.cliente },
       items: order.items,
       subtotal: order.subtotal,
       totalSavings: order.totalSavings,
       total: order.total,
       pagado,
       condicion,
-      medioPago: document.getElementById('salePaymentMethod')?.value || 'Cuenta Corriente',
+      medioPago,
       nota: document.getElementById('saleNote')?.value.trim() || '',
       vendedor: saleVendedor,
       stockDeductions: matched
     });
-    if(typeof rememberVendedor === 'function') rememberVendedor(saleVendedor);
+    if(!isSelfClient && typeof rememberVendedor === 'function') rememberVendedor(saleVendedor);
 
-    if(res.clientBalance){
+    if(!isSelfClient && res.clientBalance){
       upsertClientInCache(res.clientBalance);
       renderClientsSection();
     }
@@ -6093,8 +6641,10 @@ document.getElementById('registerSaleBtn')?.addEventListener('click', async () =
     if(typeof ordersLoaded !== 'undefined') ordersLoaded = false;
     if(typeof reportsLoaded !== 'undefined') reportsLoaded = false;
     renderCartModal();
-    setSaleStatus(`✅ Venta ${res.saleId} registrada (${client.cliente}) — en 🏭 Depósito → Para armar.${stockNote}`);
-    showToast(`✅ Venta ${res.saleId} registrada`);
+    setSaleStatus(isSelfClient
+      ? `✅ Pedido ${res.saleId} enviado a nombre de ${client.cliente}.`
+      : `✅ Venta ${res.saleId} registrada (${client.cliente}) — en 🏭 Depósito → Para armar.${stockNote}`);
+    showToast(isSelfClient ? `✅ Pedido ${res.saleId} enviado` : `✅ Venta ${res.saleId} registrada`);
   }catch(e){
     setSaleStatus('❌ ' + e.message);
   }finally{
@@ -6243,7 +6793,7 @@ async function applyEnStockAdjustments(adjustments, saleId, actionLabel = 'ajust
 }
 
 async function loadOrdersFromSheets(force = false){
-  if(!isAdmin || !isSheetsConfigured()) return [];
+  if(!canAccessDeposito() || !isSheetsConfigured()) return [];
   if(ordersLoadPromise) return ordersLoadPromise;
   if(ordersLoaded && !force) return ordersCache;
   ordersLoading = true;
@@ -6537,10 +7087,10 @@ function updateDepClientDebtBanner(){
 }
 
 async function openNewDepOrderWorkspace(){
-  if(!isAdmin) return;
+  if(!canAccessDeposito()) return;
   if(!isSheetsConfigured()){
-    showToast('Configurá la conexión con Google Sheets en General para crear pedidos');
-    switchAdminSection('general');
+    showToast(canAccessAdminSection('general') ? 'Configurá la conexión con Google Sheets en General para crear pedidos' : 'Falta configurar Google Sheets desde el panel Admin.');
+    if(canAccessAdminSection('general')) switchAdminSection('general');
     return;
   }
   activeDepOrder = {
@@ -7573,7 +8123,7 @@ function buildRemitoDocumentHtml(order, cfg, modeOverride = null){
 }
 
 function openRemitoPreviewModal(order){
-  if(!isAdmin || !order) return;
+  if(!canAccessDeposito() || !order) return;
   remitoTargetOrder = order;
   const cfg = getRemitoConfig();
   const quickSel = document.getElementById('remitoQuickMode');
@@ -7663,7 +8213,7 @@ function syncDeliveryModeFields(){
   }
 }
 function openDeliveryModal(order){
-  if(!isAdmin || !order) return;
+  if(!canAccessDeposito() || !order) return;
   deliveryTargetOrder = order;
   const saldoAnt = Math.max(0, Number(order.saldoAnterior) || 0);
   const totalConSaldo = Math.round(((Number(order.total) || 0) + saldoAnt) * 100) / 100;
@@ -7683,7 +8233,7 @@ function openDeliveryModal(order){
 
 /* ---------- CANCELAR PEDIDO Y DEVOLVER STOCK ---------- */
 function openCancelOrderModal(saleId){
-  if(!isAdmin || !saleId) return;
+  if(!canAccessDeposito() || !saleId) return;
   const order = findOrderInCache(saleId) || (activeDepOrder && activeDepOrder.saleId === saleId ? activeDepOrder : null);
   if(!order) return;
   if(String(order.estadoDeposito || '').toUpperCase() === 'CANCELADO'){
@@ -7820,7 +8370,10 @@ document.getElementById('depNewPayMode')?.addEventListener('change', e => {
 });
 document.getElementById('depNewDeductStock')?.addEventListener('change', () => renderDepWorkspace());
 document.getElementById('depRefreshBtn')?.addEventListener('click', () => loadOrdersFromSheets(true));
-document.getElementById('depGoGeneralBtn')?.addEventListener('click', () => switchAdminSection('general'));
+document.getElementById('depGoGeneralBtn')?.addEventListener('click', () => {
+  if(canAccessAdminSection('general')) switchAdminSection('general');
+  else showToast('Pedile al administrador configurar Google Sheets en Admin → General.');
+});
 document.getElementById('depOpenRemitoCfgBtn')?.addEventListener('click', openRemitoConfigModal);
 document.querySelectorAll('[data-dep-tab]').forEach(btn => {
   btn.addEventListener('click', () => {
@@ -9900,6 +10453,293 @@ document.getElementById('repExpSheetsBtn')?.addEventListener('click', async () =
   showToast(copied ? `📋 ${sheets.length} reporte(s) copiados para Sheets` : 'No se pudo copiar');
 });
 
+/* ---------- GESTIÓN DE USUARIOS (SOLO ADMIN) & PORTAL CLIENTE ---------- */
+function populateUsrClientSelect(preValue = ''){
+  const sel = document.getElementById('usrClientSelect');
+  if(!sel) return;
+  const q = (document.getElementById('usrClientSearch')?.value || '').trim().toLowerCase();
+  const filtered = clientsCache.filter(c => {
+    if(!q) return true;
+    return String(c.cliente || '').toLowerCase().includes(q)
+      || String(c.nombre || '').toLowerCase().includes(q)
+      || String(c.codigo || '').toLowerCase().includes(q)
+      || String(c.localidad || '').toLowerCase().includes(q);
+  });
+  if(filtered.length === 0){
+    sel.innerHTML = `<option value="">${clientsCache.length === 0 ? '— Sin clientes cargados (usá Sincronizar clientes o cargá manual abajo) —' : '— Sin coincidencias —'}</option>`;
+    return;
+  }
+  sel.innerHTML = `<option value="">— Seleccioná un cliente registrado —</option>`
+    + filtered.map(c => {
+      const k = escapeHtml(getClientKey(c));
+      const cod = c.codigo ? `#${c.codigo} · ` : '';
+      return `<option value="${k}">${escapeHtml(cod + c.cliente + (c.localidad ? ' (' + c.localidad + ')' : ''))}</option>`;
+    }).join('');
+  if(preValue && filtered.some(c => getClientKey(c) === preValue)) sel.value = preValue;
+}
+function syncUsrClientWrap(){
+  const role = document.getElementById('usrRole')?.value || 'vendedor';
+  const wrap = document.getElementById('usrClientLinkWrap');
+  if(wrap) wrap.style.display = role === 'cliente' ? '' : 'none';
+  if(role === 'cliente') populateUsrClientSelect();
+}
+function resetUserForm(){
+  document.getElementById('usrEditId').value = '';
+  document.getElementById('usrUsername').value = '';
+  document.getElementById('usrPassword').value = '';
+  document.getElementById('usrDisplayName').value = '';
+  document.getElementById('usrRole').value = 'vendedor';
+  document.getElementById('usrEnabled').checked = true;
+  if(document.getElementById('usrClientSearch')) document.getElementById('usrClientSearch').value = '';
+  if(document.getElementById('usrClientCode')) document.getElementById('usrClientCode').value = '';
+  if(document.getElementById('usrClientName')) document.getElementById('usrClientName').value = '';
+  const hint = document.getElementById('usrPassHint');
+  if(hint) hint.textContent = '*';
+  const titleEl = document.getElementById('usrFormTitle');
+  if(titleEl) titleEl.textContent = '➕ Crear usuario nuevo';
+  const cancelBtn = document.getElementById('usrCancelEditBtn');
+  if(cancelBtn) cancelBtn.style.display = 'none';
+  const st = document.getElementById('usrFormStatus');
+  if(st) st.textContent = '';
+  syncUsrClientWrap();
+}
+function renderUsersSection(){
+  const listEl = document.getElementById('usersList');
+  const cntEl = document.getElementById('usersCount');
+  if(!listEl) return;
+  const all = getAllUsers();
+  if(cntEl) cntEl.textContent = String(all.length);
+  listEl.innerHTML = all.map(u => {
+    const roleLabel = ROLE_LABELS[u.role] || u.role;
+    const isBuiltIn = !!u.builtIn;
+    const clientBadge = u.role === 'cliente'
+      ? ` · Cliente: <b>${escapeHtml((u.clientCode ? '#' + u.clientCode + ' ' : '') + (u.clientName || 'Sin vincular'))}</b>`
+      : '';
+    const statusPill = u.enabled === false
+      ? `<span class="dep-status-pill cancelado">Inactivo</span>`
+      : `<span class="dep-status-pill listo">Activo</span>`;
+    const actionsHtml = isBuiltIn
+      ? `<span class="client-code-pill">Usuario base del sistema</span>`
+      : `
+        <button type="button" class="admin-edit-btn" data-usr-edit="${escapeHtml(u.id)}">✏ Editar</button>
+        <button type="button" class="admin-del-btn" data-usr-del="${escapeHtml(u.id)}">🗑 Eliminar</button>`;
+    return `
+    <div class="usr-card">
+      <div style="display:flex;flex-direction:column;gap:4px;">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <b>${escapeHtml(u.username)}</b>
+          <span class="usr-role-badge role-${escapeHtml(u.role)}">${escapeHtml(roleLabel)}</span>
+          ${statusPill}
+        </div>
+        <div style="font-size:.76rem;color:var(--text-dim);">
+          ${escapeHtml(u.displayName || u.username)}${clientBadge}
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">${actionsHtml}</div>
+    </div>`;
+  }).join('');
+
+  listEl.querySelectorAll('[data-usr-edit]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = customUsers.find(x => x.id === btn.dataset.usrEdit);
+      if(!target) return;
+      document.getElementById('usrEditId').value = target.id;
+      document.getElementById('usrUsername').value = target.username || '';
+      document.getElementById('usrPassword').value = '';
+      document.getElementById('usrDisplayName').value = target.displayName || '';
+      document.getElementById('usrRole').value = target.role || 'vendedor';
+      document.getElementById('usrEnabled').checked = target.enabled !== false;
+      if(document.getElementById('usrClientCode')) document.getElementById('usrClientCode').value = target.clientCode || '';
+      if(document.getElementById('usrClientName')) document.getElementById('usrClientName').value = target.clientName || '';
+      const hint = document.getElementById('usrPassHint');
+      if(hint) hint.textContent = '(dejar vacío para conservar clave actual)';
+      const titleEl = document.getElementById('usrFormTitle');
+      if(titleEl) titleEl.textContent = `✏ Editando usuario: ${target.username}`;
+      const cancelBtn = document.getElementById('usrCancelEditBtn');
+      if(cancelBtn) cancelBtn.style.display = '';
+      syncUsrClientWrap();
+      document.getElementById('usrUsername')?.focus();
+    });
+  });
+
+  listEl.querySelectorAll('[data-usr-del]').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const target = customUsers.find(x => x.id === btn.dataset.usrDel);
+      if(!target) return;
+      if(!confirm(`¿Eliminar el usuario "${target.username}"?`)) return;
+      try{
+        const res = await updateCustomUsers(data => {
+          data.users = (data.users || []).filter(x => x.id !== target.id);
+          return data;
+        }, `Eliminar usuario ${target.username}`);
+        renderUsersSection();
+        showToast(res.syncedGithub ? `🗑 Usuario eliminado y guardado en GitHub` : `🗑 Usuario eliminado localmente`);
+      }catch(e){
+        showToast('❌ ' + e.message);
+      }
+    });
+  });
+}
+
+document.getElementById('usrRole')?.addEventListener('change', syncUsrClientWrap);
+document.getElementById('usrClientSearch')?.addEventListener('input', () => populateUsrClientSelect());
+document.getElementById('usrClientSelect')?.addEventListener('change', e => {
+  const c = findClientByKey(e.target.value);
+  if(!c) return;
+  document.getElementById('usrClientCode').value = c.codigo || '';
+  document.getElementById('usrClientName').value = c.cliente || '';
+  if(!document.getElementById('usrDisplayName').value.trim()){
+    document.getElementById('usrDisplayName').value = c.cliente || '';
+  }
+});
+document.getElementById('usrRefreshClientsBtn')?.addEventListener('click', async () => {
+  await loadClientsFromSheets(true);
+  populateUsrClientSelect();
+});
+document.getElementById('usrCancelEditBtn')?.addEventListener('click', resetUserForm);
+document.getElementById('usrSaveBtn')?.addEventListener('click', async () => {
+  if(!isAdmin) return;
+  const stEl = document.getElementById('usrFormStatus');
+  const btn = document.getElementById('usrSaveBtn');
+  const editId = document.getElementById('usrEditId').value.trim();
+  const username = document.getElementById('usrUsername').value.trim();
+  const password = document.getElementById('usrPassword').value;
+  const displayName = document.getElementById('usrDisplayName').value.trim();
+  const role = document.getElementById('usrRole').value;
+  const enabled = !!document.getElementById('usrEnabled').checked;
+  const clientCode = document.getElementById('usrClientCode')?.value.trim() || '';
+  const clientName = document.getElementById('usrClientName')?.value.trim() || '';
+
+  if(!username){ stEl.textContent = '❌ Ingresá un nombre de usuario.'; return; }
+  if(!editId && !password){ stEl.textContent = '❌ Ingresá una clave para el nuevo usuario.'; return; }
+  const clash = getAllUsers().find(u =>
+    String(u.username || '').trim().toLowerCase() === username.toLowerCase() && u.id !== editId
+  );
+  if(clash){ stEl.textContent = `❌ Ya existe un usuario llamado "${clash.username}".`; return; }
+  if(role === 'cliente' && !clientName){
+    stEl.textContent = '❌ Para el rol Cliente seleccioná o escribí el nombre del cliente registrado.';
+    return;
+  }
+
+  btn.disabled = true;
+  stEl.textContent = 'Guardando usuario...';
+  try{
+    const existingObj = editId ? customUsers.find(x => x.id === editId) : null;
+    const passwordHash = password ? sha256Hex(password) : (existingObj ? existingObj.passwordHash : '');
+    const record = {
+      id: editId || ('u-' + Date.now() + '-' + Math.floor(100 + Math.random() * 900)),
+      username,
+      displayName: displayName || (role === 'cliente' ? clientName : username),
+      role,
+      passwordHash,
+      enabled,
+      clientCode: role === 'cliente' ? clientCode : '',
+      clientName: role === 'cliente' ? clientName : ''
+    };
+    const res = await updateCustomUsers(data => {
+      const idx = (data.users || []).findIndex(x => x.id === record.id);
+      if(idx >= 0) data.users[idx] = record;
+      else data.users.push(record);
+      return data;
+    }, `${editId ? 'Editar' : 'Crear'} usuario ${username} (${role})`);
+
+    resetUserForm();
+    renderUsersSection();
+    stEl.textContent = res.syncedGithub
+      ? `✅ Usuario "${username}" guardado en GitHub (data/users.json).`
+      : `✅ Usuario "${username}" guardado en este navegador (configurá token GitHub para sincronizar entre dispositivos).`;
+    showToast(`✅ Usuario "${username}" guardado`);
+  }catch(e){
+    stEl.textContent = '❌ ' + e.message;
+  }finally{
+    btn.disabled = false;
+  }
+});
+
+function renderMyAccountModalContent(data, fallbackUser){
+  const c = (data && data.client) || {};
+  const titleName = c.cliente || fallbackUser.clientName || fallbackUser.displayName || fallbackUser.username;
+  const code = c.codigo || fallbackUser.clientCode || '';
+  document.getElementById('myAccTitle').textContent = `📋 ${code ? '#' + code + ' · ' : ''}${titleName}`;
+  document.getElementById('myAccSub').textContent = `Usuario: ${fallbackUser.username} · Cuenta corriente y datos registrados`;
+
+  const tv = Number(c.totalVentas) || 0;
+  const tc = Number(c.totalCobros) || 0;
+  const saldo = Number(c.saldo) || 0;
+  document.getElementById('myAccTotalVentas').textContent = formatPrice(tv);
+  document.getElementById('myAccTotalCobros').textContent = formatPrice(tc);
+  const saldoEl = document.getElementById('myAccSaldo');
+  saldoEl.textContent = saldo < 0 ? `-${formatPrice(Math.abs(saldo))} (a favor)` : formatPrice(saldo);
+  saldoEl.className = 'clients-kpi-val ' + (saldo > 0 ? 'debt' : 'ok');
+
+  const fields = [
+    ['Código cliente', code || '—'],
+    ['Cliente / Comercio', c.cliente || fallbackUser.clientName || '—'],
+    ['Nombre contacto', c.nombre || '—'],
+    ['Localidad', c.localidad || '—'],
+    ['Zona', c.zona || '—'],
+    ['Dirección', c.direccion || '—'],
+    ['Teléfono / WhatsApp', c.telefono || '—'],
+    ['CUIT', c.cuit || '—'],
+    ['Medio de pago habitual', c.medioPago || '—'],
+    ['Remito / Factura', c.remitoFactura || '—']
+  ];
+  document.getElementById('myAccInfoGrid').innerHTML = fields.map(([k, v]) => `
+    <div class="myacc-data-item"><small>${escapeHtml(k)}</small><span>${escapeHtml(v)}</span></div>`).join('');
+
+  const list = document.getElementById('myAccLedgerList');
+  const tl = Array.isArray(data && data.timeline) ? data.timeline : [];
+  if(tl.length === 0){
+    list.innerHTML = `<div class="admin-empty">Sin movimientos registrados todavía.</div>`;
+    return;
+  }
+  list.innerHTML = tl.map(item => {
+    const tipo = String(item.tipo || '').toUpperCase();
+    const isDebt = tipo === 'DEUDA';
+    const isSale = tipo === 'VENTA';
+    const isDebit = isSale || isDebt;
+    const typeCls = isDebt ? 'debt' : (isSale ? 'sale' : 'payment');
+    const typeLbl = isDebt ? 'Deuda / Saldo' : (isSale ? 'Pedido' : 'Pago');
+    const detail = isDebt
+      ? `${item.medioPago || 'Saldo'}${item.fechaCobroAcordada ? ' · Cobro: ' + item.fechaCobroAcordada : ''}${item.nota && item.nota !== item.medioPago ? ' · ' + item.nota : ''}`
+      : (isSale
+          ? `${item.catalogo ? item.catalogo + ' · ' : ''}${item.estado || ''}${item.nota ? ' · ' + item.nota : ''}`
+          : `${item.medioPago || 'Pago'}${item.refVenta ? ' · Ref ' + item.refVenta : ''}${item.nota ? ' · ' + item.nota : ''}`);
+    return `
+    <div class="ledger-row">
+      <div>
+        <span class="ledger-type ${typeCls}">${typeLbl}</span>
+        <b style="margin-left:6px;">${escapeHtml(item.fecha || '')}</b>
+        <span style="color:var(--text-dim);margin-left:6px;">${escapeHtml(item.id || '')}</span>
+        <div style="color:var(--text-dim);font-size:.74rem;margin-top:2px;">${escapeHtml(detail)}</div>
+      </div>
+      <div style="font-weight:800;color:${isDebit ? 'var(--danger)' : '#186732'};">${isDebit ? '+' : '-'}${formatPrice(item.monto || 0)}</div>
+    </div>`;
+  }).join('');
+}
+
+async function openMyAccountModal(){
+  if(!canViewOwnAccount()) return;
+  renderMyAccountModalContent({ client: { codigo: currentUser.clientCode, cliente: currentUser.clientName }, timeline: [] }, currentUser);
+  document.getElementById('myAccLedgerList').innerHTML = `<div class="admin-empty">Consultando saldo y movimientos...</div>`;
+  openOverlayEl(myAccountOverlay);
+  if(!isSheetsConfigured()){
+    document.getElementById('myAccLedgerList').innerHTML = `<div class="admin-empty">Falta configurar la conexión con Google Sheets para consultar tu saldo online.</div>`;
+    return;
+  }
+  try{
+    const data = await sheetsApi('getClientLedger', {
+      codigo: currentUser.clientCode || '',
+      cliente: currentUser.clientName || currentUser.displayName || currentUser.username
+    });
+    renderMyAccountModalContent(data, currentUser);
+  }catch(e){
+    document.getElementById('myAccLedgerList').innerHTML = `<div class="admin-empty" style="color:var(--danger);">❌ ${escapeHtml(e.message)}</div>`;
+  }
+}
+document.getElementById('myAccClose')?.addEventListener('click', () => closeOverlayEl(myAccountOverlay));
+document.getElementById('myAccRefreshBtn')?.addEventListener('click', openMyAccountModal);
+
 /* ---------- AGREGAR PRODUCTO ---------- */
 function populateCategorySelect(){
   const tab = document.getElementById('npTab').value;
@@ -11668,12 +12508,12 @@ function renderCartModal(){
 /* ======================================================
    CIERRE GENÉRICO DE MODALES (click afuera / ESC)
    ====================================================== */
-[overlay, loginOverlay, cartOverlay, editOverlay, clientFormOverlay, clientDetailOverlay, remitoPreviewOverlay, remitoConfigOverlay, deliveryOverlay, cancelOrderOverlay, reportsExportOverlay].filter(Boolean).forEach(ov => {
+[overlay, loginOverlay, cartOverlay, editOverlay, clientFormOverlay, clientDetailOverlay, remitoPreviewOverlay, remitoConfigOverlay, deliveryOverlay, cancelOrderOverlay, reportsExportOverlay, myAccountOverlay].filter(Boolean).forEach(ov => {
   ov.addEventListener('click', (e) => { if(e.target === ov) closeOverlayEl(ov); });
 });
 document.addEventListener('keydown', (e) => {
   if(e.key === 'Escape'){
-    [overlay, loginOverlay, cartOverlay, editOverlay, clientFormOverlay, clientDetailOverlay, remitoPreviewOverlay, remitoConfigOverlay, deliveryOverlay, cancelOrderOverlay, reportsExportOverlay].filter(Boolean).forEach(ov => {
+    [overlay, loginOverlay, cartOverlay, editOverlay, clientFormOverlay, clientDetailOverlay, remitoPreviewOverlay, remitoConfigOverlay, deliveryOverlay, cancelOrderOverlay, reportsExportOverlay, myAccountOverlay].filter(Boolean).forEach(ov => {
       if(ov.classList.contains('open')) closeOverlayEl(ov);
     });
   }
@@ -12140,16 +12980,17 @@ document.getElementById('csvCatalog')?.addEventListener('change', e => setActive
   loadState();
   const urlParams = new URLSearchParams(window.location.search);
   const urlCatalog = (urlParams.get('catalogo') || '').toLowerCase();
-  if(urlCatalog === 'stock' || window.location.hash.toLowerCase() === '#stock'){
-    activeCatalog = 'stock';
-  }
   await loadSiteConfig();
   await loadCustomTabs();
+  await loadCustomUsers();
+  restoreSessionUser();
+  activeCatalog = (urlCatalog === 'completo' && canViewCompleteCatalog()) ? 'completo' : 'stock';
   await Promise.all([
     loadCatalogProducts('completo'),
     loadCatalogProducts('stock')
   ]);
   applyAppearance(siteConfig.appearance);
+  syncAdminAuthUI();
   syncCatalogUI();
   renderTabs();
   buildFilters();
