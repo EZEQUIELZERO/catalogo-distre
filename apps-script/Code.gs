@@ -10,6 +10,11 @@
  */
 
 const DEFAULT_API_KEY = 'CAMBIAR_POR_TU_CLAVE_SECRETA';
+const CLIENT_ORDERS_FILE_NAME = 'CATALOGO-DISTRE-PEDIDOS-CLIENTES.json';
+const DEFAULT_USERS_JSON_URLS = [
+  'https://raw.githubusercontent.com/EZEQUIELZERO/catalogo-distre/main/data/users.json',
+  'https://ezequielzero.github.io/catalogo-distre/data/users.json'
+];
 
 const SHEET_NAMES = {
   CLIENTES: 'CLIENTES',
@@ -70,6 +75,161 @@ function checkAuth_(key) {
   if (!given || given !== expected) {
     throw new Error('Clave secreta inválida.');
   }
+}
+
+function sha256Hex_(str) {
+  const bytes = Utilities.computeDigest(
+    Utilities.DigestAlgorithm.SHA_256,
+    String(str === null || str === undefined ? '' : str),
+    Utilities.Charset.UTF_8
+  );
+  let hex = '';
+  for (let i = 0; i < bytes.length; i++) {
+    const b = (bytes[i] + 256) % 256;
+    hex += ('0' + b.toString(16)).slice(-2);
+  }
+  return hex;
+}
+
+function fetchPortalUsersList_(bypassCache) {
+  let cache = null;
+  try {
+    cache = CacheService.getScriptCache();
+    if (!bypassCache && cache) {
+      const cached = cache.get('DISTRE_USERS_JSON');
+      if (cached) {
+        const parsedCached = JSON.parse(cached);
+        if (parsedCached && Array.isArray(parsedCached.users)) return parsedCached.users;
+      }
+    }
+  } catch (e) {}
+
+  const urls = [];
+  try {
+    const customUrl = PropertiesService.getScriptProperties().getProperty('DISTRE_USERS_URL');
+    if (customUrl && String(customUrl).trim()) urls.push(String(customUrl).trim());
+  } catch (e) {}
+  DEFAULT_USERS_JSON_URLS.forEach(function (u) {
+    if (urls.indexOf(u) < 0) urls.push(u);
+  });
+
+  for (let i = 0; i < urls.length; i++) {
+    const base = urls[i];
+    const sep = base.indexOf('?') >= 0 ? '&' : '?';
+    try {
+      const resp = UrlFetchApp.fetch(base + sep + 't=' + Date.now(), { muteHttpExceptions: true });
+      if (resp.getResponseCode() >= 200 && resp.getResponseCode() < 300) {
+        const text = resp.getContentText() || '{}';
+        const data = JSON.parse(text);
+        if (data && Array.isArray(data.users)) {
+          try { if (cache) cache.put('DISTRE_USERS_JSON', text, 60); } catch (e) {}
+          return data.users;
+        }
+      }
+    } catch (e) {}
+  }
+  return [];
+}
+
+function verifyPortalClient_(body) {
+  const username = String(body && body.username || '').trim().toLowerCase();
+  const password = String(body && body.password || '');
+  if (!username || !password) {
+    throw new Error('Ingresá usuario y contraseña de cliente.');
+  }
+  const passHash = sha256Hex_(password);
+
+  function matchFromList(users) {
+    for (let i = 0; i < users.length; i++) {
+      const u = users[i];
+      if (!u || u.enabled === false) continue;
+      if (String(u.role || '').trim().toLowerCase() !== 'cliente') continue;
+      if (String(u.username || '').trim().toLowerCase() !== username) continue;
+      const ok = u.passwordHash ? (String(u.passwordHash).toLowerCase() === passHash) : (u.password === password);
+      if (ok) return u;
+    }
+    return null;
+  }
+
+  let found = matchFromList(fetchPortalUsersList_(false));
+  if (!found) {
+    found = matchFromList(fetchPortalUsersList_(true));
+  }
+  if (!found) {
+    throw new Error('Usuario o contraseña de cliente inválidos (verificá que el usuario esté guardado en GitHub).');
+  }
+  return {
+    username: String(found.username || '').trim(),
+    displayName: String(found.displayName || found.clientName || found.username || '').trim(),
+    clientCode: String(found.clientCode || '').trim(),
+    clientName: String(found.clientName || found.displayName || found.username || '').trim()
+  };
+}
+
+function getClientOrdersFile_(ss) {
+  const props = PropertiesService.getScriptProperties();
+  try {
+    const savedId = String(props.getProperty('DISTRE_CLIENT_ORDERS_FILE_ID') || '').trim();
+    if (savedId) {
+      const existingById = DriveApp.getFileById(savedId);
+      if (existingById && !existingById.isTrashed()) return existingById;
+    }
+  } catch (e) {}
+
+  let parentFolder = null;
+  try {
+    const ssFile = DriveApp.getFileById(ss.getId());
+    const parents = ssFile.getParents();
+    while (parents.hasNext()) {
+      const folder = parents.next();
+      if (!parentFolder) parentFolder = folder;
+      const filesInFolder = folder.getFilesByName(CLIENT_ORDERS_FILE_NAME);
+      while (filesInFolder.hasNext()) {
+        const f = filesInFolder.next();
+        if (!f.isTrashed()) {
+          try { props.setProperty('DISTRE_CLIENT_ORDERS_FILE_ID', f.getId()); } catch (e) {}
+          return f;
+        }
+      }
+    }
+  } catch (e) {}
+
+  try {
+    const byName = DriveApp.getFilesByName(CLIENT_ORDERS_FILE_NAME);
+    while (byName.hasNext()) {
+      const f = byName.next();
+      if (!f.isTrashed()) {
+        try { props.setProperty('DISTRE_CLIENT_ORDERS_FILE_ID', f.getId()); } catch (e) {}
+        return f;
+      }
+    }
+  } catch (e) {}
+
+  const initialJson = '{\n  "orders": []\n}\n';
+  const created = parentFolder
+    ? parentFolder.createFile(CLIENT_ORDERS_FILE_NAME, initialJson, MimeType.PLAIN_TEXT)
+    : DriveApp.createFile(CLIENT_ORDERS_FILE_NAME, initialJson, MimeType.PLAIN_TEXT);
+  try { props.setProperty('DISTRE_CLIENT_ORDERS_FILE_ID', created.getId()); } catch (e) {}
+  return created;
+}
+
+function readClientOrdersStore_(ss) {
+  const file = getClientOrdersFile_(ss);
+  let parsed = null;
+  try {
+    const txt = String(file.getBlob().getDataAsString('UTF-8') || '').trim();
+    parsed = txt ? JSON.parse(txt) : { orders: [] };
+  } catch (e) {
+    parsed = { orders: [] };
+  }
+  if (!parsed || !Array.isArray(parsed.orders)) parsed = { orders: [] };
+  return parsed;
+}
+
+function writeClientOrdersStore_(ss, store) {
+  const file = getClientOrdersFile_(ss);
+  const clean = { orders: Array.isArray(store && store.orders) ? store.orders : [] };
+  file.setContent(JSON.stringify(clean, null, 2));
 }
 
 function jsonOut_(obj) {
@@ -277,8 +437,15 @@ function ensureSheets_(applyFormulas) {
 /** Se puede ejecutar manualmente desde Apps Script o desde la web (sin cartel bloqueante) */
 function setupSheets() {
   const res = ensureSheets_(true);
+  let portalOrdersFile = '';
+  try {
+    const f = getClientOrdersFile_(res.ss);
+    portalOrdersFile = f ? f.getName() : '';
+  } catch (e) {
+    Logger.log('portalOrdersFile init warning: ' + (e && e.message ? e.message : e));
+  }
   Logger.log('setupSheets OK: ' + res.clientsUpdated + ' clientes actualizados.');
-  return { ok: true, clientsUpdated: res.clientsUpdated, sheets: res.sheets };
+  return { ok: true, clientsUpdated: res.clientsUpdated, sheets: res.sheets, portalOrdersFile: portalOrdersFile };
 }
 
 /** Solo para ejecutar desde el menú ⚙️ Distre dentro de Google Sheets */
@@ -746,122 +913,126 @@ function updateStockActualRows_(stockSh, deductions, fechaStr) {
   }
 }
 
+function registerSaleUnlocked_(body) {
+  const info = ensureSheets_(false);
+  const ss = info.ss;
+  const now = new Date();
+  const fecha = formatDate_(ss, now);
+
+  const clientInput = body.client || {};
+  const clienteName = String(clientInput.cliente || '').trim();
+  if (!clienteName) throw new Error('Falta seleccionar el cliente.');
+  const codigo = ensureClientCodigoOnSheet_(info.clientsSh, info.headerRow, clientInput);
+
+  const items = Array.isArray(body.items) ? body.items : [];
+  if (!items.length) throw new Error('La venta no tiene productos.');
+
+  const subtotal = round2_(body.subtotal);
+  const descBulto = round2_(body.totalSavings);
+  const total = round2_(body.total);
+  const saldoAnterior = Math.max(0, round2_(body.saldoAnterior));
+  const saldoAnteriorDesc = saldoAnterior > 0
+    ? (String(body.saldoAnteriorDesc || '').trim() || 'SALDO ANTERIOR')
+    : '';
+  const pagado = Math.min(round2_(total + saldoAnterior), Math.max(0, round2_(body.pagado)));
+  const saldoVenta = Math.max(0, round2_(total + saldoAnterior - pagado));
+  const condicion = String(body.condicion || (saldoVenta <= 0 ? 'CONTADO' : (pagado > 0 ? 'PARCIAL' : 'CUENTA CORRIENTE'))).trim();
+  const medioPago = String(body.medioPago || '').trim();
+  const nota = String(body.nota || '').trim();
+  const catalogo = String(body.catalogName || 'COMPLETO').trim();
+  const estado = saldoVenta <= 0 ? 'PAGADO' : (pagado > 0 ? 'PARCIAL' : 'PENDIENTE');
+  const rawEstadoDep = String(body.estadoDeposito || 'PARA_ARMAR').trim().toUpperCase();
+  const estadoDeposito = (rawEstadoDep === 'LISTO' || rawEstadoDep === 'EN_ESPERA') ? rawEstadoDep : 'PARA_ARMAR';
+  const fechaArmado = estadoDeposito === 'LISTO' ? fecha : '';
+  const devs = Array.isArray(body.devoluciones) ? body.devoluciones : [];
+  const totalDevoluciones = round2_(body.totalDevoluciones);
+  const vendedor = String(body.vendedor || '').trim();
+  const facturaAHecha = isTruthyFlag_(body.facturaAHecha);
+
+  const saleId = makeId_(ss, 'V', now);
+
+  const ventasSh = ss.getSheetByName(SHEET_NAMES.VENTAS);
+  ventasSh.appendRow([
+    saleId, fecha, catalogo, /^\d+$/.test(codigo) ? Number(codigo) : codigo,
+    clienteName, subtotal, descBulto, total, pagado, saldoVenta,
+    condicion, medioPago, estado, nota,
+    estadoDeposito, fechaArmado, '', '', JSON.stringify(devs), totalDevoluciones,
+    saldoAnterior, saldoAnteriorDesc, vendedor, facturaAHecha ? 'SI' : ''
+  ]);
+
+  const deductions = Array.isArray(body.stockDeductions) ? body.stockDeductions : [];
+  const deductedMap = {};
+  deductions.forEach(function (d) {
+    const k = String(d.ean || '').trim();
+    if (k) deductedMap[k] = round2_((deductedMap[k] || 0) + toNum_(d.qty));
+  });
+
+  const detSh = ss.getSheetByName(SHEET_NAMES.VENTAS_DETALLE);
+  const detRows = items.map(function (it) {
+    const eanStr = String(it.ean || '').trim();
+    const qty = toNum_(it.cantidad);
+    const cantPed = (it.cantPedida !== undefined && it.cantPedida !== null && String(it.cantPedida).trim() !== '') ? toNum_(it.cantPedida) : qty;
+    const cantArm = (it.cantArmada !== undefined && it.cantArmada !== null && String(it.cantArmada).trim() !== '') ? toNum_(it.cantArmada) : 0;
+    const cantDesc = (it.cantDescontada !== undefined && it.cantDescontada !== null && String(it.cantDescontada).trim() !== '') ? toNum_(it.cantDescontada) : (deductedMap[eanStr] || 0);
+    return [
+      saleId, fecha, catalogo, eanStr,
+      String(it.descripcion || it.name || ''),
+      qty,
+      round2_(it.precioUnitario),
+      round2_(it.total),
+      cantPed,
+      cantArm,
+      cantDesc
+    ];
+  });
+  detSh.getRange(detSh.getLastRow() + 1, 1, detRows.length, HEADERS.VENTAS_DETALLE.length).setValues(detRows);
+
+  let cobroId = '';
+  if (pagado > 0) {
+    cobroId = makeId_(ss, 'C', now);
+    const cobrosSh = ss.getSheetByName(SHEET_NAMES.COBROS);
+    cobrosSh.appendRow([
+      cobroId, fecha, /^\d+$/.test(codigo) ? Number(codigo) : codigo,
+      clienteName, saleId, pagado, medioPago, nota || 'Pago al cerrar venta'
+    ]);
+  }
+
+  if (deductions.length) {
+    const movSh = ss.getSheetByName(SHEET_NAMES.MOVIMIENTOS_STOCK);
+    const movRows = deductions.map(function (d) {
+      return [
+        fecha, 'VENTA', saleId, 'EN STOCK',
+        String(d.ean || ''), String(d.name || ''),
+        -Math.abs(toNum_(d.qty)), toNum_(d.prevStock), toNum_(d.newStock),
+        clienteName
+      ];
+    });
+    movSh.getRange(movSh.getLastRow() + 1, 1, movRows.length, HEADERS.MOVIMIENTOS_STOCK.length).setValues(movRows);
+    updateStockActualRows_(ss.getSheetByName(SHEET_NAMES.STOCK_ACTUAL), deductions, fecha);
+  }
+
+  const clientBalance = findClientBalance_(ss, codigo, clienteName);
+  return {
+    ok: true,
+    saleId: saleId,
+    cobroId: cobroId,
+    fecha: fecha,
+    codigo: codigo,
+    estadoDeposito: estadoDeposito,
+    fechaArmado: fechaArmado,
+    saldoAnterior: saldoAnterior,
+    saldoAnteriorDesc: saldoAnteriorDesc,
+    vendedor: vendedor,
+    facturaAHecha: facturaAHecha,
+    clientBalance: clientBalance
+  };
+}
+
 function handleRegisterSale_(body) {
   const lock = LockService.getScriptLock();
   lock.waitLock(20000);
   try {
-    const info = ensureSheets_(false);
-    const ss = info.ss;
-    const now = new Date();
-    const fecha = formatDate_(ss, now);
-
-    const clientInput = body.client || {};
-    const clienteName = String(clientInput.cliente || '').trim();
-    if (!clienteName) throw new Error('Falta seleccionar el cliente.');
-    const codigo = ensureClientCodigoOnSheet_(info.clientsSh, info.headerRow, clientInput);
-
-    const items = Array.isArray(body.items) ? body.items : [];
-    if (!items.length) throw new Error('La venta no tiene productos.');
-
-    const subtotal = round2_(body.subtotal);
-    const descBulto = round2_(body.totalSavings);
-    const total = round2_(body.total);
-    const saldoAnterior = Math.max(0, round2_(body.saldoAnterior));
-    const saldoAnteriorDesc = saldoAnterior > 0
-      ? (String(body.saldoAnteriorDesc || '').trim() || 'SALDO ANTERIOR')
-      : '';
-    const pagado = Math.min(round2_(total + saldoAnterior), Math.max(0, round2_(body.pagado)));
-    const saldoVenta = Math.max(0, round2_(total + saldoAnterior - pagado));
-    const condicion = String(body.condicion || (saldoVenta <= 0 ? 'CONTADO' : (pagado > 0 ? 'PARCIAL' : 'CUENTA CORRIENTE'))).trim();
-    const medioPago = String(body.medioPago || '').trim();
-    const nota = String(body.nota || '').trim();
-    const catalogo = String(body.catalogName || 'COMPLETO').trim();
-    const estado = saldoVenta <= 0 ? 'PAGADO' : (pagado > 0 ? 'PARCIAL' : 'PENDIENTE');
-    const rawEstadoDep = String(body.estadoDeposito || 'PARA_ARMAR').trim().toUpperCase();
-    const estadoDeposito = (rawEstadoDep === 'LISTO' || rawEstadoDep === 'EN_ESPERA') ? rawEstadoDep : 'PARA_ARMAR';
-    const fechaArmado = estadoDeposito === 'LISTO' ? fecha : '';
-    const devs = Array.isArray(body.devoluciones) ? body.devoluciones : [];
-    const totalDevoluciones = round2_(body.totalDevoluciones);
-    const vendedor = String(body.vendedor || '').trim();
-    const facturaAHecha = isTruthyFlag_(body.facturaAHecha);
-
-    const saleId = makeId_(ss, 'V', now);
-
-    const ventasSh = ss.getSheetByName(SHEET_NAMES.VENTAS);
-    ventasSh.appendRow([
-      saleId, fecha, catalogo, /^\d+$/.test(codigo) ? Number(codigo) : codigo,
-      clienteName, subtotal, descBulto, total, pagado, saldoVenta,
-      condicion, medioPago, estado, nota,
-      estadoDeposito, fechaArmado, '', '', JSON.stringify(devs), totalDevoluciones,
-      saldoAnterior, saldoAnteriorDesc, vendedor, facturaAHecha ? 'SI' : ''
-    ]);
-
-    const deductions = Array.isArray(body.stockDeductions) ? body.stockDeductions : [];
-    const deductedMap = {};
-    deductions.forEach(function (d) {
-      const k = String(d.ean || '').trim();
-      if (k) deductedMap[k] = round2_((deductedMap[k] || 0) + toNum_(d.qty));
-    });
-
-    const detSh = ss.getSheetByName(SHEET_NAMES.VENTAS_DETALLE);
-    const detRows = items.map(function (it) {
-      const eanStr = String(it.ean || '').trim();
-      const qty = toNum_(it.cantidad);
-      const cantPed = (it.cantPedida !== undefined && it.cantPedida !== null && String(it.cantPedida).trim() !== '') ? toNum_(it.cantPedida) : qty;
-      const cantArm = (it.cantArmada !== undefined && it.cantArmada !== null && String(it.cantArmada).trim() !== '') ? toNum_(it.cantArmada) : 0;
-      const cantDesc = (it.cantDescontada !== undefined && it.cantDescontada !== null && String(it.cantDescontada).trim() !== '') ? toNum_(it.cantDescontada) : (deductedMap[eanStr] || 0);
-      return [
-        saleId, fecha, catalogo, eanStr,
-        String(it.descripcion || it.name || ''),
-        qty,
-        round2_(it.precioUnitario),
-        round2_(it.total),
-        cantPed,
-        cantArm,
-        cantDesc
-      ];
-    });
-    detSh.getRange(detSh.getLastRow() + 1, 1, detRows.length, HEADERS.VENTAS_DETALLE.length).setValues(detRows);
-
-    let cobroId = '';
-    if (pagado > 0) {
-      cobroId = makeId_(ss, 'C', now);
-      const cobrosSh = ss.getSheetByName(SHEET_NAMES.COBROS);
-      cobrosSh.appendRow([
-        cobroId, fecha, /^\d+$/.test(codigo) ? Number(codigo) : codigo,
-        clienteName, saleId, pagado, medioPago, nota || 'Pago al cerrar venta'
-      ]);
-    }
-
-    if (deductions.length) {
-      const movSh = ss.getSheetByName(SHEET_NAMES.MOVIMIENTOS_STOCK);
-      const movRows = deductions.map(function (d) {
-        return [
-          fecha, 'VENTA', saleId, 'EN STOCK',
-          String(d.ean || ''), String(d.name || ''),
-          -Math.abs(toNum_(d.qty)), toNum_(d.prevStock), toNum_(d.newStock),
-          clienteName
-        ];
-      });
-      movSh.getRange(movSh.getLastRow() + 1, 1, movRows.length, HEADERS.MOVIMIENTOS_STOCK.length).setValues(movRows);
-      updateStockActualRows_(ss.getSheetByName(SHEET_NAMES.STOCK_ACTUAL), deductions, fecha);
-    }
-
-    const clientBalance = findClientBalance_(ss, codigo, clienteName);
-    return {
-      ok: true,
-      saleId: saleId,
-      cobroId: cobroId,
-      fecha: fecha,
-      codigo: codigo,
-      estadoDeposito: estadoDeposito,
-      fechaArmado: fechaArmado,
-      saldoAnterior: saldoAnterior,
-      saldoAnteriorDesc: saldoAnteriorDesc,
-      vendedor: vendedor,
-      facturaAHecha: facturaAHecha,
-      clientBalance: clientBalance
-    };
+    return registerSaleUnlocked_(body);
   } finally {
     lock.releaseLock();
   }
@@ -1516,6 +1687,260 @@ function handleGetReportsData_(ss) {
   };
 }
 
+function handlePortalSubmitOrder_(ss, body) {
+  const authUser = verifyPortalClient_(body);
+  const rawItems = Array.isArray(body.items) ? body.items : [];
+  if (!rawItems.length) throw new Error('Tu carrito está vacío.');
+  if (rawItems.length > 200) throw new Error('El pedido supera el máximo permitido de ítems.');
+
+  const items = [];
+  let sumItems = 0;
+  for (let i = 0; i < rawItems.length; i++) {
+    const it = rawItems[i] || {};
+    const qty = Math.max(0, Math.round(toNum_(it.cantidad)));
+    if (qty <= 0) continue;
+    const pu = Math.max(0, round2_(it.precioUnitario));
+    const lineTot = round2_(it.total !== undefined ? it.total : (pu * qty));
+    sumItems = round2_(sumItems + lineTot);
+    items.push({
+      ean: String(it.ean || '').trim(),
+      descripcion: String(it.descripcion || it.name || it.ean || '').trim(),
+      cantidad: qty,
+      precioUnitario: pu,
+      total: lineTot
+    });
+  }
+  if (!items.length) throw new Error('El pedido no tiene productos válidos.');
+
+  const totalSavings = Math.max(0, round2_(body.totalSavings));
+  const subtotal = round2_(body.subtotal !== undefined ? body.subtotal : (sumItems + totalSavings));
+  const total = round2_(body.total !== undefined ? body.total : sumItems);
+  const now = new Date();
+  const fecha = formatDate_(ss, now);
+
+  const lock = LockService.getScriptLock();
+  lock.waitLock(15000);
+  try {
+    const store = readClientOrdersStore_(ss);
+    const order = {
+      portalOrderId: makeId_(ss, 'PC', now),
+      fecha: fecha,
+      createdAtIso: now.toISOString(),
+      username: authUser.username,
+      codigo: authUser.clientCode,
+      cliente: authUser.clientName,
+      catalogo: String(body.catalogName || 'EN STOCK').trim() || 'EN STOCK',
+      subtotal: subtotal,
+      totalSavings: totalSavings,
+      total: total,
+      nota: String(body.nota || '').trim(),
+      status: 'PENDIENTE',
+      confirmedBy: '',
+      confirmedRole: '',
+      confirmedAt: '',
+      saleId: '',
+      rejectReason: '',
+      items: items
+    };
+    store.orders.unshift(order);
+    writeClientOrdersStore_(ss, store);
+    return {
+      ok: true,
+      order: order,
+      fileName: CLIENT_ORDERS_FILE_NAME
+    };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function handlePortalGetAccount_(ss, body) {
+  const authUser = verifyPortalClient_(body);
+  const ledger = handleGetClientLedger_(ss, {
+    codigo: authUser.clientCode,
+    cliente: authUser.clientName
+  });
+  const store = readClientOrdersStore_(ss);
+  const uLower = String(authUser.username || '').trim().toLowerCase();
+  const uCode = String(authUser.clientCode || '').trim();
+  const uName = normName_(authUser.clientName);
+
+  const myOrders = (store.orders || []).filter(function (o) {
+    if (!o) return false;
+    const oUser = String(o.username || '').trim().toLowerCase();
+    const oCode = String(o.codigo || '').trim();
+    const oName = normName_(o.cliente);
+    if (uCode && oCode) return oCode === uCode;
+    if (uLower && oUser && oUser === uLower) return true;
+    return !!(uName && oName && oName === uName);
+  });
+
+  return {
+    ok: true,
+    client: ledger.client,
+    timeline: ledger.timeline || [],
+    portalOrders: myOrders
+  };
+}
+
+function handleGetClientPortalOrders_(ss) {
+  const store = readClientOrdersStore_(ss);
+  const clientsData = getClientsPayload_(ss).clients || [];
+  const cliByCode = {};
+  const cliByName = {};
+  clientsData.forEach(function (c) {
+    if (c.codigo) cliByCode[c.codigo] = c;
+    const n = normName_(c.cliente);
+    if (n && !cliByName[n]) cliByName[n] = c;
+  });
+
+  let pendingCount = 0;
+  const enriched = (store.orders || []).map(function (o) {
+    const cod = String(o.codigo || '').trim();
+    const nom = normName_(o.cliente);
+    const cli = (cod && cliByCode[cod]) || (nom && cliByName[nom]) || {};
+    const status = String(o.status || 'PENDIENTE').trim().toUpperCase();
+    if (status === 'PENDIENTE') pendingCount += 1;
+    return {
+      portalOrderId: String(o.portalOrderId || '').trim(),
+      fecha: String(o.fecha || '').trim(),
+      createdAtIso: String(o.createdAtIso || '').trim(),
+      username: String(o.username || '').trim(),
+      codigo: cod || String(cli.codigo || '').trim(),
+      cliente: String(o.cliente || cli.cliente || '').trim(),
+      rowIndex: cli.rowIndex || null,
+      localidad: cli.localidad || '',
+      direccion: cli.direccion || '',
+      telefono: cli.telefono || '',
+      zona: cli.zona || '',
+      cuit: cli.cuit || '',
+      remitoFactura: cli.remitoFactura || '',
+      vaEtiquetado: cli.vaEtiquetado || '',
+      etiquetadoPct: cli.etiquetadoPct !== undefined ? cli.etiquetadoPct : 0,
+      clientSaldo: typeof cli.saldo === 'number' ? cli.saldo : 0,
+      catalogo: String(o.catalogo || 'EN STOCK').trim(),
+      subtotal: round2_(o.subtotal),
+      totalSavings: round2_(o.totalSavings),
+      total: round2_(o.total),
+      nota: String(o.nota || '').trim(),
+      status: status,
+      confirmedBy: String(o.confirmedBy || '').trim(),
+      confirmedRole: String(o.confirmedRole || '').trim(),
+      confirmedAt: String(o.confirmedAt || '').trim(),
+      saleId: String(o.saleId || '').trim(),
+      rejectReason: String(o.rejectReason || '').trim(),
+      items: Array.isArray(o.items) ? o.items : []
+    };
+  });
+
+  return {
+    ok: true,
+    orders: enriched,
+    pendingCount: pendingCount,
+    fileName: CLIENT_ORDERS_FILE_NAME
+  };
+}
+
+function handleConfirmClientPortalOrder_(ss, body) {
+  const portalOrderId = String(body.portalOrderId || '').trim();
+  if (!portalOrderId) throw new Error('Falta ID del pedido del cliente.');
+
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    const store = readClientOrdersStore_(ss);
+    const idx = (store.orders || []).findIndex(function (o) {
+      return String(o && o.portalOrderId || '').trim() === portalOrderId;
+    });
+    if (idx < 0) throw new Error('No se encontró el pedido ' + portalOrderId + '.');
+    const ord = store.orders[idx];
+    if (String(ord.status || '').toUpperCase() === 'CONFIRMADO') {
+      throw new Error('Este pedido ya fue confirmado (' + (ord.saleId || 'registrado') + ').');
+    }
+
+    const clientsData = getClientsPayload_(ss).clients || [];
+    const oCod = String(ord.codigo || '').trim();
+    const oNom = normName_(ord.cliente);
+    const matchedClient = clientsData.find(function (c) {
+      return (oCod && c.codigo === oCod) || (!oCod && oNom && normName_(c.cliente) === oNom);
+    }) || clientsData.find(function (c) {
+      return oNom && normName_(c.cliente) === oNom;
+    }) || {};
+
+    const clientObj = {
+      rowIndex: matchedClient.rowIndex || null,
+      codigo: matchedClient.codigo || oCod,
+      cliente: matchedClient.cliente || ord.cliente
+    };
+
+    const saleRes = registerSaleUnlocked_({
+      catalogName: ord.catalogo || 'EN STOCK',
+      client: clientObj,
+      items: Array.isArray(ord.items) ? ord.items : [],
+      subtotal: ord.subtotal,
+      totalSavings: ord.totalSavings,
+      total: ord.total,
+      pagado: body.pagado !== undefined ? body.pagado : 0,
+      condicion: body.condicion || 'CUENTA CORRIENTE',
+      medioPago: body.medioPago || 'Cuenta Corriente',
+      nota: body.nota !== undefined ? body.nota : ord.nota,
+      vendedor: body.vendedor !== undefined ? body.vendedor : (body.confirmedBy || ''),
+      facturaAHecha: body.facturaAHecha,
+      estadoDeposito: body.estadoDeposito || 'PARA_ARMAR',
+      stockDeductions: Array.isArray(body.stockDeductions) ? body.stockDeductions : []
+    });
+
+    ord.status = 'CONFIRMADO';
+    ord.saleId = saleRes.saleId;
+    ord.confirmedBy = String(body.confirmedBy || body.vendedor || '').trim();
+    ord.confirmedRole = String(body.confirmedRole || '').trim();
+    ord.confirmedAt = formatDate_(ss, new Date());
+    ord.rejectReason = '';
+    store.orders[idx] = ord;
+    writeClientOrdersStore_(ss, store);
+
+    return {
+      ok: true,
+      portalOrder: ord,
+      sale: saleRes
+    };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function handleRejectClientPortalOrder_(ss, body) {
+  const portalOrderId = String(body.portalOrderId || '').trim();
+  if (!portalOrderId) throw new Error('Falta ID del pedido del cliente.');
+
+  const lock = LockService.getScriptLock();
+  lock.waitLock(15000);
+  try {
+    const store = readClientOrdersStore_(ss);
+    const idx = (store.orders || []).findIndex(function (o) {
+      return String(o && o.portalOrderId || '').trim() === portalOrderId;
+    });
+    if (idx < 0) throw new Error('No se encontró el pedido ' + portalOrderId + '.');
+    const ord = store.orders[idx];
+    if (String(ord.status || '').toUpperCase() === 'CONFIRMADO') {
+      throw new Error('Este pedido ya fue confirmado y registrado como venta (' + (ord.saleId || '') + ').');
+    }
+    ord.status = 'RECHAZADO';
+    ord.rejectReason = String(body.reason || '').trim();
+    ord.confirmedBy = String(body.rejectedBy || '').trim();
+    ord.confirmedRole = String(body.rejectedRole || '').trim();
+    ord.confirmedAt = formatDate_(ss, new Date());
+    store.orders[idx] = ord;
+    writeClientOrdersStore_(ss, store);
+    return {
+      ok: true,
+      portalOrder: ord
+    };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
 function doGet(e) {
   try {
     const p = (e && e.parameter) || {};
@@ -1524,6 +1949,7 @@ function doGet(e) {
     if (p.action === 'getClients') return jsonOut_(handleGetClients_(ss));
     if (p.action === 'getClientLedger') return jsonOut_(handleGetClientLedger_(ss, p));
     if (p.action === 'getOrders') return jsonOut_(handleGetOrders_(ss));
+    if (p.action === 'getClientPortalOrders') return jsonOut_(handleGetClientPortalOrders_(ss));
     if (p.action === 'getReportsData') return jsonOut_(handleGetReportsData_(ss));
     return jsonOut_({
       ok: true,
@@ -1539,9 +1965,13 @@ function doPost(e) {
   try {
     const raw = (e && e.postData && e.postData.contents) ? e.postData.contents : '{}';
     const body = JSON.parse(raw);
-    checkAuth_(body.apiKey);
     const action = String(body.action || 'ping');
     const ss = SpreadsheetApp.getActiveSpreadsheet();
+
+    if (action === 'portalSubmitOrder') return jsonOut_(handlePortalSubmitOrder_(ss, body));
+    if (action === 'portalGetAccount') return jsonOut_(handlePortalGetAccount_(ss, body));
+
+    checkAuth_(body.apiKey);
 
     if (action === 'ping') {
       return jsonOut_({
@@ -1560,6 +1990,9 @@ function doPost(e) {
     if (action === 'registerDebt') return jsonOut_(handleRegisterDebt_(body));
     if (action === 'syncStockSnapshot') return jsonOut_(handleSyncStockSnapshot_(body));
     if (action === 'getOrders') return jsonOut_(handleGetOrders_(ss));
+    if (action === 'getClientPortalOrders') return jsonOut_(handleGetClientPortalOrders_(ss));
+    if (action === 'confirmClientPortalOrder') return jsonOut_(handleConfirmClientPortalOrder_(ss, body));
+    if (action === 'rejectClientPortalOrder') return jsonOut_(handleRejectClientPortalOrder_(ss, body));
     if (action === 'getReportsData') return jsonOut_(handleGetReportsData_(ss));
     if (action === 'saveOrderPacking') return jsonOut_(handleSaveOrderPacking_(body));
     if (action === 'confirmDelivery') return jsonOut_(handleConfirmDelivery_(body));

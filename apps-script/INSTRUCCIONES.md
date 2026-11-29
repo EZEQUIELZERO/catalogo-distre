@@ -21,13 +21,14 @@ Seguí estos pasos una sola vez para habilitar **Clientes, Cuentas Corrientes, V
    - **`COBROS`**: pagos totales, parciales y cobranzas de cuenta corriente.
    - **`MOVIMIENTOS_STOCK`**: historial automático de bajas, devoluciones y ajustes de stock por ventas, armado en Depósito y cancelaciones (`CANCELACION_PEDIDO`).
    - **`STOCK_ACTUAL`**: stock vinculado desde el catálogo **EN STOCK**.
+   - Archivo separado en Google Drive **`CATALOGO-DISTRE-PEDIDOS-CLIENTES.json`**: bandeja intermedia donde llegan los pedidos enviados por usuarios con rol **Cliente** antes de ser confirmados.
 
 ## 3. Publicar como Aplicación Web
 1. Arriba a la derecha del editor de Apps Script tocá **Implementar → Nueva implementación**.
 2. En el ícono de engranaje (**Seleccionar tipo**), elegí **Aplicación web**.
 3. Configurá:
    - **Ejecutar como**: **Yo** (tu usuario).
-   - **Quién tiene acceso**: **Cualquier persona** *(los datos igual quedan protegidos por tu clave secreta `API_KEY` y solo aparecen en la web si estás logueado como Admin)*.
+   - **Quién tiene acceso**: **Cualquier persona** *(los datos administrativos quedan protegidos por tu clave secreta `API_KEY`; los usuarios de rol Cliente consultan solo su cuenta y envían pedidos pendientes validando su propio usuario y clave de `data/users.json`)*.
 4. Tocá **Implementar** y copiá la **URL de la aplicación web** (termina en `/exec`).
 
 ## 4. Conectar en la web del Catálogo
@@ -35,7 +36,8 @@ Seguí estos pasos una sola vez para habilitar **Clientes, Cuentas Corrientes, V
 2. En **General → Conexión con Google Sheets (Clientes y Ventas)**:
    - Pegá la **URL del Web App (`.../exec`)**.
    - Pegá tu **Clave secreta** (`API_KEY`).
-   - Tocá **Guardar conexión** y luego **Probar conexión**.
+   - Tocá **Guardar conexión**, luego **Probar conexión** y **🛠 Preparar hojas y Cta. Cte.** (para crear/autorizar también el archivo `CATALOGO-DISTRE-PEDIDOS-CLIENTES.json` en Drive).
+   - Tocá **🌐 Publicar URL para portal clientes** para guardar **solo la URL pública** (nunca la clave secreta) en `data/site-config.json` y habilitar a tus clientes desde cualquier dispositivo.
 3. Opcional: tocá **Sincronizar stock EN STOCK → Sheets** cuando quieras subir una foto completa de tu hoja `STOCK_ACTUAL`.
 
 ---

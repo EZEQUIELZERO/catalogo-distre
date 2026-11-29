@@ -1243,6 +1243,30 @@
   .dep-ready-filter-btn:hover{border-color:var(--accent);color:var(--text);}
   .dep-ready-filter-btn.active{background:var(--accent-soft);color:var(--accent);border-color:var(--accent);}
 
+  /* ---------- PORTAL PEDIDOS CLIENTES (ARCHIVO DRIVE SEPARADO) ---------- */
+  .portal-order-card{
+    background:var(--card);border:1.5px solid var(--border);border-radius:12px;
+    padding:13px 15px;margin-bottom:10px;display:flex;flex-direction:column;gap:8px;
+  }
+  .portal-order-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap;}
+  .portal-order-items-preview{
+    background:var(--bg-soft);border:1px solid var(--border);border-radius:8px;
+    padding:7px 10px;font-size:.76rem;line-height:1.45;color:var(--text-dim);
+  }
+  .portal-status-pill{
+    display:inline-flex;align-items:center;gap:4px;font-size:.68rem;font-weight:800;
+    padding:3px 9px;border-radius:999px;text-transform:uppercase;letter-spacing:.3px;
+  }
+  .portal-status-pill.pendiente{background:rgba(217,119,6,.16);color:#b45309;border:1px solid rgba(217,119,6,.45);}
+  .portal-status-pill.confirmado{background:rgba(37,211,102,.16);color:#186732;border:1px solid rgba(37,211,102,.45);}
+  .portal-status-pill.rechazado{background:rgba(224,85,95,.15);color:var(--danger);border:1px solid rgba(224,85,95,.4);}
+  [data-tab-theme=""] .portal-status-pill.pendiente,[data-tab-theme="oscuro"] .portal-status-pill.pendiente{color:#fbbf24;}
+  [data-tab-theme=""] .portal-status-pill.confirmado,[data-tab-theme="oscuro"] .portal-status-pill.confirmado{color:#73bd89;}
+  .header-portal-badge{
+    display:inline-block;padding:1px 6px;border-radius:999px;font-size:.68rem;font-weight:900;
+    background:#dc2626;color:#fff;margin-left:3px;
+  }
+
   /* ---------- REPORTES (SOLO ADMIN) ---------- */
   .rep-filter-bar{
     background:var(--bg-soft);border:1px solid var(--border);border-radius:14px;
@@ -1434,6 +1458,7 @@
     <div class="counter" id="counter"></div>
     <span class="admin-logged-pill" id="adminLoggedPill" style="display:none;cursor:pointer;" title="Sesión activa">👤 Admin</span>
     <button type="button" class="btn btn-gold btn-auto" id="headerQuickActionBtn" style="display:none;margin:0;padding:6px 11px;font-size:.75rem;"></button>
+    <button type="button" class="btn btn-gray btn-auto" id="headerPortalOrdersBtn" style="display:none;margin:0;padding:6px 10px;font-size:.75rem;">📥 Pedidos clientes <span class="header-portal-badge" id="headerPortalBadge" style="display:none;">0</span></button>
     <button type="button" class="btn btn-close btn-auto" id="headerLogoutBtn" style="display:none;margin:0;padding:6px 10px;font-size:.74rem;">Salir</button>
     <button class="icon-btn" id="adminIconBtn" title="Iniciar sesión / Panel" aria-label="Iniciar sesión / Panel">
       <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
@@ -1643,7 +1668,9 @@
             <button type="button" class="btn btn-gray btn-auto" id="testSheetsConfig">🔌 Probar conexión</button>
             <button type="button" class="btn btn-gold btn-auto" id="setupSheetsBtn">🛠 Preparar hojas y Cta. Cte.</button>
             <button type="button" class="btn btn-gray btn-auto" id="syncStockSheetsBtn">📦 Sincronizar stock EN STOCK → Sheets</button>
+            <button type="button" class="btn btn-gold btn-auto" id="publishPortalUrlBtn">🌐 Publicar URL para portal clientes</button>
           </div>
+          <p class="admin-note" style="margin-top:8px;">🌐 <b>Portal clientes sin clave secreta:</b> al tocar <i>Publicar URL para portal clientes</i> se guarda en <code>data/site-config.json</code> únicamente la URL pública (<b>nunca</b> tu clave secreta). Así los clientes pueden consultar su saldo y enviar pedidos pendientes a un archivo separado en Drive (<code>CATALOGO-DISTRE-PEDIDOS-CLIENTES.json</code>) sin tener la clave.</p>
           <p class="admin-note" id="sheetsConfigStatus" style="margin-top:10px;"></p>
         </div>
       </div>
@@ -1710,10 +1737,18 @@
 
         <div id="depListView">
           <div class="dep-subtabs">
+            <button type="button" class="dep-tab-btn" data-dep-tab="client_portal">📥 De clientes <span class="dep-count-pill" id="depCountPortal">0</span></button>
             <button type="button" class="dep-tab-btn active" data-dep-tab="pending">📦 Para armar <span class="dep-count-pill" id="depCountPending">0</span></button>
             <button type="button" class="dep-tab-btn" data-dep-tab="ready">✅ Pedidos listos <span class="dep-count-pill" id="depCountReady">0</span></button>
             <button type="button" class="dep-tab-btn" data-dep-tab="delivered">🚚 Entregados <span class="dep-count-pill" id="depCountDelivered">0</span></button>
             <button type="button" class="dep-tab-btn" data-dep-tab="cancelled">❌ Cancelados <span class="dep-count-pill" id="depCountCancelled">0</span></button>
+          </div>
+          <div id="depPortalFilterBar" class="dep-ready-filters" style="display:none;margin-bottom:10px;">
+            <span style="font-size:.74rem;font-weight:700;color:var(--text-dim);">Pedidos portal clientes:</span>
+            <button type="button" class="dep-ready-filter-btn active" data-dep-portal-filter="PENDIENTE">⏳ Pendientes de confirmar</button>
+            <button type="button" class="dep-ready-filter-btn" data-dep-portal-filter="CONFIRMADO">✅ Confirmados</button>
+            <button type="button" class="dep-ready-filter-btn" data-dep-portal-filter="RECHAZADO">❌ Rechazados</button>
+            <button type="button" class="dep-ready-filter-btn" data-dep-portal-filter="ALL">Todos</button>
           </div>
           <div id="depReadyFilterBar" class="dep-ready-filters" style="display:none;margin-bottom:10px;">
             <span style="font-size:.74rem;font-weight:700;color:var(--text-dim);">Factura A:</span>
@@ -2737,8 +2772,87 @@
       <div class="admin-section-title" style="margin-bottom:8px;">Mis datos de cliente</div>
       <div class="myacc-data-grid" id="myAccInfoGrid"></div>
 
-      <div class="admin-section-title" style="margin-bottom:8px;">Historial de movimientos</div>
+      <div class="admin-section-title" style="margin:14px 0 8px;">📥 Mis pedidos enviados (portal)</div>
+      <div class="ledger-list" id="myAccPortalOrdersList" style="margin-bottom:14px;max-height:200px;"></div>
+
+      <div class="admin-section-title" style="margin-bottom:8px;">Historial de movimientos confirmados</div>
       <div class="ledger-list" id="myAccLedgerList"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= MODAL BANDEJA PEDIDOS DE CLIENTES (VENDEDOR / DEPOSITO / ADMIN) ================= -->
+<div class="overlay" id="portalOrdersOverlay">
+  <div class="modal" style="max-width:740px;">
+    <button class="modal-close" id="poClose" aria-label="Cerrar">✕</button>
+    <div class="admin-body">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-right:34px;">
+        <div>
+          <h2 style="margin:0;">📥 Pedidos de clientes</h2>
+          <p class="admin-note" style="margin:4px 0 0;">Archivo separado en Drive (<code>CATALOGO-DISTRE-PEDIDOS-CLIENTES.json</code>). Confirmalos para pasarlos como venta a Google Sheets y Depósito.</p>
+        </div>
+        <button type="button" class="btn btn-gray btn-auto" id="poRefreshBtn" style="margin:0;padding:7px 11px;font-size:.78rem;">🔄 Actualizar</button>
+      </div>
+      <div class="dep-ready-filters" style="margin:12px 0;">
+        <button type="button" class="dep-ready-filter-btn active" data-po-modal-filter="PENDIENTE">⏳ Pendientes</button>
+        <button type="button" class="dep-ready-filter-btn" data-po-modal-filter="CONFIRMADO">✅ Confirmados</button>
+        <button type="button" class="dep-ready-filter-btn" data-po-modal-filter="RECHAZADO">❌ Rechazados</button>
+        <button type="button" class="dep-ready-filter-btn" data-po-modal-filter="ALL">Todos</button>
+      </div>
+      <div id="portalOrdersModalList" style="max-height:62vh;overflow-y:auto;"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= MODAL CONFIRMAR PEDIDO DE CLIENTE EN SHEETS ================= -->
+<div class="overlay" id="confirmPortalOrderOverlay">
+  <div class="modal" style="max-width:580px;">
+    <button class="modal-close" id="cpoClose" aria-label="Cerrar">✕</button>
+    <div class="admin-body">
+      <h2 style="margin:0 0 4px;">✅ Confirmar pedido y registrar venta</h2>
+      <p class="admin-note" id="cpoTitle" style="font-weight:700;color:var(--text);margin-bottom:4px;"></p>
+      <p class="admin-note" id="cpoSummary" style="margin-bottom:10px;"></p>
+      <div id="cpoFiscalBanner" class="sale-debt-banner" style="display:none;margin-bottom:10px;"></div>
+      <div class="portal-order-items-preview" id="cpoItemsList" style="max-height:160px;overflow-y:auto;margin-bottom:12px;"></div>
+
+      <div class="field-row">
+        <div class="field"><label for="cpoPayMode">Condición de venta</label>
+          <select id="cpoPayMode" class="price-input">
+            <option value="cc">Cuenta corriente (queda pendiente)</option>
+            <option value="paid">Pago total ahora</option>
+            <option value="partial">Pago parcial</option>
+          </select>
+        </div>
+        <div class="field"><label for="cpoPayMethod">Medio de pago</label>
+          <select id="cpoPayMethod" class="price-input">
+            <option value="Cuenta Corriente">Cuenta Corriente</option>
+            <option value="Efectivo">Efectivo</option>
+            <option value="Transferencia">Transferencia</option>
+            <option value="Cheque">Cheque</option>
+            <option value="Otro">Otro</option>
+          </select>
+        </div>
+      </div>
+      <div class="field" id="cpoPartialWrap" style="display:none;margin-top:8px;">
+        <label for="cpoPaidAmount">Monto abonado ahora ($)</label>
+        <input type="number" id="cpoPaidAmount" class="price-input" min="0" step="0.01" placeholder="0">
+      </div>
+      <div class="field-row" style="margin-top:8px;">
+        <div class="field"><label for="cpoVendedor">Confirmado por / Vendedor</label>
+          <input type="text" id="cpoVendedor" class="price-input" list="vendedoresDatalist" placeholder="Tu nombre">
+        </div>
+        <div class="field"><label for="cpoNote">Nota para Depósito / Venta (opcional)</label>
+          <input type="text" id="cpoNote" class="price-input" placeholder="Observaciones...">
+        </div>
+      </div>
+      <div id="cpoDeductStockWrap" style="margin-top:10px;">
+        <label class="sale-stock-check"><input type="checkbox" id="cpoDeductStock" checked> Descontar stock automáticamente en <b>EN STOCK</b> al confirmar</label>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-whatsapp btn-auto" id="cpoConfirmBtn">✅ Confirmar y registrar venta en Sheets</button>
+        <button type="button" class="btn btn-close btn-auto" id="cpoCancelBtn">Cancelar</button>
+      </div>
+      <p class="admin-note" id="cpoStatus" style="margin-top:8px;"></p>
     </div>
   </div>
 </div>
@@ -3640,6 +3754,15 @@ function saveSessionUser(u){
     else sessionStorage.removeItem('distre_session_user');
   }catch(e){}
 }
+function saveSessionPortalPassword(pw){
+  try{
+    if(pw) sessionStorage.setItem('distre_portal_pw', String(pw));
+    else sessionStorage.removeItem('distre_portal_pw');
+  }catch(e){}
+}
+function getSessionPortalPassword(){
+  try{ return sessionStorage.getItem('distre_portal_pw') || ''; }catch(e){ return ''; }
+}
 function restoreSessionUser(){
   try{
     const raw = sessionStorage.getItem('distre_session_user');
@@ -3766,10 +3889,17 @@ function isSheetsConfigured(){
   const cfg = getSheetsConfig();
   return !!(cfg.url && cfg.apiKey);
 }
+function getPortalApiUrl(){
+  const cfg = getSheetsConfig();
+  return String(cfg.url || (siteConfig && siteConfig.portalUrl) || '').trim();
+}
+function isPortalConfigured(){
+  return !!getPortalApiUrl();
+}
 const ROLE_SHEETS_ACTIONS = {
-  vendedor: new Set(['getClients', 'createClient', 'updateClientFiscal', 'registerSale', 'getClientLedger']),
-  cliente: new Set(['getClientLedger', 'registerSale']),
-  deposito: new Set(['getOrders', 'getClients', 'createClient', 'updateClientFiscal', 'registerSale', 'saveOrderPacking', 'confirmDelivery', 'reopenOrderToPacking', 'setOrderFacturaA', 'cancelOrder', 'registerPayment', 'getClientLedger'])
+  vendedor: new Set(['getClients', 'createClient', 'updateClientFiscal', 'registerSale', 'getClientLedger', 'getClientPortalOrders', 'confirmClientPortalOrder', 'rejectClientPortalOrder']),
+  cliente: new Set([]),
+  deposito: new Set(['getOrders', 'getClients', 'createClient', 'updateClientFiscal', 'registerSale', 'saveOrderPacking', 'confirmDelivery', 'reopenOrderToPacking', 'setOrderFacturaA', 'cancelOrder', 'registerPayment', 'getClientLedger', 'getClientPortalOrders', 'confirmClientPortalOrder', 'rejectClientPortalOrder'])
 };
 async function sheetsApi(action, payload = {}){
   const role = getCurrentRole();
@@ -3791,10 +3921,35 @@ async function sheetsApi(action, payload = {}){
   }
   return data;
 }
+async function portalApi(action, payload = {}){
+  if(getCurrentRole() !== 'cliente') throw new Error('Solo disponible con sesión de cliente.');
+  const url = getPortalApiUrl();
+  if(!url) throw new Error('El portal online aún no fue habilitado por el comercio (falta publicar URL pública en Admin → General).');
+  const password = getSessionPortalPassword();
+  if(!password) throw new Error('Por seguridad, volvé a iniciar sesión para enviar pedidos o consultar tu saldo.');
+  const res = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify({ action, username: currentUser.username, password, ...payload }),
+    redirect: 'follow'
+  });
+  let data;
+  try{ data = await res.json(); }
+  catch(e){ throw new Error('Respuesta inválida del servidor. Verificá la URL publicada del portal.'); }
+  if(!res.ok || !data || !data.ok){
+    throw new Error((data && data.error) || `El portal respondió ${res.status}`);
+  }
+  return data;
+}
+function canAccessPortalInbox(){
+  const r = getCurrentRole();
+  return r === 'admin' || r === 'vendedor' || r === 'deposito';
+}
 function syncAdminAuthUI(){
   isAdmin = (getCurrentRole() === 'admin');
   const pill = document.getElementById('adminLoggedPill');
   const quickBtn = document.getElementById('headerQuickActionBtn');
+  const portalInboxBtn = document.getElementById('headerPortalOrdersBtn');
   const logoutHdrBtn = document.getElementById('headerLogoutBtn');
   const iconBtn = document.getElementById('adminIconBtn');
   const role = getCurrentRole();
@@ -3826,6 +3981,10 @@ function syncAdminAuthUI(){
       quickBtn.style.display = 'none';
     }
   }
+  if(portalInboxBtn){
+    portalInboxBtn.style.display = (canAccessPortalInbox() && isSheetsConfigured()) ? '' : 'none';
+  }
+  if(typeof syncPortalBadges === 'function') syncPortalBadges();
   if(logoutHdrBtn) logoutHdrBtn.style.display = role ? '' : 'none';
   if(iconBtn){
     iconBtn.title = role === 'admin' ? 'Panel de administración' : (role === 'deposito' ? 'Abrir Depósito' : (role ? 'Sesión activa' : 'Iniciar sesión'));
@@ -4038,6 +4197,7 @@ const DEFAULT_REMITO_CONFIG = {
 };
 const DEFAULT_SITE_CONFIG = {
   whatsapp: DEFAULT_WHATSAPP,
+  portalUrl: "",
   appearance: {
     cardRadius: 14,
     gridMinWidth: 210,
@@ -4261,6 +4421,7 @@ async function loadSiteConfig(){
     const data = await res.json();
     siteConfig = {
       whatsapp: data.whatsapp || DEFAULT_WHATSAPP,
+      portalUrl: typeof data.portalUrl === 'string' ? data.portalUrl.trim() : '',
       appearance: { ...DEFAULT_SITE_CONFIG.appearance, ...(data.appearance || {}) },
       tabThemes: (data.tabThemes && typeof data.tabThemes === 'object') ? data.tabThemes : {},
       remito: { ...DEFAULT_REMITO_CONFIG, ...(data.remito || {}) }
@@ -4277,6 +4438,7 @@ async function loadSiteConfigData(){
   let data;
   try{ data = JSON.parse(base64ToUtf8(existing.content)); }
   catch(e){ data = JSON.parse(JSON.stringify(DEFAULT_SITE_CONFIG)); }
+  if(typeof data.portalUrl !== 'string') data.portalUrl = '';
   if(!data.appearance) data.appearance = { ...DEFAULT_SITE_CONFIG.appearance };
   if(!data.tabThemes || typeof data.tabThemes !== 'object') data.tabThemes = {};
   if(!data.remito || typeof data.remito !== 'object') data.remito = { ...DEFAULT_REMITO_CONFIG };
@@ -4295,6 +4457,7 @@ async function updateSiteConfig(mutate, message, maxRetries = 3){
       await saveSiteConfigData(result, sha, message);
       siteConfig = {
         whatsapp: result.whatsapp || DEFAULT_WHATSAPP,
+        portalUrl: typeof result.portalUrl === 'string' ? result.portalUrl.trim() : '',
         appearance: { ...DEFAULT_SITE_CONFIG.appearance, ...(result.appearance || {}) },
         tabThemes: (result.tabThemes && typeof result.tabThemes === 'object') ? result.tabThemes : {},
         remito: { ...DEFAULT_REMITO_CONFIG, ...(result.remito || {}) }
@@ -4772,6 +4935,8 @@ const deliveryOverlay = document.getElementById('deliveryOverlay');
 const cancelOrderOverlay = document.getElementById('cancelOrderOverlay');
 const reportsExportOverlay = document.getElementById('reportsExportOverlay');
 const myAccountOverlay = document.getElementById('myAccountOverlay');
+const portalOrdersOverlay = document.getElementById('portalOrdersOverlay');
+const confirmPortalOrderOverlay = document.getElementById('confirmPortalOrderOverlay');
 
 document.getElementById('adminIconBtn').addEventListener('click', () => {
   const role = getCurrentRole();
@@ -4795,6 +4960,9 @@ document.getElementById('headerQuickActionBtn')?.addEventListener('click', () =>
   else if(role === 'cliente') openMyAccountModal();
   else if(role === 'deposito') openAdminPanel('deposito');
 });
+document.getElementById('headerPortalOrdersBtn')?.addEventListener('click', () => {
+  if(typeof openPortalOrdersModal === 'function') openPortalOrdersModal();
+});
 document.getElementById('loginClose').addEventListener('click', () => closeOverlayEl(loginOverlay));
 
 function attemptLogin(){
@@ -4806,11 +4974,15 @@ function attemptLogin(){
     currentUser = user;
     isAdmin = (user.role === 'admin');
     saveSessionUser(user);
+    saveSessionPortalPassword(user.role === 'cliente' ? p : null);
     syncAdminAuthUI();
     errorEl.style.display = 'none';
     document.getElementById('loginUser').value = '';
     document.getElementById('loginPass').value = '';
     closeOverlayEl(loginOverlay);
+    if(canAccessPortalInbox() && isSheetsConfigured() && typeof loadPortalOrdersFromSheets === 'function'){
+      loadPortalOrdersFromSheets(false);
+    }
     if(user.role === 'admin'){
       openAdminPanel('general');
     } else if(user.role === 'deposito'){
@@ -4903,9 +5075,18 @@ function performLogout(){
   if(typeof myAccountOverlay !== 'undefined' && myAccountOverlay?.classList.contains('open')){
     closeOverlayEl(myAccountOverlay);
   }
+  if(typeof portalOrdersOverlay !== 'undefined' && portalOrdersOverlay?.classList.contains('open')){
+    closeOverlayEl(portalOrdersOverlay);
+  }
+  if(typeof confirmPortalOrderOverlay !== 'undefined' && confirmPortalOrderOverlay?.classList.contains('open')){
+    closeOverlayEl(confirmPortalOrderOverlay);
+  }
   currentUser = null;
   isAdmin = false;
   saveSessionUser(null);
+  saveSessionPortalPassword(null);
+  if(typeof portalOrdersCache !== 'undefined') portalOrdersCache = [];
+  if(typeof portalOrdersLoaded !== 'undefined') portalOrdersLoaded = false;
   syncAdminAuthUI();
   setActiveCatalog('stock', { force: true, silent: true });
   showToast('Sesión cerrada');
@@ -4948,6 +5129,7 @@ function switchAdminSection(section){
   if(section === 'deposito' && typeof renderDepositoSection === 'function'){
     renderDepositoSection();
     loadOrdersFromSheets(false);
+    if(typeof loadPortalOrdersFromSheets === 'function') loadPortalOrdersFromSheets(false);
     if(isSheetsConfigured() && !clientsLoaded && typeof loadClientsFromSheets === 'function'){
       loadClientsFromSheets(false).then(() => {
         if(typeof renderDepositoSection === 'function') renderDepositoSection();
@@ -6072,6 +6254,7 @@ function syncClientFiscalAcrossCaches(updatedClient){
     }
   };
   if(typeof ordersCache !== 'undefined' && Array.isArray(ordersCache)) ordersCache.forEach(patchTarget);
+  if(typeof portalOrdersCache !== 'undefined' && Array.isArray(portalOrdersCache)) portalOrdersCache.forEach(patchTarget);
   if(typeof activeDepOrder !== 'undefined' && activeDepOrder) patchTarget(activeDepOrder);
 }
 function getSheetsInputsAndSave(){
@@ -6086,6 +6269,8 @@ document.getElementById('saveSheetsConfig')?.addEventListener('click', () => {
   const { url, apiKey } = getSheetsInputsAndSave();
   clientsLoaded = false;
   if(typeof ordersLoaded !== 'undefined') ordersLoaded = false;
+  if(typeof portalOrdersLoaded !== 'undefined') portalOrdersLoaded = false;
+  if(typeof syncAdminAuthUI === 'function') syncAdminAuthUI();
   if(!url || !apiKey){
     if(statusEl) statusEl.textContent = '⚠ Pegá tanto la URL de la Aplicación Web como tu clave secreta.';
     showToast('Faltan datos de conexión de Google Sheets');
@@ -6103,6 +6288,8 @@ document.getElementById('testSheetsConfig')?.addEventListener('click', async () 
   btn.disabled = true;
   try{
     const res = await sheetsApi('ping');
+    if(typeof syncAdminAuthUI === 'function') syncAdminAuthUI();
+    if(typeof loadPortalOrdersFromSheets === 'function') loadPortalOrdersFromSheets(false);
     if(statusEl) statusEl.textContent = `✅ Conectado a "${res.spreadsheetName || 'CATALOGO-DISTRE-BASE'}" · Hojas: ${(res.sheets || []).join(', ')}`;
     showToast('Conexión exitosa con Google Sheets');
   }catch(e){
@@ -6121,8 +6308,38 @@ document.getElementById('setupSheetsBtn')?.addEventListener('click', async () =>
   try{
     const res = await sheetsApi('setupSheets');
     clientsLoaded = false;
-    if(statusEl) statusEl.textContent = `✅ Hojas listas (${(res.sheets || []).join(', ')}). Cuentas corrientes preparadas: ${res.clientsUpdated ?? 0}.`;
-    showToast('Hojas y cuentas corrientes listas');
+    const fileNote = res.portalOrdersFile ? ` Archivo de portal en Drive: ${res.portalOrdersFile}.` : '';
+    if(statusEl) statusEl.textContent = `✅ Hojas listas (${(res.sheets || []).join(', ')}). Cuentas corrientes preparadas: ${res.clientsUpdated ?? 0}.${fileNote}`;
+    showToast('Hojas y archivo de portal listos');
+  }catch(e){
+    if(statusEl) statusEl.textContent = '❌ ' + e.message;
+  }finally{
+    btn.disabled = false;
+  }
+});
+
+document.getElementById('publishPortalUrlBtn')?.addEventListener('click', async () => {
+  const statusEl = document.getElementById('sheetsConfigStatus');
+  const btn = document.getElementById('publishPortalUrlBtn');
+  const { url } = getSheetsInputsAndSave();
+  if(!url || !/^https?:\/\//i.test(url)){
+    if(statusEl) statusEl.textContent = '❌ Pegá primero la URL válida de la Aplicación Web (.../exec).';
+    return;
+  }
+  const gh = getGithubConfig();
+  if(!gh.repo || !gh.token){
+    if(statusEl) statusEl.textContent = '❌ Falta configurar tu token de GitHub en la sección de arriba para guardar la URL pública en data/site-config.json.';
+    return;
+  }
+  if(statusEl) statusEl.textContent = 'Publicando URL pública del portal clientes en GitHub (sin clave secreta)...';
+  btn.disabled = true;
+  try{
+    await updateSiteConfig(cfg => {
+      cfg.portalUrl = url;
+      return cfg;
+    }, 'Publicar URL pública para portal clientes (sin clave secreta)');
+    if(statusEl) statusEl.textContent = '✅ URL publicada en data/site-config.json (sin API_KEY). Los clientes ya pueden enviar pedidos y ver su saldo sin clave.';
+    showToast('✅ URL del portal clientes publicada');
   }catch(e){
     if(statusEl) statusEl.textContent = '❌ ' + e.message;
   }finally{
@@ -6692,7 +6909,7 @@ function renderCartAdminSaleSection(entries){
   }
   if(statusEl && statusEl.textContent) statusEl.style.display = '';
   box.style.display = 'flex';
-  const configured = isSheetsConfigured();
+  const configured = isSelfClient ? isPortalConfigured() : isSheetsConfigured();
   const hint = document.getElementById('saleNotConfiguredHint');
   const controls = document.getElementById('saleControlsWrap');
   const titleEl = document.getElementById('saleBoxTitle');
@@ -6704,17 +6921,22 @@ function renderCartAdminSaleSection(entries){
   const deductWrap = document.getElementById('saleDeductStockWrap');
   const regBtn = document.getElementById('registerSaleBtn');
 
-  if(hint) hint.style.display = configured ? 'none' : '';
+  if(hint){
+    hint.innerHTML = isSelfClient
+      ? '⚠ El portal de pedidos online aún no fue habilitado por el comercio (falta publicar la URL pública en <b>Admin → General</b>).'
+      : '⚠ Conectá Google Sheets en <b>Admin → General</b> para operar pedidos y clientes.';
+    hint.style.display = configured ? 'none' : '';
+  }
   if(controls) controls.style.display = configured ? '' : 'none';
 
   if(isSelfClient){
-    if(titleEl) titleEl.textContent = '📦 Confirmar mi pedido';
-    if(regBtn) regBtn.textContent = '✅ Enviar pedido a mi nombre';
+    if(titleEl) titleEl.textContent = '📦 Enviar pedido para confirmación';
+    if(regBtn) regBtn.textContent = '📩 Enviar pedido (pendiente de confirmación)';
     if(lockedBanner){
       const cCode = currentUser.clientCode ? `#${currentUser.clientCode} · ` : '';
       const cName = currentUser.clientName || currentUser.displayName || currentUser.username;
       lockedBanner.style.display = '';
-      lockedBanner.textContent = `👤 Pedido a nombre de: ${cCode}${cName}`;
+      lockedBanner.textContent = `👤 Pedido a nombre de: ${cCode}${cName} · Quedará pendiente hasta ser confirmado por Vendedor, Depósito o Admin.`;
     }
     if(clientFieldWrap) clientFieldWrap.style.display = 'none';
     if(payRowWrap) payRowWrap.style.display = 'none';
@@ -6846,9 +7068,27 @@ document.getElementById('registerSaleBtn')?.addEventListener('click', async () =
   }
   const { matched } = deductChecked ? computeStockDeductionsForEntries(entries) : { matched: [] };
 
-  setSaleStatus(isSelfClient ? 'Enviando pedido...' : 'Registrando venta en Google Sheets...');
+  setSaleStatus(isSelfClient ? 'Enviando pedido pendiente de confirmación...' : 'Registrando venta en Google Sheets...');
   btn.disabled = true;
   try{
+    if(isSelfClient){
+      const res = await portalApi('portalSubmitOrder', {
+        catalogName: getActiveCatalogInfo().name,
+        items: order.items,
+        subtotal: order.subtotal,
+        totalSavings: order.totalSavings,
+        total: order.total,
+        nota: document.getElementById('saleNote')?.value.trim() || ''
+      });
+      const portalId = (res.order && res.order.portalOrderId) || '';
+      clearCart();
+      document.getElementById('saleNote').value = '';
+      renderCartModal();
+      setSaleStatus(`✅ Pedido ${portalId} enviado a nombre de ${client.cliente}. Queda pendiente hasta ser confirmado por Vendedor, Depósito o Admin.`);
+      showToast(`📩 Pedido ${portalId} enviado (pendiente de confirmación)`);
+      return;
+    }
+
     const res = await sheetsApi('registerSale', {
       catalogName: getActiveCatalogInfo().name,
       client: { rowIndex: client.rowIndex || null, codigo: client.codigo, cliente: client.cliente },
@@ -6863,9 +7103,9 @@ document.getElementById('registerSaleBtn')?.addEventListener('click', async () =
       vendedor: saleVendedor,
       stockDeductions: matched
     });
-    if(!isSelfClient && typeof rememberVendedor === 'function') rememberVendedor(saleVendedor);
+    if(typeof rememberVendedor === 'function') rememberVendedor(saleVendedor);
 
-    if(!isSelfClient && res.clientBalance){
+    if(res.clientBalance){
       upsertClientInCache(res.clientBalance);
       renderClientsSection();
     }
@@ -6890,10 +7130,8 @@ document.getElementById('registerSaleBtn')?.addEventListener('click', async () =
     if(typeof ordersLoaded !== 'undefined') ordersLoaded = false;
     if(typeof reportsLoaded !== 'undefined') reportsLoaded = false;
     renderCartModal();
-    setSaleStatus(isSelfClient
-      ? `✅ Pedido ${res.saleId} enviado a nombre de ${client.cliente}.`
-      : `✅ Venta ${res.saleId} registrada (${client.cliente}) — en 🏭 Depósito → Para armar.${stockNote}`);
-    showToast(isSelfClient ? `✅ Pedido ${res.saleId} enviado` : `✅ Venta ${res.saleId} registrada`);
+    setSaleStatus(`✅ Venta ${res.saleId} registrada (${client.cliente}) — en 🏭 Depósito → Para armar.${stockNote}`);
+    showToast(`✅ Venta ${res.saleId} registrada`);
   }catch(e){
     setSaleStatus('❌ ' + e.message);
   }finally{
@@ -7070,6 +7308,252 @@ async function loadOrdersFromSheets(force = false){
   return ordersLoadPromise;
 }
 
+let portalOrdersCache = [];
+let portalOrdersLoaded = false;
+let portalOrdersLoading = false;
+let portalOrdersLoadPromise = null;
+let activeDepPortalFilter = 'PENDIENTE';
+let activeModalPortalFilter = 'PENDIENTE';
+let confirmPortalTarget = null;
+
+function syncPortalBadges(){
+  const pendingCount = (portalOrdersCache || []).filter(o => String(o.status || 'PENDIENTE').toUpperCase() === 'PENDIENTE').length;
+  const depPill = document.getElementById('depCountPortal');
+  if(depPill) depPill.textContent = String(pendingCount);
+  const hdrBadge = document.getElementById('headerPortalBadge');
+  if(hdrBadge){
+    hdrBadge.textContent = String(pendingCount);
+    hdrBadge.style.display = pendingCount > 0 ? '' : 'none';
+  }
+}
+
+async function loadPortalOrdersFromSheets(force = false){
+  if(!canAccessPortalInbox() || !isSheetsConfigured()) return [];
+  if(portalOrdersLoadPromise) return portalOrdersLoadPromise;
+  if(portalOrdersLoaded && !force) return portalOrdersCache;
+  portalOrdersLoading = true;
+  const modalListEl = document.getElementById('portalOrdersModalList');
+  if(modalListEl && portalOrdersOverlay?.classList.contains('open') && !portalOrdersLoaded){
+    modalListEl.innerHTML = `<div class="admin-empty">Cargando pedidos de clientes desde Drive...</div>`;
+  }
+  portalOrdersLoadPromise = (async () => {
+    try{
+      const res = await sheetsApi('getClientPortalOrders');
+      portalOrdersCache = Array.isArray(res.orders) ? res.orders : [];
+      portalOrdersLoaded = true;
+      syncPortalBadges();
+      if(portalOrdersOverlay?.classList.contains('open')) renderPortalOrdersModal();
+      if(typeof renderDepositoSection === 'function' && adminPage?.classList.contains('open')) renderDepositoSection();
+      return portalOrdersCache;
+    }catch(e){
+      if(modalListEl && portalOrdersOverlay?.classList.contains('open')){
+        modalListEl.innerHTML = `<div class="admin-empty" style="color:var(--danger);">❌ ${escapeHtml(e.message)}</div>`;
+      }
+      return [];
+    }finally{
+      portalOrdersLoading = false;
+      portalOrdersLoadPromise = null;
+    }
+  })();
+  return portalOrdersLoadPromise;
+}
+
+function renderPortalOrdersCards(containerEl, filterStatus = 'PENDIENTE', searchQuery = ''){
+  if(!containerEl) return;
+  if(!portalOrdersLoaded && portalOrdersLoading){
+    containerEl.innerHTML = `<div class="admin-empty">Cargando pedidos pendientes de clientes...</div>`;
+    return;
+  }
+  const q = String(searchQuery || '').trim().toLowerCase();
+  const filtered = (portalOrdersCache || []).filter(o => {
+    const st = String(o.status || 'PENDIENTE').toUpperCase();
+    if(filterStatus && filterStatus !== 'ALL' && st !== filterStatus) return false;
+    if(!q) return true;
+    const meta = resolveOrderClientMeta(o);
+    return String(o.cliente || '').toLowerCase().includes(q)
+      || String(o.portalOrderId || '').toLowerCase().includes(q)
+      || String(o.username || '').toLowerCase().includes(q)
+      || String(o.saleId || '').toLowerCase().includes(q)
+      || String(meta.cuit || '').toLowerCase().includes(q);
+  });
+
+  if(filtered.length === 0){
+    const emptyMsg = filterStatus === 'PENDIENTE'
+      ? 'No hay pedidos de clientes pendientes de confirmación.'
+      : (filterStatus === 'CONFIRMADO'
+        ? 'No hay pedidos de portal confirmados todavía.'
+        : (filterStatus === 'RECHAZADO' ? 'No hay pedidos de portal rechazados.' : 'No hay pedidos de clientes en el archivo de Drive.'));
+    containerEl.innerHTML = `<div class="admin-empty">${q ? 'Sin coincidencias en pedidos de clientes.' : emptyMsg}</div>`;
+    return;
+  }
+
+  containerEl.innerHTML = filtered.map(o => {
+    const st = String(o.status || 'PENDIENTE').toUpperCase();
+    const stCls = st.toLowerCase();
+    const stLabel = st === 'CONFIRMADO' ? `✅ Confirmado (${o.saleId || 'venta'})` : (st === 'RECHAZADO' ? '❌ Rechazado' : '⏳ Pendiente de confirmación');
+    const safePid = escapeHtml(o.portalOrderId);
+    const meta = resolveOrderClientMeta(o);
+    const etiq = parseClientEtiquetado(meta.vaEtiquetado, meta.etiquetadoPct);
+    const inv = getClientInvoiceInfo(meta.remitoFactura, meta.cuit);
+    const flags = [];
+    if(etiq.enabled) flags.push(`<span class="dep-info-pill label-on">🏷️ ${etiq.pct !== null ? `Etiquetado ${etiq.pct}%` : 'Va etiquetado'}</span>`);
+    if(inv.llevaFactura) flags.push(`<span class="dep-info-pill invoice">🧾 LLEVA FACTURA (${escapeHtml(inv.tipoFactura.toUpperCase())}) · CUIT: ${escapeHtml(inv.cuit || 'Sin cargar')}</span>`);
+    const flagsHtml = flags.length ? `<div class="dep-order-flags">${flags.join('')}</div>` : '';
+
+    const items = Array.isArray(o.items) ? o.items : [];
+    const totalUnits = items.reduce((a, it) => a + (Number(it.cantidad) || 0), 0);
+    const previewLines = items.slice(0, 6).map(it =>
+      `<div>• <b>${escapeHtml(getSystemDescription(it.ean, it.descripcion || it.ean))}</b> × ${Number(it.cantidad) || 0} — ${formatPrice(it.total || 0)}</div>`
+    ).join('') + (items.length > 6 ? `<div style="color:var(--text-dim);">... y ${items.length - 6} ítem(s) más.</div>` : '');
+
+    const locTxt = [o.localidad, o.direccion].filter(Boolean).join(' · ');
+    let actionsHtml = '';
+    if(st === 'PENDIENTE' || st === 'RECHAZADO'){
+      actionsHtml = `
+        <button type="button" class="btn btn-whatsapp btn-auto" data-po-confirm="${safePid}">${st === 'RECHAZADO' ? '✅ Reabrir y confirmar venta' : '✅ Confirmar y registrar venta'}</button>
+        ${st === 'PENDIENTE' ? `<button type="button" class="btn btn-danger btn-auto" data-po-reject="${safePid}">❌ Rechazar</button>` : ''}`;
+    } else if(st === 'CONFIRMADO' && o.saleId && canAccessDeposito()){
+      actionsHtml = `<button type="button" class="btn btn-gray btn-auto" data-po-gotodep="${escapeHtml(o.saleId)}">🏭 Ver en Depósito (${escapeHtml(o.saleId)})</button>`;
+    }
+
+    return `
+    <div class="portal-order-card">
+      <div class="portal-order-head">
+        <div class="dep-order-info">
+          <div class="dep-order-title">
+            <span>${escapeHtml(o.cliente)}</span>
+            ${o.codigo ? `<span class="client-code-pill">#${escapeHtml(o.codigo)}</span>` : ''}
+            <span class="client-code-pill">${safePid}</span>
+            <span class="portal-status-pill ${stCls}">${escapeHtml(stLabel)}</span>
+          </div>
+          ${flagsHtml}
+          <div class="dep-order-meta">
+            ${escapeHtml(o.fecha)}${o.username ? ` · Usuario: <b>${escapeHtml(o.username)}</b>` : ''}${locTxt ? ' · ' + escapeHtml(locTxt) : ''} · ${items.length} ítem(s) (${totalUnits} u.) · Total: <b style="color:var(--accent);">${formatPrice(o.total || 0)}</b>
+            ${o.nota ? `<br>📝 Nota cliente: ${escapeHtml(o.nota)}` : ''}
+            ${o.confirmedBy ? `<br>👤 ${st === 'RECHAZADO' ? 'Rechazado' : 'Confirmado'} por <b>${escapeHtml(o.confirmedBy)}</b>${o.confirmedRole ? ' (' + escapeHtml(o.confirmedRole) + ')' : ''}${o.confirmedAt ? ' el ' + escapeHtml(o.confirmedAt) : ''}${o.rejectReason ? ' — Motivo: ' + escapeHtml(o.rejectReason) : ''}` : ''}
+          </div>
+        </div>
+        <div class="dep-order-actions">${actionsHtml}</div>
+      </div>
+      <div class="portal-order-items-preview">${previewLines}</div>
+    </div>`;
+  }).join('');
+
+  containerEl.querySelectorAll('[data-po-confirm]').forEach(b => b.addEventListener('click', () => openConfirmPortalOrderModal(b.dataset.poConfirm)));
+  containerEl.querySelectorAll('[data-po-reject]').forEach(b => b.addEventListener('click', () => rejectPortalOrder(b.dataset.poReject)));
+  containerEl.querySelectorAll('[data-po-gotodep]').forEach(b => b.addEventListener('click', async () => {
+    const sid = b.dataset.poGotodep;
+    closeOverlayEl(portalOrdersOverlay);
+    openAdminPanel('deposito');
+    await loadOrdersFromSheets(false);
+    if(findOrderInCache(sid)) openDepWorkspace(sid);
+    else { activeDepTab = 'pending'; renderDepositoSection(); }
+  }));
+}
+
+function renderPortalOrdersModal(){
+  document.querySelectorAll('[data-po-modal-filter]').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.poModalFilter === activeModalPortalFilter);
+  });
+  renderPortalOrdersCards(document.getElementById('portalOrdersModalList'), activeModalPortalFilter, '');
+}
+
+async function openPortalOrdersModal(){
+  if(!canAccessPortalInbox()) return;
+  openOverlayEl(portalOrdersOverlay);
+  renderPortalOrdersModal();
+  if(isSheetsConfigured()){
+    await loadPortalOrdersFromSheets(!portalOrdersLoaded);
+    if(!clientsLoaded && typeof loadClientsFromSheets === 'function'){
+      loadClientsFromSheets(false).then(() => {
+        if(portalOrdersOverlay?.classList.contains('open')) renderPortalOrdersModal();
+      });
+    }
+  }
+}
+
+function syncConfirmPortalPayFields(){
+  const mode = document.getElementById('cpoPayMode')?.value || 'cc';
+  const wrap = document.getElementById('cpoPartialWrap');
+  if(wrap) wrap.style.display = mode === 'partial' ? '' : 'none';
+}
+
+function openConfirmPortalOrderModal(portalOrderId){
+  if(!canAccessPortalInbox()) return;
+  const ord = (portalOrdersCache || []).find(o => o.portalOrderId === portalOrderId);
+  if(!ord) return;
+  confirmPortalTarget = ord;
+
+  const meta = resolveOrderClientMeta(ord);
+  const etiq = parseClientEtiquetado(meta.vaEtiquetado, meta.etiquetadoPct);
+  const inv = getClientInvoiceInfo(meta.remitoFactura, meta.cuit);
+
+  document.getElementById('cpoTitle').textContent = `${ord.codigo ? '#' + ord.codigo + ' · ' : ''}${ord.cliente} (${ord.portalOrderId})`;
+  document.getElementById('cpoSummary').textContent = `Fecha: ${ord.fecha} · Catálogo: ${ord.catalogo || 'EN STOCK'} · Total: ${formatPrice(ord.total || 0)}`;
+
+  const fiscalEl = document.getElementById('cpoFiscalBanner');
+  if(fiscalEl){
+    const parts = [];
+    if(etiq.enabled) parts.push(`🏷️ ${formatClientEtiquetadoText(etiq)}`);
+    if(inv.llevaFactura) parts.push(`🧾 LLEVA FACTURA (${inv.tipoFactura.toUpperCase()}) · CUIT: ${inv.cuit || 'Sin cargar'}`);
+    if(parts.length){
+      fiscalEl.style.display = '';
+      fiscalEl.className = inv.llevaFactura ? 'sale-debt-banner has-debt' : 'sale-debt-banner clean';
+      fiscalEl.textContent = parts.join(' · ');
+    } else {
+      fiscalEl.style.display = 'none';
+    }
+  }
+
+  const itemsEl = document.getElementById('cpoItemsList');
+  itemsEl.innerHTML = (ord.items || []).map(it =>
+    `<div>• <b>${escapeHtml(getSystemDescription(it.ean, it.descripcion || it.ean))}</b> × ${Number(it.cantidad) || 0} (${formatPrice(it.precioUnitario || 0)} c/u) = <b>${formatPrice(it.total || 0)}</b></div>`
+  ).join('');
+
+  document.getElementById('cpoPayMode').value = 'cc';
+  document.getElementById('cpoPaidAmount').value = '';
+  document.getElementById('cpoPayMethod').value = 'Cuenta Corriente';
+  document.getElementById('cpoVendedor').value = (currentUser && (currentUser.displayName || currentUser.username)) || '';
+  document.getElementById('cpoNote').value = ord.nota || '';
+  const hasGh = !!(getGithubConfig().token);
+  const dedWrap = document.getElementById('cpoDeductStockWrap');
+  const dedChk = document.getElementById('cpoDeductStock');
+  if(dedWrap) dedWrap.style.display = (isAdmin || hasGh) ? '' : 'none';
+  if(dedChk) dedChk.checked = (isAdmin || hasGh);
+  document.getElementById('cpoStatus').textContent = '';
+  syncConfirmPortalPayFields();
+  openOverlayEl(confirmPortalOrderOverlay);
+}
+
+async function rejectPortalOrder(portalOrderId){
+  if(!canAccessPortalInbox()) return;
+  const ord = (portalOrdersCache || []).find(o => o.portalOrderId === portalOrderId);
+  if(!ord) return;
+  const reason = prompt(`¿Rechazar el pedido ${portalOrderId} de ${ord.cliente}?\nPodés escribir un motivo opcional:`, '');
+  if(reason === null) return;
+  try{
+    const res = await sheetsApi('rejectClientPortalOrder', {
+      portalOrderId,
+      reason: String(reason || '').trim(),
+      rejectedBy: (currentUser && (currentUser.displayName || currentUser.username)) || '',
+      rejectedRole: ROLE_LABELS[getCurrentRole()] || getCurrentRole()
+    });
+    if(res.portalOrder){
+      const idx = portalOrdersCache.findIndex(x => x.portalOrderId === portalOrderId);
+      if(idx >= 0) portalOrdersCache[idx] = { ...portalOrdersCache[idx], ...res.portalOrder };
+    } else {
+      ord.status = 'RECHAZADO';
+      ord.rejectReason = String(reason || '').trim();
+    }
+    syncPortalBadges();
+    if(portalOrdersOverlay?.classList.contains('open')) renderPortalOrdersModal();
+    if(typeof renderDepositoSection === 'function') renderDepositoSection();
+    showToast(`❌ Pedido ${portalOrderId} rechazado`);
+  }catch(e){
+    showToast('❌ ' + e.message);
+  }
+}
+
 function isManualDebtOrder(o){
   if(!o) return false;
   const sd = String(o.estadoDeposito || '').trim().toUpperCase();
@@ -7119,10 +7603,19 @@ function renderDepositoSection(){
   document.getElementById('depCountDelivered').textContent = counts.delivered;
   const cancEl = document.getElementById('depCountCancelled');
   if(cancEl) cancEl.textContent = counts.cancelled;
+  syncPortalBadges();
 
   document.querySelectorAll('[data-dep-tab]').forEach(btn => {
     btn.classList.toggle('active', btn.dataset.depTab === activeDepTab);
   });
+
+  const portalFilterBar = document.getElementById('depPortalFilterBar');
+  if(portalFilterBar){
+    portalFilterBar.style.display = activeDepTab === 'client_portal' ? 'flex' : 'none';
+    portalFilterBar.querySelectorAll('[data-dep-portal-filter]').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.depPortalFilter === activeDepPortalFilter);
+    });
+  }
 
   const faFilterBar = document.getElementById('depReadyFilterBar');
   if(faFilterBar){
@@ -7133,12 +7626,17 @@ function renderDepositoSection(){
   }
 
   const listEl = document.getElementById('depOrdersList');
+  const q = (document.getElementById('depSearchInput')?.value || '').trim().toLowerCase();
+  if(activeDepTab === 'client_portal'){
+    renderPortalOrdersCards(listEl, activeDepPortalFilter, q);
+    return;
+  }
+
   if(!ordersLoaded && ordersLoading){
     listEl.innerHTML = `<div class="admin-empty">Cargando pedidos desde Google Sheets...</div>`;
     return;
   }
 
-  const q = (document.getElementById('depSearchInput')?.value || '').trim().toLowerCase();
   const todayIso = new Date().toISOString().slice(0, 10);
   const filtered = ordersCache.filter(o => {
     if(isManualDebtOrder(o)) return false;
@@ -8947,7 +9445,10 @@ document.getElementById('depNewPayMode')?.addEventListener('change', e => {
 });
 document.getElementById('depNewDeductStock')?.addEventListener('change', () => renderDepWorkspace());
 document.getElementById('depRefreshBtn')?.addEventListener('click', async () => {
-  await loadOrdersFromSheets(true);
+  await Promise.all([
+    loadOrdersFromSheets(true),
+    typeof loadPortalOrdersFromSheets === 'function' ? loadPortalOrdersFromSheets(true) : Promise.resolve([])
+  ]);
   if(isSheetsConfigured() && typeof loadClientsFromSheets === 'function'){
     await loadClientsFromSheets(true);
     renderDepositoSection();
@@ -8964,11 +9465,123 @@ document.querySelectorAll('[data-dep-tab]').forEach(btn => {
     renderDepositoSection();
   });
 });
+document.querySelectorAll('[data-dep-portal-filter]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    activeDepPortalFilter = btn.dataset.depPortalFilter || 'PENDIENTE';
+    renderDepositoSection();
+  });
+});
 document.querySelectorAll('[data-dep-fa-filter]').forEach(btn => {
   btn.addEventListener('click', () => {
     activeDepReadyFaFilter = btn.dataset.depFaFilter || 'all';
     renderDepositoSection();
   });
+});
+
+document.getElementById('poClose')?.addEventListener('click', () => closeOverlayEl(portalOrdersOverlay));
+document.getElementById('poRefreshBtn')?.addEventListener('click', async () => {
+  await loadPortalOrdersFromSheets(true);
+  renderPortalOrdersModal();
+});
+document.querySelectorAll('[data-po-modal-filter]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    activeModalPortalFilter = btn.dataset.poModalFilter || 'PENDIENTE';
+    renderPortalOrdersModal();
+  });
+});
+document.getElementById('cpoClose')?.addEventListener('click', () => closeOverlayEl(confirmPortalOrderOverlay));
+document.getElementById('cpoCancelBtn')?.addEventListener('click', () => closeOverlayEl(confirmPortalOrderOverlay));
+document.getElementById('cpoPayMode')?.addEventListener('change', syncConfirmPortalPayFields);
+document.getElementById('cpoConfirmBtn')?.addEventListener('click', async () => {
+  if(!confirmPortalTarget) return;
+  const ord = confirmPortalTarget;
+  const statusEl = document.getElementById('cpoStatus');
+  const btn = document.getElementById('cpoConfirmBtn');
+  const cancelBtn = document.getElementById('cpoCancelBtn');
+
+  const mode = document.getElementById('cpoPayMode')?.value || 'cc';
+  const orderTotal = Math.max(0, Number(ord.total) || 0);
+  let pagado = 0;
+  let condicion = 'CUENTA CORRIENTE';
+  if(mode === 'paid'){
+    pagado = orderTotal;
+    condicion = 'CONTADO';
+  } else if(mode === 'partial'){
+    const rawPag = parseFloat(document.getElementById('cpoPaidAmount')?.value);
+    if(!Number.isFinite(rawPag) || rawPag < 0 || rawPag > orderTotal){
+      statusEl.textContent = `❌ Ingresá un monto abonado entre 0 y ${formatPrice(orderTotal)}.`;
+      return;
+    }
+    pagado = rawPag;
+    condicion = 'PARCIAL';
+  }
+
+  const medioPago = document.getElementById('cpoPayMethod')?.value || 'Cuenta Corriente';
+  const vendedor = document.getElementById('cpoVendedor')?.value.trim() || (currentUser && (currentUser.displayName || currentUser.username)) || '';
+  const nota = document.getElementById('cpoNote')?.value.trim() || '';
+  const gh = getGithubConfig();
+  const canUpdateGithub = !!(gh.repo && gh.token);
+  const deductChecked = !!document.getElementById('cpoDeductStock')?.checked && canUpdateGithub;
+  const stockEntries = (ord.items || [])
+    .filter(it => (Number(it.cantidad) || 0) > 0 && it.ean)
+    .map(it => [String(it.ean).trim(), Math.max(0, Math.round(Number(it.cantidad) || 0))]);
+  const { matched } = deductChecked ? computeStockDeductionsForEntries(stockEntries) : { matched: [] };
+
+  statusEl.textContent = 'Confirmando pedido y registrando venta en Google Sheets...';
+  btn.disabled = true;
+  if(cancelBtn) cancelBtn.disabled = true;
+  try{
+    const res = await sheetsApi('confirmClientPortalOrder', {
+      portalOrderId: ord.portalOrderId,
+      pagado,
+      condicion,
+      medioPago,
+      vendedor,
+      nota,
+      confirmedBy: (currentUser && (currentUser.displayName || currentUser.username)) || vendedor,
+      confirmedRole: ROLE_LABELS[getCurrentRole()] || getCurrentRole(),
+      stockDeductions: matched
+    });
+    if(typeof rememberVendedor === 'function') rememberVendedor(vendedor);
+
+    const saleId = (res.sale && res.sale.saleId) || (res.portalOrder && res.portalOrder.saleId) || '';
+    if(deductChecked && matched.length > 0 && saleId){
+      statusEl.textContent = `Venta ${saleId} registrada. Descontando stock en EN STOCK...`;
+      try{
+        await applyEnStockDeductions(matched, saleId);
+      }catch(ghErr){
+        showToast('⚠ Venta confirmada, pero falló descuento de stock en GitHub: ' + ghErr.message);
+      }
+    }
+
+    if(res.portalOrder){
+      const idx = portalOrdersCache.findIndex(x => x.portalOrderId === ord.portalOrderId);
+      if(idx >= 0) portalOrdersCache[idx] = { ...portalOrdersCache[idx], ...res.portalOrder };
+    } else {
+      ord.status = 'CONFIRMADO';
+      ord.saleId = saleId;
+    }
+    if(res.sale && res.sale.clientBalance){
+      upsertClientInCache(res.sale.clientBalance);
+    }
+    ordersLoaded = false;
+    reportsLoaded = false;
+    syncPortalBadges();
+    closeOverlayEl(confirmPortalOrderOverlay);
+    if(portalOrdersOverlay?.classList.contains('open')) renderPortalOrdersModal();
+    if(canAccessDeposito()){
+      await loadOrdersFromSheets(true);
+    } else {
+      renderDepositoSection();
+    }
+    renderClientsSection();
+    showToast(`✅ Pedido ${ord.portalOrderId} confirmado como venta ${saleId} (en Depósito → Para armar)`);
+  }catch(e){
+    statusEl.textContent = '❌ ' + e.message;
+  }finally{
+    btn.disabled = false;
+    if(cancelBtn) cancelBtn.disabled = false;
+  }
 });
 document.getElementById('depSearchInput')?.addEventListener('input', renderDepositoSection);
 document.getElementById('depBackToListBtn')?.addEventListener('click', () => {
@@ -11281,6 +11894,33 @@ function renderMyAccountModalContent(data, fallbackUser){
   document.getElementById('myAccInfoGrid').innerHTML = fields.map(([k, v]) => `
     <div class="myacc-data-item"><small>${escapeHtml(k)}</small><span>${escapeHtml(v)}</span></div>`).join('');
 
+  const portalList = document.getElementById('myAccPortalOrdersList');
+  const pOrders = Array.isArray(data && data.portalOrders) ? data.portalOrders : [];
+  if(portalList){
+    if(pOrders.length === 0){
+      portalList.innerHTML = `<div class="admin-empty">Todavía no enviaste pedidos desde el portal.</div>`;
+    } else {
+      portalList.innerHTML = pOrders.map(po => {
+        const st = String(po.status || 'PENDIENTE').toUpperCase();
+        const stCls = st.toLowerCase();
+        const stTxt = st === 'CONFIRMADO'
+          ? `✅ Confirmado (${po.saleId || 'venta registrada'})`
+          : (st === 'RECHAZADO' ? '❌ Rechazado' : '⏳ Pendiente de confirmación');
+        const itemsCnt = Array.isArray(po.items) ? po.items.reduce((a, it) => a + (Number(it.cantidad) || 0), 0) : 0;
+        return `
+        <div class="ledger-row">
+          <div>
+            <span class="portal-status-pill ${stCls}">${escapeHtml(stTxt)}</span>
+            <b style="margin-left:6px;">${escapeHtml(po.fecha || '')}</b>
+            <span style="color:var(--text-dim);margin-left:6px;">${escapeHtml(po.portalOrderId || '')}</span>
+            <div style="color:var(--text-dim);font-size:.74rem;margin-top:3px;">${itemsCnt} u.${po.nota ? ' · ' + escapeHtml(po.nota) : ''}${po.rejectReason ? ' · Motivo: ' + escapeHtml(po.rejectReason) : ''}</div>
+          </div>
+          <div style="font-weight:800;">${formatPrice(po.total || 0)}</div>
+        </div>`;
+      }).join('');
+    }
+  }
+
   const list = document.getElementById('myAccLedgerList');
   const tl = Array.isArray(data && data.timeline) ? data.timeline : [];
   if(tl.length === 0){
@@ -11314,20 +11954,21 @@ function renderMyAccountModalContent(data, fallbackUser){
 
 async function openMyAccountModal(){
   if(!canViewOwnAccount()) return;
-  renderMyAccountModalContent({ client: { codigo: currentUser.clientCode, cliente: currentUser.clientName }, timeline: [] }, currentUser);
+  renderMyAccountModalContent({ client: { codigo: currentUser.clientCode, cliente: currentUser.clientName }, timeline: [], portalOrders: [] }, currentUser);
+  const pEl = document.getElementById('myAccPortalOrdersList');
+  if(pEl) pEl.innerHTML = `<div class="admin-empty">Consultando pedidos enviados...</div>`;
   document.getElementById('myAccLedgerList').innerHTML = `<div class="admin-empty">Consultando saldo y movimientos...</div>`;
   openOverlayEl(myAccountOverlay);
-  if(!isSheetsConfigured()){
-    document.getElementById('myAccLedgerList').innerHTML = `<div class="admin-empty">Falta configurar la conexión con Google Sheets para consultar tu saldo online.</div>`;
+  if(!isPortalConfigured()){
+    if(pEl) pEl.innerHTML = `<div class="admin-empty">El portal online aún no tiene URL publicada por el comercio.</div>`;
+    document.getElementById('myAccLedgerList').innerHTML = `<div class="admin-empty">Falta publicar la URL del portal desde Admin → General para consultar tu saldo online.</div>`;
     return;
   }
   try{
-    const data = await sheetsApi('getClientLedger', {
-      codigo: currentUser.clientCode || '',
-      cliente: currentUser.clientName || currentUser.displayName || currentUser.username
-    });
+    const data = await portalApi('portalGetAccount');
     renderMyAccountModalContent(data, currentUser);
   }catch(e){
+    if(pEl) pEl.innerHTML = `<div class="admin-empty" style="color:var(--danger);">❌ ${escapeHtml(e.message)}</div>`;
     document.getElementById('myAccLedgerList').innerHTML = `<div class="admin-empty" style="color:var(--danger);">❌ ${escapeHtml(e.message)}</div>`;
   }
 }
@@ -13102,12 +13743,12 @@ function renderCartModal(){
 /* ======================================================
    CIERRE GENÉRICO DE MODALES (click afuera / ESC)
    ====================================================== */
-[overlay, loginOverlay, cartOverlay, editOverlay, clientFormOverlay, clientDetailOverlay, remitoPreviewOverlay, remitoConfigOverlay, deliveryOverlay, cancelOrderOverlay, reportsExportOverlay, myAccountOverlay].filter(Boolean).forEach(ov => {
+[overlay, loginOverlay, cartOverlay, editOverlay, clientFormOverlay, clientDetailOverlay, remitoPreviewOverlay, remitoConfigOverlay, deliveryOverlay, cancelOrderOverlay, reportsExportOverlay, myAccountOverlay, portalOrdersOverlay, confirmPortalOrderOverlay].filter(Boolean).forEach(ov => {
   ov.addEventListener('click', (e) => { if(e.target === ov) closeOverlayEl(ov); });
 });
 document.addEventListener('keydown', (e) => {
   if(e.key === 'Escape'){
-    [overlay, loginOverlay, cartOverlay, editOverlay, clientFormOverlay, clientDetailOverlay, remitoPreviewOverlay, remitoConfigOverlay, deliveryOverlay, cancelOrderOverlay, reportsExportOverlay, myAccountOverlay].filter(Boolean).forEach(ov => {
+    [overlay, loginOverlay, cartOverlay, editOverlay, clientFormOverlay, clientDetailOverlay, remitoPreviewOverlay, remitoConfigOverlay, deliveryOverlay, cancelOrderOverlay, reportsExportOverlay, myAccountOverlay, portalOrdersOverlay, confirmPortalOrderOverlay].filter(Boolean).forEach(ov => {
       if(ov.classList.contains('open')) closeOverlayEl(ov);
     });
   }
@@ -13592,6 +14233,9 @@ document.getElementById('csvCatalog')?.addEventListener('change', e => setActive
   applyTabTheme();
   document.getElementById('cartBadge').textContent = cartCount();
   requestParallax();
+  if(canAccessPortalInbox() && isSheetsConfigured() && typeof loadPortalOrdersFromSheets === 'function'){
+    loadPortalOrdersFromSheets(false);
+  }
 })();
 </script>
 </body>

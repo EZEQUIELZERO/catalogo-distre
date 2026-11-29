@@ -678,3 +678,17 @@ Fecha: 2026-11-29
   - En **✅ Pedidos listos** (y en las tarjetas de pedidos, armado y modal de entrega) se muestran las etiquetas de etiquetado %, **LLEVA FACTURA + CUIT**, el selector/checkbox **`Factura A hecha`** persistido en Google Sheets y el filtro rápido (`Todos`, `🧾 Sin Factura A`, `✅ Con Factura A hecha`).
   - El modal **Nuevo cliente** (`#clientFormOverlay`) ahora permite definir `Remito / Factura` y `¿Va etiquetado?` con porcentaje `0–100%`.
 Archivos: apps-script/Code.gs, index.html, NOTASDEVER.MD
+
+### #053 - Portal de clientes sin clave secreta (archivo Drive JSON separado y confirmación por Vendedor / Depósito / Admin)
+Fecha: 2026-11-29
+- **Archivo JSON separado en Google Drive (`apps-script/Code.gs`, `CATALOGO-DISTRE-PEDIDOS-CLIENTES.json`)**:
+  - Los clientes ya no escriben directo en Google Sheets (`VENTAS`) ni necesitan la clave secreta `API_KEY` de Apps Script.
+  - Endpoints públicos del portal (`portalSubmitOrder`, `portalGetAccount`): verifican usuario/clave (`verifyPortalClient_` con hash SHA-256 contra `data/users.json`) sin `API_KEY`. Los pedidos enviados se guardan en `CATALOGO-DISTRE-PEDIDOS-CLIENTES.json` con estado `PENDIENTE`.
+  - Refactorizado `registerSaleUnlocked_` para evitar bloqueos de `LockService` al confirmar pedidos desde la bandeja.
+- **Publicación segura de URL pública (`data/site-config.json`, `#publishPortalUrlBtn`)**:
+  - Nuevo botón **🌐 Publicar URL para portal clientes** en Admin → General que guarda únicamente la URL pública (`portalUrl`, nunca `API_KEY`) en `data/site-config.json`.
+  - En el cliente: **📋 Mi cuenta y saldo** (`#myAccountOverlay`) muestra saldo, movimientos confirmados y la lista `#myAccPortalOrdersList` con el estado de sus pedidos enviados (`⏳ Pendiente de confirmación`, `✅ Confirmado (V-...)`, `❌ Rechazado`).
+- **Bandeja de confirmación para Vendedor, Depósito y Admin (`#headerPortalOrdersBtn`, `#portalOrdersOverlay`, `#confirmPortalOrderOverlay`, tab `📥 De clientes` en Depósito)**:
+  - Acceso desde la barra superior (**📥 Pedidos clientes** con contador en vivo) y desde la nueva pestaña **📥 De clientes** en Depósito.
+  - Permite **✅ Confirmar y registrar venta** (elige condición de pago, medio, vendedor, nota y descuento opcional en `EN STOCK`, registra la venta en Google Sheets `VENTAS` → Depósito `Para armar` y marca el pedido como `CONFIRMADO` con su `ID_VENTA`) o **❌ Rechazar** (`RECHAZADO`).
+Archivos: apps-script/Code.gs, apps-script/INSTRUCCIONES.md, data/site-config.json, index.html, NOTASDEVER.MD
