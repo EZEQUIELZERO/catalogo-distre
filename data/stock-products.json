@@ -7167,7 +7167,8 @@
       "stock": 5,
       "catalogName": "CREMA CORPORAL GLOW IN PROGRESS 340 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274201905",
@@ -7181,7 +7182,8 @@
       "catalogName": "CREMA CORPORAL THE PLOT TWIST 340 ML",
       "stock": 1,
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274201967",
@@ -7405,7 +7407,8 @@
       "catalogName": "COLONIA PARA BEBE DULCE MIMOS 125 ML",
       "stock": 3,
       "bulto": 15,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274192234",
@@ -7475,7 +7478,8 @@
       "catalogName": "OLEO CALCAREO 500 ML",
       "stock": 3,
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274200649",
@@ -7489,7 +7493,8 @@
       "catalogName": "REPUESTO OLEO CALCAREO 500 ML",
       "stock": 6,
       "bulto": 8,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274200656",
@@ -7503,7 +7508,8 @@
       "catalogName": "REPUESTO OLEO CALCAREO 900 ML",
       "stock": 3,
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274200144",
@@ -7559,7 +7565,8 @@
       "catalogName": "JABON PARA BEBE DE GLICERINA 80 GR",
       "stock": 3,
       "bulto": 24,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274197307",
@@ -7602,7 +7609,8 @@
       "stock": 7,
       "catalogName": "SHAMPOO PARA BEBE MANZANILLA 200 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274192319",
@@ -7617,7 +7625,8 @@
       "stock": 4,
       "catalogName": "SHAMPOO PARA BEBE EXTRA SUAVE 200 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274196508",
@@ -7744,7 +7753,8 @@
       "stock": 94,
       "catalogName": "TOALLITAS HUMEDAS 20 UD",
       "bulto": 48,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274197024",
@@ -8010,7 +8020,8 @@
       "catalogName": "SHAMPOO KIDS CHICLE 350 ML",
       "stock": 4,
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274192593",
@@ -8024,7 +8035,8 @@
       "catalogName": "SHAMPOO KIDS MELOCOTON 350 ML",
       "stock": 10,
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274087615",
@@ -8038,7 +8050,8 @@
       "catalogName": "SHAMPOO KIDS SANDIA DULCE 350 ML",
       "stock": 11,
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274004391",
@@ -8052,7 +8065,8 @@
       "catalogName": "ACONDICIONADOR KIDS SANDIA DULCE 350 ML",
       "stock": 1,
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274199899",
@@ -8066,7 +8080,8 @@
       "catalogName": "SHAMPOO PARA PIOJOS 500 ML",
       "stock": 4,
       "bulto": 11,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274199905",
@@ -8207,7 +8222,8 @@
       "stock": 6,
       "catalogName": "DESODORANTE BOLILLA HOMBRE 60 ML",
       "bulto": 24,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274190490",
@@ -8263,7 +8279,8 @@
       "catalogName": "POMO EXTRA BRILLO 150 ML",
       "stock": 2,
       "bulto": 24,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274196430",
@@ -8292,7 +8309,8 @@
       "stock": 76,
       "catalogName": "POMO EXTRA FUERTE 150 ML",
       "bulto": 24,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274189340",
@@ -8320,7 +8338,8 @@
       "catalogName": "POMO EFECTO HUMEDO 200 ML",
       "stock": 1,
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274189333",
@@ -8348,7 +8367,8 @@
       "catalogName": "POTE EXTRA BRILLO 350 ML",
       "stock": 4,
       "bulto": 6,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274196287",
@@ -8362,7 +8382,8 @@
       "catalogName": "POTE EFECTO HUMEDO 350 ML",
       "stock": 4,
       "bulto": 6,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274196300",
@@ -8433,7 +8454,8 @@
       "stock": 21,
       "catalogName": "TALCO PARA PIES 100 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274009532",
@@ -8461,7 +8483,8 @@
       "catalogName": "REPUESTO TALCO PARA PIES 200 ML",
       "stock": 12,
       "bulto": 24,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274004377",
@@ -8489,7 +8512,8 @@
       "catalogName": "TALCO PARA PIES ANTIBACTERIAL 100 ML",
       "stock": 2,
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274200045",
@@ -8685,7 +8709,8 @@
       "catalogName": "TALCO PERFUMADO FLORAL 250 ML",
       "stock": 3,
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274196461",
@@ -8727,7 +8752,8 @@
       "catalogName": "ENJUAGUE BUCAL MENTOL 250 ML",
       "stock": 2,
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274196485",
@@ -8741,7 +8767,8 @@
       "catalogName": "ENJUAGUE BUCAL MENTOL 500 ML",
       "stock": 3,
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274201585",
@@ -8797,7 +8824,8 @@
       "catalogName": "ENJUAGUE BUCAL ANTIBACTERIAL 250 ML",
       "stock": 1,
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274201646",
@@ -8811,7 +8839,8 @@
       "catalogName": "ENJUAGUE BUCAL ANTIBACTERIAL 500 ML",
       "stock": 5,
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274200847",
@@ -8825,7 +8854,8 @@
       "catalogName": "ENJUAGUE BUCAL SIN ALCOHOL 250 ML",
       "stock": 20,
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274200854",
@@ -8881,7 +8911,8 @@
       "catalogName": "JAB. LIQ. PARA MANOS KARITE Y PALTA 221 ML",
       "stock": 14,
       "bulto": 18,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274198465",
@@ -8909,7 +8940,8 @@
       "catalogName": "JAB. LIQ. PARA MANOS CITRUS 300 ML",
       "stock": 3,
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274196010",
@@ -8979,7 +9011,8 @@
       "catalogName": "JAB. LIQ. PARA MANOS CREMOSO 300 ML",
       "stock": 5,
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274000577",
@@ -9105,7 +9138,8 @@
       "catalogName": "JAB. LIQ. PARA MANOS TE VERDE 300 ML",
       "stock": 2,
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274196041",
@@ -9203,7 +9237,8 @@
       "catalogName": "ALCOHOL EN GEL CON DISPENSER 250 ML",
       "stock": 25,
       "bulto": 15,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274196539",
@@ -9245,7 +9280,8 @@
       "catalogName": "JABON DE TOCADOR FLOWER MIX X1 UD 80 GR",
       "stock": 115,
       "bulto": 80,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274202131",
@@ -9259,7 +9295,8 @@
       "catalogName": "JABON DE TOCADOR FLOWER MIX X3 UD 80 GR",
       "stock": 5,
       "bulto": 60,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274202155",
@@ -9273,7 +9310,8 @@
       "catalogName": "JABON DE TOCADOR CREMOSO X1 UD 80 GR",
       "stock": 113,
       "bulto": 80,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274202124",
@@ -9287,7 +9325,8 @@
       "catalogName": "JABON DE TOCADOR CREMOSO X3 UD 80 GR",
       "stock": 26,
       "bulto": 60,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274202087",
@@ -9399,7 +9438,8 @@
       "catalogName": "QUITAESMALTE CON KERATINA 100 ML",
       "stock": 16,
       "bulto": 24,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274005305",
@@ -9414,7 +9454,8 @@
       "stock": 13,
       "catalogName": "QUITAESMALTE FORTLECEDOR 100 ML",
       "bulto": 24,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274005312",
@@ -9428,7 +9469,8 @@
       "catalogName": "QUITAESMALTE HUMECTANTE 100 ML",
       "stock": 15,
       "bulto": 24,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274201158",
@@ -9442,7 +9484,8 @@
       "catalogName": "QUITAESMALTE CON KERATINA 200 ML",
       "stock": 21,
       "bulto": 22,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274201134",
@@ -9456,7 +9499,8 @@
       "catalogName": "QUITAESMALTE FORTLECEDOR 200 ML",
       "stock": 18,
       "bulto": 22,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274201141",
@@ -9470,7 +9514,8 @@
       "catalogName": "QUITAESMALTE HUMECTANTE 200 ML",
       "stock": 14,
       "bulto": 22,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274198144",
@@ -9582,7 +9627,8 @@
       "catalogName": "ESPONJA EXFOLIANTE 1 UD",
       "stock": 14,
       "bulto": 60,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274201707",
@@ -9694,7 +9740,8 @@
       "catalogName": "TOALLITAS HUMEDAS CON AGUA MICELAR 25 UD",
       "stock": 43,
       "bulto": 24,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274197512",
@@ -9708,7 +9755,8 @@
       "catalogName": "DISCOS DESMAQUILLANTES 80 UD",
       "stock": 27,
       "bulto": 36,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274201561",
@@ -9736,7 +9784,8 @@
       "catalogName": "TOALLITAS DESMAQUILLANTES 25 UD",
       "stock": 8,
       "bulto": 24,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274197963",
@@ -9764,7 +9813,8 @@
       "catalogName": "ALGODON PREMIUM 75 GR",
       "stock": 104,
       "bulto": 120,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274201349",
@@ -9793,7 +9843,8 @@
       "stock": 74,
       "catalogName": "HISOPOS 100 UD",
       "bulto": 48,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274199653",
@@ -9807,7 +9858,8 @@
       "catalogName": "HISOPOS CIERRE ZIPPER 125 UD",
       "stock": 36,
       "bulto": 48,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274199660",
@@ -9891,7 +9943,8 @@
       "catalogName": "CREMA CORPORAL EN POMO AVENA 200 ML",
       "stock": 7,
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274004414",
@@ -9905,7 +9958,8 @@
       "catalogName": "CREMA CORPORAL EN POMO MIEL 200 ML",
       "stock": 11,
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274004421",
@@ -9919,7 +9973,8 @@
       "catalogName": "CREMA CORPORAL EN POMO ALOE 200 ML",
       "stock": 7,
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274004711",
@@ -9933,7 +9988,8 @@
       "catalogName": "CREMA CORPORAL C/DISP. AVENA 400 ML",
       "stock": 12,
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274004728",
@@ -9947,7 +10003,8 @@
       "catalogName": "CREMA CORPORAL C/DISP. MIEL 400 ML",
       "stock": 6,
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274004704",
@@ -9961,7 +10018,8 @@
       "catalogName": "CREMA CORPORAL C/DISP. ALOE 400 ML",
       "stock": 12,
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274201509",
@@ -9975,7 +10033,8 @@
       "catalogName": "CREMA FACIAL ANTIAGE 100 ML",
       "stock": 8,
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274201516",
@@ -9989,7 +10048,8 @@
       "catalogName": "CREMA FACIAL HUMECTANTE 100 ML",
       "stock": 9,
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274000317",
@@ -10129,7 +10189,8 @@
       "catalogName": "TRATAMIENTO BAÑO NATURAL EN POMO 200 ML",
       "stock": 17,
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274009365",
@@ -10143,7 +10204,8 @@
       "catalogName": "TRATAMIENTO BAÑO NATURAL EN POTE 350 ML",
       "stock": 13,
       "bulto": 6,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274197864",
@@ -10157,7 +10219,8 @@
       "catalogName": "TRATAMIENTO BARRO VEGETAL EN POMO 200 ML",
       "stock": 5,
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274087004",
@@ -10171,7 +10234,8 @@
       "catalogName": "TRATAMIENTO BARRO VEGETAL EN POTE 350 ML",
       "stock": 1,
       "bulto": 6,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274005121",
@@ -10185,7 +10249,8 @@
       "catalogName": "CREMA PARA PEINAR CON ARGA 300 ML",
       "stock": 8,
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274190131",
@@ -10199,7 +10264,8 @@
       "catalogName": "CREMA PARA PEINAR RIZADO 300 ML",
       "stock": 3,
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274001482",
@@ -10213,7 +10279,8 @@
       "catalogName": "CREMA PARA PEINAR CON KERATINA 300 ML",
       "stock": 23,
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274202346",
@@ -10227,7 +10294,8 @@
       "catalogName": "REPUESTO ACOND. 0% OLIVA Y ARGAN 300 ML",
       "stock": 3,
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274202339",
@@ -10241,7 +10309,8 @@
       "catalogName": "REPUESTO ACOND. 0% ACAI Y ROMERO 300 ML",
       "stock": 3,
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274202322",
@@ -10255,7 +10324,8 @@
       "catalogName": "REPUESTO ACOND. 0% AVOCADO Y ARGAN 300 ML",
       "stock": 9,
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274202360",
@@ -10269,7 +10339,8 @@
       "catalogName": "REPUESTO SHAMPOO 0% OLIVA Y ARGAN 300 ML",
       "stock": 3,
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274202315",
@@ -10283,7 +10354,8 @@
       "catalogName": "REPUESTO SHAMPOO 0% ACAI Y ROMERO 300 ML",
       "stock": 3,
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274202353",
@@ -10311,7 +10383,8 @@
       "catalogName": "ACOND. 0% OLIVA Y ARGAN 750 ML",
       "stock": 35,
       "bulto": 15,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274200588",
@@ -10325,7 +10398,8 @@
       "catalogName": "ACOND. 0% ACAI Y ROMERO 750 ML",
       "stock": 58,
       "bulto": 15,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274201356",
@@ -10339,7 +10413,8 @@
       "catalogName": "ACOND. 0% AVOCADO Y ARGAN 750 ML",
       "stock": 63,
       "bulto": 15,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274200595",
@@ -10353,7 +10428,8 @@
       "catalogName": "SHAMPOO 0% OLIVA Y ARGAN 750 Ml",
       "stock": 48,
       "bulto": 15,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274200601",
@@ -10367,7 +10443,8 @@
       "catalogName": "SHAMPOO 0% ACAI Y ROMERO 750 ML",
       "stock": 41,
       "bulto": 15,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274201363",
@@ -10381,7 +10458,8 @@
       "catalogName": "SHAMPOO 0% AVOCADO Y ARGAN 750 ML",
       "stock": 28,
       "bulto": 15,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274196959",
@@ -10395,7 +10473,8 @@
       "catalogName": "REPUESTO SHAMPOO AGUACATE 300 ML",
       "stock": 6,
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274196980",
@@ -10409,7 +10488,8 @@
       "catalogName": "REPUESTO ACOND. AGUACATE 300 ML",
       "stock": 3,
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274198151",
@@ -10423,7 +10503,8 @@
       "catalogName": "SHAMPOO AGUACATE 930 ML",
       "stock": 31,
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274198182",
@@ -10549,7 +10630,8 @@
       "catalogName": "REPUESTO ACOND. MANZANILLA 930 ML",
       "stock": 25,
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274196966",
@@ -10592,7 +10674,8 @@
       "stock": 34,
       "catalogName": "SHAMPOO COCO Y LECHE 930 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274198199",
@@ -10607,7 +10690,8 @@
       "stock": 13,
       "catalogName": "ACONDICIONADOR COCO Y LECHE 930 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274199448",
@@ -11069,7 +11153,8 @@
       "catalogName": "COLONIA SALLY 50 ML",
       "stock": 1,
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274003943",
@@ -11111,7 +11196,8 @@
       "catalogName": "COLONIA EN SPRAY ZOMBIES 125 ML",
       "stock": 12,
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274201189",
@@ -11195,7 +11281,8 @@
       "catalogName": "COLONIA EN SPRAY CAPITAN AMERICA 125 ML",
       "stock": 12,
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274002625",
@@ -11223,7 +11310,8 @@
       "catalogName": "COLONIA EN SPRAY IRON MAN 125 ML",
       "stock": 1,
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274201547",
@@ -14628,7 +14716,8 @@
       "catalogName": "REPUESTO OLEO CALCAREO 900 ML",
       "stock": 3,
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7.791.274.200.649,00",
@@ -14642,7 +14731,8 @@
       "catalogName": "REPUESTO OLEO CALCAREO 500 ML",
       "stock": 6,
       "bulto": 8,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7.791.274.002.649,00",
@@ -14656,7 +14746,8 @@
       "catalogName": "COLONIA EN SPRAY CAPITAN AMERICA 125 ML",
       "stock": 2,
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7.791.274.002.632,00",
@@ -14670,7 +14761,8 @@
       "catalogName": "COLONIA EN SPRAY IRON MAN 125 ML",
       "stock": 1,
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7.791.274.199.813,00",
@@ -14684,7 +14776,8 @@
       "catalogName": "COLONIA EN SPRAY ZOMBIES 125 ML",
       "stock": 6,
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7790000000904",
@@ -14697,7 +14790,8 @@
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-care-esponja-flor-7791274201677-2b6bf75944dc9d763417629574297747-480-0.webp",
       "brand": "ALGABO",
       "stock": 24,
-      "catalogName": "ALGABO CARE ESPONJA FLOR"
+      "catalogName": "ALGABO CARE ESPONJA FLOR",
+      "deleted": true
     },
     {
       "ean": "7798175718051",
@@ -14709,7 +14803,8 @@
       "img": "",
       "brand": "ALGABO",
       "catalogName": "EAU DE PARFUM BOOS INTENSE 90 ML",
-      "stock": 6
+      "stock": 6,
+      "deleted": true
     },
     {
       "ean": "7798332023189",
@@ -14722,7 +14817,8 @@
       "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQTyFQ-UMkAymiCFCEqBMw9AgepiARhhP27urRhW1wzZw&s",
       "brand": "ALGABO",
       "stock": 16,
-      "catalogName": "TASCANI DEO ACTITUD"
+      "catalogName": "TASCANI DEO ACTITUD",
+      "deleted": true
     },
     {
       "ean": "7798332020850",
@@ -14734,7 +14830,8 @@
       "img": "",
       "brand": "ALGABO",
       "catalogName": "TASCANI DEO SINGULAR",
-      "stock": 13
+      "stock": 13,
+      "deleted": true
     },
     {
       "ean": "7798175719928",
@@ -14746,7 +14843,8 @@
       "img": "",
       "brand": "ALGABO",
       "catalogName": "TASCANI DEO UNICO",
-      "stock": 17
+      "stock": 17,
+      "deleted": true
     },
     {
       "ean": "7798175718860",
@@ -14758,7 +14856,8 @@
       "img": "",
       "brand": "ALGABO",
       "catalogName": "TASCANI DEO DISTINTO",
-      "stock": 16
+      "stock": 16,
+      "deleted": true
     },
     {
       "ean": "7798175714732",
@@ -14770,7 +14869,8 @@
       "img": "",
       "brand": "ALGABO",
       "catalogName": "DEO BOOS FOREVER 123 ML",
-      "stock": 4
+      "stock": 4,
+      "deleted": true
     },
     {
       "ean": "7798175719874",
@@ -14782,7 +14882,8 @@
       "img": "",
       "brand": "ALGABO",
       "catalogName": "DEO BOOS BLACK EXTREME",
-      "stock": 1
+      "stock": 1,
+      "deleted": true
     },
     {
       "ean": "7798175718426",
@@ -14794,7 +14895,8 @@
       "img": "",
       "brand": "ALGABO",
       "catalogName": "DEO BOOS INTENSE WOMAN 123 ML",
-      "stock": 2
+      "stock": 2,
+      "deleted": true
     },
     {
       "ean": "7798175714749",
@@ -14807,7 +14909,8 @@
       "img": "",
       "brand": "ALGABO",
       "stock": 0,
-      "catalogName": "DEO BOOS RAINBOW 123 ML"
+      "catalogName": "DEO BOOS RAINBOW 123 ML",
+      "deleted": true
     },
     {
       "ean": "7798175718877",
@@ -14820,7 +14923,8 @@
       "img": "",
       "brand": "ALGABO",
       "stock": 1,
-      "catalogName": "DEO BOOS INTENSE WOMAN LUMIERE 127 ML"
+      "catalogName": "DEO BOOS INTENSE WOMAN LUMIERE 127 ML",
+      "deleted": true
     },
     {
       "ean": "7798332024124",
@@ -14832,7 +14936,8 @@
       "img": "",
       "brand": "ALGABO",
       "catalogName": "DEO BOOS INTENSE ATTRACTION",
-      "stock": 10
+      "stock": 10,
+      "deleted": true
     },
     {
       "ean": "7798332022588",
@@ -14844,7 +14949,8 @@
       "img": "",
       "brand": "ALGABO",
       "catalogName": "MUA DEO STAY WILD DEO MUA",
-      "stock": 4
+      "stock": 4,
+      "deleted": true
     },
     {
       "ean": "7798332022564",
@@ -14856,7 +14962,8 @@
       "img": "",
       "brand": "ALGABO",
       "catalogName": "MUA DEO STAY TRUE DEO MUA",
-      "stock": 4
+      "stock": 4,
+      "deleted": true
     },
     {
       "ean": "7798332022571",
@@ -14868,7 +14975,8 @@
       "img": "",
       "brand": "ALGABO",
       "catalogName": "MUA DEO STAY REAL  DEO MUA",
-      "stock": 4
+      "stock": 4,
+      "deleted": true
     },
     {
       "ean": "7798332022397",
@@ -14880,7 +14988,8 @@
       "img": "",
       "brand": "ALGABO",
       "catalogName": "MUA STAY TRUE AMARILLO 50ML",
-      "stock": 1
+      "stock": 1,
+      "deleted": true
     },
     {
       "ean": "7798332023141",
@@ -14892,7 +15001,8 @@
       "img": "",
       "brand": "ALGABO",
       "catalogName": "DEO SHINE WOMAN",
-      "stock": 33
+      "stock": 33,
+      "deleted": true
     },
     {
       "ean": "7798045219299",
@@ -14904,7 +15014,8 @@
       "img": "",
       "brand": "ALGABO",
       "catalogName": "STONE DEO BLACK 150 ML",
-      "stock": 23
+      "stock": 23,
+      "deleted": true
     },
     {
       "ean": "7798045219282",
@@ -14916,7 +15027,8 @@
       "img": "",
       "brand": "ALGABO",
       "catalogName": "STONE DEO BLUE 150 ML",
-      "stock": 20
+      "stock": 20,
+      "deleted": true
     },
     {
       "ean": "7798175711632",
@@ -14928,7 +15040,8 @@
       "img": "",
       "brand": "ALGABO",
       "catalogName": "DEO ACQUA 150ML",
-      "stock": 1
+      "stock": 1,
+      "deleted": true
     },
     {
       "ean": "7798175713513",
@@ -14940,7 +15053,8 @@
       "img": "",
       "brand": "ALGABO",
       "catalogName": "DEO RED 150ML",
-      "stock": 1
+      "stock": 1,
+      "deleted": true
     },
     {
       "ean": "7798175719829",
@@ -14952,7 +15066,8 @@
       "img": "",
       "brand": "ALGABO",
       "catalogName": "DEO INTENSE BLUE 150 ML",
-      "stock": 4
+      "stock": 4,
+      "deleted": true
     },
     {
       "ean": "7798175711649",
@@ -14964,7 +15079,8 @@
       "img": "",
       "brand": "ALGABO",
       "catalogName": "DEO BLACK 150ML",
-      "stock": 1
+      "stock": 1,
+      "deleted": true
     },
     {
       "ean": "7798175718037",
@@ -14976,7 +15092,8 @@
       "img": "",
       "brand": "ALGABO",
       "catalogName": "DEO INTENSE 150 ML",
-      "stock": 7
+      "stock": 7,
+      "deleted": true
     },
     {
       "ean": "7798332024131",
@@ -14988,7 +15105,8 @@
       "img": "",
       "brand": "ALGABO",
       "catalogName": "DEO INTENSE ATTRACTION MASCULINO",
-      "stock": 7
+      "stock": 7,
+      "deleted": true
     },
     {
       "ean": "7798444555523",
