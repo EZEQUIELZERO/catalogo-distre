@@ -25,7 +25,8 @@
       "brand": "ALGABO",
       "catalogName": "COLONIA PARA BEBE DULCE MIMOS 125 ML",
       "bulto": 15,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274000485",
@@ -38,7 +39,8 @@
       "brand": "ALGABO",
       "catalogName": "JAB. LIQ. PARA MANOS CREMOSO 300 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274000584",
@@ -51,7 +53,8 @@
       "brand": "ALGABO",
       "catalogName": "JAB. LIQ. PARA MANOS FLOWER MIX 300 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274000713",
@@ -64,7 +67,8 @@
       "brand": "ALGABO",
       "catalogName": "JAB. LIQ. PARA MANOS COCONUT 300 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274000720",
@@ -77,7 +81,8 @@
       "brand": "ALGABO",
       "catalogName": "JAB. LIQ. PARA MANOS FRUTOS DEL BOSQUE 300 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274000737",
@@ -90,7 +95,8 @@
       "brand": "ALGABO",
       "catalogName": "REPUESTO JAB. LIQ. PARA MANOS COCONUT 300 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274000744",
@@ -103,7 +109,8 @@
       "brand": "ALGABO",
       "catalogName": "REPUESTO JAB. LIQ. PARA FRUTOS DEL BOSQUE 300 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274000928",
@@ -116,7 +123,8 @@
       "brand": "ALGABO",
       "catalogName": "ESPUMA DE AFEITAR 200 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274002625",
@@ -130,7 +138,8 @@
       "catalogName": "COLONIA EN SPRAY HULK 125 ML",
       "bulto": 12,
       "descuentoBulto": 3,
-      "desc": "Últimas unidades (3 disponibles)"
+      "desc": "Últimas unidades (3 disponibles)",
+      "deleted": true
     },
     {
       "ean": "7791274002632",
@@ -143,7 +152,8 @@
       "brand": "ALGABO",
       "catalogName": "COLONIA EN SPRAY IRON MAN 125 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274002649",
@@ -156,7 +166,8 @@
       "brand": "ALGABO",
       "catalogName": "COLONIA EN SPRAY CAPITAN AMERICA 125 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274003110",
@@ -195,7 +206,8 @@
       "brand": "ALGABO",
       "catalogName": "TALCO PARA PIES ROSA 100 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274004391",
@@ -208,7 +220,8 @@
       "brand": "ALGABO",
       "catalogName": "ACONDICIONADOR KIDS SANDIA DULCE 350 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274004407",
@@ -221,7 +234,8 @@
       "brand": "ALGABO",
       "catalogName": "CREMA CORPORAL EN POMO AVENA 200 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274004414",
@@ -234,7 +248,8 @@
       "brand": "ALGABO",
       "catalogName": "CREMA CORPORAL EN POMO MIEL 200 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274004421",
@@ -247,7 +262,8 @@
       "brand": "ALGABO",
       "catalogName": "CREMA CORPORAL EN POMO ALOE 200 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274005121",
@@ -260,7 +276,8 @@
       "brand": "ALGABO",
       "catalogName": "CREMA PARA PEINAR CON ARGA 300 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274005305",
@@ -273,7 +290,8 @@
       "brand": "ALGABO",
       "catalogName": "QUITAESMALTE FORTLECEDOR 100 ML",
       "bulto": 24,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274005312",
@@ -286,7 +304,8 @@
       "brand": "ALGABO",
       "catalogName": "QUITAESMALTE HUMECTANTE 100 ML",
       "bulto": 24,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274005329",
@@ -299,7 +318,8 @@
       "brand": "ALGABO",
       "catalogName": "QUITAESMALTE CON KERATINA 100 ML",
       "bulto": 24,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274009365",
@@ -312,7 +332,8 @@
       "brand": "ALGABO",
       "catalogName": "TRATAMIENTO BAÑO NATURAL EN POTE 350 ML",
       "bulto": 6,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274009532",
@@ -325,7 +346,8 @@
       "brand": "ALGABO",
       "catalogName": "TALCO PARA PIES 200 ML",
       "bulto": 6,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274087004",
@@ -338,7 +360,8 @@
       "brand": "ALGABO",
       "catalogName": "TRATAMIENTO BARRO VEGETAL EN POTE 350 ML",
       "bulto": 6,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274087547",
@@ -351,7 +374,8 @@
       "brand": "ALGABO",
       "catalogName": "PREMIUM EXTRA FUERTE 150 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274087615",
@@ -364,7 +388,8 @@
       "brand": "ALGABO",
       "catalogName": "SHAMPOO KIDS SANDIA DULCE 350 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274087622",
@@ -377,7 +402,8 @@
       "brand": "ALGABO",
       "catalogName": "SHAMPOO KIDS CHICLE 350 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274088780",
@@ -416,7 +442,8 @@
       "brand": "ALGABO",
       "catalogName": "TALCO PARA PIES 100 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274188350",
@@ -429,7 +456,8 @@
       "brand": "ALGABO",
       "catalogName": "TALCO PERFUMADO FLORAL 250 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274188367",
@@ -442,7 +470,8 @@
       "brand": "ALGABO",
       "catalogName": "TALCO PERFUMADO VIOLETAS 250 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274189326",
@@ -455,7 +484,8 @@
       "brand": "ALGABO",
       "catalogName": "POMO EFECTO HUMEDO 200 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274189333",
@@ -468,7 +498,8 @@
       "brand": "ALGABO",
       "catalogName": "POMO EXTRA FUERTE 200 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274190131",
@@ -481,7 +512,8 @@
       "brand": "ALGABO",
       "catalogName": "CREMA PARA PEINAR RIZADO 300 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274190360",
@@ -507,7 +539,8 @@
       "brand": "ALGABO",
       "catalogName": "SHAMPOO PARA BEBE EXTRA SUAVE 200 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274192326",
@@ -520,7 +553,8 @@
       "brand": "ALGABO",
       "catalogName": "SHAMPOO PARA BEBE EXTRA SUAVE 444 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274192593",
@@ -533,7 +567,8 @@
       "brand": "ALGABO",
       "catalogName": "SHAMPOO KIDS MELOCOTON 350 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274193392",
@@ -546,7 +581,8 @@
       "brand": "ALGABO",
       "catalogName": "JAB. LIQ. PARA MANOS TE VERDE 300 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274193408",
@@ -559,7 +595,8 @@
       "brand": "ALGABO",
       "catalogName": "JAB. LIQ. PARA MANOS CITRUS 300 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274195952",
@@ -586,7 +623,8 @@
       "brand": "ALGABO",
       "catalogName": "REPUESTO JAB. LIQ. PARA FLORAL RAIN 300 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274196010",
@@ -599,7 +637,8 @@
       "brand": "ALGABO",
       "catalogName": "REPUESTO JAB. LIQ. PARA MANOS CITRUS 300 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274196041",
@@ -612,7 +651,8 @@
       "brand": "ALGABO",
       "catalogName": "REPUESTO JAB. LIQ. PARA MANOS TE VERDE 300 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274196416",
@@ -625,7 +665,8 @@
       "brand": "ALGABO",
       "catalogName": "REPUESTO TALCO PARA PIES 200 ML",
       "bulto": 24,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274196430",
@@ -638,7 +679,8 @@
       "brand": "ALGABO",
       "catalogName": "POMO EFECTO HUMEDO 150 ML",
       "bulto": 24,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274196447",
@@ -651,7 +693,8 @@
       "brand": "ALGABO",
       "catalogName": "POMO EXTRA BRILLO 150 ML",
       "bulto": 24,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274196454",
@@ -664,7 +707,8 @@
       "brand": "ALGABO",
       "catalogName": "POMO EXTRA FUERTE 150 ML",
       "bulto": 24,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274196485",
@@ -677,7 +721,8 @@
       "brand": "ALGABO",
       "catalogName": "ENJUAGUE BUCAL MENTOL 500 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274196508",
@@ -690,7 +735,8 @@
       "brand": "ALGABO",
       "catalogName": "SHAMPOO PARA BEBE MANZANILLA 444 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274196546",
@@ -703,7 +749,8 @@
       "brand": "ALGABO",
       "catalogName": "FECULA TALCO PARA BEBE 200 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274197017",
@@ -716,7 +763,8 @@
       "brand": "ALGABO",
       "catalogName": "TOALLITAS HUMEDAS 20 UD",
       "bulto": 48,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274197024",
@@ -729,7 +777,8 @@
       "brand": "ALGABO",
       "catalogName": "TOALLITAS HUMEDAS 48 UD",
       "bulto": 24,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274197710",
@@ -742,7 +791,8 @@
       "brand": "ALGABO",
       "catalogName": "TOALLITAS DESMAQUILLANTES 25 UD",
       "bulto": 24,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274197789",
@@ -756,7 +806,8 @@
       "catalogName": "PROT. SOLAR FACTOR 50 EN POMO 130 ML",
       "bulto": 12,
       "descuentoBulto": 3,
-      "desc": "Últimas unidades (3 disponibles)"
+      "desc": "Últimas unidades (3 disponibles)",
+      "deleted": true
     },
     {
       "ean": "7791274197857",
@@ -782,7 +833,8 @@
       "brand": "ALGABO",
       "catalogName": "TRATAMIENTO BARRO VEGETAL EN POMO 200 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274197871",
@@ -795,7 +847,8 @@
       "brand": "ALGABO",
       "catalogName": "TRATAMIENTO BAÑO NATURAL EN POMO 200 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274197963",
@@ -809,7 +862,8 @@
       "catalogName": "POMPONES DE ALGODON 50 UD",
       "bulto": 24,
       "descuentoBulto": 3,
-      "desc": "Últimas unidades (3 disponibles)"
+      "desc": "Últimas unidades (3 disponibles)",
+      "deleted": true
     },
     {
       "ean": "7791274197987",
@@ -834,7 +888,8 @@
       "brand": "ALGABO",
       "catalogName": "TALCO CORPORAL CLASICO 180 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274198069",
@@ -847,7 +902,8 @@
       "brand": "ALGABO",
       "catalogName": "TALCO CORPORAL SUAVE 180 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274198168",
@@ -860,7 +916,8 @@
       "brand": "ALGABO",
       "catalogName": "SHAMPOO COCO Y LECHE 930 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274198175",
@@ -874,7 +931,8 @@
       "catalogName": "SHAMPOO MANZANILLA 930 ML",
       "bulto": 12,
       "descuentoBulto": 3,
-      "desc": "Sin stock"
+      "desc": "Sin stock",
+      "deleted": true
     },
     {
       "ean": "7791274198199",
@@ -887,7 +945,8 @@
       "brand": "ALGABO",
       "catalogName": "ACONDICIONADOR COCO Y LECHE 930 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274198205",
@@ -900,7 +959,8 @@
       "brand": "ALGABO",
       "catalogName": "ACONDICIONADOR MANZANILLA 930 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274198434",
@@ -913,7 +973,8 @@
       "brand": "ALGABO",
       "catalogName": "JABON PARA BEBE PAQUETE 80 GR",
       "bulto": 24,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274198564",
@@ -926,7 +987,8 @@
       "brand": "ALGABO",
       "catalogName": "TOALLITAS HUMEDAS CON AGUA MICELAR 25 UD",
       "bulto": 24,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274198779",
@@ -952,7 +1014,8 @@
       "brand": "ALGABO",
       "catalogName": "ENJUAGUE BUCAL MENTOL 250 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274199387",
@@ -965,7 +1028,8 @@
       "brand": "ALGABO",
       "catalogName": "TOALLITAS HUMEDAS 100 UD CON TAPA",
       "bulto": 18,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274199493",
@@ -978,7 +1042,8 @@
       "brand": "ALGABO",
       "catalogName": "REPUESTO ACOND. MANZANILLA 930 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274199653",
@@ -991,7 +1056,8 @@
       "brand": "ALGABO",
       "catalogName": "HISOPOS CIERRE ZIPPER 125 UD",
       "bulto": 48,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274199813",
@@ -1004,7 +1070,8 @@
       "brand": "ALGABO",
       "catalogName": "COLONIA EN SPRAY ZOMBIES 125 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274199899",
@@ -1017,7 +1084,8 @@
       "brand": "ALGABO",
       "catalogName": "SHAMPOO PARA PIOJOS 500 ML",
       "bulto": 11,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274200045",
@@ -1030,7 +1098,8 @@
       "brand": "ALGABO",
       "catalogName": "TALCO PARA PIES ANTIBACTERIAL 200 ML",
       "bulto": 6,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274200151",
@@ -1043,7 +1112,8 @@
       "brand": "ALGABO",
       "catalogName": "SHAMPOO PARA BEBE MANZANILLA 200 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274200243",
@@ -1056,7 +1126,8 @@
       "brand": "ALGABO",
       "catalogName": "ALCOHOL EN GEL CON DISPENSER 250 ML",
       "bulto": 15,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274200274",
@@ -1108,7 +1179,8 @@
       "brand": "ALGABO",
       "catalogName": "SHAMPOO 0% OLIVA Y ARGAN 750 Ml",
       "bulto": 15,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274200601",
@@ -1121,7 +1193,8 @@
       "brand": "ALGABO",
       "catalogName": "SHAMPOO 0% ACAI Y ROMERO 750 ML",
       "bulto": 15,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274200656",
@@ -1134,7 +1207,8 @@
       "brand": "ALGABO",
       "catalogName": "REPUESTO OLEO CALCAREO 900 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274200847",
@@ -1147,7 +1221,8 @@
       "brand": "ALGABO",
       "catalogName": "ENJUAGUE BUCAL SIN ALCOHOL 250 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274200854",
@@ -1160,7 +1235,8 @@
       "brand": "ALGABO",
       "catalogName": "ENJUAGUE BUCAL SIN ALCOHOL 500 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274200922",
@@ -1199,7 +1275,8 @@
       "brand": "ALGABO",
       "catalogName": "QUITAESMALTE FORTLECEDOR 200 ML",
       "bulto": 22,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274201141",
@@ -1212,7 +1289,8 @@
       "brand": "ALGABO",
       "catalogName": "QUITAESMALTE HUMECTANTE 200 ML",
       "bulto": 22,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274201158",
@@ -1225,7 +1303,8 @@
       "brand": "ALGABO",
       "catalogName": "QUITAESMALTE CON KERATINA 200 ML",
       "bulto": 22,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274201332",
@@ -1238,7 +1317,8 @@
       "brand": "ALGABO",
       "catalogName": "ALGODON PREMIUM 75 GR",
       "bulto": 120,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274201578",
@@ -1265,7 +1345,8 @@
       "brand": "ALGABO",
       "catalogName": "HILO DENTAL CON MANGO 25 UDS",
       "bulto": 120,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274201646",
@@ -1278,7 +1359,8 @@
       "brand": "ALGABO",
       "catalogName": "ENJUAGUE BUCAL ANTIBACTERIAL 500 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274201653",
@@ -1291,7 +1373,8 @@
       "brand": "ALGABO",
       "catalogName": "ENJUAGUE BUCAL ANTIBACTERIAL 250 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274201660",
@@ -1304,7 +1387,8 @@
       "brand": "ALGABO",
       "catalogName": "SPRAY BUCAL ANTIBACTERIAL 60 ML",
       "bulto": 48,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274201684",
@@ -1317,7 +1401,8 @@
       "brand": "ALGABO",
       "catalogName": "ESPONJA GUANTE 1 UD",
       "bulto": 60,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274201721",
@@ -1330,7 +1415,8 @@
       "brand": "ALGABO",
       "catalogName": "ESPONJA EXFOLIANTE 1 UD",
       "bulto": 60,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274201882",
@@ -1343,7 +1429,8 @@
       "brand": "ALGABO",
       "catalogName": "CREMA CORPORAL GLOW IN PROGRESS 340 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274201905",
@@ -1356,7 +1443,8 @@
       "brand": "ALGABO",
       "catalogName": "CREMA CORPORAL THE PLOT TWIST 340 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274202070",
@@ -1369,7 +1457,8 @@
       "brand": "ALGABO",
       "catalogName": "JABON PARA BEBE DE GLICERINA 80 GR",
       "bulto": 24,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274202131",
@@ -1382,7 +1471,8 @@
       "brand": "ALGABO",
       "catalogName": "JABON DE TOCADOR FLOWER MIX X3 UD 80 GR",
       "bulto": 60,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274202148",
@@ -1395,7 +1485,8 @@
       "brand": "ALGABO",
       "catalogName": "JABON DE TOCADOR FLOWER MIX X1 UD 80 GR",
       "bulto": 80,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274202155",
@@ -1408,7 +1499,8 @@
       "brand": "ALGABO",
       "catalogName": "JABON DE TOCADOR CREMOSO X1 UD 80 GR",
       "bulto": 80,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274202315",
@@ -1421,7 +1513,8 @@
       "brand": "ALGABO",
       "catalogName": "REPUESTO SHAMPOO 0% ACAI Y ROMERO 300 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274202322",
@@ -1434,7 +1527,8 @@
       "brand": "ALGABO",
       "catalogName": "REPUESTO ACOND. 0% AVOCADO Y ARGAN 300 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274202339",
@@ -1447,7 +1541,8 @@
       "brand": "ALGABO",
       "catalogName": "REPUESTO ACOND. 0% ACAI Y ROMERO 300 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274202346",
@@ -1460,7 +1555,8 @@
       "brand": "ALGABO",
       "catalogName": "REPUESTO ACOND. 0% OLIVA Y ARGAN 300 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274202353",
@@ -1473,7 +1569,8 @@
       "brand": "ALGABO",
       "catalogName": "REPUESTO SHAMPOO 0% AVOCADO Y ARGAN 300 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274202360",
@@ -1486,7 +1583,8 @@
       "brand": "ALGABO",
       "catalogName": "REPUESTO SHAMPOO 0% OLIVA Y ARGAN 300 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274202780",
@@ -1519,7 +1617,8 @@
       "brand": "ALGABO",
       "catalogName": "BRUMA CORPORAL CHILL NOT BORING 250 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274201875",
@@ -1532,7 +1631,8 @@
       "brand": "ALGABO",
       "catalogName": "BRUMA CORPORAL THE PLOT TWIST 250 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274201936",
@@ -1545,7 +1645,8 @@
       "brand": "ALGABO",
       "catalogName": "MANTECA CORPORAL CHILL NOT BORING 240 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274201851",
@@ -1558,7 +1659,8 @@
       "brand": "ALGABO",
       "catalogName": "BRUMA CORPORAL GLOW IN PROGRESS 250 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274000317",
@@ -1571,7 +1673,8 @@
       "brand": "ALGABO",
       "catalogName": "COLONIA LAVANDA 500 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274000386",
@@ -1584,7 +1687,8 @@
       "brand": "ALGABO",
       "catalogName": "SHAMPOO PARA BEBE EXTRA SUAVE 755 ML",
       "bulto": 7,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274000393",
@@ -1597,7 +1701,8 @@
       "brand": "ALGABO",
       "catalogName": "SHAMPOO PARA BEBE MANZANILLA 755 ML",
       "bulto": 7,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274000492",
@@ -1610,7 +1715,8 @@
       "brand": "ALGABO",
       "catalogName": "REPUESTO JAB. LIQ. PARA FLOWER MIX 300 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274000546",
@@ -1623,7 +1729,8 @@
       "brand": "ALGABO",
       "catalogName": "DESODORANTE PARA PIES 153 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274000577",
@@ -1636,7 +1743,8 @@
       "brand": "ALGABO",
       "catalogName": "REPUESTO JAB. LIQ. PARA MANOS CREMOSO 300 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274000621",
@@ -1687,7 +1795,8 @@
       "brand": "ALGABO",
       "catalogName": "JAB. LIQ. PARA MANOS ANTIBACTERIAL 300 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274000881",
@@ -1700,7 +1809,8 @@
       "brand": "ALGABO",
       "catalogName": "REPUESTO JAB. LIQ. PARA ANTIBACTERIAL 300 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274001314",
@@ -1713,7 +1823,8 @@
       "brand": "ALGABO",
       "catalogName": "COLONIA EN SPRAY KUROMI 125 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274001321",
@@ -1726,7 +1837,8 @@
       "brand": "ALGABO",
       "catalogName": "COLONIA EN SPRAY KITTY 125 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274001482",
@@ -1739,7 +1851,8 @@
       "brand": "ALGABO",
       "catalogName": "CREMA PARA PEINAR CON KERATINA 300 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274001567",
@@ -1752,7 +1865,8 @@
       "brand": "ALGABO",
       "catalogName": "ACEITE PARA BEBE 200 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274003202",
@@ -1765,7 +1879,8 @@
       "brand": "ALGABO",
       "catalogName": "DESODORANTE PARA CALZADO 153 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274003554",
@@ -1778,7 +1893,8 @@
       "brand": "ALGABO",
       "catalogName": "REPUESTO FECULA TALQUERA NATURAL 250 ML",
       "bulto": 15,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274003578",
@@ -1791,7 +1907,8 @@
       "brand": "ALGABO",
       "catalogName": "FECULA TALQUERA NATURAL 250 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274003608",
@@ -1810,7 +1927,8 @@
       "brand": "ALGABO",
       "catalogName": "COLONIA SALLY 100 ML",
       "bulto": 8,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274004704",
@@ -1823,7 +1941,8 @@
       "brand": "ALGABO",
       "catalogName": "CREMA CORPORAL C/DISP. ALOE 400 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274004711",
@@ -1836,7 +1955,8 @@
       "brand": "ALGABO",
       "catalogName": "CREMA CORPORAL C/DISP. AVENA 400 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274004728",
@@ -1849,7 +1969,8 @@
       "brand": "ALGABO",
       "catalogName": "CREMA CORPORAL C/DISP. MIEL 400 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274005022",
@@ -1862,7 +1983,8 @@
       "brand": "ALGABO",
       "catalogName": "COLONIA EN SPRAY FROZEN 125 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274005060",
@@ -1875,7 +1997,8 @@
       "brand": "ALGABO",
       "catalogName": "QUITAESMALTE EXPRESS 75 ML",
       "bulto": 30,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274005114",
@@ -1888,7 +2011,8 @@
       "brand": "ALGABO",
       "catalogName": "CREMA PARA MANOS Y UÑAS 90 ML",
       "bulto": 15,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274005152",
@@ -1907,7 +2031,8 @@
       "brand": "ALGABO",
       "catalogName": "QUITAESMALTE CON DOSIFICADOR 120 ML",
       "bulto": 10,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274005237",
@@ -1920,7 +2045,8 @@
       "brand": "ALGABO",
       "catalogName": "HISOPOS 100 UD",
       "bulto": 48,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274005251",
@@ -1933,7 +2059,8 @@
       "brand": "ALGABO",
       "catalogName": "HISOPOS 150 UD",
       "bulto": 30,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274005275",
@@ -1946,7 +2073,8 @@
       "brand": "ALGABO",
       "catalogName": "QUITAESMALTE FORTLECEDOR 50 ML",
       "bulto": 24,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274005282",
@@ -1959,7 +2087,8 @@
       "brand": "ALGABO",
       "catalogName": "QUITAESMALTE HUMECTANTE 50 ML",
       "bulto": 24,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274005299",
@@ -1972,7 +2101,8 @@
       "brand": "ALGABO",
       "catalogName": "QUITAESMALTE CON KERATINA 50 ML",
       "bulto": 24,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274009242",
@@ -1997,7 +2127,8 @@
       "brand": "ALGABO",
       "catalogName": "PREMIUM EFECTO HUMEDO 150 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274189197",
@@ -2010,7 +2141,8 @@
       "brand": "ALGABO",
       "catalogName": "GEL GRANDE EXTRA BRILLO 475 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274189340",
@@ -2023,7 +2155,8 @@
       "brand": "ALGABO",
       "catalogName": "POMO EXTRA BRILLO 200 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274189371",
@@ -2036,7 +2169,8 @@
       "brand": "ALGABO",
       "catalogName": "GEL GRANDE EFECTO HUMEDO 475 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274189388",
@@ -2049,7 +2183,8 @@
       "brand": "ALGABO",
       "catalogName": "GEL GRANDE EXTRA FUERTE 475 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274190490",
@@ -2062,7 +2197,8 @@
       "brand": "ALGABO",
       "catalogName": "PREMIUM EXTRA BRILLO 150 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274191930",
@@ -2075,7 +2211,8 @@
       "brand": "ALGABO",
       "catalogName": "LOCION POST AFEITADO 120 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274192234",
@@ -2088,7 +2225,8 @@
       "brand": "ALGABO",
       "catalogName": "COLONIA PARA BEBE DULCE MIMOS 200 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274192241",
@@ -2101,7 +2239,8 @@
       "brand": "ALGABO",
       "catalogName": "COLONIA PARA BEBE SUAVE BRISA 200 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274192661",
@@ -2114,7 +2253,8 @@
       "brand": "ALGABO",
       "catalogName": "COLONIA SALLY 50 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274192883",
@@ -2127,7 +2267,8 @@
       "brand": "ALGABO",
       "catalogName": "ESPUMA DE AFEITAR 415 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274193415",
@@ -2140,7 +2281,8 @@
       "brand": "ALGABO",
       "catalogName": "JAB. LIQ. PARA MANOS FLORAL RAIN 300 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274193804",
@@ -2159,7 +2301,8 @@
       "brand": "ALGABO",
       "catalogName": "POTE EFECTO HUMEDO 350 ML",
       "bulto": 6,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274196294",
@@ -2172,7 +2315,8 @@
       "brand": "ALGABO",
       "catalogName": "POTE EXTRA BRILLO 350 ML",
       "bulto": 6,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274196300",
@@ -2185,7 +2329,8 @@
       "brand": "ALGABO",
       "catalogName": "POTE EXTRA FUERTE 350 ML",
       "bulto": 6,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274196331",
@@ -2204,7 +2349,8 @@
       "brand": "ALGABO",
       "catalogName": "REPUESTO TALCO PERFUMADO 200 ML",
       "bulto": 24,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274196478",
@@ -2217,7 +2363,8 @@
       "brand": "ALGABO",
       "catalogName": "REPUESTO TALCO PERFUMADO 400 ML",
       "bulto": 20,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274196515",
@@ -2230,7 +2377,8 @@
       "brand": "ALGABO",
       "catalogName": "ALCOHOL EN GEL PARA BOLSILLO 75 ML",
       "bulto": 72,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274196539",
@@ -2243,7 +2391,8 @@
       "brand": "ALGABO",
       "catalogName": "ALCOHOL EN GEL GRANDE CON DISPENSER 750 ML",
       "bulto": 7,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274196959",
@@ -2256,7 +2405,8 @@
       "brand": "ALGABO",
       "catalogName": "REPUESTO SHAMPOO AGUACATE 300 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274196966",
@@ -2269,7 +2419,8 @@
       "brand": "ALGABO",
       "catalogName": "REPUESTO SHAMPOO COCO Y LECHE 300 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274196973",
@@ -2282,7 +2433,8 @@
       "brand": "ALGABO",
       "catalogName": "REPUESTO SHAMPOO MANZANILLA 300 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274196980",
@@ -2295,7 +2447,8 @@
       "brand": "ALGABO",
       "catalogName": "REPUESTO ACOND. AGUACATE 300 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274196997",
@@ -2308,7 +2461,8 @@
       "brand": "ALGABO",
       "catalogName": "REPUESTO ACOND. COCO Y LECHE 300 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274197000",
@@ -2321,7 +2475,8 @@
       "brand": "ALGABO",
       "catalogName": "REPUESTO ACOND. MANZANILLA 300 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274197031",
@@ -2334,7 +2489,8 @@
       "brand": "ALGABO",
       "catalogName": "TOALLITAS HUMEDAS 80 UD",
       "bulto": 24,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274197062",
@@ -2379,7 +2535,8 @@
       "brand": "ALGABO",
       "catalogName": "JABON PARA BEBE EN CAJA 80 GR",
       "bulto": 45,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274197451",
@@ -2392,7 +2549,8 @@
       "brand": "ALGABO",
       "catalogName": "CREMA PARA AFEITAR 150 ML",
       "bulto": 24,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274197512",
@@ -2405,7 +2563,8 @@
       "brand": "ALGABO",
       "catalogName": "DISCOS DESMAQUILLANTES 80 UD",
       "bulto": 36,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274197840",
@@ -2431,7 +2590,8 @@
       "brand": "ALGABO",
       "catalogName": "COLONIA EN SPRAY SPRIDERMAN 125 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274197994",
@@ -2450,7 +2610,8 @@
       "brand": "ALGABO",
       "catalogName": "REPUESTO TALCO CORPORAL CLASICO 200 ML",
       "bulto": 24,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274198076",
@@ -2463,7 +2624,8 @@
       "brand": "ALGABO",
       "catalogName": "REPUESTO TALCO CORPORAL SUAVE 200 ML",
       "bulto": 24,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274198113",
@@ -2476,7 +2638,8 @@
       "brand": "ALGABO",
       "catalogName": "TALCO CORPORAL CLASICO 120 ML",
       "bulto": 15,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274198120",
@@ -2489,7 +2652,8 @@
       "brand": "ALGABO",
       "catalogName": "TALCO CORPORAL SUAVE 120 ML",
       "bulto": 15,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274198137",
@@ -2502,7 +2666,8 @@
       "brand": "ALGABO",
       "catalogName": "TALCO PARA HOMBRE 120 GR",
       "bulto": 15,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274198144",
@@ -2515,7 +2680,8 @@
       "brand": "ALGABO",
       "catalogName": "QUITAESMALTE EXTREME PARA PROFESIONAL 100 ML",
       "bulto": 18,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274198151",
@@ -2528,7 +2694,8 @@
       "brand": "ALGABO",
       "catalogName": "SHAMPOO AGUACATE 930 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274198182",
@@ -2541,7 +2708,8 @@
       "brand": "ALGABO",
       "catalogName": "ACONDICIONADOR AGUACATE 930 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274198212",
@@ -2572,7 +2740,8 @@
       "brand": "ALGABO",
       "catalogName": "JABON LIQUIDO PARA BEBE C/VALBULA 200 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274198366",
@@ -2597,7 +2766,8 @@
       "brand": "ALGABO",
       "catalogName": "REPUESTO JAB. LIQ. PARA MANOS COCO Y MIEL 221 ML",
       "bulto": 20,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274198465",
@@ -2610,7 +2780,8 @@
       "brand": "ALGABO",
       "catalogName": "REPUESTO JAB. LIQ. PARA MANOS KARITE Y PALTA 221 ML",
       "bulto": 20,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274198472",
@@ -2635,7 +2806,8 @@
       "brand": "ALGABO",
       "catalogName": "REPUESTO TALCO PARA BEBE 200 ML",
       "bulto": 15,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274198571",
@@ -2648,7 +2820,8 @@
       "brand": "ALGABO",
       "catalogName": "AGUA MICELAR CON DOSIFICADOR 120 ML",
       "bulto": 10,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274198618",
@@ -2723,7 +2896,8 @@
       "brand": "ALGABO",
       "catalogName": "TOALLITAS HUMEDAS 3X48 UD",
       "bulto": 8,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274198908",
@@ -2754,7 +2928,8 @@
       "brand": "ALGABO",
       "catalogName": "ALCOHOL EN GEL EN SPRAY 125 ML",
       "bulto": 16,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274199424",
@@ -2767,7 +2942,8 @@
       "brand": "ALGABO",
       "catalogName": "CREMA HIDRATANTE AUTOBRONCEANTE EN POMO 130 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274199431",
@@ -2780,7 +2956,8 @@
       "brand": "ALGABO",
       "catalogName": "REPUESTO SHAMPOO AGUACATE 930 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274199448",
@@ -2793,7 +2970,8 @@
       "brand": "ALGABO",
       "catalogName": "REPUESTO SHAMPOO COCO Y LECHE 930 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274199455",
@@ -2806,7 +2984,8 @@
       "brand": "ALGABO",
       "catalogName": "REPUESTO SHAMPOO MANZANILLA 930 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274199479",
@@ -2819,7 +2998,8 @@
       "brand": "ALGABO",
       "catalogName": "REPUESTO ACOND. AGUACATE 930 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274199486",
@@ -2832,7 +3012,8 @@
       "brand": "ALGABO",
       "catalogName": "REPUESTO ACOND. COCO Y LECHE 930 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274199516",
@@ -2845,7 +3026,8 @@
       "brand": "ALGABO",
       "catalogName": "REPUESTO JAB. LIQ. PARA MANOS CITRUS 900 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274199523",
@@ -2858,7 +3040,8 @@
       "brand": "ALGABO",
       "catalogName": "REPUESTO JAB. LIQ. PARA MANOS TE VERDE 900 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274199530",
@@ -2871,7 +3054,8 @@
       "brand": "ALGABO",
       "catalogName": "REPUESTO JAB. LIQ. PARA FLORAL RAIN 900 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274199547",
@@ -2884,7 +3068,8 @@
       "brand": "ALGABO",
       "catalogName": "REPUESTO JAB. LIQ. PARA MANOS ANTIBACTERIAL 900 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274199554",
@@ -2897,7 +3082,8 @@
       "brand": "ALGABO",
       "catalogName": "JAB. LIQ. PARA MANOS COCO Y MIEL 221 ML",
       "bulto": 18,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274199561",
@@ -2910,7 +3096,8 @@
       "brand": "ALGABO",
       "catalogName": "JAB. LIQ. PARA MANOS KARITE Y PALTA 221 ML",
       "bulto": 18,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274199585",
@@ -2929,7 +3116,8 @@
       "brand": "ALGABO",
       "catalogName": "HISOPOS 125 UD",
       "bulto": 42,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274199684",
@@ -2960,7 +3148,8 @@
       "brand": "ALGABO",
       "catalogName": "QUITAESMALTE BLACK 100 ML",
       "bulto": 18,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274199905",
@@ -2973,7 +3162,8 @@
       "brand": "ALGABO",
       "catalogName": "ACONDICIONADOR PARA PIOJOS 500 ML",
       "bulto": 11,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274199912",
@@ -2986,7 +3176,8 @@
       "brand": "ALGABO",
       "catalogName": "LOCION PARA PIOJOS 100 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274199943",
@@ -2999,7 +3190,8 @@
       "brand": "ALGABO",
       "catalogName": "AGUA MICELAR 200 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274200038",
@@ -3012,7 +3204,8 @@
       "brand": "ALGABO",
       "catalogName": "TALCO PARA PIES ANTIBACTERIAL 100 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274200144",
@@ -3025,7 +3218,8 @@
       "brand": "ALGABO",
       "catalogName": "SET PARA REGALO COLONIA + SHAMPOO",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274200175",
@@ -3133,7 +3327,8 @@
       "brand": "ALGABO",
       "catalogName": "COLONIA EN SPRAY SALLY 125 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274200472",
@@ -3152,7 +3347,8 @@
       "brand": "ALGABO",
       "catalogName": "SHAMPOO PARA PERROS 500 ML",
       "bulto": 11,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274200533",
@@ -3165,7 +3361,8 @@
       "brand": "ALGABO",
       "catalogName": "TOALLITAS HUMEDAS NATURALES 48 UD",
       "bulto": 24,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274200540",
@@ -3178,7 +3375,8 @@
       "brand": "ALGABO",
       "catalogName": "TOALLITAS HUMEDAS NATURALES 80 UD",
       "bulto": 24,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274200557",
@@ -3197,7 +3395,8 @@
       "brand": "ALGABO",
       "catalogName": "ACOND. 0% OLIVA Y ARGAN 750 ML",
       "bulto": 15,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274200588",
@@ -3210,7 +3409,8 @@
       "brand": "ALGABO",
       "catalogName": "ACOND. 0% ACAI Y ROMERO 750 ML",
       "bulto": 15,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274200618",
@@ -3229,7 +3429,8 @@
       "brand": "ALGABO",
       "catalogName": "BLOQUEADOR INVISIBLE FACTOR 50 EN SPRAY 120 ML",
       "bulto": 16,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274200649",
@@ -3242,7 +3443,8 @@
       "brand": "ALGABO",
       "catalogName": "REPUESTO OLEO CALCAREO 500 ML",
       "bulto": 8,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274200663",
@@ -3255,7 +3457,8 @@
       "brand": "ALGABO",
       "catalogName": "OLEO CALCAREO 500 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274200670",
@@ -3268,7 +3471,8 @@
       "brand": "ALGABO",
       "catalogName": "HISOPOS PARA BEBE BOX",
       "bulto": 24,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274200687",
@@ -3281,7 +3485,8 @@
       "brand": "ALGABO",
       "catalogName": "ACONDICIONADOR PARA BEBE EXTRA SUAVE 444 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274200694",
@@ -3294,7 +3499,8 @@
       "brand": "ALGABO",
       "catalogName": "ACONDICIONADOR PARA BEBE MANZANILLA 444 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274200700",
@@ -3307,7 +3513,8 @@
       "brand": "ALGABO",
       "catalogName": "REPUESTO JAB LIQ PARA BEBE 200 ML",
       "bulto": 20,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274200748",
@@ -3350,7 +3557,8 @@
       "brand": "ALGABO",
       "catalogName": "CREMA PARA AFEITAR EN POMO 177 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274200885",
@@ -3363,7 +3571,8 @@
       "brand": "ALGABO",
       "catalogName": "DESODORANTE PARA PIES ANTIBACTERIAL 153 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274200892",
@@ -3382,7 +3591,8 @@
       "brand": "ALGABO",
       "catalogName": "ACEITE PARA BEBE 355 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274200915",
@@ -3453,7 +3663,8 @@
       "brand": "ALGABO",
       "catalogName": "HISOPOS PARA BEBE PAPEL ECO",
       "bulto": 24,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274201042",
@@ -3466,7 +3677,8 @@
       "brand": "ALGABO",
       "catalogName": "PROT. SOLAR AEROSOL FACTOR 50 170 ML",
       "bulto": 15,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274201059",
@@ -3479,7 +3691,8 @@
       "brand": "ALGABO",
       "catalogName": "PROT. SOLAR AEROSOL FACTOR 30 170 ML",
       "bulto": 15,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274201073",
@@ -3498,7 +3711,8 @@
       "brand": "ALGABO",
       "catalogName": "FACIAL PROT./SOLAR FACTOR 50 60 ML",
       "bulto": 18,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274201097",
@@ -3511,7 +3725,8 @@
       "brand": "ALGABO",
       "catalogName": "FACIAL PROT./SOLAR COLOR FACTOR 50 60 ML",
       "bulto": 18,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274201110",
@@ -3524,7 +3739,8 @@
       "brand": "ALGABO",
       "catalogName": "AGUA MICELAR 400 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274201189",
@@ -3537,7 +3753,8 @@
       "brand": "ALGABO",
       "catalogName": "COLONIA EN SPRAY PAW PATROL 125 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274201196",
@@ -3580,7 +3797,8 @@
       "brand": "ALGABO",
       "catalogName": "AGUA MICLAR GLOW CON VITAMINA C 200 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274201301",
@@ -3593,7 +3811,8 @@
       "brand": "ALGABO",
       "catalogName": "AGUA MICLAR GLOW CON VITAMINA C 400 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274201318",
@@ -3606,7 +3825,8 @@
       "brand": "ALGABO",
       "catalogName": "PAÑITOS DE ALGODON 40 UD",
       "bulto": 24,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274201325",
@@ -3619,7 +3839,8 @@
       "brand": "ALGABO",
       "catalogName": "ALGODON PRECURTADO 100 GR",
       "bulto": 36,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274201349",
@@ -3632,7 +3853,8 @@
       "brand": "ALGABO",
       "catalogName": "ALGODON PREMIUM 150 GR",
       "bulto": 60,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274201356",
@@ -3645,7 +3867,8 @@
       "brand": "ALGABO",
       "catalogName": "ACOND. 0% AVOCADO Y ARGAN 750 ML",
       "bulto": 15,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274201363",
@@ -3658,7 +3881,8 @@
       "brand": "ALGABO",
       "catalogName": "SHAMPOO 0% AVOCADO Y ARGAN 750 ML",
       "bulto": 15,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274201370",
@@ -3697,7 +3921,8 @@
       "brand": "ALGABO",
       "catalogName": "PAÑITOS DE ALGODON 50 UD",
       "bulto": 24,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274201417",
@@ -3735,7 +3960,8 @@
       "brand": "ALGABO",
       "catalogName": "CREMA FACIAL ANTIAGE 100 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274201516",
@@ -3748,7 +3974,8 @@
       "brand": "ALGABO",
       "catalogName": "CREMA FACIAL HUMECTANTE 100 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274201523",
@@ -3767,7 +3994,8 @@
       "brand": "ALGABO",
       "catalogName": "COPA MENSTRUAL S T2 C/POTE",
       "bulto": 6,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274201554",
@@ -3780,7 +4008,8 @@
       "brand": "ALGABO",
       "catalogName": "COPA MENSTRUAL L T3 C/POTE",
       "bulto": 6,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274201561",
@@ -3793,7 +4022,8 @@
       "brand": "ALGABO",
       "catalogName": "DISCOS DESMAQUILLANTES 2 X 80 UD",
       "bulto": 18,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274201592",
@@ -3806,7 +4036,8 @@
       "brand": "ALGABO",
       "catalogName": "HILO DENTAL CON MANGO 50 UDS",
       "bulto": 75,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274201608",
@@ -3819,7 +4050,8 @@
       "brand": "ALGABO",
       "catalogName": "COLONIA BLUSH PETALS 400 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274201615",
@@ -3832,7 +4064,8 @@
       "brand": "ALGABO",
       "catalogName": "COLONIA LILY GARDEN 400 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274201622",
@@ -3845,7 +4078,8 @@
       "brand": "ALGABO",
       "catalogName": "DESODORANTE BOLILLA P/MUJER SOFT 60 ML",
       "bulto": 24,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274201639",
@@ -3858,7 +4092,8 @@
       "brand": "ALGABO",
       "catalogName": "DESODORANTE BOLILLA P/MUJER FRESH 60 ML",
       "bulto": 24,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274201691",
@@ -3871,7 +4106,8 @@
       "brand": "ALGABO",
       "catalogName": "ESPONJA VEGETAL 1 UD",
       "bulto": 60,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274201707",
@@ -3884,7 +4120,8 @@
       "brand": "ALGABO",
       "catalogName": "ESPONJA MANOPLA 1 UD",
       "bulto": 60,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274201714",
@@ -3897,7 +4134,8 @@
       "brand": "ALGABO",
       "catalogName": "ESPONJA ESPUMA 1 UD",
       "bulto": 60,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274201790",
@@ -3910,7 +4148,8 @@
       "brand": "ALGABO",
       "catalogName": "DESODORANTE BOLILLA HOMBRE 60 ML",
       "bulto": 24,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274201837",
@@ -3923,7 +4162,8 @@
       "brand": "ALGABO",
       "catalogName": "BALSAMO LABIAL FACTOR 30 4 GR",
       "bulto": 96,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274201844",
@@ -3936,7 +4176,8 @@
       "brand": "ALGABO",
       "catalogName": "DE BOLSILLO PROT. SOLAR FACTOR 50 50 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274201899",
@@ -3949,7 +4190,8 @@
       "brand": "ALGABO",
       "catalogName": "CREMA CORPORAL CHILL NOT BORING 340 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274201912",
@@ -3962,7 +4204,8 @@
       "brand": "ALGABO",
       "catalogName": "CREMA CORPORAL ILUMINADORA 240 ML",
       "bulto": 9,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274201929",
@@ -3975,7 +4218,8 @@
       "brand": "ALGABO",
       "catalogName": "MANTECA CORPORAL GLOW IN PROGRESS 250 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274201943",
@@ -3988,7 +4232,8 @@
       "brand": "ALGABO",
       "catalogName": "MANTECA CORPORAL THE PLOT TWIST 250 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274201950",
@@ -4001,7 +4246,8 @@
       "brand": "ALGABO",
       "catalogName": "SET PARA REGALO THE PLOT TWIST",
       "bulto": 8,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274201967",
@@ -4014,7 +4260,8 @@
       "brand": "ALGABO",
       "catalogName": "SET PARA REGALO CHILL NOT BORING",
       "bulto": 8,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274201974",
@@ -4027,7 +4274,8 @@
       "brand": "ALGABO",
       "catalogName": "POLO CLUB PERFUME VELVET 100 ML",
       "bulto": 8,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274201981",
@@ -4040,7 +4288,8 @@
       "brand": "ALGABO",
       "catalogName": "POLO CLUB PERFUME BLOOM AURA 100 ML",
       "bulto": 8,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274201998",
@@ -4053,7 +4302,8 @@
       "brand": "ALGABO",
       "catalogName": "POLO CLUB PERFUME ELIXIR 100 ML",
       "bulto": 8,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274202001",
@@ -4066,7 +4316,8 @@
       "brand": "ALGABO",
       "catalogName": "POLO CLUB PERFUME OCEAN WOOD 100 ML",
       "bulto": 8,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274202018",
@@ -4079,7 +4330,8 @@
       "brand": "ALGABO",
       "catalogName": "POLO CLUB ELIXIR 150 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274202025",
@@ -4092,7 +4344,8 @@
       "brand": "ALGABO",
       "catalogName": "POLO CLUB OCEAN WOOD 150 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274202032",
@@ -4105,7 +4358,8 @@
       "brand": "ALGABO",
       "catalogName": "POLO CLUB VELVET 127 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274202049",
@@ -4118,7 +4372,8 @@
       "brand": "ALGABO",
       "catalogName": "POLO CLUB BLOOM AURA 127 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274202056",
@@ -4131,7 +4386,8 @@
       "brand": "ALGABO",
       "catalogName": "SET PARA REGALO POLO EDT + DEO ELIXIR",
       "bulto": 8,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274202063",
@@ -4144,7 +4400,8 @@
       "brand": "ALGABO",
       "catalogName": "SET PARA REGALO POLO EDT + DEO VELVET",
       "bulto": 8,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274202087",
@@ -4157,7 +4414,8 @@
       "brand": "ALGABO",
       "catalogName": "JABON DE TOCADOR GLICERINA FLORAL RAIN X1 UD 90 GR",
       "bulto": 24,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274202094",
@@ -4170,7 +4428,8 @@
       "brand": "ALGABO",
       "catalogName": "JABON DE TOCADOR GLICERINA TE VERDE X1 UD 90 GR",
       "bulto": 24,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274202100",
@@ -4183,7 +4442,8 @@
       "brand": "ALGABO",
       "catalogName": "JABON DE TOCADOR GLICERINA FLORAL RAIN X3 UD 90 GR",
       "bulto": 36,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274202117",
@@ -4196,7 +4456,8 @@
       "brand": "ALGABO",
       "catalogName": "JABON DE TOCADOR GLICERINA TE VERDE X3 UD 90 GR",
       "bulto": 36,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274202124",
@@ -4209,7 +4470,8 @@
       "brand": "ALGABO",
       "catalogName": "JABON DE TOCADOR CREMOSO X3 UD 80 GR",
       "bulto": 60,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274202186",
@@ -4222,7 +4484,8 @@
       "brand": "ALGABO",
       "catalogName": "JABON INTIMO ASANA 250 ML",
       "bulto": 19,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274202193",
@@ -4235,7 +4498,8 @@
       "brand": "ALGABO",
       "catalogName": "COPA MENSTRUAL S T2 C/ESTUCHE",
       "bulto": 6,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274202209",
@@ -4248,7 +4512,8 @@
       "brand": "ALGABO",
       "catalogName": "COPA MENSTRUAL L T3 C/ETUCHE",
       "bulto": 6,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274202230",
@@ -4285,7 +4550,8 @@
       "brand": "ALGABO",
       "catalogName": "SET PARA REGALO GLOW IN PROGRESS",
       "bulto": 8,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274202445",
@@ -11440,7 +11706,8 @@
       "brand": "ALGABO",
       "catalogName": "BABY PAÑALES G X 16",
       "bulto": 24,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274202520",
@@ -11453,7 +11720,8 @@
       "brand": "ALGABO",
       "catalogName": "BABY PAÑALES G X 38",
       "bulto": 16,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274202537",
@@ -11466,7 +11734,8 @@
       "brand": "ALGABO",
       "catalogName": "BABY PAÑALES M X 16",
       "bulto": 6,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274202544",
@@ -11479,7 +11748,8 @@
       "brand": "ALGABO",
       "catalogName": "BABY PAÑALES M X 46",
       "bulto": 16,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274202551",
@@ -11492,7 +11762,8 @@
       "brand": "ALGABO",
       "catalogName": "BABY PAÑALES P X 16",
       "bulto": 6,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274202568",
@@ -11505,7 +11776,8 @@
       "brand": "ALGABO",
       "catalogName": "BABY PAÑALES XG X 16",
       "bulto": 16,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274202575",
@@ -11518,7 +11790,8 @@
       "brand": "ALGABO",
       "catalogName": "BABY PAÑALES XG X 30",
       "bulto": 6,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274202582",
@@ -11531,7 +11804,8 @@
       "brand": "ALGABO",
       "catalogName": "BABY PAÑALES XXG X 16",
       "bulto": 16,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274202599",
@@ -11544,7 +11818,8 @@
       "brand": "ALGABO",
       "catalogName": "BABY PAÑALES XXG X 28",
       "bulto": 6,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274199622",
@@ -11559,7 +11834,8 @@
       "stock": 1,
       "catalogName": "TALCO PARA HOMBRE 180 GR",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7798175718051",
@@ -11816,7 +12092,8 @@
       "brand": "ALGABO",
       "catalogName": "ESPONJA FLOR 1 UD",
       "bulto": 60,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274202414",
@@ -11829,7 +12106,8 @@
       "brand": "ALGABO",
       "catalogName": "SERUM CORPORAL REVITALIZANTE 200 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274202421",
@@ -11842,7 +12120,8 @@
       "brand": "ALGABO",
       "catalogName": "SERUM CORPORAL HUMECTANTE 200 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274202438",
@@ -11855,7 +12134,8 @@
       "brand": "ALGABO",
       "catalogName": "SERUM CORPORAL REAFIRMANTE 200 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274202506",
@@ -11868,7 +12148,8 @@
       "brand": "ALGABO",
       "catalogName": "SERUM CORPORAL REVITALIZANTE 400 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274202490",
@@ -11881,7 +12162,8 @@
       "brand": "ALGABO",
       "catalogName": "SERUM CORPORAL HUMECTANTE 400 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274202483",
@@ -11894,7 +12176,8 @@
       "brand": "ALGABO",
       "catalogName": "SERUM CORPORAL REAFIRMANTE 400 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274002823",
@@ -11907,7 +12190,8 @@
       "brand": "ALGABO",
       "catalogName": "PROT. SOLAR FACTOR 15 EN POMO 130 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274002830",
@@ -11920,7 +12204,8 @@
       "brand": "ALGABO",
       "catalogName": "PROT. SOLAR FACTOR 30 EN POMO 130 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274002847",
@@ -11933,7 +12218,8 @@
       "brand": "ALGABO",
       "catalogName": "PROT. SOLAR FACTOR 45 EN POMO 130 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274004087",
@@ -11946,7 +12232,8 @@
       "brand": "ALGABO",
       "catalogName": "PROT. SOLAR FACTOR 15 200 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274004094",
@@ -11959,7 +12246,8 @@
       "brand": "ALGABO",
       "catalogName": "PROT. SOLAR FACTOR 30 200 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274004100",
@@ -11972,7 +12260,8 @@
       "brand": "ALGABO",
       "catalogName": "PROT. SOLAR FACTOR 45 200 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274190216",
@@ -11985,7 +12274,8 @@
       "brand": "ALGABO",
       "catalogName": "ACEITE BRINCEADOR 250 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274000751",
@@ -11998,7 +12288,8 @@
       "brand": "ALGABO",
       "catalogName": "ACEITE BRONCEADOR CARROT FACTOR 8 250 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274004797",
@@ -12011,7 +12302,8 @@
       "brand": "ALGABO",
       "catalogName": "SPRAY BRONCEADOR FACTOR 15 250 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274004810",
@@ -12024,7 +12316,8 @@
       "brand": "ALGABO",
       "catalogName": "SPRAY BRONCEADOR FACTOR 30 250 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274001956",
@@ -12037,7 +12330,8 @@
       "brand": "ALGABO",
       "catalogName": "GEL POST SOLAR CON ALOE VERA 200 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274004117",
@@ -12050,7 +12344,8 @@
       "brand": "ALGABO",
       "catalogName": "GEL POST SOLAR CON ALOR VERA 250 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274190230",
@@ -12063,7 +12358,8 @@
       "brand": "ALGABO",
       "catalogName": "GEL POST SOLAR CON ALANTOINA 250 GR",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274190247",
@@ -12076,7 +12372,8 @@
       "brand": "ALGABO",
       "catalogName": "GEL POST SOLAR CON ALOE VERA 440 GR",
       "bulto": 10,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274198892",
@@ -12089,7 +12386,8 @@
       "brand": "ALGABO",
       "catalogName": "FAMILIAR PROT./SOLAR FACTOR 30 400 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274202278",
@@ -12102,7 +12400,8 @@
       "brand": "ALGABO",
       "catalogName": "FAMILIAR PROT./SOLAR FACTOR 50 400 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274201219",
@@ -12115,7 +12414,8 @@
       "brand": "ALGABO",
       "catalogName": "PAW PATROL PROT. SOLAR KIDS 120 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274202469",
@@ -12128,7 +12428,8 @@
       "brand": "ALGABO",
       "catalogName": "PROT. SOLAR FACTOR 70 EN POMO 100 ML",
       "bulto": 15,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274202476",
@@ -12141,7 +12442,8 @@
       "brand": "ALGABO",
       "catalogName": "PROT. SOLAR FACTOR 70 EN POMO 200 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274202681",
@@ -12154,7 +12456,8 @@
       "brand": "ALGABO",
       "catalogName": "PROT./SOLAR SPORT EN POMO 100 ML",
       "bulto": 15,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7791274202674",
@@ -12167,7 +12470,8 @@
       "brand": "ALGABO",
       "catalogName": "AEROSOL SPORT PROT. SOLAR FACGTOR 50 170 ML",
       "bulto": 15,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "deleted": true
     },
     {
       "ean": "7798356304134",
@@ -14846,7 +15150,8 @@
       "brand": "ALGABO",
       "catalogName": "DIFUSOR PARA AUTO SAPHIRUS - PARAISO ROSE",
       "stock": 24,
-      "bulto": 24
+      "bulto": 24,
+      "deleted": true
     },
     {
       "ean": "7798444554366",
