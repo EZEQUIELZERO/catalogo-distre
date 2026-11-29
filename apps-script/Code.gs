@@ -295,6 +295,14 @@ function normName_(v) {
   return String(v || '').trim().toUpperCase();
 }
 
+function isManualDebtRow_(v) {
+  if (!v) return false;
+  const est = String(v.ESTADO_DEPOSITO || '').trim().toUpperCase();
+  const cat = String(v.CATALOGO || '').trim().toUpperCase();
+  const id = String(v.ID_VENTA || '').trim().toUpperCase();
+  return est === 'DEUDA_MANUAL' || cat === 'DEUDA_MANUAL' || id.indexOf('D-') === 0;
+}
+
 function readSheetObjects_(ss, name) {
   const sh = ss.getSheetByName(name);
   if (!sh || sh.getLastRow() <= 1) return [];
@@ -459,7 +467,7 @@ function handleGetClientLedger_(ss, body) {
   const timeline = [];
   ventas.forEach(function (v) {
     timeline.push({
-      tipo: 'VENTA',
+      tipo: isManualDebtRow_(v) ? 'DEUDA' : 'VENTA',
       id: String(v.ID_VENTA || ''),
       fecha: String(v.FECHA || ''),
       catalogo: String(v.CATALOGO || ''),
@@ -468,7 +476,8 @@ function handleGetClientLedger_(ss, body) {
       monto: toNum_(v.TOTAL),
       medioPago: String(v.MEDIO_PAGO || ''),
       estado: String(v.ESTADO || ''),
-      nota: String(v.NOTA || '')
+      nota: String(v.NOTA || ''),
+      fechaCobroAcordada: String(v.FECHA_COBRO_ACORDADA || '').trim()
     });
   });
   cobros.forEach(function (c) {
@@ -801,6 +810,7 @@ function handleGetOrders_(ss) {
       fechaEntrega: String(v.FECHA_ENTREGA || '').trim(),
       fechaCobroAcordada: String(v.FECHA_COBRO_ACORDADA || '').trim(),
       vendedor: String(v.VENDEDOR || '').trim(),
+      isManualDebt: isManualDebtRow_(v),
       devoluciones: devoluciones,
       items: items
     });
@@ -1164,6 +1174,73 @@ function handleRegisterPayment_(body) {
   }
 }
 
+function handleRegisterDebt_(body) {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(15000);
+  try {
+    const info = ensureSheets_(false);
+    const ss = info.ss;
+    const now = new Date();
+    const fecha = formatDate_(ss, now);
+
+    const clientInput = body.client || {};
+    const clienteName = String(clientInput.cliente || '').trim();
+    if (!clienteName) throw new Error('Falta especificar el cliente.');
+    const codigo = ensureClientCodigoOnSheet_(info.clientsSh, info.headerRow, clientInput);
+    const monto = round2_(body.monto);
+    if (!(monto > 0)) throw new Error('El monto de la deuda debe ser mayor a 0.');
+
+    const concepto = String(body.concepto || '').trim() || 'Saldo / deuda agregada';
+    const rawNota = String(body.nota || '').trim();
+    const finalNota = rawNota ? (concepto + ' | ' + rawNota) : concepto;
+    const fechaCobroAcordada = String(body.fechaCobroAcordada || '').trim();
+    const vendedor = String(body.vendedor || '').trim();
+    const debtId = makeId_(ss, 'D', now);
+
+    const ventasSh = ss.getSheetByName(SHEET_NAMES.VENTAS);
+    ventasSh.appendRow([
+      debtId,
+      fecha,
+      'DEUDA_MANUAL',
+      /^\d+$/.test(codigo) ? Number(codigo) : codigo,
+      clienteName,
+      monto,
+      0,
+      monto,
+      0,
+      monto,
+      'DEUDA MANUAL',
+      concepto,
+      'PENDIENTE',
+      finalNota,
+      'DEUDA_MANUAL',
+      '',
+      '',
+      fechaCobroAcordada,
+      '[]',
+      0,
+      0,
+      '',
+      vendedor
+    ]);
+
+    const clientBalance = findClientBalance_(ss, codigo, clienteName);
+    return {
+      ok: true,
+      debtId: debtId,
+      fecha: fecha,
+      codigo: codigo,
+      monto: monto,
+      concepto: concepto,
+      nota: finalNota,
+      fechaCobroAcordada: fechaCobroAcordada,
+      clientBalance: clientBalance
+    };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
 function handleSyncStockSnapshot_(body) {
   const lock = LockService.getScriptLock();
   lock.waitLock(20000);
@@ -1285,6 +1362,7 @@ function doPost(e) {
     if (action === 'createClient') return jsonOut_(handleCreateClient_(body));
     if (action === 'registerSale') return jsonOut_(handleRegisterSale_(body));
     if (action === 'registerPayment') return jsonOut_(handleRegisterPayment_(body));
+    if (action === 'registerDebt') return jsonOut_(handleRegisterDebt_(body));
     if (action === 'syncStockSnapshot') return jsonOut_(handleSyncStockSnapshot_(body));
     if (action === 'getOrders') return jsonOut_(handleGetOrders_(ss));
     if (action === 'getReportsData') return jsonOut_(handleGetReportsData_(ss));

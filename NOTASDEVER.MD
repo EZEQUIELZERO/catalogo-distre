@@ -641,3 +641,15 @@ Fecha: 2026-11-29
 - **Backend Google Apps Script (`apps-script/Code.gs`)**:
   - Agregada columna opcional `VENDEDOR` en `VENTAS` (`handleRegisterSale_`, `handleSaveOrderPacking_`, `handleGetOrders_`) y nuevo endpoint `getReportsData` (`handleGetReportsData_`) que devuelve clientes, órdenes, `COBROS` y últimos `MOVIMIENTOS_STOCK` en una sola llamada (con fallback automático si aún corre una versión anterior).
 Archivos: apps-script/Code.gs, index.html, NOTASDEVER.MD
+
+### #050 - Cierre mensual por defecto desde el 1°, comparativa de meses, ocultar selector de catálogo en Reportes y registrar deuda a clientes
+Fecha: 2026-11-29
+- **Estadísticas mensuales, cierre del mes y diferenciación clara del período (`index.html`)**:
+  - `📊 Reportes` abre por defecto filtrado desde el **1° del mes actual hasta hoy** (`getDefaultCurrentMonthFilters`), con selector de mes (`#repMonthPicker`, `◀`/`▶`), banner visual diferenciado por color y etiqueta (`🟢 MES ACTUAL EN CURSO`, `🟠 MES ANTERIOR`, `🟣 MES HISTÓRICO`, `📅 RANGO PERSONALIZADO`, `HISTÓRICO COMPLETO`) con comparativa porcentual de ventas/cobros vs mes anterior o mes actual.
+  - Nueva sub-pestaña **📆 Cierre / Mensual** (`computeMonthlyBreakdown`, `renderMensualReportPanel`) con comparativa lado a lado y botón **🔒 Cierre Excel** (`exportMonthClosingExcel` → `cierre-mensual-YYYY-MM.xlsx`), además de nueva hoja seleccionable `Estadísticas mensuales / cierre`.
+- **Ocultar barra de catálogo en Reportes (`switchAdminSection`)**:
+  - `#adminCatalogBar` se oculta visualmente al entrar en `📊 Reportes` y reaparece automáticamente al pasar a cualquier otra pestaña de administración.
+- **Registrar deuda / sumar saldo en `👥 Clientes` (`apps-script/Code.gs`, `index.html`)**:
+  - Nuevo endpoint `registerDebt` (`handleRegisterDebt_`) que asienta un movimiento `D-...` con `CATALOGO = 'DEUDA_MANUAL'` y `ESTADO_DEPOSITO = 'DEUDA_MANUAL'` en `VENTAS` (reflejado automáticamente en `CLIENTES` sin tocar fórmulas y excluido de Depósito y KPIs de pedidos).
+  - En `👥 Clientes`: botón directo **➕ Sumar deuda** por cliente y selector dual en cuenta corriente (`💵 Registrar cobro / entrega` | `➕ Registrar deuda / agregar saldo`) con monto, concepto, fecha de cobro acordada opcional y nota; badge `Deuda / Saldo` en el historial.
+Archivos: apps-script/Code.gs, index.html, NOTASDEVER.MD

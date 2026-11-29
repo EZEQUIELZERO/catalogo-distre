@@ -1288,6 +1288,55 @@
   }
   .rep-export-opt input{width:16px;height:16px;accent-color:var(--accent);flex-shrink:0;}
   .rep-export-opt-cnt{font-size:.71rem;color:var(--text-dim);font-weight:700;white-space:nowrap;}
+  .rep-month-stepper{display:flex;align-items:center;gap:4px;}
+  .rep-month-stepper .price-input{min-width:138px;flex:1;}
+  .rep-month-step-btn{
+    padding:7px 10px;border-radius:8px;border:1px solid var(--border);background:var(--card);
+    color:var(--text);font-weight:800;font-size:.78rem;cursor:pointer;line-height:1;
+  }
+  .rep-month-step-btn:hover{border-color:var(--accent);}
+  .rep-period-banner{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+    padding:12px 15px;border-radius:12px;border:1px solid var(--border);border-left:5px solid var(--accent);
+    background:var(--card);margin-bottom:14px;
+  }
+  .rep-period-banner.is-current{background:rgba(37,99,235,.07);border-color:rgba(37,99,235,.28);border-left-color:#16a34a;}
+  .rep-period-banner.is-prev{background:rgba(217,119,6,.09);border-color:rgba(217,119,6,.32);border-left-color:#d97706;}
+  .rep-period-banner.is-other{background:rgba(124,58,237,.08);border-color:rgba(124,58,237,.3);border-left-color:#7c3aed;}
+  .rep-period-banner.is-all{background:var(--bg-soft);border-left-color:var(--text-dim);}
+  .rep-period-badge{
+    display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;
+    font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.35px;
+  }
+  .rep-period-banner.is-current .rep-period-badge{background:rgba(22,163,74,.16);color:#15803d;}
+  .rep-period-banner.is-prev .rep-period-badge{background:rgba(217,119,6,.18);color:#b45309;}
+  .rep-period-banner.is-other .rep-period-badge{background:rgba(124,58,237,.16);color:#6d28d9;}
+  .rep-period-banner.is-all .rep-period-badge{background:var(--card);color:var(--text-dim);border:1px solid var(--border);}
+  [data-tab-theme=""] .rep-period-banner.is-current .rep-period-badge,[data-tab-theme="oscuro"] .rep-period-banner.is-current .rep-period-badge{color:#73bd89;}
+  [data-tab-theme=""] .rep-period-banner.is-other .rep-period-badge,[data-tab-theme="oscuro"] .rep-period-banner.is-other .rep-period-badge{color:#c4b5fd;}
+  .rep-delta-up{color:#15803d;font-weight:800;}
+  .rep-delta-down{color:#dc2626;font-weight:800;}
+  [data-tab-theme=""] .rep-delta-up,[data-tab-theme="oscuro"] .rep-delta-up{color:#73bd89;}
+  .rep-compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px;}
+  @media(max-width:720px){.rep-compare-grid{grid-template-columns:1fr;}}
+  .rep-compare-card{
+    background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px;
+    display:flex;flex-direction:column;gap:8px;
+  }
+  .rep-compare-card.highlight{border:2px solid var(--accent);}
+  .rep-compare-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;font-size:.79rem;}
+  .rep-compare-stat{background:var(--bg-soft);border-radius:8px;padding:7px 9px;}
+  .rep-compare-stat small{display:block;font-size:.67rem;text-transform:uppercase;color:var(--text-dim);font-weight:700;}
+  .rep-compare-stat b{font-size:.94rem;color:var(--text);}
+  .ledger-mode-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px;}
+  .ledger-mode-btn{
+    flex:1;min-width:150px;padding:8px 12px;border-radius:9px;border:1px solid var(--border);
+    background:var(--card);color:var(--text-dim);font-size:.8rem;font-weight:800;cursor:pointer;transition:all .15s;
+  }
+  .ledger-mode-btn.active-pay{background:rgba(37,211,102,.15);border-color:rgba(37,211,102,.45);color:#186732;}
+  .ledger-mode-btn.active-debt{background:rgba(217,119,6,.16);border-color:rgba(217,119,6,.45);color:#b45309;}
+  [data-tab-theme=""] .ledger-mode-btn.active-pay,[data-tab-theme="oscuro"] .ledger-mode-btn.active-pay{color:#73bd89;}
+  .ledger-type.debt{background:rgba(217,119,6,.18);color:#b45309;}
 </style>
 </head>
 <body>
@@ -1870,10 +1919,18 @@
         </div>
 
         <div class="rep-filter-bar" id="repFilterBar">
-          <div class="rep-filter-row">
+          <div class="rep-filter-row" style="grid-template-columns:1.6fr 1.25fr 1fr 1fr 1fr auto;">
             <div class="field">
               <label for="repSearch">Buscar (cliente, pedido, marca, producto, vendedor...)</label>
               <input type="text" id="repSearch" class="price-input" placeholder="🔍 Escribí para filtrar reportes en tiempo real...">
+            </div>
+            <div class="field">
+              <label for="repMonthPicker">Mes a analizar / cerrar</label>
+              <div class="rep-month-stepper">
+                <button type="button" class="rep-month-step-btn" id="repPrevMonthBtn" title="Mes anterior">◀</button>
+                <input type="month" id="repMonthPicker" class="price-input">
+                <button type="button" class="rep-month-step-btn" id="repNextMonthBtn" title="Mes siguiente">▶</button>
+              </div>
             </div>
             <div class="field">
               <label for="repDateFrom">Fecha desde</label>
@@ -1889,19 +1946,21 @@
                 <option value="">Todos los vendedores</option>
               </select>
             </div>
-            <button type="button" class="btn btn-close btn-auto" id="repClearFiltersBtn" style="margin:0;padding:9px 12px;font-size:.78rem;">Limpiar</button>
+            <button type="button" class="btn btn-close btn-auto" id="repClearFiltersBtn" style="margin:0;padding:9px 12px;font-size:.78rem;">Mes actual</button>
           </div>
           <div class="rep-preset-row">
             <div class="rep-preset-pills">
-              <button type="button" class="rep-preset-btn active" data-rep-range="all">Todo</button>
+              <button type="button" class="rep-preset-btn active" data-rep-range="month">Este mes (1° → hoy)</button>
+              <button type="button" class="rep-preset-btn" data-rep-range="prevmonth">Mes anterior</button>
               <button type="button" class="rep-preset-btn" data-rep-range="today">Hoy</button>
               <button type="button" class="rep-preset-btn" data-rep-range="7d">Últimos 7 días</button>
-              <button type="button" class="rep-preset-btn" data-rep-range="month">Este mes</button>
-              <button type="button" class="rep-preset-btn" data-rep-range="prevmonth">Mes anterior</button>
+              <button type="button" class="rep-preset-btn" data-rep-range="all">Todo histórico</button>
             </div>
             <span id="repActiveFilterInfo" style="font-size:.74rem;color:var(--text-dim);font-weight:700;"></span>
           </div>
         </div>
+
+        <div class="rep-period-banner is-current" id="repPeriodBanner"></div>
 
         <div class="rep-kpi-grid" id="repKpiGrid">
           <button type="button" class="rep-kpi-card kpi-sales" data-rep-jump="pedidos">
@@ -1948,6 +2007,7 @@
 
         <div class="rep-subtabs" id="repSubtabs">
           <button type="button" class="dep-tab-btn active" data-rep-tab="resumen">📊 Resumen</button>
+          <button type="button" class="dep-tab-btn" data-rep-tab="mensual">📆 Cierre / Mensual</button>
           <button type="button" class="dep-tab-btn" data-rep-tab="clientes">💰 Clientes a cobrar <span class="dep-count-pill" id="repTabCntClientes">0</span></button>
           <button type="button" class="dep-tab-btn" data-rep-tab="cobros_fechas">📅 Fechas de cobro <span class="dep-count-pill" id="repTabCntFechas">0</span></button>
           <button type="button" class="dep-tab-btn" data-rep-tab="marcas">🏷️ Ventas por marca <span class="dep-count-pill" id="repTabCntMarcas">0</span></button>
@@ -2414,25 +2474,46 @@
       </div>
 
       <div class="ledger-pay-box">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
-          <strong style="font-size:.9rem;">💵 Registrar cobro / entrega</strong>
-          <button type="button" class="btn btn-gray btn-auto" id="cpPayFullBtn" style="padding:5px 10px;font-size:.76rem;">Saldar deuda total</button>
+        <div class="ledger-mode-tabs">
+          <button type="button" class="ledger-mode-btn active-pay" id="ledgerModePayBtn">💵 Registrar cobro / entrega</button>
+          <button type="button" class="ledger-mode-btn" id="ledgerModeDebtBtn">➕ Registrar deuda / agregar saldo</button>
         </div>
-        <div class="field-row">
-          <div class="field"><label for="cpAmount">Monto cobrado ($)</label><input type="number" id="cpAmount" class="price-input" min="1" step="0.01" placeholder="0"></div>
-          <div class="field"><label for="cpMethod">Medio de pago</label>
-            <select id="cpMethod" class="price-input">
-              <option value="Efectivo">Efectivo</option>
-              <option value="Transferencia">Transferencia</option>
-              <option value="Cheque">Cheque</option>
-              <option value="Otro">Otro</option>
-            </select>
+        <div id="ledgerPayPanel" style="display:flex;flex-direction:column;gap:10px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+            <strong style="font-size:.86rem;">Ingresar pago a cuenta o cancelación</strong>
+            <button type="button" class="btn btn-gray btn-auto" id="cpPayFullBtn" style="padding:5px 10px;font-size:.76rem;">Saldar deuda total</button>
+          </div>
+          <div class="field-row">
+            <div class="field"><label for="cpAmount">Monto cobrado ($)</label><input type="number" id="cpAmount" class="price-input" min="1" step="0.01" placeholder="0"></div>
+            <div class="field"><label for="cpMethod">Medio de pago</label>
+              <select id="cpMethod" class="price-input">
+                <option value="Efectivo">Efectivo</option>
+                <option value="Transferencia">Transferencia</option>
+                <option value="Cheque">Cheque</option>
+                <option value="Otro">Otro</option>
+              </select>
+            </div>
+          </div>
+          <div class="field"><label for="cpNote">Nota (opcional)</label><input type="text" id="cpNote" class="price-input" placeholder="Ej: Entrega a cuenta"></div>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-whatsapp btn-auto" id="cpSaveBtn">💾 Registrar cobro</button>
+            <span class="admin-note" id="cpStatus" style="margin:0;"></span>
           </div>
         </div>
-        <div class="field"><label for="cpNote">Nota (opcional)</label><input type="text" id="cpNote" class="price-input" placeholder="Ej: Entrega a cuenta"></div>
-        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-          <button type="button" class="btn btn-whatsapp btn-auto" id="cpSaveBtn">💾 Registrar cobro</button>
-          <span class="admin-note" id="cpStatus" style="margin:0;"></span>
+        <div id="ledgerDebtPanel" style="display:none;flex-direction:column;gap:10px;">
+          <strong style="font-size:.86rem;">Sumar saldo deudor a cobrarle luego al cliente</strong>
+          <div class="field-row">
+            <div class="field"><label for="cdDebtAmount">Monto de la deuda ($)</label><input type="number" id="cdDebtAmount" class="price-input" min="1" step="0.01" placeholder="0"></div>
+            <div class="field"><label for="cdDebtDueDate">Fecha de cobro acordada (opcional)</label><input type="date" id="cdDebtDueDate" class="price-input"></div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label for="cdDebtConcept">Concepto / Motivo</label><input type="text" id="cdDebtConcept" class="price-input" placeholder="Ej: Saldo anterior / ajuste / flete"></div>
+            <div class="field"><label for="cdDebtNote">Nota adicional (opcional)</label><input type="text" id="cdDebtNote" class="price-input" placeholder="Detalle interno..."></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-gold btn-auto" id="cdDebtSaveBtn">➕ Registrar deuda / sumar saldo</button>
+            <span class="admin-note" id="cdDebtStatus" style="margin:0;"></span>
+          </div>
         </div>
       </div>
 
@@ -4300,6 +4381,8 @@ function switchAdminSection(section){
   document.querySelectorAll('.admin-subnav-btn').forEach(b => b.classList.toggle('active', b.dataset.section === section));
   Object.values(ADMIN_SECTION_IDS).forEach(id => { document.getElementById(id).style.display = 'none'; });
   document.getElementById(ADMIN_SECTION_IDS[section]).style.display = '';
+  const catBar = document.getElementById('adminCatalogBar');
+  if(catBar) catBar.style.display = (section === 'reportes') ? 'none' : '';
   if(section === 'appearance') renderAppearancePanel();
   if(section === 'products') renderAdminList();
   if(section === 'clients' && typeof renderClientsSection === 'function'){
@@ -5498,13 +5581,17 @@ function renderClientsSection(){
       </div>
       <div class="client-row-right">
         <span class="client-debt-badge ${badgeClass}">${badgeText}</span>
+        <button type="button" class="admin-edit-btn" data-client-debt="${key}">➕ Sumar deuda</button>
         <button type="button" class="admin-edit-btn" data-client-ledger="${key}">📄 Cuenta corriente</button>
       </div>
     </div>`;
   }).join('');
 
   listEl.querySelectorAll('[data-client-ledger]').forEach(btn => {
-    btn.addEventListener('click', () => openClientDetailModal(btn.dataset.clientLedger));
+    btn.addEventListener('click', () => openClientDetailModal(btn.dataset.clientLedger, 'pay'));
+  });
+  listEl.querySelectorAll('[data-client-debt]').forEach(btn => {
+    btn.addEventListener('click', () => openClientDetailModal(btn.dataset.clientDebt, 'debt'));
   });
 }
 
@@ -5591,24 +5678,49 @@ function renderClientLedger(data){
     return;
   }
   list.innerHTML = tl.map(item => {
-    const isSale = item.tipo === 'VENTA';
-    const detail = isSale
-      ? `${item.catalogo ? item.catalogo + ' · ' : ''}${item.estado || ''}${item.pagado > 0 ? ' (Abonó ' + formatPrice(item.pagado) + ')' : ''}${item.nota ? ' · ' + item.nota : ''}`
-      : `${item.medioPago || 'Cobro'}${item.refVenta ? ' · Ref ' + item.refVenta : ''}${item.nota ? ' · ' + item.nota : ''}`;
+    const tipo = String(item.tipo || '').toUpperCase();
+    const isDebt = tipo === 'DEUDA';
+    const isSale = tipo === 'VENTA';
+    const isDebit = isSale || isDebt;
+    const typeCls = isDebt ? 'debt' : (isSale ? 'sale' : 'payment');
+    const typeLbl = isDebt ? 'Deuda / Saldo' : (isSale ? 'Venta' : 'Cobro');
+    let detail = '';
+    if(isDebt){
+      const dueTxt = item.fechaCobroAcordada ? ` · Cobro acordado: ${item.fechaCobroAcordada}` : '';
+      detail = `${item.medioPago || 'Deuda agregada'}${dueTxt}${item.nota && item.nota !== item.medioPago ? ' · ' + item.nota : ''}`;
+    } else if(isSale){
+      detail = `${item.catalogo ? item.catalogo + ' · ' : ''}${item.estado || ''}${item.pagado > 0 ? ' (Abonó ' + formatPrice(item.pagado) + ')' : ''}${item.nota ? ' · ' + item.nota : ''}`;
+    } else {
+      detail = `${item.medioPago || 'Cobro'}${item.refVenta ? ' · Ref ' + item.refVenta : ''}${item.nota ? ' · ' + item.nota : ''}`;
+    }
     return `
     <div class="ledger-row">
       <div>
-        <span class="ledger-type ${isSale ? 'sale' : 'payment'}">${isSale ? 'Venta' : 'Cobro'}</span>
+        <span class="ledger-type ${typeCls}">${typeLbl}</span>
         <b style="margin-left:6px;">${escapeHtml(item.fecha || '')}</b>
         <span style="color:var(--text-dim);margin-left:6px;">${escapeHtml(item.id || '')}</span>
         <div style="color:var(--text-dim);font-size:.74rem;margin-top:2px;">${escapeHtml(detail)}</div>
       </div>
-      <div style="font-weight:800;color:${isSale ? 'var(--danger)' : '#186732'};">${isSale ? '+' : '-'}${formatPrice(item.monto || 0)}</div>
+      <div style="font-weight:800;color:${isDebit ? 'var(--danger)' : '#186732'};">${isDebit ? '+' : '-'}${formatPrice(item.monto || 0)}</div>
     </div>`;
   }).join('');
 }
 
-async function openClientDetailModal(clientKey){
+function setClientLedgerMode(mode = 'pay'){
+  const isDebt = mode === 'debt';
+  const payPanel = document.getElementById('ledgerPayPanel');
+  const debtPanel = document.getElementById('ledgerDebtPanel');
+  const payBtn = document.getElementById('ledgerModePayBtn');
+  const debtBtn = document.getElementById('ledgerModeDebtBtn');
+  if(payPanel) payPanel.style.display = isDebt ? 'none' : 'flex';
+  if(debtPanel) debtPanel.style.display = isDebt ? 'flex' : 'none';
+  if(payBtn) payBtn.className = 'ledger-mode-btn' + (isDebt ? '' : ' active-pay');
+  if(debtBtn) debtBtn.className = 'ledger-mode-btn' + (isDebt ? ' active-debt' : '');
+}
+document.getElementById('ledgerModePayBtn')?.addEventListener('click', () => setClientLedgerMode('pay'));
+document.getElementById('ledgerModeDebtBtn')?.addEventListener('click', () => setClientLedgerMode('debt'));
+
+async function openClientDetailModal(clientKey, initialMode = 'pay'){
   if(!isAdmin) return;
   const client = findClientByKey(clientKey);
   if(!client) return;
@@ -5616,9 +5728,18 @@ async function openClientDetailModal(clientKey){
   document.getElementById('cpAmount').value = '';
   document.getElementById('cpNote').value = '';
   document.getElementById('cpStatus').textContent = '';
+  if(document.getElementById('cdDebtAmount')) document.getElementById('cdDebtAmount').value = '';
+  if(document.getElementById('cdDebtConcept')) document.getElementById('cdDebtConcept').value = '';
+  if(document.getElementById('cdDebtDueDate')) document.getElementById('cdDebtDueDate').value = '';
+  if(document.getElementById('cdDebtNote')) document.getElementById('cdDebtNote').value = '';
+  if(document.getElementById('cdDebtStatus')) document.getElementById('cdDebtStatus').textContent = '';
+  setClientLedgerMode(initialMode === 'debt' ? 'debt' : 'pay');
   document.getElementById('cdLedgerList').innerHTML = `<div class="admin-empty">Cargando movimientos...</div>`;
   renderClientLedger({ client, timeline: [] });
   openOverlayEl(clientDetailOverlay);
+  if(initialMode === 'debt'){
+    setTimeout(() => document.getElementById('cdDebtAmount')?.focus(), 40);
+  }
   try{
     const data = await sheetsApi('getClientLedger', { codigo: client.codigo, cliente: client.cliente });
     if(data.client){
@@ -5660,11 +5781,61 @@ document.getElementById('cpSaveBtn')?.addEventListener('click', async () => {
     document.getElementById('cpAmount').value = '';
     document.getElementById('cpNote').value = '';
     statusEl.textContent = `✅ Cobro registrado (${res.cobroId})`;
+    if(typeof reportsLoaded !== 'undefined') reportsLoaded = false;
     const ledger = await sheetsApi('getClientLedger', { codigo: activeDetailClient.codigo, cliente: activeDetailClient.cliente });
     renderClientLedger(ledger);
+    if(typeof renderReportesSection === 'function' && document.getElementById('adminSectionReportes')?.style.display !== 'none'){
+      renderReportesSection();
+    }
     showToast(`✅ Cobro registrado · Nuevo saldo: ${formatPrice(activeDetailClient.saldo || 0)}`);
   }catch(e){
     statusEl.textContent = '❌ ' + e.message;
+  }finally{
+    btn.disabled = false;
+  }
+});
+document.getElementById('cdDebtSaveBtn')?.addEventListener('click', async () => {
+  if(!activeDetailClient) return;
+  const statusEl = document.getElementById('cdDebtStatus');
+  const btn = document.getElementById('cdDebtSaveBtn');
+  const monto = parseFloat(document.getElementById('cdDebtAmount')?.value);
+  if(!Number.isFinite(monto) || monto <= 0){ statusEl.textContent = '❌ Ingresá un monto mayor a 0.'; return; }
+  const concepto = document.getElementById('cdDebtConcept')?.value.trim() || 'Saldo / deuda agregada';
+  const fechaCobroAcordada = document.getElementById('cdDebtDueDate')?.value || '';
+  const nota = document.getElementById('cdDebtNote')?.value.trim() || '';
+  statusEl.textContent = 'Registrando deuda en Google Sheets...';
+  btn.disabled = true;
+  try{
+    const res = await sheetsApi('registerDebt', {
+      client: { rowIndex: activeDetailClient.rowIndex, codigo: activeDetailClient.codigo, cliente: activeDetailClient.cliente },
+      monto,
+      concepto,
+      nota,
+      fechaCobroAcordada
+    });
+    if(res.clientBalance){
+      upsertClientInCache(res.clientBalance);
+      activeDetailClient = res.clientBalance;
+      renderClientsSection();
+    }
+    document.getElementById('cdDebtAmount').value = '';
+    document.getElementById('cdDebtConcept').value = '';
+    document.getElementById('cdDebtDueDate').value = '';
+    document.getElementById('cdDebtNote').value = '';
+    statusEl.textContent = `✅ Deuda registrada (${res.debtId || 'OK'})`;
+    if(typeof ordersLoaded !== 'undefined') ordersLoaded = false;
+    if(typeof reportsLoaded !== 'undefined') reportsLoaded = false;
+    const ledger = await sheetsApi('getClientLedger', { codigo: activeDetailClient.codigo, cliente: activeDetailClient.cliente });
+    renderClientLedger(ledger);
+    if(typeof renderReportesSection === 'function' && document.getElementById('adminSectionReportes')?.style.display !== 'none'){
+      renderReportesSection();
+    }
+    showToast(`✅ Deuda sumada (+${formatPrice(monto)}) · Saldo actual: ${formatPrice(activeDetailClient.saldo || 0)}`);
+  }catch(e){
+    const msg = String(e && e.message ? e.message : e);
+    statusEl.textContent = msg.includes('desconocida')
+      ? '❌ Actualizá apps-script/Code.gs en Google Sheets para habilitar "registerDebt".'
+      : ('❌ ' + msg);
   }finally{
     btn.disabled = false;
   }
@@ -6098,6 +6269,14 @@ async function loadOrdersFromSheets(force = false){
   return ordersLoadPromise;
 }
 
+function isManualDebtOrder(o){
+  if(!o) return false;
+  const sd = String(o.estadoDeposito || '').trim().toUpperCase();
+  const cat = String(o.catalogo || '').trim().toUpperCase();
+  const id = String(o.saleId || '').trim().toUpperCase();
+  return !!(o.isManualDebt || sd === 'DEUDA_MANUAL' || cat === 'DEUDA_MANUAL' || id.startsWith('D-'));
+}
+
 function getDepTabGroup(status){
   const st = String(status || 'PARA_ARMAR').toUpperCase();
   if(st === 'CANCELADO') return 'cancelled';
@@ -6130,7 +6309,10 @@ function renderDepositoSection(){
   listView.style.display = '';
 
   const counts = { pending: 0, ready: 0, delivered: 0, cancelled: 0 };
-  ordersCache.forEach(o => { counts[getDepTabGroup(o.estadoDeposito)] += 1; });
+  ordersCache.forEach(o => {
+    if(isManualDebtOrder(o)) return;
+    counts[getDepTabGroup(o.estadoDeposito)] += 1;
+  });
   document.getElementById('depCountPending').textContent = counts.pending;
   document.getElementById('depCountReady').textContent = counts.ready;
   document.getElementById('depCountDelivered').textContent = counts.delivered;
@@ -6150,6 +6332,7 @@ function renderDepositoSection(){
   const q = (document.getElementById('depSearchInput')?.value || '').trim().toLowerCase();
   const todayIso = new Date().toISOString().slice(0, 10);
   const filtered = ordersCache.filter(o => {
+    if(isManualDebtOrder(o)) return false;
     if(getDepTabGroup(o.estadoDeposito) !== activeDepTab) return false;
     if(!q) return true;
     return String(o.cliente || '').toLowerCase().includes(q)
@@ -7927,6 +8110,57 @@ document.getElementById('delConfirmBtn')?.addEventListener('click', async () => 
 });
 
 /* ---------- REPORTES, CONSULTAS Y EXPORTACIÓN (SOLO ADMIN) ---------- */
+const REP_MONTH_NAMES = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+function toYmdLocal(d){
+  if(!(d instanceof Date) || Number.isNaN(d.getTime())) return '';
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+function toYmLocal(d){
+  if(!(d instanceof Date) || Number.isNaN(d.getTime())) return '';
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+}
+function formatMonthLabelEs(ym){
+  const m = String(ym || '').match(/^(\d{4})-(\d{2})$/);
+  if(!m) return String(ym || '');
+  const idx = Math.max(0, Math.min(11, parseInt(m[2], 10) - 1));
+  return `${REP_MONTH_NAMES[idx]} ${m[1]}`;
+}
+function shiftYearMonth(ym, deltaMonths){
+  const m = String(ym || '').match(/^(\d{4})-(\d{2})$/);
+  const base = m ? new Date(Number(m[1]), Number(m[2]) - 1, 1) : new Date(new Date().getFullYear(), new Date().getMonth(), 1);
+  base.setMonth(base.getMonth() + Number(deltaMonths || 0));
+  return toYmLocal(base);
+}
+function getMonthRange(ym, clampToToday = false, todayRef = new Date()){
+  const m = String(ym || '').match(/^(\d{4})-(\d{2})$/);
+  const y = m ? Number(m[1]) : todayRef.getFullYear();
+  const mo = m ? Number(m[2]) - 1 : todayRef.getMonth();
+  const first = new Date(y, mo, 1);
+  const last = new Date(y, mo + 1, 0);
+  const todayStr = toYmdLocal(todayRef);
+  let toStr = toYmdLocal(last);
+  if(clampToToday && toYmLocal(first) === toYmLocal(todayRef) && todayStr < toStr){
+    toStr = todayStr;
+  }
+  return {
+    ym: toYmLocal(first),
+    year: y,
+    month: mo + 1,
+    from: toYmdLocal(first),
+    to: toStr,
+    lastDay: toYmdLocal(last),
+    label: formatMonthLabelEs(toYmLocal(first))
+  };
+}
+function getDefaultCurrentMonthFilters(todayRef = new Date()){
+  const curYm = toYmLocal(todayRef);
+  const mr = getMonthRange(curYm, true, todayRef);
+  return { search: '', dateFrom: mr.from, dateTo: mr.to, vendedor: '', rangePreset: 'month', monthYm: curYm };
+}
+
 let cobrosCache = [];
 let movimientosStockCache = [];
 let reportsLoaded = false;
@@ -7934,12 +8168,13 @@ let reportsLoading = false;
 let reportsLoadPromise = null;
 let reportsBackendFull = true;
 let activeReportTab = 'resumen';
-let reportFilters = { search: '', dateFrom: '', dateTo: '', vendedor: '', rangePreset: 'all' };
+let reportFilters = getDefaultCurrentMonthFilters();
 let reportQueryState = { text: '', scope: 'all' };
 let lastReportDataset = null;
+let lastMonthlyStats = null;
 let lastQueryResult = null;
 let selectedExportReports = new Set([
-  'resumen', 'clientes_cobrar', 'proximas_cobros', 'ventas_marca',
+  'resumen', 'estadisticas_mensuales', 'clientes_cobrar', 'proximas_cobros', 'ventas_marca',
   'ventas_pedidos', 'para_armar', 'armados', 'entregados', 'cobrados'
 ]);
 
@@ -7987,13 +8222,6 @@ function refreshVendedoresDatalist(){
   }
 }
 
-function toYmdLocal(d){
-  if(!(d instanceof Date) || Number.isNaN(d.getTime())) return '';
-  const y = d.getFullYear();
-  const m = String(d.getMonth() + 1).padStart(2, '0');
-  const day = String(d.getDate()).padStart(2, '0');
-  return `${y}-${m}-${day}`;
-}
 function parseReportDate(raw){
   if(!raw) return null;
   if(raw instanceof Date) return Number.isNaN(raw.getTime()) ? null : raw;
@@ -8054,11 +8282,57 @@ function matchesOrderFilterText(order, needle){
   });
 }
 
+function describeActivePeriod(filters = reportFilters, todayRef = new Date()){
+  const curYm = toYmLocal(todayRef);
+  const prevYm = shiftYearMonth(curYm, -1);
+  const from = String(filters.dateFrom || '').trim();
+  const to = String(filters.dateTo || '').trim();
+  if(!from && !to){
+    return {
+      kind: 'all', cls: 'is-all', badge: 'HISTÓRICO COMPLETO',
+      title: 'Todos los períodos acumulados', ym: curYm, compareYm: prevYm, compareRole: 'prev'
+    };
+  }
+  const fromYm = from.slice(0, 7);
+  const mRange = /^\d{4}-\d{2}$/.test(fromYm) ? getMonthRange(fromYm, false, todayRef) : null;
+  const isMonthStart = !!(mRange && from === mRange.from);
+  const isWholeSelectedMonth = !!(mRange && isMonthStart && (to === mRange.lastDay || (fromYm === curYm && to === toYmdLocal(todayRef))));
+  const effectiveYm = isWholeSelectedMonth ? fromYm : (filters.monthYm || (fromYm === to.slice(0, 7) ? fromYm : ''));
+
+  if(isWholeSelectedMonth && fromYm === curYm){
+    return {
+      kind: 'current_month', cls: 'is-current', badge: '🟢 MES ACTUAL EN CURSO',
+      title: `${formatMonthLabelEs(curYm)} (del 1° al ${to.slice(8, 10)})`,
+      ym: curYm, compareYm: prevYm, compareRole: 'prev'
+    };
+  }
+  if(isWholeSelectedMonth && fromYm === prevYm){
+    return {
+      kind: 'prev_month', cls: 'is-prev', badge: '🟠 MES ANTERIOR',
+      title: `${formatMonthLabelEs(prevYm)} (mes completo cerrado)`,
+      ym: prevYm, compareYm: curYm, compareRole: 'current'
+    };
+  }
+  if(isWholeSelectedMonth && effectiveYm){
+    return {
+      kind: 'other_month', cls: 'is-other', badge: '🟣 MES HISTÓRICO',
+      title: `${formatMonthLabelEs(effectiveYm)} (mes seleccionado)`,
+      ym: effectiveYm, compareYm: curYm, compareRole: 'current'
+    };
+  }
+  return {
+    kind: 'custom', cls: 'is-all', badge: '📅 RANGO PERSONALIZADO',
+    title: `${from || 'Inicio'} → ${to || 'Hoy'}`,
+    ym: effectiveYm || curYm, compareYm: prevYm, compareRole: 'prev'
+  };
+}
+
 function computeReportsDataset({ orders = ordersCache, clients = clientsCache, cobros = cobrosCache, filters = reportFilters, todayRef = new Date() } = {}){
   const needle = String(filters.search || '').trim().toLowerCase();
   const fromYmd = String(filters.dateFrom || '').trim();
   const toYmd = String(filters.dateTo || '').trim();
   const vendFilter = String(filters.vendedor || '').trim();
+  const periodInfo = describeActivePeriod(filters, todayRef);
 
   const orderById = new Map();
   (orders || []).forEach(o => { if(o && o.saleId) orderById.set(o.saleId, o); });
@@ -8077,7 +8351,7 @@ function computeReportsDataset({ orders = ordersCache, clients = clientsCache, c
   const matchesDate = o => isDateWithinRange(parseReportDate(o.fecha), fromYmd, toYmd);
 
   const allOrdersFiltered = (orders || []).filter(o => matchesDate(o) && matchesVendor(o) && matchesOrderFilterText(o, needle));
-  const activeOrders = allOrdersFiltered.filter(isNotCancelled);
+  const activeOrders = allOrdersFiltered.filter(o => isNotCancelled(o) && !isManualDebtOrder(o));
   const cancelledOrders = allOrdersFiltered.filter(o => !isNotCancelled(o));
 
   let ventasTotal = 0, ventasSubtotal = 0, ventasDescBulto = 0, ventasDev = 0, ventasUnidades = 0;
@@ -8162,9 +8436,10 @@ function computeReportsDataset({ orders = ordersCache, clients = clientsCache, c
     && ((Number(o.saldoVenta) || 0) > 0 || String(o.estado || '').toUpperCase() !== 'PAGADO')
   );
   const proximasRaw = [];
+  const todayYmdStr = toYmdLocal(todayRef);
   dueSource.forEach(o => {
     const dueD = parseReportDate(o.fechaCobroAcordada);
-    if(fromYmd || toYmd){
+    if((fromYmd || toYmd) && periodInfo.kind !== 'current_month' && !(fromYmd && toYmd === todayYmdStr)){
       if(!isDateWithinRange(dueD, fromYmd, toYmd)) return;
     }
     let daysDiff = 9999;
@@ -8289,8 +8564,104 @@ function computeReportsDataset({ orders = ordersCache, clients = clientsCache, c
       count: cobrosFiltrados.length,
       total: round2(cobrosFiltrados.reduce((a, c) => a + (Number(c.monto) || 0), 0))
     },
-    vendedores: collectKnownVendedores(orders)
+    vendedores: collectKnownVendedores(orders),
+    periodInfo
   };
+}
+
+function computeMonthlyBreakdown({ orders = ordersCache, cobros = cobrosCache, filters = reportFilters, todayRef = new Date() } = {}){
+  const curYm = toYmLocal(todayRef);
+  const prevYm = shiftYearMonth(curYm, -1);
+  const needle = String(filters.search || '').trim().toLowerCase();
+  const vendFilter = String(filters.vendedor || '').trim();
+
+  const isNotCancelled = o => {
+    const sd = String(o.estadoDeposito || '').trim().toUpperCase();
+    const st = String(o.estado || '').trim().toUpperCase();
+    return sd !== 'CANCELADO' && st !== 'CANCELADO';
+  };
+  const matchesVendor = o => {
+    if(!vendFilter) return true;
+    const ov = String(o.vendedor || '').trim();
+    if(vendFilter === '__none__') return !ov;
+    return ov.toLowerCase() === vendFilter.toLowerCase();
+  };
+  const orderById = new Map();
+  (orders || []).forEach(o => { if(o && o.saleId) orderById.set(o.saleId, o); });
+
+  const monthsMap = new Map();
+  const ensureMonth = (ym) => {
+    if(!monthsMap.has(ym)){
+      monthsMap.set(ym, {
+        ym, label: formatMonthLabelEs(ym),
+        isCurrent: ym === curYm, isPrev: ym === prevYm,
+        pedidos: 0, entregados: 0, paraArmar: 0, armados: 0, cobrados: 0,
+        unidades: 0, totalVentas: 0, totalCobrado: 0, saldoPendiente: 0, varVentasPct: null
+      });
+    }
+    return monthsMap.get(ym);
+  };
+  ensureMonth(curYm);
+  ensureMonth(prevYm);
+
+  (orders || []).forEach(o => {
+    if(!isNotCancelled(o) || isManualDebtOrder(o)) return;
+    if(!matchesVendor(o) || !matchesOrderFilterText(o, needle)) return;
+    const d = parseReportDate(o.fecha);
+    if(!d) return;
+    const ym = toYmLocal(d);
+    const m = ensureMonth(ym);
+    const sd = String(o.estadoDeposito || 'PARA_ARMAR').toUpperCase();
+    const st = String(o.estado || '').toUpperCase();
+    m.pedidos++;
+    if(sd === 'ENTREGADO') m.entregados++;
+    else if(sd === 'LISTO') m.armados++;
+    else if(sd === 'PARA_ARMAR' || sd === 'EN_ESPERA') m.paraArmar++;
+    if(st === 'PAGADO') m.cobrados++;
+    m.totalVentas += Number(o.total) || 0;
+    m.saldoPendiente += Number(o.saldoVenta) || 0;
+    (o.items || []).forEach(it => {
+      const qty = (Number(it.cantArmada) || 0) > 0 ? Math.round(Number(it.cantArmada) || 0) : Math.round(Number(it.cantidad) || 0);
+      m.unidades += qty;
+    });
+  });
+
+  const cobrosSource = (Array.isArray(cobros) && cobros.length > 0)
+    ? cobros
+    : (orders || []).filter(o => isNotCancelled(o) && (Number(o.pagado) || 0) > 0).map(o => ({
+        idCobro: 'VENTA-' + o.saleId, fecha: o.fechaEntrega || o.fecha,
+        cliente: o.cliente || '', idVenta: o.saleId, monto: Number(o.pagado) || 0, medioPago: o.medioPago || '', nota: o.nota || ''
+      }));
+
+  cobrosSource.forEach(c => {
+    const refOrder = c.idVenta ? orderById.get(c.idVenta) : null;
+    if(vendFilter && (!refOrder || !matchesVendor(refOrder))) return;
+    if(needle){
+      const hay = [c.idCobro, c.cliente, c.codigo, c.idVenta, c.medioPago, c.nota, refOrder && refOrder.vendedor].map(x => String(x || '').toLowerCase()).join(' | ');
+      if(!hay.includes(needle)) return;
+    }
+    const d = parseReportDate(c.fecha);
+    if(!d) return;
+    const ym = toYmLocal(d);
+    const m = ensureMonth(ym);
+    m.totalCobrado += Number(c.monto) || 0;
+  });
+
+  const round2 = n => Math.round(n * 100) / 100;
+  const sortedAsc = [...monthsMap.values()].sort((a, b) => a.ym.localeCompare(b.ym));
+  for(let i = 0; i < sortedAsc.length; i++){
+    const cur = sortedAsc[i];
+    cur.totalVentas = round2(cur.totalVentas);
+    cur.totalCobrado = round2(cur.totalCobrado);
+    cur.saldoPendiente = round2(cur.saldoPendiente);
+    if(i > 0 && sortedAsc[i - 1].totalVentas > 0){
+      cur.varVentasPct = Math.round(((cur.totalVentas - sortedAsc[i - 1].totalVentas) / sortedAsc[i - 1].totalVentas) * 1000) / 10;
+    }
+  }
+  const rowsDesc = [...sortedAsc].sort((a, b) => b.ym.localeCompare(a.ym));
+  const byYm = {};
+  rowsDesc.forEach(r => { byYm[r.ym] = r; });
+  return { curYm, prevYm, rows: rowsDesc, byYm };
 }
 
 function collectDeduplicatedCatalogProducts(){
@@ -8921,14 +9292,150 @@ function renderUniversalQueryView(container){
   bindReportTableActions(container);
 }
 
+function applyMonthFilter(ym, todayRef = new Date()){
+  const curYm = toYmLocal(todayRef);
+  const prevYm = shiftYearMonth(curYm, -1);
+  const mr = getMonthRange(ym, ym === curYm, todayRef);
+  reportFilters.monthYm = mr.ym;
+  reportFilters.dateFrom = mr.from;
+  reportFilters.dateTo = mr.to;
+  reportFilters.rangePreset = mr.ym === curYm ? 'month' : (mr.ym === prevYm ? 'prevmonth' : 'custom_month');
+  const fEl = document.getElementById('repDateFrom');
+  const tEl = document.getElementById('repDateTo');
+  const mEl = document.getElementById('repMonthPicker');
+  if(fEl) fEl.value = mr.from;
+  if(tEl) tEl.value = mr.to;
+  if(mEl) mEl.value = mr.ym;
+  renderReportesSection();
+}
+
+function exportMonthClosingExcel(ym, todayRef = new Date()){
+  const targetYm = ym || reportFilters.monthYm || toYmLocal(todayRef);
+  const curYm = toYmLocal(todayRef);
+  const mr = getMonthRange(targetYm, targetYm === curYm, todayRef);
+  const closingFilters = { ...reportFilters, dateFrom: mr.from, dateTo: mr.to, monthYm: mr.ym };
+  const ds = computeReportsDataset({ orders: ordersCache, clients: clientsCache, cobros: cobrosCache, filters: closingFilters, todayRef });
+  const monthly = computeMonthlyBreakdown({ orders: ordersCache, cobros: cobrosCache, filters: closingFilters, todayRef });
+  const sheets = buildSelectedReportSheets(
+    ['resumen', 'estadisticas_mensuales', 'ventas_pedidos', 'cobrados', 'ventas_marca', 'clientes_cobrar'],
+    ds, null, monthly
+  );
+  if(!sheets.length){ showToast('Sin datos para exportar cierre'); return; }
+  const bytes = buildMultiSheetXlsxBytes(sheets);
+  const filename = `cierre-mensual-${mr.ym}.xlsx`;
+  triggerBlobDownload(bytes, filename, 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+  showToast(`🔒 Cierre ${mr.label} exportado (${filename})`);
+}
+
+function renderMensualReportPanel(ds, monthly){
+  const p = ds.periodInfo || describeActivePeriod(reportFilters);
+  const selYm = p.ym || monthly.curYm;
+  const refYm = p.compareYm || monthly.prevYm;
+  const selStat = monthly.byYm[selYm] || { ym: selYm, label: formatMonthLabelEs(selYm), pedidos: 0, entregados: 0, unidades: 0, totalVentas: 0, totalCobrado: 0, saldoPendiente: 0 };
+  const refStat = monthly.byYm[refYm] || { ym: refYm, label: formatMonthLabelEs(refYm), pedidos: 0, entregados: 0, unidades: 0, totalVentas: 0, totalCobrado: 0, saldoPendiente: 0 };
+  const diffSales = selStat.totalVentas - refStat.totalVentas;
+  const diffSalesPct = refStat.totalVentas > 0 ? ((diffSales / refStat.totalVentas) * 100).toFixed(1) : null;
+  const diffCob = selStat.totalCobrado - refStat.totalCobrado;
+  const selRoleBadge = selStat.ym === monthly.curYm ? '🟢 MES ACTUAL' : (selStat.ym === monthly.prevYm ? '🟠 MES ANTERIOR' : '🟣 MES SELECCIONADO');
+  const refRoleBadge = refStat.ym === monthly.curYm ? '🟢 MES ACTUAL' : (refStat.ym === monthly.prevYm ? '🟠 MES ANTERIOR' : '🟣 REFERENCIA');
+
+  return `
+    <div class="rep-compare-grid">
+      <div class="rep-compare-card highlight">
+        <div class="rep-panel-head">
+          <h4>${selRoleBadge} — ${escapeHtml(selStat.label)}</h4>
+          <button type="button" class="btn btn-gold btn-auto" data-rep-close-ym="${escapeHtml(selStat.ym)}" style="margin:0;padding:5px 10px;font-size:.74rem;">🔒 Cierre Excel</button>
+        </div>
+        <div class="rep-compare-stats">
+          <div class="rep-compare-stat"><small>Total ventas</small><b>${formatPrice(selStat.totalVentas)}</b></div>
+          <div class="rep-compare-stat"><small>Cobrado en el mes</small><b style="color:#186732;">${formatPrice(selStat.totalCobrado)}</b></div>
+          <div class="rep-compare-stat"><small>Pedidos / Entregados</small><b>${selStat.pedidos} / ${selStat.entregados}</b></div>
+          <div class="rep-compare-stat"><small>Diferencia vs ${escapeHtml(refStat.label)}</small><b class="${diffSales >= 0 ? 'rep-delta-up' : 'rep-delta-down'}">${diffSales >= 0 ? '+' : ''}${formatPrice(diffSales)}${diffSalesPct !== null ? ` (${Number(diffSalesPct) >= 0 ? '+' : ''}${diffSalesPct}%)` : ''}</b></div>
+        </div>
+      </div>
+      <div class="rep-compare-card">
+        <div class="rep-panel-head">
+          <h4>${refRoleBadge} — ${escapeHtml(refStat.label)}</h4>
+          <button type="button" class="btn btn-gray btn-auto" data-rep-pick-ym="${escapeHtml(refStat.ym)}" style="margin:0;padding:5px 10px;font-size:.74rem;">👁 Ver este mes</button>
+        </div>
+        <div class="rep-compare-stats">
+          <div class="rep-compare-stat"><small>Total ventas</small><b>${formatPrice(refStat.totalVentas)}</b></div>
+          <div class="rep-compare-stat"><small>Cobrado en el mes</small><b>${formatPrice(refStat.totalCobrado)}</b></div>
+          <div class="rep-compare-stat"><small>Pedidos / Entregados</small><b>${refStat.pedidos} / ${refStat.entregados}</b></div>
+          <div class="rep-compare-stat"><small>Diferencia cobros</small><b class="${diffCob >= 0 ? 'rep-delta-up' : 'rep-delta-down'}">${diffCob >= 0 ? '+' : ''}${formatPrice(diffCob)}</b></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="rep-panel">
+      <div class="rep-panel-head">
+        <h3>📆 Estadísticas mensuales y cierre por mes (${monthly.rows.length} mes/es)</h3>
+        <span style="font-size:.76rem;color:var(--text-dim);">Compará mes a mes y descargá el cierre completo en Excel</span>
+      </div>
+      <div class="rep-table-wrap">
+        <table class="rep-table">
+          <thead>
+            <tr>
+              <th>Mes</th>
+              <th>Estado</th>
+              <th class="num">Pedidos</th>
+              <th class="num">Entregados</th>
+              <th class="num">Unidades</th>
+              <th class="num">Total Ventas</th>
+              <th class="num">Var. vs ant.</th>
+              <th class="num">Cobrado</th>
+              <th class="num">Saldo pend.</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${monthly.rows.map(r => {
+              const badgeHtml = r.isCurrent
+                ? `<span class="rep-due-pill soon">🟢 MES ACTUAL</span>`
+                : (r.isPrev ? `<span class="rep-due-pill today">🟠 MES ANTERIOR</span>` : `<span class="rep-due-pill later">CERRADO</span>`);
+              const varHtml = r.varVentasPct === null
+                ? '—'
+                : `<span class="${r.varVentasPct >= 0 ? 'rep-delta-up' : 'rep-delta-down'}">${r.varVentasPct >= 0 ? '+' : ''}${r.varVentasPct.toFixed(1)}%</span>`;
+              return `
+              <tr style="${r.ym === selYm ? 'background:var(--accent-soft);' : ''}">
+                <td><b>${escapeHtml(r.label)}</b></td>
+                <td>${badgeHtml}</td>
+                <td class="num">${r.pedidos}</td>
+                <td class="num">${r.entregados}</td>
+                <td class="num">${r.unidades}</td>
+                <td class="num"><b>${formatPrice(r.totalVentas)}</b></td>
+                <td class="num">${varHtml}</td>
+                <td class="num" style="color:#186732;font-weight:700;">${formatPrice(r.totalCobrado)}</td>
+                <td class="num" style="color:${r.saldoPendiente > 0 ? 'var(--danger)' : 'var(--text-dim)'};">${formatPrice(r.saldoPendiente)}</td>
+                <td style="white-space:nowrap;">
+                  <button type="button" class="btn btn-gray btn-auto" data-rep-pick-ym="${escapeHtml(r.ym)}" style="margin:0;padding:4px 8px;font-size:.72rem;">👁 Ver mes</button>
+                  <button type="button" class="btn btn-gold btn-auto" data-rep-close-ym="${escapeHtml(r.ym)}" style="margin:0;padding:4px 8px;font-size:.72rem;">🔒 Cierre</button>
+                </td>
+              </tr>`;
+            }).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>`;
+}
+
 function renderReportesSection(){
   const notCfg = document.getElementById('repNotConfiguredBox');
   const configured = isSheetsConfigured();
   if(notCfg) notCfg.style.display = configured ? 'none' : '';
 
   refreshVendedoresDatalist();
+  const fInp = document.getElementById('repDateFrom');
+  const tInp = document.getElementById('repDateTo');
+  const mInp = document.getElementById('repMonthPicker');
+  if(fInp && fInp.value !== (reportFilters.dateFrom || '')) fInp.value = reportFilters.dateFrom || '';
+  if(tInp && tInp.value !== (reportFilters.dateTo || '')) tInp.value = reportFilters.dateTo || '';
+  if(mInp && reportFilters.monthYm && mInp.value !== reportFilters.monthYm) mInp.value = reportFilters.monthYm;
+
   const ds = computeReportsDataset({ orders: ordersCache, clients: clientsCache, cobros: cobrosCache, filters: reportFilters });
+  const monthly = computeMonthlyBreakdown({ orders: ordersCache, cobros: cobrosCache, filters: reportFilters });
   lastReportDataset = ds;
+  lastMonthlyStats = monthly;
 
   // Actualizar estado visual de presets de fecha
   document.querySelectorAll('[data-rep-range]').forEach(btn => {
@@ -8945,7 +9452,40 @@ function renderReportesSection(){
     activeParts.push(`Búsqueda: "${reportFilters.search}"`);
   }
   const infoEl = document.getElementById('repActiveFilterInfo');
-  if(infoEl) infoEl.textContent = activeParts.length ? activeParts.join(' · ') : 'Sin filtros (mostrando todo)';
+  if(infoEl) infoEl.textContent = activeParts.length ? activeParts.join(' · ') : 'Histórico completo (todos los meses)';
+
+  // Banner diferenciador Mes Actual vs Mes Anterior / Mes X
+  const bannerEl = document.getElementById('repPeriodBanner');
+  if(bannerEl){
+    const p = ds.periodInfo || describeActivePeriod(reportFilters);
+    const curStat = monthly.byYm[p.ym] || { totalVentas: 0, totalCobrado: 0, label: formatMonthLabelEs(p.ym) };
+    const cmpStat = monthly.byYm[p.compareYm] || { totalVentas: 0, totalCobrado: 0, label: formatMonthLabelEs(p.compareYm) };
+    let cmpHtml = '';
+    if(p.kind !== 'all' && cmpStat){
+      const dVentas = curStat.totalVentas - cmpStat.totalVentas;
+      const pctTxt = cmpStat.totalVentas > 0
+        ? ` (${dVentas >= 0 ? '+' : ''}${((dVentas / cmpStat.totalVentas) * 100).toFixed(1)}%)`
+        : '';
+      cmpHtml = ` · Comparativa vs <b>${escapeHtml(cmpStat.label)}</b>: Ventas <span class="${dVentas >= 0 ? 'rep-delta-up' : 'rep-delta-down'}">${dVentas >= 0 ? '+' : ''}${formatPrice(dVentas)}${pctTxt}</span> (ref: ${formatPrice(cmpStat.totalVentas)})`;
+    }
+    bannerEl.className = `rep-period-banner ${p.cls}`;
+    bannerEl.innerHTML = `
+      <div style="display:flex;flex-direction:column;gap:3px;">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span class="rep-period-badge">${p.badge}</span>
+          <strong style="font-size:.94rem;">${escapeHtml(p.title)}</strong>
+        </div>
+        <div style="font-size:.76rem;color:var(--text-dim);">
+          Ventas del período: <b>${formatPrice(ds.totalVentas.total)}</b> · Cobros: <b>${formatPrice(ds.cobrosFiltrados.total)}</b>${cmpHtml}
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        ${p.kind !== 'current_month' ? `<button type="button" class="btn btn-gray btn-auto" id="repBannerGoCurrentBtn" style="margin:0;padding:6px 11px;font-size:.76rem;">🟢 Ir a Mes actual</button>` : ''}
+        <button type="button" class="btn btn-gold btn-auto" id="repCloseMonthBtn" style="margin:0;padding:6px 12px;font-size:.76rem;">🔒 Cierre ${escapeHtml(formatMonthLabelEs(p.ym || monthly.curYm))} (Excel)</button>
+      </div>`;
+    document.getElementById('repBannerGoCurrentBtn')?.addEventListener('click', () => applyMonthFilter(toYmLocal(new Date())));
+    document.getElementById('repCloseMonthBtn')?.addEventListener('click', () => exportMonthClosingExcel(p.ym || monthly.curYm));
+  }
 
   // Actualizar los 8 KPIs
   const setText = (id, v) => { const el = document.getElementById(id); if(el) el.textContent = v; };
@@ -8982,6 +9522,14 @@ function renderReportesSection(){
   if(activeReportTab === 'resumen'){
     viewEl.innerHTML = `<div class="rep-two-col">${renderVentasPorMarcaPanel(ds)}${renderFechasCobroPanel(ds)}</div>${renderClientesCobrarPanel(ds)}`;
     bindReportTableActions(viewEl);
+  } else if(activeReportTab === 'mensual'){
+    viewEl.innerHTML = renderMensualReportPanel(ds, monthly);
+    viewEl.querySelectorAll('[data-rep-pick-ym]').forEach(btn => {
+      btn.addEventListener('click', () => applyMonthFilter(btn.dataset.repPickYm));
+    });
+    viewEl.querySelectorAll('[data-rep-close-ym]').forEach(btn => {
+      btn.addEventListener('click', () => exportMonthClosingExcel(btn.dataset.repCloseYm));
+    });
   } else if(activeReportTab === 'clientes'){
     viewEl.innerHTML = renderClientesCobrarPanel(ds);
     bindReportTableActions(viewEl);
@@ -9000,8 +9548,9 @@ function renderReportesSection(){
   }
 }
 
-function getReportExportDefinitions(ds, queryRes = null){
+function getReportExportDefinitions(ds, queryRes = null, monthlyOverride = null){
   const qr = queryRes || runUniversalQuery(reportQueryState.text, reportQueryState.scope);
+  const monthly = monthlyOverride || lastMonthlyStats || computeMonthlyBreakdown({ orders: ordersCache, cobros: cobrosCache, filters: reportFilters });
   const queryRowsCount = qr.groups.productos.length + qr.groups.pedidos.length + qr.groups.clientes.length + qr.groups.cobros.length + qr.groups.movimientos.length;
   const orderRow = o => [
     o.saleId || '', o.fecha || '', o.cliente || '', o.codigo || '', o.vendedor || '',
@@ -9031,6 +9580,20 @@ function getReportExportDefinitions(ds, queryRes = null){
         ['Próximas fechas de cobro', ds.proximasFechasCobro.count, ds.proximasFechasCobro.totalSaldo, `${ds.proximasFechasCobro.overdueCount} vencidos`],
         ['Marcas con ventas', ds.ventasPorMarca.length, ds.totalVentas.total, ds.ventasPorMarca[0] ? `Líder: ${ds.ventasPorMarca[0].marca}` : 'Sin datos']
       ]
+    },
+    {
+      key: 'estadisticas_mensuales',
+      label: '📆 Estadísticas mensuales / cierre',
+      sheetName: 'Mensual Cierre',
+      count: monthly.rows.length,
+      headers: ['MES_ANIO','ESTADO_MES','PEDIDOS','ENTREGADOS','UNIDADES','TOTAL_VENTAS','VAR_VS_ANTERIOR_PCT','TOTAL_COBRADO','SALDO_PENDIENTE'],
+      colTypes: ['text','text','int','int','int','currency','pct','currency','currency'],
+      colWidths: [20,16,10,12,11,16,18,16,16],
+      rows: monthly.rows.map(m => [
+        m.label, m.isCurrent ? 'MES ACTUAL' : (m.isPrev ? 'MES ANTERIOR' : 'CERRADO'),
+        m.pedidos, m.entregados, m.unidades, m.totalVentas,
+        m.varVentasPct === null ? 0 : (m.varVentasPct / 100), m.totalCobrado, m.saldoPendiente
+      ])
     },
     {
       key: 'clientes_cobrar',
@@ -9133,9 +9696,9 @@ function getReportExportDefinitions(ds, queryRes = null){
   ];
 }
 
-function buildSelectedReportSheets(selectedKeys, ds, queryRes = null){
+function buildSelectedReportSheets(selectedKeys, ds, queryRes = null, monthlyOverride = null){
   const want = selectedKeys instanceof Set ? selectedKeys : new Set(selectedKeys || []);
-  return getReportExportDefinitions(ds, queryRes)
+  return getReportExportDefinitions(ds, queryRes, monthlyOverride)
     .filter(def => want.has(def.key))
     .map(def => ({
       name: def.sheetName,
@@ -9220,11 +9783,23 @@ document.getElementById('repVendedorFilter')?.addEventListener('change', e => {
   reportFilters.vendedor = e.target.value;
   renderReportesSection();
 });
+document.getElementById('repMonthPicker')?.addEventListener('change', e => {
+  if(e.target.value) applyMonthFilter(e.target.value);
+});
+document.getElementById('repPrevMonthBtn')?.addEventListener('click', () => {
+  const baseYm = reportFilters.monthYm || toYmLocal(new Date());
+  applyMonthFilter(shiftYearMonth(baseYm, -1));
+});
+document.getElementById('repNextMonthBtn')?.addEventListener('click', () => {
+  const baseYm = reportFilters.monthYm || toYmLocal(new Date());
+  applyMonthFilter(shiftYearMonth(baseYm, 1));
+});
 document.getElementById('repClearFiltersBtn')?.addEventListener('click', () => {
-  reportFilters = { search: '', dateFrom: '', dateTo: '', vendedor: '', rangePreset: 'all' };
+  reportFilters = getDefaultCurrentMonthFilters();
   document.getElementById('repSearch').value = '';
-  document.getElementById('repDateFrom').value = '';
-  document.getElementById('repDateTo').value = '';
+  document.getElementById('repDateFrom').value = reportFilters.dateFrom;
+  document.getElementById('repDateTo').value = reportFilters.dateTo;
+  if(document.getElementById('repMonthPicker')) document.getElementById('repMonthPicker').value = reportFilters.monthYm;
   document.getElementById('repVendedorFilter').value = '';
   renderReportesSection();
 });
@@ -9232,6 +9807,8 @@ document.querySelectorAll('[data-rep-range]').forEach(btn => {
   btn.addEventListener('click', () => {
     const r = btn.dataset.repRange;
     const now = new Date();
+    if(r === 'month'){ applyMonthFilter(toYmLocal(now), now); return; }
+    if(r === 'prevmonth'){ applyMonthFilter(shiftYearMonth(toYmLocal(now), -1), now); return; }
     let from = '', to = '';
     if(r === 'today'){
       from = to = toYmdLocal(now);
@@ -9239,16 +9816,11 @@ document.querySelectorAll('[data-rep-range]').forEach(btn => {
       const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 6);
       from = toYmdLocal(d);
       to = toYmdLocal(now);
-    } else if(r === 'month'){
-      from = toYmdLocal(new Date(now.getFullYear(), now.getMonth(), 1));
-      to = toYmdLocal(now);
-    } else if(r === 'prevmonth'){
-      from = toYmdLocal(new Date(now.getFullYear(), now.getMonth() - 1, 1));
-      to = toYmdLocal(new Date(now.getFullYear(), now.getMonth(), 0));
     }
     reportFilters.rangePreset = r;
     reportFilters.dateFrom = from;
     reportFilters.dateTo = to;
+    if(r === 'all') reportFilters.monthYm = toYmLocal(now);
     document.getElementById('repDateFrom').value = from;
     document.getElementById('repDateTo').value = to;
     renderReportesSection();
