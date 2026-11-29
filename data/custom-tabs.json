@@ -19,6 +19,10 @@
     {
       "id": "vais",
       "name": "VAIS"
+    },
+    {
+      "id": "active",
+      "name": "ACTIVE"
     }
   ]
 }
