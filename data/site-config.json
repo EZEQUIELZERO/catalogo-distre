@@ -78,10 +78,10 @@
     "active": {
       "mode": "dark",
       "accent": "#000000",
-      "btnPrimary": "#a8fff9",
+      "btnPrimary": "#b3fffe",
       "highlight": "#000000",
       "bg": "#ffffff",
-      "card": "#e0f7ff",
+      "card": "#dbfbff",
       "text": "#000000",
       "headerBg": "#ffffff",
       "btnCart": "#2b00ff"
