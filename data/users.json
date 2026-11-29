@@ -1,3 +1,14 @@
 {
-  "users": []
+  "users": [
+    {
+      "id": "u-1795968813579-209",
+      "username": "EZEQUIELD",
+      "displayName": "DEPO_EZEQUIEL",
+      "role": "deposito",
+      "passwordHash": "03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4",
+      "enabled": true,
+      "clientCode": "",
+      "clientName": ""
+    }
+  ]
 }
