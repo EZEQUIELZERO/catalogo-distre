@@ -1195,6 +1195,54 @@
   .remito-preview-frame .remito-half-box,
   .remito-preview-frame .remito-card{min-height:138mm;}
 
+  .dep-client-fiscal-card{
+    background:var(--card);border:1.5px solid var(--border);border-radius:12px;
+    padding:12px 14px;display:flex;flex-direction:column;gap:10px;
+  }
+  .dep-fiscal-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  @media(max-width:700px){.dep-fiscal-grid{grid-template-columns:1fr;}}
+  .dep-fiscal-box{
+    padding:10px 12px;border-radius:10px;border:1px solid var(--border);
+    background:var(--bg-soft);display:flex;flex-direction:column;gap:5px;
+  }
+  .dep-fiscal-box.label-on{border-color:rgba(59,130,246,.45);background:rgba(59,130,246,.08);}
+  .dep-fiscal-box.invoice-on{border-color:rgba(217,119,6,.55);background:rgba(217,119,6,.11);}
+  .dep-fiscal-bar{
+    width:100%;height:7px;border-radius:999px;background:var(--card);
+    border:1px solid var(--border);overflow:hidden;
+  }
+  .dep-fiscal-bar-fill{height:100%;background:linear-gradient(90deg,#2563eb,#3b82f6);transition:width .2s ease;}
+  .dep-fiscal-edit-panel{
+    border-top:1px dashed var(--border);padding-top:10px;display:flex;flex-direction:column;gap:8px;
+  }
+  .dep-order-flags{display:flex;flex-wrap:wrap;gap:6px;margin-top:3px;}
+  .dep-info-pill{
+    display:inline-flex;align-items:center;gap:4px;font-size:.71rem;font-weight:800;
+    padding:2px 8px;border-radius:999px;border:1px solid var(--border);background:var(--bg-soft);color:var(--text);
+  }
+  .dep-info-pill.label-on{background:rgba(59,130,246,.14);border-color:rgba(59,130,246,.4);color:#1d4ed8;}
+  .dep-info-pill.invoice{background:rgba(217,119,6,.16);border-color:rgba(217,119,6,.5);color:#b45309;}
+  .dep-info-pill.fa-done{background:rgba(37,211,102,.16);border-color:rgba(37,211,102,.45);color:#186732;}
+  .dep-info-pill.fa-pending{background:rgba(224,85,95,.14);border-color:rgba(224,85,95,.42);color:var(--danger);}
+  [data-tab-theme=""] .dep-info-pill.label-on,[data-tab-theme="oscuro"] .dep-info-pill.label-on{color:#93c5fd;}
+  [data-tab-theme=""] .dep-info-pill.invoice,[data-tab-theme="oscuro"] .dep-info-pill.invoice{color:#fbbf24;}
+  [data-tab-theme=""] .dep-info-pill.fa-done,[data-tab-theme="oscuro"] .dep-info-pill.fa-done{color:#73bd89;}
+  .dep-fa-toggle{
+    display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border-radius:8px;
+    border:1.5px solid var(--border);background:var(--bg-soft);color:var(--text);
+    font-size:.78rem;font-weight:800;cursor:pointer;user-select:none;transition:all .15s;
+  }
+  .dep-fa-toggle input{width:15px;height:15px;accent-color:#186732;margin:0;cursor:pointer;}
+  .dep-fa-toggle.done{background:rgba(37,211,102,.16);border-color:rgba(37,211,102,.5);color:#186732;}
+  [data-tab-theme=""] .dep-fa-toggle.done,[data-tab-theme="oscuro"] .dep-fa-toggle.done{color:#73bd89;}
+  .dep-ready-filters{display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
+  .dep-ready-filter-btn{
+    padding:5px 11px;border-radius:999px;border:1px solid var(--border);
+    background:var(--card);color:var(--text-dim);font-size:.75rem;font-weight:700;cursor:pointer;transition:all .15s;
+  }
+  .dep-ready-filter-btn:hover{border-color:var(--accent);color:var(--text);}
+  .dep-ready-filter-btn.active{background:var(--accent-soft);color:var(--accent);border-color:var(--accent);}
+
   /* ---------- REPORTES (SOLO ADMIN) ---------- */
   .rep-filter-bar{
     background:var(--bg-soft);border:1px solid var(--border);border-radius:14px;
@@ -1667,6 +1715,12 @@
             <button type="button" class="dep-tab-btn" data-dep-tab="delivered">🚚 Entregados <span class="dep-count-pill" id="depCountDelivered">0</span></button>
             <button type="button" class="dep-tab-btn" data-dep-tab="cancelled">❌ Cancelados <span class="dep-count-pill" id="depCountCancelled">0</span></button>
           </div>
+          <div id="depReadyFilterBar" class="dep-ready-filters" style="display:none;margin-bottom:10px;">
+            <span style="font-size:.74rem;font-weight:700;color:var(--text-dim);">Factura A:</span>
+            <button type="button" class="dep-ready-filter-btn active" data-dep-fa-filter="all">Todos</button>
+            <button type="button" class="dep-ready-filter-btn" data-dep-fa-filter="pending_fa">🧾 Sin Factura A</button>
+            <button type="button" class="dep-ready-filter-btn" data-dep-fa-filter="done_fa">✅ Con Factura A hecha</button>
+          </div>
           <div class="admin-toolbar">
             <input type="text" id="depSearchInput" class="price-input" placeholder="🔍 Buscar pedido por cliente, N° venta, localidad o estado...">
           </div>
@@ -1737,6 +1791,8 @@
             </div>
             <label class="sale-stock-check"><input type="checkbox" id="depNewDeductStock" checked> Descontar stock automáticamente en <b>EN STOCK</b> al guardar</label>
           </div>
+
+          <div id="depClientPackingInfo" class="dep-client-fiscal-card" style="display:none;"></div>
 
           <div class="dep-progress-wrap">
             <div class="dep-progress-top">
@@ -1907,6 +1963,7 @@
                   <input type="text" id="depOrderVendedor" class="price-input" list="vendedoresDatalist" placeholder="Ej: Ezequiel">
                 </div>
               </div>
+              <label class="sale-stock-check" style="margin-top:4px;"><input type="checkbox" id="depOrderFacturaA"> <span>🧾 <b>Factura A ya hecha</b> (se guarda en el pedido)</span></label>
             </div>
 
             <div class="dep-box">
@@ -2545,10 +2602,28 @@
       </div>
       <div class="field" style="margin-top:10px;"><label for="cfDireccion">Dirección (opcional)</label><input type="text" id="cfDireccion" class="price-input" placeholder="Calle y altura"></div>
       <div class="field-row" style="margin-top:10px;">
-        <div class="field"><label for="cfCuit">CUIT (opcional)</label><input type="text" id="cfCuit" class="price-input"></div>
+        <div class="field"><label for="cfCuit">CUIT (opcional)</label><input type="text" id="cfCuit" class="price-input" placeholder="Ej: 30-12345678-9"></div>
         <div class="field"><label for="cfMedioPago">Medio de pago habitual (opcional)</label><input type="text" id="cfMedioPago" class="price-input" placeholder="Efectivo / Transferencia"></div>
       </div>
-      <div class="field" style="margin-top:10px;"><label for="cfRemitoFactura">Remito / Factura (opcional)</label><input type="text" id="cfRemitoFactura" class="price-input" placeholder="REMITO / FACTURA"></div>
+      <div class="field" style="margin-top:10px;"><label for="cfRemitoFactura">Remito / Factura (opcional)</label>
+        <select id="cfRemitoFactura" class="price-input">
+          <option value="">— Sin definir (Solo Remito) —</option>
+          <option value="REMITO">Solo Remito</option>
+          <option value="FACTURA A">Factura A — lleva factura</option>
+          <option value="FACTURA B">Factura B — lleva factura</option>
+          <option value="FACTURA C">Factura C — lleva factura</option>
+          <option value="FACTURA">Factura — lleva factura</option>
+        </select>
+      </div>
+      <div class="field-row" style="margin-top:10px;">
+        <div class="field"><label for="cfVaEtiquetado">¿Va etiquetado?</label>
+          <select id="cfVaEtiquetado" class="price-input">
+            <option value="NO">No va etiquetado (0%)</option>
+            <option value="SI">Sí, va etiquetado</option>
+          </select>
+        </div>
+        <div class="field"><label for="cfEtiquetadoPct">Porcentaje etiquetado (0 a 100%)</label><input type="number" id="cfEtiquetadoPct" class="price-input" min="0" max="100" step="1" value="0" placeholder="0 a 100" disabled></div>
+      </div>
       <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;">
         <button type="button" class="btn btn-whatsapp btn-auto" id="cfSaveBtn">💾 Guardar cliente</button>
         <button type="button" class="btn btn-close btn-auto" id="cfCancelBtn">Cancelar</button>
@@ -2778,7 +2853,9 @@
     <div class="admin-body">
       <h2>🚚 Confirmar entrega y pago</h2>
       <p class="admin-note" id="delTitle" style="font-weight:700;color:var(--text);margin-bottom:4px;"></p>
-      <p class="admin-note" id="delSummary" style="margin-bottom:14px;"></p>
+      <p class="admin-note" id="delSummary" style="margin-bottom:10px;"></p>
+      <div id="delFiscalAlert" class="sale-debt-banner" style="display:none;margin-bottom:10px;"></div>
+      <label class="sale-stock-check" id="delFacturaAWrap" style="margin-bottom:12px;"><input type="checkbox" id="delFacturaACheck"> <span>🧾 <b>Factura A hecha</b></span></label>
 
       <div class="field"><label for="delPayMode">¿Cómo abonó al recibir el pedido?</label>
         <select id="delPayMode" class="price-input">
@@ -3690,9 +3767,9 @@ function isSheetsConfigured(){
   return !!(cfg.url && cfg.apiKey);
 }
 const ROLE_SHEETS_ACTIONS = {
-  vendedor: new Set(['getClients', 'createClient', 'registerSale', 'getClientLedger']),
+  vendedor: new Set(['getClients', 'createClient', 'updateClientFiscal', 'registerSale', 'getClientLedger']),
   cliente: new Set(['getClientLedger', 'registerSale']),
-  deposito: new Set(['getOrders', 'getClients', 'createClient', 'registerSale', 'saveOrderPacking', 'confirmDelivery', 'reopenOrderToPacking', 'cancelOrder', 'registerPayment', 'getClientLedger'])
+  deposito: new Set(['getOrders', 'getClients', 'createClient', 'updateClientFiscal', 'registerSale', 'saveOrderPacking', 'confirmDelivery', 'reopenOrderToPacking', 'setOrderFacturaA', 'cancelOrder', 'registerPayment', 'getClientLedger'])
 };
 async function sheetsApi(action, payload = {}){
   const role = getCurrentRole();
@@ -4871,6 +4948,11 @@ function switchAdminSection(section){
   if(section === 'deposito' && typeof renderDepositoSection === 'function'){
     renderDepositoSection();
     loadOrdersFromSheets(false);
+    if(isSheetsConfigured() && !clientsLoaded && typeof loadClientsFromSheets === 'function'){
+      loadClientsFromSheets(false).then(() => {
+        if(typeof renderDepositoSection === 'function') renderDepositoSection();
+      });
+    }
   }
   if(section === 'reportes' && typeof renderReportesSection === 'function'){
     renderReportesSection();
@@ -5869,6 +5951,129 @@ function upsertClientInCache(clientObj){
   else clientsCache.push(clientObj);
   recomputeClientsSummary();
 }
+function parseClientEtiquetado(rawVal, explicitPct){
+  if(explicitPct !== undefined && explicitPct !== null && String(explicitPct).trim() !== ''){
+    const n = Number(String(explicitPct).replace(',', '.').replace('%', '').trim());
+    if(Number.isFinite(n)){
+      const pct = Math.max(0, Math.min(100, Math.round(n)));
+      return { enabled: pct > 0, pct, raw: String(rawVal || '') };
+    }
+  }
+  const raw = String(rawVal === null || rawVal === undefined ? '' : rawVal).trim();
+  if(!raw) return { enabled: false, pct: 0, raw: '' };
+
+  const pctMatch = raw.match(/(\d+(?:[.,]\d+)?)\s*%/);
+  if(pctMatch){
+    const n = parseFloat(pctMatch[1].replace(',', '.'));
+    if(Number.isFinite(n)){
+      const pct = Math.max(0, Math.min(100, Math.round(n)));
+      return { enabled: pct > 0, pct, raw };
+    }
+  }
+  if(/^\d+(?:[.,]\d+)?$/.test(raw)){
+    const n = parseFloat(raw.replace(',', '.'));
+    if(Number.isFinite(n)){
+      const scaled = (n > 0 && n < 1) ? Math.round(n * 100) : Math.round(n);
+      const pct = Math.max(0, Math.min(100, scaled));
+      return { enabled: pct > 0, pct, raw };
+    }
+  }
+  const numMatch = raw.match(/(\d+(?:[.,]\d+)?)/);
+  if(numMatch){
+    const n = parseFloat(numMatch[1].replace(',', '.'));
+    if(Number.isFinite(n)){
+      const pct = Math.max(0, Math.min(100, Math.round(n)));
+      return { enabled: pct > 0, pct, raw };
+    }
+  }
+  if(/^(NO|N|FALSE|NINGUNO|SIN|NO\s+VA|-)$/i.test(raw)){
+    return { enabled: false, pct: 0, raw };
+  }
+  if(/^(SI|SÍ|S|YES|TRUE|ETIQUETADO|VA)/i.test(raw)){
+    return { enabled: true, pct: null, raw };
+  }
+  return { enabled: false, pct: 0, raw };
+}
+function formatClientEtiquetadoText(etiq){
+  if(!etiq || !etiq.enabled) return 'No va etiquetado (0%)';
+  return typeof etiq.pct === 'number'
+    ? `Va etiquetado (${etiq.pct}%)`
+    : 'Va etiquetado (% sin especificar)';
+}
+function getClientInvoiceInfo(remitoFactura, cuit){
+  const raw = String(remitoFactura || '').trim();
+  const up = raw.toUpperCase();
+  const cleanCuit = String(cuit || '').trim();
+  const hasSinNo = /^(NO|SIN|SOLO\s*REMITO|REMITO\s*SOLO|NINGUN)/.test(up) || /\bSIN\s+FACTUR/.test(up) || /\bNO\s+FACTUR/.test(up);
+  const llevaFactura = !!(
+    !hasSinNo && up && (
+      /FACT/.test(up)
+      || /\bFC\b/.test(up)
+      || /\bF\/?[ABC]\b/.test(up)
+      || /\bFA\b|\bFB\b/.test(up)
+      || /^[ABC]$/.test(up)
+      || (/REMITO/.test(up) && /FACT|FC|[ABC]\b/.test(up.replace(/REMITO/g, '')))
+    )
+  );
+  let tipoFactura = raw;
+  if(llevaFactura){
+    if(/\bA\b|FACTURA\s*A|\bFA\b|\bF\/?A\b/.test(up)) tipoFactura = 'Factura A';
+    else if(/\bB\b|FACTURA\s*B|\bFB\b|\bF\/?B\b/.test(up)) tipoFactura = 'Factura B';
+    else if(/\bC\b|FACTURA\s*C|\bFC\s*C\b|\bF\/C\b/.test(up)) tipoFactura = 'Factura C';
+    else tipoFactura = raw || 'Factura';
+  }
+  return {
+    llevaFactura,
+    tipoFactura: llevaFactura ? tipoFactura : '',
+    rawRemitoFactura: raw,
+    cuit: cleanCuit
+  };
+}
+function resolveOrderClientMeta(orderOrClient){
+  if(!orderOrClient) return { codigo:'', cliente:'', cuit:'', remitoFactura:'', vaEtiquetado:'', etiquetadoPct:0, rowIndex:null };
+  const cod = String(orderOrClient.codigo || '').trim();
+  const nom = String(orderOrClient.cliente || '').trim().toUpperCase();
+  const cached = (typeof clientsCache !== 'undefined' && Array.isArray(clientsCache))
+    ? (clientsCache.find(c => (cod && String(c.codigo || '').trim() === cod) || (!cod && nom && String(c.cliente || '').trim().toUpperCase() === nom))
+      || clientsCache.find(c => nom && String(c.cliente || '').trim().toUpperCase() === nom)
+      || null)
+    : null;
+  const pick = (k, defVal) => {
+    const cv = cached && cached[k] !== undefined && String(cached[k]).trim() !== '' ? cached[k] : null;
+    const ov = orderOrClient[k] !== undefined && String(orderOrClient[k]).trim() !== '' ? orderOrClient[k] : null;
+    return cached ? (cached[k] !== undefined ? cached[k] : (ov ?? defVal)) : (ov ?? defVal);
+  };
+  return {
+    rowIndex: (cached && cached.rowIndex) || orderOrClient.rowIndex || null,
+    codigo: cod || (cached && cached.codigo) || '',
+    cliente: orderOrClient.cliente || (cached && cached.cliente) || '',
+    cuit: pick('cuit', ''),
+    remitoFactura: pick('remitoFactura', ''),
+    vaEtiquetado: pick('vaEtiquetado', ''),
+    etiquetadoPct: cached && cached.etiquetadoPct !== undefined
+      ? cached.etiquetadoPct
+      : (orderOrClient.etiquetadoPct !== undefined ? orderOrClient.etiquetadoPct : parseClientEtiquetado(pick('vaEtiquetado', '')).pct)
+  };
+}
+function syncClientFiscalAcrossCaches(updatedClient){
+  if(!updatedClient) return;
+  upsertClientInCache(updatedClient);
+  const uCod = String(updatedClient.codigo || '').trim();
+  const uNom = String(updatedClient.cliente || '').trim().toUpperCase();
+  const patchTarget = (obj) => {
+    if(!obj) return;
+    const oCod = String(obj.codigo || '').trim();
+    const oNom = String(obj.cliente || '').trim().toUpperCase();
+    if((uCod && oCod && oCod === uCod) || (uNom && oNom && oNom === uNom)){
+      obj.cuit = updatedClient.cuit || '';
+      obj.remitoFactura = updatedClient.remitoFactura || '';
+      obj.vaEtiquetado = updatedClient.vaEtiquetado || '';
+      obj.etiquetadoPct = updatedClient.etiquetadoPct !== undefined ? updatedClient.etiquetadoPct : 0;
+    }
+  };
+  if(typeof ordersCache !== 'undefined' && Array.isArray(ordersCache)) ordersCache.forEach(patchTarget);
+  if(typeof activeDepOrder !== 'undefined' && activeDepOrder) patchTarget(activeDepOrder);
+}
 function getSheetsInputsAndSave(){
   const url = document.getElementById('sheetsApiUrl')?.value.trim() || '';
   const key = document.getElementById('sheetsApiKey')?.value.trim() || '';
@@ -6029,7 +6234,8 @@ function renderClientsSection(){
       || String(c.codigo || '').toLowerCase().includes(q)
       || String(c.localidad || '').toLowerCase().includes(q)
       || String(c.zona || '').toLowerCase().includes(q)
-      || String(c.telefono || '').toLowerCase().includes(q);
+      || String(c.telefono || '').toLowerCase().includes(q)
+      || String(c.cuit || '').toLowerCase().includes(q);
   });
 
   if(filtered.length === 0){
@@ -6050,6 +6256,10 @@ function renderClientsSection(){
     if(c.zona) metaParts.push('Zona ' + c.zona);
     if(c.telefono) metaParts.push('Tel ' + c.telefono);
     if(c.direccion) metaParts.push(c.direccion);
+    const etiq = parseClientEtiquetado(c.vaEtiquetado, c.etiquetadoPct);
+    const inv = getClientInvoiceInfo(c.remitoFactura, c.cuit);
+    if(etiq.enabled) metaParts.push(`🏷️ ${typeof etiq.pct === 'number' ? etiq.pct + '%' : 'Etiquetado'}`);
+    if(inv.llevaFactura) metaParts.push(`🧾 ${inv.tipoFactura}${inv.cuit ? ' · CUIT ' + inv.cuit : ''}`);
     const ctaInfo = (c.ventasCount || c.cobrosCount)
       ? ` · Ventas: ${formatPrice(c.totalVentas || 0)} · Cobros: ${formatPrice(c.totalCobros || 0)}`
       : '';
@@ -6084,6 +6294,20 @@ document.getElementById('clientsDebtFilter')?.addEventListener('change', renderC
 document.getElementById('goSheetsConfigBtn')?.addEventListener('click', () => switchAdminSection('general'));
 document.getElementById('openNewClientBtn')?.addEventListener('click', () => openClientFormModal());
 
+function syncClientFormEtiquetadoInputs(){
+  const sel = document.getElementById('cfVaEtiquetado');
+  const pctInp = document.getElementById('cfEtiquetadoPct');
+  if(!sel || !pctInp) return;
+  const enabled = sel.value === 'SI';
+  pctInp.disabled = !enabled;
+  if(!enabled){
+    pctInp.value = '0';
+  } else if(!pctInp.value || Number(pctInp.value) === 0){
+    pctInp.value = '100';
+  }
+}
+document.getElementById('cfVaEtiquetado')?.addEventListener('change', syncClientFormEtiquetadoInputs);
+
 function openClientFormModal(onCreated = null){
   if(!(canCreateClient() || canAccessDeposito())){ showToast('Iniciá sesión como Admin o Vendedor para registrar clientes'); return; }
   if(!isSheetsConfigured()){ showToast('Primero configurá Google Sheets en Admin → General'); return; }
@@ -6092,6 +6316,10 @@ function openClientFormModal(onCreated = null){
     const el = document.getElementById(id);
     if(el) el.value = '';
   });
+  const cfEtiq = document.getElementById('cfVaEtiquetado');
+  const cfPct = document.getElementById('cfEtiquetadoPct');
+  if(cfEtiq) cfEtiq.value = 'NO';
+  if(cfPct){ cfPct.value = '0'; cfPct.disabled = true; }
   const st = document.getElementById('cfStatus');
   if(st) st.textContent = '';
   openOverlayEl(clientFormOverlay);
@@ -6104,6 +6332,16 @@ document.getElementById('cfSaveBtn')?.addEventListener('click', async () => {
   const btn = document.getElementById('cfSaveBtn');
   const cliente = document.getElementById('cfCliente').value.trim();
   if(!cliente){ statusEl.textContent = '❌ Ingresá el nombre o comercio del cliente.'; return; }
+  const vaEtiquetado = document.getElementById('cfVaEtiquetado')?.value || 'NO';
+  let etiquetadoPct = 0;
+  if(vaEtiquetado === 'SI'){
+    const rawPct = parseFloat(document.getElementById('cfEtiquetadoPct')?.value);
+    if(!Number.isFinite(rawPct) || rawPct < 0 || rawPct > 100){
+      statusEl.textContent = '❌ Ingresá un porcentaje de etiquetado entre 0 y 100.';
+      return;
+    }
+    etiquetadoPct = Math.round(rawPct);
+  }
   statusEl.textContent = 'Guardando cliente en Google Sheets...';
   btn.disabled = true;
   try{
@@ -6117,6 +6355,8 @@ document.getElementById('cfSaveBtn')?.addEventListener('click', async () => {
         direccion: document.getElementById('cfDireccion').value.trim(),
         cuit: document.getElementById('cfCuit').value.trim(),
         medioPago: document.getElementById('cfMedioPago').value.trim(),
+        vaEtiquetado: (vaEtiquetado === 'SI' && etiquetadoPct > 0) ? `SI ${etiquetadoPct}%` : 'NO',
+        etiquetadoPct,
         remitoFactura: document.getElementById('cfRemitoFactura').value.trim(),
         esCliente: 'SI'
       }
@@ -6392,16 +6632,25 @@ function updateSaleClientDebtBanner(){
   }
   const saldo = Number(client.saldo) || 0;
   banner.style.display = '';
+  let debtMsg = '';
   if(saldo > 0){
     banner.className = 'sale-debt-banner has-debt';
-    banner.textContent = `⚠ Tiene deuda pendiente en cuenta corriente: ${formatPrice(saldo)} (Ventas: ${formatPrice(client.totalVentas || 0)} · Cobros: ${formatPrice(client.totalCobros || 0)})`;
+    debtMsg = `⚠ Tiene deuda pendiente en cuenta corriente: ${formatPrice(saldo)} (Ventas: ${formatPrice(client.totalVentas || 0)} · Cobros: ${formatPrice(client.totalCobros || 0)})`;
   } else if(saldo < 0){
     banner.className = 'sale-debt-banner clean';
-    banner.textContent = `✓ Saldo a favor del cliente: ${formatPrice(Math.abs(saldo))}`;
+    debtMsg = `✓ Saldo a favor del cliente: ${formatPrice(Math.abs(saldo))}`;
   } else {
     banner.className = 'sale-debt-banner clean';
-    banner.textContent = '✓ Cuenta corriente al día (sin deuda)';
+    debtMsg = '✓ Cuenta corriente al día (sin deuda)';
   }
+  const etiq = parseClientEtiquetado(client.vaEtiquetado, client.etiquetadoPct);
+  const inv = getClientInvoiceInfo(client.remitoFactura, client.cuit);
+  const extraFlags = [];
+  if(etiq.enabled) extraFlags.push(`🏷️ ${formatClientEtiquetadoText(etiq)}`);
+  if(inv.llevaFactura) extraFlags.push(`🧾 LLEVA FACTURA (${inv.tipoFactura.toUpperCase()}) · CUIT: ${inv.cuit || 'Sin cargar'}`);
+  banner.innerHTML = extraFlags.length
+    ? `<div>${escapeHtml(debtMsg)}</div><div style="margin-top:4px;font-weight:800;">${escapeHtml(extraFlags.join(' · '))}</div>`
+    : escapeHtml(debtMsg);
 }
 
 function updateSaleStockPreview(entries){
@@ -6658,7 +6907,9 @@ let ordersLoaded = false;
 let ordersLoading = false;
 let ordersLoadPromise = null;
 let activeDepTab = 'pending';
+let activeDepReadyFaFilter = 'all';
 let activeDepOrder = null;
+let depFiscalEditOpen = false;
 let depScannedItem = null;
 let depQuickAddCode = '';
 let depQuickAddQty = 1;
@@ -6873,6 +7124,14 @@ function renderDepositoSection(){
     btn.classList.toggle('active', btn.dataset.depTab === activeDepTab);
   });
 
+  const faFilterBar = document.getElementById('depReadyFilterBar');
+  if(faFilterBar){
+    faFilterBar.style.display = activeDepTab === 'ready' ? 'flex' : 'none';
+    faFilterBar.querySelectorAll('[data-dep-fa-filter]').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.depFaFilter === activeDepReadyFaFilter);
+    });
+  }
+
   const listEl = document.getElementById('depOrdersList');
   if(!ordersLoaded && ordersLoading){
     listEl.innerHTML = `<div class="admin-empty">Cargando pedidos desde Google Sheets...</div>`;
@@ -6884,17 +7143,28 @@ function renderDepositoSection(){
   const filtered = ordersCache.filter(o => {
     if(isManualDebtOrder(o)) return false;
     if(getDepTabGroup(o.estadoDeposito) !== activeDepTab) return false;
+    if(activeDepTab === 'ready'){
+      if(activeDepReadyFaFilter === 'pending_fa' && o.facturaAHecha) return false;
+      if(activeDepReadyFaFilter === 'done_fa' && !o.facturaAHecha) return false;
+    }
     if(!q) return true;
+    const meta = resolveOrderClientMeta(o);
+    const inv = getClientInvoiceInfo(meta.remitoFactura, meta.cuit);
     return String(o.cliente || '').toLowerCase().includes(q)
       || String(o.saleId || '').toLowerCase().includes(q)
       || String(o.localidad || '').toLowerCase().includes(q)
-      || String(o.estado || '').toLowerCase().includes(q);
+      || String(o.estado || '').toLowerCase().includes(q)
+      || String(meta.cuit || '').toLowerCase().includes(q)
+      || (inv.llevaFactura && (`factura ${inv.tipoFactura}`).toLowerCase().includes(q))
+      || (o.facturaAHecha && 'factura a hecha'.includes(q));
   });
 
   if(filtered.length === 0){
     const emptyMsgs = {
       pending: 'No hay pedidos pendientes para armar.',
-      ready: 'No hay pedidos listos para entregar.',
+      ready: activeDepReadyFaFilter === 'pending_fa'
+        ? 'No hay pedidos listos sin Factura A.'
+        : (activeDepReadyFaFilter === 'done_fa' ? 'No hay pedidos listos con Factura A hecha.' : 'No hay pedidos listos para entregar.'),
       delivered: 'Todavía no hay pedidos entregados.',
       cancelled: 'No hay pedidos cancelados.'
     };
@@ -6920,6 +7190,23 @@ function renderDepositoSection(){
       ? ` + ${escapeHtml(o.saldoAnteriorDesc || 'SALDO ANTERIOR')}: <b>${formatPrice(saldoAnt)}</b> (A cobrar: <b>${formatPrice(totalConSaldo)}</b>)`
       : '';
 
+    const meta = resolveOrderClientMeta(o);
+    const etiq = parseClientEtiquetado(meta.vaEtiquetado, meta.etiquetadoPct);
+    const inv = getClientInvoiceInfo(meta.remitoFactura, meta.cuit);
+    const flags = [];
+    if(etiq.enabled){
+      flags.push(`<span class="dep-info-pill label-on">🏷️ ${etiq.pct !== null ? `Etiquetado ${etiq.pct}%` : 'Va etiquetado'}</span>`);
+    }
+    if(inv.llevaFactura){
+      flags.push(`<span class="dep-info-pill invoice">🧾 LLEVA FACTURA (${escapeHtml(inv.tipoFactura.toUpperCase())}) · CUIT: ${escapeHtml(inv.cuit || 'Sin cargar')}</span>`);
+    }
+    if(o.facturaAHecha && (st === 'LISTO' || st === 'ENTREGADO')){
+      flags.push(`<span class="dep-info-pill fa-done">✅ Factura A hecha</span>`);
+    } else if(st === 'LISTO' && inv.llevaFactura){
+      flags.push(`<span class="dep-info-pill fa-pending">🧾 Pendiente Factura A</span>`);
+    }
+    const flagsHtml = flags.length ? `<div class="dep-order-flags">${flags.join('')}</div>` : '';
+
     let actionsHtml = '';
     if(st === 'PARA_ARMAR' || st === 'EN_ESPERA'){
       actionsHtml = `
@@ -6927,7 +7214,12 @@ function renderDepositoSection(){
         <button type="button" class="btn btn-gray btn-auto" data-dep-remito="${safeId}">🖨️ Remito</button>
         <button type="button" class="btn btn-danger btn-auto" data-dep-cancel="${safeId}">❌ Cancelar</button>`;
     } else if(st === 'LISTO'){
+      const faDone = !!o.facturaAHecha;
       actionsHtml = `
+        <label class="dep-fa-toggle ${faDone ? 'done' : ''}" title="Marcar si ya tiene Factura A confeccionada">
+          <input type="checkbox" data-dep-fa="${safeId}" ${faDone ? 'checked' : ''}>
+          <span>${faDone ? '✅ Factura A hecha' : '☐ Factura A hecha'}</span>
+        </label>
         <button type="button" class="btn btn-whatsapp btn-auto" data-dep-deliver="${safeId}">🚚 Confirmar entrega y pago</button>
         <button type="button" class="btn btn-gray btn-auto" data-dep-remito="${safeId}">🖨️ Remito</button>
         <button type="button" class="btn btn-close btn-auto" data-dep-reopen="${safeId}">✏ Modificar</button>
@@ -6952,6 +7244,7 @@ function renderDepositoSection(){
           <span class="dep-status-pill ${stClass}">${stLabel}</span>
           ${promiseBadge}
         </div>
+        ${flagsHtml}
         <div class="dep-order-meta">
           ${escapeHtml(o.fecha)}${locTxt ? ' · ' + escapeHtml(locTxt) : ''} · ${(o.items || []).length} ítem(s) (${totalArm}/${totalPed} u.)
           · Total: <b>${formatPrice(o.total)}</b>${saldoAntHtml} · Pagado: ${formatPrice(o.pagado)} · Saldo: <b style="color:${o.saldoVenta > 0 ? 'var(--danger)' : 'inherit'};">${formatPrice(o.saldoVenta)}</b>
@@ -6963,6 +7256,7 @@ function renderDepositoSection(){
   }).join('');
 
   listEl.querySelectorAll('[data-dep-open]').forEach(b => b.addEventListener('click', () => openDepWorkspace(b.dataset.depOpen)));
+  listEl.querySelectorAll('[data-dep-fa]').forEach(inp => inp.addEventListener('change', () => toggleOrderFacturaA(inp.dataset.depFa, inp.checked, inp)));
   listEl.querySelectorAll('[data-dep-remito]').forEach(b => b.addEventListener('click', () => {
     const o = findOrderInCache(b.dataset.depRemito);
     if(o) openRemitoPreviewModal(o);
@@ -6977,6 +7271,31 @@ function renderDepositoSection(){
   }));
   listEl.querySelectorAll('[data-dep-reopen]').forEach(b => b.addEventListener('click', () => reopenOrderFromList(b.dataset.depReopen)));
   listEl.querySelectorAll('[data-dep-cancel]').forEach(b => b.addEventListener('click', () => openCancelOrderModal(b.dataset.depCancel)));
+}
+
+async function toggleOrderFacturaA(saleId, checked, inputEl = null){
+  const order = findOrderInCache(saleId);
+  if(!order) return;
+  const prevVal = !!order.facturaAHecha;
+  if(inputEl) inputEl.disabled = true;
+  try{
+    const res = await sheetsApi('setOrderFacturaA', { saleId, facturaAHecha: checked });
+    order.facturaAHecha = res.facturaAHecha !== undefined ? !!res.facturaAHecha : !!checked;
+    if(activeDepOrder && activeDepOrder.saleId === saleId){
+      activeDepOrder.facturaAHecha = order.facturaAHecha;
+      const wsChk = document.getElementById('depOrderFacturaA');
+      if(wsChk) wsChk.checked = order.facturaAHecha;
+    }
+    renderDepositoSection();
+    showToast(order.facturaAHecha ? `✅ Pedido ${saleId}: marcado con Factura A hecha` : `Factura A desmarcada en ${saleId}`);
+  }catch(e){
+    order.facturaAHecha = prevVal;
+    if(inputEl){
+      inputEl.checked = prevVal;
+      inputEl.disabled = false;
+    }
+    showToast('❌ ' + e.message);
+  }
 }
 
 async function reopenOrderFromList(saleId){
@@ -7026,7 +7345,8 @@ function populateDepClientSelect(selectKeyOverride = null){
     return String(c.cliente || '').toLowerCase().includes(q)
       || String(c.nombre || '').toLowerCase().includes(q)
       || String(c.codigo || '').toLowerCase().includes(q)
-      || String(c.localidad || '').toLowerCase().includes(q);
+      || String(c.localidad || '').toLowerCase().includes(q)
+      || String(c.cuit || '').toLowerCase().includes(q);
   });
   if(filtered.length === 0){
     sel.innerHTML = `<option value="">${clientsCache.length === 0 ? '— Sin clientes cargados —' : '— Sin coincidencias —'}</option>`;
@@ -7036,7 +7356,11 @@ function populateDepClientSelect(selectKeyOverride = null){
         const key = escapeHtml(getClientKey(c));
         const codTxt = c.codigo ? `[#${c.codigo}] ` : '';
         const debtTxt = c.saldo > 0 ? ` · Debe ${formatPrice(c.saldo)}` : '';
-        return `<option value="${key}">${escapeHtml(codTxt + c.cliente + debtTxt)}</option>`;
+        const etiq = parseClientEtiquetado(c.vaEtiquetado, c.etiquetadoPct);
+        const inv = getClientInvoiceInfo(c.remitoFactura, c.cuit);
+        const etiqTxt = etiq.enabled ? ` · 🏷️ ${typeof etiq.pct === 'number' ? etiq.pct + '%' : 'Etiq.'}` : '';
+        const invTxt = inv.llevaFactura ? ` · 🧾 ${inv.tipoFactura.toUpperCase()}` : '';
+        return `<option value="${key}">${escapeHtml(codTxt + c.cliente + debtTxt + etiqTxt + invTxt)}</option>`;
       }).join('');
     if(prev && filtered.some(c => getClientKey(c) === prev)) sel.value = prev;
   }
@@ -7048,12 +7372,17 @@ function updateDepClientDebtBanner(){
   const sel = document.getElementById('depClientSelect');
   if(!sel) return;
   const client = findClientByKey(sel.value);
+  depFiscalEditOpen = false;
   if(activeDepOrder && activeDepOrder._isNew){
     activeDepOrder.codigo = client ? (client.codigo || '') : '';
     activeDepOrder.cliente = client ? (client.cliente || '') : '';
     activeDepOrder.localidad = client ? (client.localidad || '') : '';
     activeDepOrder.direccion = client ? (client.direccion || '') : '';
     activeDepOrder.telefono = client ? (client.telefono || '') : '';
+    activeDepOrder.cuit = client ? (client.cuit || '') : '';
+    activeDepOrder.remitoFactura = client ? (client.remitoFactura || '') : '';
+    activeDepOrder.vaEtiquetado = client ? (client.vaEtiquetado || '') : '';
+    activeDepOrder.etiquetadoPct = client && client.etiquetadoPct !== undefined ? client.etiquetadoPct : 0;
     activeDepOrder.rowIndex = client ? (client.rowIndex || null) : null;
     const titleEl = document.getElementById('depWsTitle');
     if(titleEl){
@@ -7067,6 +7396,7 @@ function updateDepClientDebtBanner(){
       metaEl.textContent = metaParts.join(' · ');
     }
   }
+  renderDepClientPackingInfo(client || (activeDepOrder && !activeDepOrder._isNew ? activeDepOrder : null));
   if(!banner) return;
   if(!client){
     banner.style.display = 'none';
@@ -7083,6 +7413,217 @@ function updateDepClientDebtBanner(){
   } else {
     banner.className = 'sale-debt-banner clean';
     banner.textContent = '✓ Cuenta corriente al día (sin deuda)';
+  }
+}
+
+function renderDepClientPackingInfo(clientOrOrder){
+  const box = document.getElementById('depClientPackingInfo');
+  if(!box) return;
+  const hasTarget = !!(clientOrOrder && (clientOrOrder.cliente || clientOrOrder.codigo));
+  if(!hasTarget){
+    box.style.display = 'none';
+    box.innerHTML = '';
+    return;
+  }
+  const meta = resolveOrderClientMeta(clientOrOrder);
+  const etiq = parseClientEtiquetado(meta.vaEtiquetado, meta.etiquetadoPct);
+  const inv = getClientInvoiceInfo(meta.remitoFactura, meta.cuit);
+  const pctVal = etiq.enabled ? (typeof etiq.pct === 'number' ? etiq.pct : 100) : 0;
+
+  let etiqHtml = '';
+  if(etiq.enabled){
+    const pctLabel = typeof etiq.pct === 'number' ? `${etiq.pct}%` : 'Sin % definido';
+    etiqHtml = `
+      <div class="dep-fiscal-box label-on">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+          <strong style="font-size:.86rem;">🏷️ VA ETIQUETADO · ${escapeHtml(pctLabel)}</strong>
+          <span style="font-size:.72rem;font-weight:700;color:var(--text-dim);">0% a 100%</span>
+        </div>
+        <div class="dep-fiscal-bar"><div class="dep-fiscal-bar-fill" style="width:${pctVal}%;"></div></div>
+        <div style="font-size:.76rem;color:var(--text-dim);">Valor en ficha: <b>${escapeHtml(meta.vaEtiquetado || 'SI')}</b></div>
+      </div>`;
+  } else {
+    etiqHtml = `
+      <div class="dep-fiscal-box">
+        <strong style="font-size:.86rem;">🏷️ Sin etiquetado (0%)</strong>
+        <div style="font-size:.76rem;color:var(--text-dim);">Este cliente no lleva etiquetado.</div>
+      </div>`;
+  }
+
+  let invHtml = '';
+  if(inv.llevaFactura){
+    invHtml = `
+      <div class="dep-fiscal-box invoice-on">
+        <strong style="font-size:.86rem;color:#b45309;">🧾 LLEVA FACTURA (${escapeHtml(inv.tipoFactura.toUpperCase())})</strong>
+        <div style="font-size:.84rem;display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          ${inv.cuit
+            ? `<span>CUIT: <b style="font-family:monospace;font-size:.9rem;">${escapeHtml(inv.cuit)}</b></span>
+               <button type="button" class="btn btn-gray btn-auto" id="depCopyCuitBtn" style="margin:0;padding:3px 8px;font-size:.72rem;">📋 Copiar CUIT</button>`
+            : `<span style="color:var(--danger);font-weight:800;">⚠ CUIT no cargado — editalo aquí para facturar</span>`}
+        </div>
+        <div style="font-size:.75rem;color:var(--text-dim);">Condición fiscal cargada: <b>${escapeHtml(inv.rawRemitoFactura)}</b></div>
+      </div>`;
+  } else {
+    invHtml = `
+      <div class="dep-fiscal-box">
+        <strong style="font-size:.86rem;">📄 Solo Remito</strong>
+        <div style="font-size:.76rem;color:var(--text-dim);">${escapeHtml(inv.rawRemitoFactura || 'Sin marca de factura')}${inv.cuit ? ` · CUIT: <b style="font-family:monospace;">${escapeHtml(inv.cuit)}</b>` : ''}</div>
+      </div>`;
+  }
+
+  let editHtml = '';
+  if(depFiscalEditOpen){
+    const stdOpts = ['', 'REMITO', 'FACTURA A', 'FACTURA B', 'FACTURA C', 'FACTURA'];
+    const curRf = String(meta.remitoFactura || '').trim();
+    const hasCustomRf = curRf && !stdOpts.some(opt => opt.toUpperCase() === curRf.toUpperCase());
+    const initEnabled = etiq.enabled ? 'SI' : 'NO';
+    const initPct = etiq.enabled ? (typeof etiq.pct === 'number' ? etiq.pct : 100) : 0;
+    editHtml = `
+      <div class="dep-fiscal-edit-panel" id="depFiscalEditPanel">
+        <div class="field-row">
+          <div class="field">
+            <label for="depEditVaEtiq">¿Va etiquetado?</label>
+            <select id="depEditVaEtiq" class="price-input">
+              <option value="NO"${initEnabled === 'NO' ? ' selected' : ''}>No va etiquetado (0%)</option>
+              <option value="SI"${initEnabled === 'SI' ? ' selected' : ''}>Sí, va etiquetado</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="depEditEtiqPct">Porcentaje de etiquetado (0 a 100%)</label>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <input type="range" id="depEditEtiqRange" min="0" max="100" step="1" value="${initPct}" style="flex:1;" ${initEnabled === 'NO' ? 'disabled' : ''}>
+              <input type="number" id="depEditEtiqPct" class="price-input" min="0" max="100" step="1" value="${initPct}" style="width:76px;text-align:center;" ${initEnabled === 'NO' ? 'disabled' : ''}>
+            </div>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="depEditRemitoFact">Remito / Factura</label>
+            <select id="depEditRemitoFact" class="price-input">
+              <option value=""${curRf === '' ? ' selected' : ''}>— Sin definir (Solo Remito) —</option>
+              <option value="REMITO"${curRf.toUpperCase() === 'REMITO' ? ' selected' : ''}>Solo Remito</option>
+              <option value="FACTURA A"${curRf.toUpperCase() === 'FACTURA A' ? ' selected' : ''}>Factura A — lleva factura</option>
+              <option value="FACTURA B"${curRf.toUpperCase() === 'FACTURA B' ? ' selected' : ''}>Factura B — lleva factura</option>
+              <option value="FACTURA C"${curRf.toUpperCase() === 'FACTURA C' ? ' selected' : ''}>Factura C — lleva factura</option>
+              <option value="FACTURA"${curRf.toUpperCase() === 'FACTURA' ? ' selected' : ''}>Factura — lleva factura</option>
+              ${hasCustomRf ? `<option value="${escapeHtml(curRf)}" selected>${escapeHtml(curRf)}</option>` : ''}
+            </select>
+          </div>
+          <div class="field">
+            <label for="depEditCuit">CUIT</label>
+            <input type="text" id="depEditCuit" class="price-input" value="${escapeHtml(meta.cuit || '')}" placeholder="Ej: 30-12345678-9">
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <button type="button" class="btn btn-whatsapp btn-auto" id="depSaveFiscalBtn" style="margin:0;padding:7px 12px;font-size:.78rem;">💾 Guardar en cliente</button>
+          <button type="button" class="btn btn-close btn-auto" id="depCancelFiscalBtn" style="margin:0;padding:7px 12px;font-size:.78rem;">Cancelar</button>
+          <span class="admin-note" id="depFiscalEditStatus" style="margin:0;"></span>
+        </div>
+      </div>`;
+  }
+
+  box.style.display = 'flex';
+  box.innerHTML = `
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+      <strong style="font-size:.9rem;">📋 Datos de armado y facturación — ${escapeHtml(meta.cliente || '')}${meta.codigo ? ` <span class="client-code-pill">#${escapeHtml(meta.codigo)}</span>` : ''}</strong>
+      <button type="button" class="btn btn-gray btn-auto" id="depToggleFiscalEditBtn" style="margin:0;padding:5px 10px;font-size:.76rem;">${depFiscalEditOpen ? '✕ Cerrar edición' : '✏ Editar etiquetado / factura'}</button>
+    </div>
+    <div class="dep-fiscal-grid">${etiqHtml}${invHtml}</div>
+    ${editHtml}
+  `;
+
+  document.getElementById('depToggleFiscalEditBtn')?.addEventListener('click', () => {
+    depFiscalEditOpen = !depFiscalEditOpen;
+    renderDepClientPackingInfo(clientOrOrder);
+  });
+  document.getElementById('depCancelFiscalBtn')?.addEventListener('click', () => {
+    depFiscalEditOpen = false;
+    renderDepClientPackingInfo(clientOrOrder);
+  });
+  document.getElementById('depCopyCuitBtn')?.addEventListener('click', async () => {
+    if(!inv.cuit) return;
+    try{
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        await navigator.clipboard.writeText(inv.cuit);
+      }
+      showToast(`CUIT copiado: ${inv.cuit}`);
+    }catch(_){
+      showToast(`CUIT: ${inv.cuit}`);
+    }
+  });
+
+  if(depFiscalEditOpen){
+    const selEtiq = document.getElementById('depEditVaEtiq');
+    const numPct = document.getElementById('depEditEtiqPct');
+    const rngPct = document.getElementById('depEditEtiqRange');
+    selEtiq?.addEventListener('change', () => {
+      const on = selEtiq.value === 'SI';
+      if(numPct) numPct.disabled = !on;
+      if(rngPct) rngPct.disabled = !on;
+      if(!on){
+        if(numPct) numPct.value = '0';
+        if(rngPct) rngPct.value = '0';
+      } else if(!numPct || Number(numPct.value) === 0){
+        if(numPct) numPct.value = '100';
+        if(rngPct) rngPct.value = '100';
+      }
+    });
+    rngPct?.addEventListener('input', () => {
+      if(numPct) numPct.value = rngPct.value;
+    });
+    numPct?.addEventListener('input', () => {
+      const v = Math.max(0, Math.min(100, Math.round(Number(numPct.value) || 0)));
+      if(rngPct) rngPct.value = String(v);
+    });
+    document.getElementById('depSaveFiscalBtn')?.addEventListener('click', async () => {
+      const statusEl = document.getElementById('depFiscalEditStatus');
+      const saveBtn = document.getElementById('depSaveFiscalBtn');
+      const vaEtiqVal = selEtiq?.value || 'NO';
+      let pctValToSave = 0;
+      if(vaEtiqVal === 'SI'){
+        const parsed = parseFloat(numPct?.value);
+        if(!Number.isFinite(parsed) || parsed < 0 || parsed > 100){
+          if(statusEl) statusEl.textContent = '❌ Ingresá un porcentaje entre 0 y 100.';
+          return;
+        }
+        pctValToSave = Math.round(parsed);
+      }
+      const cuitVal = document.getElementById('depEditCuit')?.value.trim() || '';
+      const rfVal = document.getElementById('depEditRemitoFact')?.value.trim() || '';
+      if(statusEl) statusEl.textContent = 'Guardando en Google Sheets...';
+      if(saveBtn) saveBtn.disabled = true;
+      try{
+        const res = await sheetsApi('updateClientFiscal', {
+          rowIndex: meta.rowIndex,
+          codigo: meta.codigo,
+          cliente: meta.cliente,
+          vaEtiquetado: (vaEtiqVal === 'SI' && pctValToSave > 0) ? `SI ${pctValToSave}%` : 'NO',
+          etiquetadoPct: pctValToSave,
+          remitoFactura: rfVal,
+          cuit: cuitVal
+        });
+        const updatedClient = res.client || {
+          ...meta,
+          vaEtiquetado: (vaEtiqVal === 'SI' && pctValToSave > 0) ? `SI ${pctValToSave}%` : 'NO',
+          etiquetadoPct: pctValToSave,
+          remitoFactura: rfVal,
+          cuit: cuitVal
+        };
+        syncClientFiscalAcrossCaches(updatedClient);
+        depFiscalEditOpen = false;
+        if(activeDepOrder && activeDepOrder._isNew){
+          populateDepClientSelect(getClientKey(updatedClient));
+        } else {
+          renderDepClientPackingInfo(activeDepOrder || updatedClient);
+        }
+        renderClientsSection();
+        showToast(`✅ Datos de etiquetado y facturación actualizados (${updatedClient.cliente})`);
+      }catch(e){
+        if(statusEl) statusEl.textContent = '❌ ' + e.message;
+      }finally{
+        if(saveBtn) saveBtn.disabled = false;
+      }
+    });
   }
 }
 
@@ -7103,6 +7644,10 @@ async function openNewDepOrderWorkspace(){
     localidad: '',
     direccion: '',
     telefono: '',
+    cuit: '',
+    remitoFactura: '',
+    vaEtiquetado: '',
+    etiquetadoPct: 0,
     rowIndex: null,
     subtotal: 0,
     descBulto: 0,
@@ -7118,6 +7663,7 @@ async function openNewDepOrderWorkspace(){
     fechaArmado: '',
     fechaEntrega: '',
     fechaCobroAcordada: '',
+    facturaAHecha: false,
     devoluciones: [],
     saldoAnterior: 0,
     saldoAnteriorDesc: 'SALDO ANTERIOR',
@@ -7125,9 +7671,11 @@ async function openNewDepOrderWorkspace(){
     items: []
   };
   depScannedItem = null;
+  depFiscalEditOpen = false;
   document.getElementById('depOrderNote').value = '';
   if(document.getElementById('depOrderVendedor')) document.getElementById('depOrderVendedor').value = '';
   if(document.getElementById('depNewVendedor')) document.getElementById('depNewVendedor').value = '';
+  if(document.getElementById('depOrderFacturaA')) document.getElementById('depOrderFacturaA').checked = false;
   document.getElementById('depWsStatus').textContent = '';
   document.getElementById('depScanCode').value = '';
   document.getElementById('depScanQty').value = '';
@@ -7159,8 +7707,10 @@ function openDepWorkspace(saleId){
   if(!order) return;
   activeDepOrder = buildDraftOrderClone(order);
   depScannedItem = null;
+  depFiscalEditOpen = false;
   document.getElementById('depOrderNote').value = activeDepOrder.nota || '';
   if(document.getElementById('depOrderVendedor')) document.getElementById('depOrderVendedor').value = activeDepOrder.vendedor || '';
+  if(document.getElementById('depOrderFacturaA')) document.getElementById('depOrderFacturaA').checked = !!activeDepOrder.facturaAHecha;
   document.getElementById('depWsStatus').textContent = '';
   document.getElementById('depScanCode').value = '';
   document.getElementById('depScanQty').value = '';
@@ -7265,6 +7815,7 @@ function renderDepWorkspace(){
     : `${o.cliente} (${o.saleId})`;
   const metaParts = [o.fecha, o.localidad, o.direccion, o.telefono ? 'Tel ' + o.telefono : ''].filter(Boolean);
   document.getElementById('depWsMeta').textContent = metaParts.join(' · ');
+  if(!depFiscalEditOpen) renderDepClientPackingInfo(o);
 
   const st = String(o.estadoDeposito || 'PARA_ARMAR').toUpperCase();
   const badge = document.getElementById('depWsStatusBadge');
@@ -7728,6 +8279,7 @@ async function saveNewDepOrder(nextStatus){
     });
 
     const newVendedor = (document.getElementById('depNewVendedor')?.value || document.getElementById('depOrderVendedor')?.value || '').trim();
+    const facturaAHecha = !!document.getElementById('depOrderFacturaA')?.checked;
     statusEl.textContent = 'Registrando nuevo pedido en Google Sheets...';
     const res = await sheetsApi('registerSale', {
       catalogName: 'EN STOCK',
@@ -7743,6 +8295,7 @@ async function saveNewDepOrder(nextStatus){
       medioPago,
       nota: o.nota,
       vendedor: newVendedor,
+      facturaAHecha,
       stockDeductions,
       estadoDeposito: nextStatus,
       devoluciones: o.devoluciones,
@@ -7754,11 +8307,16 @@ async function saveNewDepOrder(nextStatus){
     o.saleId = res.saleId;
     o.fecha = res.fecha || o.fecha;
     o.vendedor = res.vendedor !== undefined ? res.vendedor : newVendedor;
+    o.facturaAHecha = res.facturaAHecha !== undefined ? !!res.facturaAHecha : facturaAHecha;
     o.codigo = res.codigo || client.codigo || '';
     o.cliente = client.cliente;
     o.localidad = client.localidad || '';
     o.direccion = client.direccion || '';
     o.telefono = client.telefono || '';
+    o.cuit = client.cuit || '';
+    o.remitoFactura = client.remitoFactura || '';
+    o.vaEtiquetado = client.vaEtiquetado || '';
+    o.etiquetadoPct = client.etiquetadoPct !== undefined ? client.etiquetadoPct : 0;
     o.pagado = pagado;
     o.saldoAnterior = res.saldoAnterior !== undefined ? res.saldoAnterior : (o.saldoAnterior || 0);
     o.saldoAnteriorDesc = res.saldoAnteriorDesc || o.saldoAnteriorDesc || 'SALDO ANTERIOR';
@@ -7798,6 +8356,7 @@ async function saveActiveDepOrder(nextStatus){
   const o = activeDepOrder;
   o.nota = document.getElementById('depOrderNote')?.value.trim() || '';
   o.vendedor = document.getElementById('depOrderVendedor')?.value.trim() || o.vendedor || '';
+  o.facturaAHecha = !!document.getElementById('depOrderFacturaA')?.checked;
   if(typeof rememberVendedor === 'function') rememberVendedor(o.vendedor);
   recomputeDraftOrderTotals(o);
 
@@ -7873,6 +8432,7 @@ async function saveActiveDepOrder(nextStatus){
       saldoAnteriorDesc: o.saldoAnterior > 0 ? (o.saldoAnteriorDesc || 'SALDO ANTERIOR') : '',
       nota: o.nota,
       vendedor: o.vendedor || '',
+      facturaAHecha: !!o.facturaAHecha,
       stockAdjustments: sentAdjustments
     });
 
@@ -7883,6 +8443,7 @@ async function saveActiveDepOrder(nextStatus){
     });
     o.estadoDeposito = res.estadoDeposito || nextStatus;
     o.fechaArmado = res.fechaArmado || o.fechaArmado;
+    o.facturaAHecha = res.facturaAHecha !== undefined ? !!res.facturaAHecha : !!o.facturaAHecha;
     o.saldoAnterior = res.saldoAnterior !== undefined ? res.saldoAnterior : (o.saldoAnterior || 0);
     o.saldoAnteriorDesc = res.saldoAnteriorDesc || o.saldoAnteriorDesc || 'SALDO ANTERIOR';
     o.saldoVenta = res.saldoVenta !== undefined ? res.saldoVenta : Math.max(0, Math.round((o.total + (o.saldoAnterior || 0) - (o.pagado || 0)) * 100) / 100);
@@ -8222,6 +8783,22 @@ function openDeliveryModal(order){
   document.getElementById('delSummary').textContent = saldoAnt > 0
     ? `Pedido: ${formatPrice(order.total)} + ${order.saldoAnteriorDesc || 'SALDO ANTERIOR'}: ${formatPrice(saldoAnt)} = ${formatPrice(totalConSaldo)} · Ya abonado: ${formatPrice(order.pagado)} · Pendiente: ${formatPrice(pendiente)}`
     : `Total: ${formatPrice(order.total)} · Ya abonado: ${formatPrice(order.pagado)} · Saldo pendiente: ${formatPrice(pendiente)}`;
+  const meta = resolveOrderClientMeta(order);
+  const inv = getClientInvoiceInfo(meta.remitoFactura, meta.cuit);
+  const alertEl = document.getElementById('delFiscalAlert');
+  if(alertEl){
+    if(inv.llevaFactura){
+      alertEl.style.display = '';
+      alertEl.className = order.facturaAHecha ? 'sale-debt-banner clean' : 'sale-debt-banner has-debt';
+      alertEl.innerHTML = `<b>🧾 LLEVA FACTURA (${escapeHtml(inv.tipoFactura.toUpperCase())})</b> · CUIT: <b>${escapeHtml(inv.cuit || 'Sin cargar')}</b>`
+        + (order.facturaAHecha ? ' · ✅ Ya marcada como hecha' : ' · ⚠ Pendiente de facturar / confirmar');
+    } else {
+      alertEl.style.display = 'none';
+      alertEl.textContent = '';
+    }
+  }
+  const faChk = document.getElementById('delFacturaACheck');
+  if(faChk) faChk.checked = !!order.facturaAHecha;
   const modeEl = document.getElementById('delPayMode');
   modeEl.value = pendiente <= 0 ? 'already_paid' : 'paid';
   document.getElementById('delPromiseDate').value = order.fechaCobroAcordada || '';
@@ -8369,7 +8946,13 @@ document.getElementById('depNewPayMode')?.addEventListener('change', e => {
   if(wrap) wrap.style.display = e.target.value === 'partial' ? '' : 'none';
 });
 document.getElementById('depNewDeductStock')?.addEventListener('change', () => renderDepWorkspace());
-document.getElementById('depRefreshBtn')?.addEventListener('click', () => loadOrdersFromSheets(true));
+document.getElementById('depRefreshBtn')?.addEventListener('click', async () => {
+  await loadOrdersFromSheets(true);
+  if(isSheetsConfigured() && typeof loadClientsFromSheets === 'function'){
+    await loadClientsFromSheets(true);
+    renderDepositoSection();
+  }
+});
 document.getElementById('depGoGeneralBtn')?.addEventListener('click', () => {
   if(canAccessAdminSection('general')) switchAdminSection('general');
   else showToast('Pedile al administrador configurar Google Sheets en Admin → General.');
@@ -8378,6 +8961,12 @@ document.getElementById('depOpenRemitoCfgBtn')?.addEventListener('click', openRe
 document.querySelectorAll('[data-dep-tab]').forEach(btn => {
   btn.addEventListener('click', () => {
     activeDepTab = btn.dataset.depTab;
+    renderDepositoSection();
+  });
+});
+document.querySelectorAll('[data-dep-fa-filter]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    activeDepReadyFaFilter = btn.dataset.depFaFilter || 'all';
     renderDepositoSection();
   });
 });
@@ -8628,6 +9217,8 @@ document.getElementById('delConfirmBtn')?.addEventListener('click', async () => 
     ? (document.getElementById('delPromiseDate').value || '')
     : '';
 
+  const facturaAHecha = !!document.getElementById('delFacturaACheck')?.checked;
+
   statusEl.textContent = 'Confirmando entrega en Google Sheets...';
   btn.disabled = true;
   try{
@@ -8637,7 +9228,8 @@ document.getElementById('delConfirmBtn')?.addEventListener('click', async () => 
       monto,
       medioPago: document.getElementById('delMethod').value,
       fechaCobroAcordada,
-      nota: document.getElementById('delNote').value.trim()
+      nota: document.getElementById('delNote').value.trim(),
+      facturaAHecha
     });
     upsertOrderInCache({
       saleId: o.saleId,
@@ -8647,7 +9239,8 @@ document.getElementById('delConfirmBtn')?.addEventListener('click', async () => 
       saldoVenta: res.saldoVenta,
       estado: res.estado,
       fechaCobroAcordada: res.fechaCobroAcordada || '',
-      nota: res.nota !== undefined ? res.nota : o.nota
+      nota: res.nota !== undefined ? res.nota : o.nota,
+      facturaAHecha: res.facturaAHecha !== undefined ? !!res.facturaAHecha : facturaAHecha
     });
     if(res.clientBalance) upsertClientInCache(res.clientBalance);
     closeOverlayEl(deliveryOverlay);
@@ -10682,7 +11275,8 @@ function renderMyAccountModalContent(data, fallbackUser){
     ['Teléfono / WhatsApp', c.telefono || '—'],
     ['CUIT', c.cuit || '—'],
     ['Medio de pago habitual', c.medioPago || '—'],
-    ['Remito / Factura', c.remitoFactura || '—']
+    ['Remito / Factura', c.remitoFactura || '—'],
+    ['Etiquetado', formatClientEtiquetadoText(parseClientEtiquetado(c.vaEtiquetado, c.etiquetadoPct))]
   ];
   document.getElementById('myAccInfoGrid').innerHTML = fields.map(([k, v]) => `
     <div class="myacc-data-item"><small>${escapeHtml(k)}</small><span>${escapeHtml(v)}</span></div>`).join('');

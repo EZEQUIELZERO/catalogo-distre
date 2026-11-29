@@ -667,3 +667,14 @@ Fecha: 2026-11-29
   - **Cliente**: accede solo a `EN STOCK`, puede consultar todos sus datos y saldo en **📋 Mi cuenta y saldo** (`#myAccountOverlay`) y enviar pedidos únicamente a su nombre desde el carrito.
   - **Depósito**: accede únicamente al módulo **🏭 Depósito** sin acceso al resto de pestañas administrativas.
 Archivos: data/users.json, index.html, NOTASDEVER.MD
+
+### #052 - Etiquetado (0–100%), Factura + CUIT en Depósito y marca "Factura A hecha" en pedidos armados
+Fecha: 2026-11-29
+- **Google Apps Script (`apps-script/Code.gs`)**:
+  - `getClientsPayload_` lee la columna P (`VA ETIQUETADO?`) usando valores mostrados para preservar porcentajes y devuelve `vaEtiquetado`, `etiquetadoPct` (0–100) junto con `cuit` y `remitoFactura`; `handleGetOrders_` incluye esos metadatos en cada pedido.
+  - Nuevos endpoints `updateClientFiscal` (edita CUIT, `VA ETIQUETADO?` en formato `NO` / `SI X%` y `REMITO/FACTURA` en `CLIENTES`) y `setOrderFacturaA` (actualiza la nueva columna `FACTURA_A_HECHA` en `VENTAS` para pedidos armados y entregados).
+- **Depósito (`index.html`)**:
+  - Al elegir cliente en **➕ Nuevo pedido** o abrir un pedido existente, el panel `#depClientPackingInfo` muestra claramente si **va etiquetado** y su **porcentaje de 0 a 100%** (con barra visual), y si **lleva factura**, destacando tipo de factura y **CUIT** (con botón de copiado) más edición rápida inline (**✏ Editar etiquetado / factura**).
+  - En **✅ Pedidos listos** (y en las tarjetas de pedidos, armado y modal de entrega) se muestran las etiquetas de etiquetado %, **LLEVA FACTURA + CUIT**, el selector/checkbox **`Factura A hecha`** persistido en Google Sheets y el filtro rápido (`Todos`, `🧾 Sin Factura A`, `✅ Con Factura A hecha`).
+  - El modal **Nuevo cliente** (`#clientFormOverlay`) ahora permite definir `Remito / Factura` y `¿Va etiquetado?` con porcentaje `0–100%`.
+Archivos: apps-script/Code.gs, index.html, NOTASDEVER.MD

@@ -28,7 +28,7 @@ const HEADERS = {
     'CONDICION', 'MEDIO_PAGO', 'ESTADO', 'NOTA',
     'ESTADO_DEPOSITO', 'FECHA_ARMADO', 'FECHA_ENTREGA',
     'FECHA_COBRO_ACORDADA', 'DEVOLUCIONES_JSON', 'TOTAL_DEVOLUCIONES',
-    'SALDO_ANTERIOR', 'SALDO_ANTERIOR_DESC', 'VENDEDOR'
+    'SALDO_ANTERIOR', 'SALDO_ANTERIOR_DESC', 'VENDEDOR', 'FACTURA_A_HECHA'
   ],
   VENTAS_DETALLE: [
     'ID_VENTA', 'FECHA', 'CATALOGO', 'EAN', 'DESCRIPCION',
@@ -303,6 +303,68 @@ function isManualDebtRow_(v) {
   return est === 'DEUDA_MANUAL' || cat === 'DEUDA_MANUAL' || id.indexOf('D-') === 0;
 }
 
+function isTruthyFlag_(val) {
+  if (val === true) return true;
+  return /^(SI|SÍ|S|TRUE|1|YES|HECHA|OK)$/i.test(String(val === null || val === undefined ? '' : val).trim());
+}
+
+function parseEtiquetado_(rawVal, explicitPct) {
+  if (explicitPct !== undefined && explicitPct !== null && String(explicitPct).trim() !== '') {
+    const n = Number(String(explicitPct).replace(',', '.').replace('%', '').trim());
+    if (Number.isFinite(n)) {
+      const pct = Math.max(0, Math.min(100, Math.round(n)));
+      return { enabled: pct > 0, pct: pct };
+    }
+  }
+  const raw = String(rawVal === null || rawVal === undefined ? '' : rawVal).trim();
+  if (!raw) return { enabled: false, pct: 0 };
+
+  const pctMatch = raw.match(/(\d+(?:[.,]\d+)?)\s*%/);
+  if (pctMatch) {
+    const n = parseFloat(pctMatch[1].replace(',', '.'));
+    if (Number.isFinite(n)) {
+      const pct = Math.max(0, Math.min(100, Math.round(n)));
+      return { enabled: pct > 0, pct: pct };
+    }
+  }
+
+  if (/^\d+(?:[.,]\d+)?$/.test(raw)) {
+    const n = parseFloat(raw.replace(',', '.'));
+    if (Number.isFinite(n)) {
+      const scaled = (n > 0 && n < 1) ? Math.round(n * 100) : Math.round(n);
+      const pct = Math.max(0, Math.min(100, scaled));
+      return { enabled: pct > 0, pct: pct };
+    }
+  }
+
+  const numMatch = raw.match(/(\d+(?:[.,]\d+)?)/);
+  if (numMatch) {
+    const n = parseFloat(numMatch[1].replace(',', '.'));
+    if (Number.isFinite(n)) {
+      const pct = Math.max(0, Math.min(100, Math.round(n)));
+      return { enabled: pct > 0, pct: pct };
+    }
+  }
+
+  if (/^(NO|N|FALSE|NINGUNO|SIN|NO\s+VA|-)$/i.test(raw)) {
+    return { enabled: false, pct: 0 };
+  }
+  if (/^(SI|SÍ|S|YES|TRUE|ETIQUETADO|VA)/i.test(raw)) {
+    return { enabled: true, pct: null };
+  }
+  return { enabled: false, pct: 0 };
+}
+
+function formatVaEtiquetadoCell_(vaEtiquetado, etiquetadoPct) {
+  if (vaEtiquetado === false || /^(NO|N|FALSE|0|0%)$/i.test(String(vaEtiquetado === null || vaEtiquetado === undefined ? '' : vaEtiquetado).trim())) {
+    return 'NO';
+  }
+  const parsed = parseEtiquetado_(vaEtiquetado, etiquetadoPct);
+  if (!parsed.enabled || parsed.pct === 0) return 'NO';
+  if (typeof parsed.pct === 'number') return 'SI ' + parsed.pct + '%';
+  return 'SI';
+}
+
 function readSheetObjects_(ss, name) {
   const sh = ss.getSheetByName(name);
   if (!sh || sh.getLastRow() <= 1) return [];
@@ -328,6 +390,9 @@ function getClientsPayload_(ss) {
   const lastRow = findLastClientRow_(clientsSh, headerRow);
   const rawClients = lastRow > headerRow
     ? clientsSh.getRange(headerRow + 1, 1, lastRow - headerRow, 17).getValues()
+    : [];
+  const displayClients = lastRow > headerRow
+    ? clientsSh.getRange(headerRow + 1, 1, lastRow - headerRow, 17).getDisplayValues()
     : [];
 
   const ventas = readSheetObjects_(ss, SHEET_NAMES.VENTAS);
@@ -370,6 +435,7 @@ function getClientsPayload_(ss) {
 
   rawClients.forEach(function (row, idx) {
     if (!isRealClientRow_(row)) return;
+    const dRow = displayClients[idx] || row;
     const rowIndex = headerRow + 1 + idx;
     const codigo = String(row[0] || '').trim();
     const cliente = String(row[1] || '').trim();
@@ -383,6 +449,11 @@ function getClientsPayload_(ss) {
       debtorsCount += 1;
       totalDeuda = round2_(totalDeuda + saldo);
     }
+    const telefono = String(dRow[7] || row[7] || '').trim();
+    const cuit = String(dRow[8] || row[8] || '').trim();
+    const vaEtiquetadoRaw = String(dRow[15] || row[15] || '').trim();
+    const etiq = parseEtiquetado_(vaEtiquetadoRaw);
+    const remitoFactura = String(dRow[16] || row[16] || '').trim();
     clients.push({
       rowIndex: rowIndex,
       codigo: codigo,
@@ -392,10 +463,12 @@ function getClientsPayload_(ss) {
       nombre: nombre,
       direccion: String(row[5] || '').trim(),
       esCliente: String(row[6] || '').trim(),
-      telefono: String(row[7] || '').trim(),
-      cuit: String(row[8] || '').trim(),
+      telefono: telefono,
+      cuit: cuit,
       medioPago: String(row[9] || '').trim(),
-      remitoFactura: String(row[16] || '').trim(),
+      vaEtiquetado: vaEtiquetadoRaw,
+      etiquetadoPct: etiq.pct,
+      remitoFactura: remitoFactura,
       totalVentas: st.totalVentas,
       totalCobros: st.totalCobros,
       saldo: saldo,
@@ -513,6 +586,8 @@ function handleCreateClient_(body) {
     const nextCode = getMaxClientCode_(vals, headerRow) + 1;
     const newRowNum = lastRow + 1;
 
+    const vaEtiquetadoCell = formatVaEtiquetadoCell_(c.vaEtiquetado, c.etiquetadoPct);
+    const etiq = parseEtiquetado_(vaEtiquetadoCell);
     const rowValues = [
       nextCode,
       cliente,
@@ -524,7 +599,8 @@ function handleCreateClient_(body) {
       String(c.telefono || '').trim(),
       String(c.cuit || '').trim(),
       String(c.medioPago || '').trim(),
-      '', '', '', '', '', '',
+      '', '', '', '', '',
+      vaEtiquetadoCell,
       String(c.remitoFactura || '').trim()
     ];
     sh.getRange(newRowNum, 1, 1, 17).setValues([rowValues]);
@@ -544,6 +620,8 @@ function handleCreateClient_(body) {
         telefono: rowValues[7],
         cuit: rowValues[8],
         medioPago: rowValues[9],
+        vaEtiquetado: vaEtiquetadoCell,
+        etiquetadoPct: etiq.pct,
         remitoFactura: rowValues[16],
         totalVentas: 0,
         totalCobros: 0,
@@ -553,6 +631,80 @@ function handleCreateClient_(body) {
         lastActivity: ''
       }
     };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function handleUpdateClientFiscal_(body) {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(15000);
+  try {
+    const info = ensureSheets_(false);
+    const sh = info.clientsSh;
+    const headerRow = info.headerRow;
+    const c = body.client || body;
+    const targetCodigo = String(c.codigo || body.codigo || '').trim();
+    const targetCliente = String(c.cliente || body.cliente || '').trim();
+    const targetNomUp = normName_(targetCliente);
+    let rowIdx = Number(c.rowIndex || body.rowIndex);
+
+    const lastRow = findLastClientRow_(sh, headerRow);
+    const matchesRow = function (rNum) {
+      if (!(rNum > headerRow && rNum <= lastRow)) return false;
+      const vals = sh.getRange(rNum, 1, 1, 5).getValues()[0];
+      const rc = String(vals[0] || '').trim();
+      const rn = normName_(vals[1] || vals[4]);
+      if (targetCodigo && rc) return rc === targetCodigo;
+      if (targetNomUp && rn) return rn === targetNomUp;
+      return false;
+    };
+
+    if (!matchesRow(rowIdx)) {
+      rowIdx = -1;
+      if (lastRow > headerRow) {
+        const allVals = sh.getRange(headerRow + 1, 1, lastRow - headerRow, 5).getValues();
+        for (let i = 0; i < allVals.length; i++) {
+          const rc = String(allVals[i][0] || '').trim();
+          const rn = normName_(allVals[i][1] || allVals[i][4]);
+          if (targetCodigo && rc === targetCodigo) {
+            rowIdx = headerRow + 1 + i;
+            break;
+          }
+          if (!targetCodigo && targetNomUp && rn === targetNomUp) {
+            rowIdx = headerRow + 1 + i;
+            break;
+          }
+        }
+        if (rowIdx < 0 && targetNomUp) {
+          for (let i = 0; i < allVals.length; i++) {
+            const rn = normName_(allVals[i][1] || allVals[i][4]);
+            if (rn === targetNomUp) {
+              rowIdx = headerRow + 1 + i;
+              break;
+            }
+          }
+        }
+      }
+    }
+
+    if (rowIdx < headerRow + 1) {
+      throw new Error('No se encontró el cliente en la hoja CLIENTES.');
+    }
+
+    const vaEtiquetadoCell = formatVaEtiquetadoCell_(c.vaEtiquetado, c.etiquetadoPct);
+    const cuitVal = String(c.cuit !== undefined ? c.cuit : '').trim();
+    const remitoFacturaVal = String(c.remitoFactura !== undefined ? c.remitoFactura : '').trim();
+
+    sh.getRange(rowIdx, 9).setValue(cuitVal);
+    sh.getRange(rowIdx, 16).setValue(vaEtiquetadoCell);
+    sh.getRange(rowIdx, 17).setValue(remitoFacturaVal);
+
+    const rowIdent = sh.getRange(rowIdx, 1, 1, 5).getValues()[0];
+    const resolvedCodigo = String(rowIdent[0] || targetCodigo || '').trim();
+    const resolvedCliente = String(rowIdent[1] || rowIdent[4] || targetCliente || '').trim();
+    const updatedClient = findClientBalance_(info.ss, resolvedCodigo, resolvedCliente);
+    return { ok: true, client: updatedClient };
   } finally {
     lock.releaseLock();
   }
@@ -631,6 +783,7 @@ function handleRegisterSale_(body) {
     const devs = Array.isArray(body.devoluciones) ? body.devoluciones : [];
     const totalDevoluciones = round2_(body.totalDevoluciones);
     const vendedor = String(body.vendedor || '').trim();
+    const facturaAHecha = isTruthyFlag_(body.facturaAHecha);
 
     const saleId = makeId_(ss, 'V', now);
 
@@ -640,7 +793,7 @@ function handleRegisterSale_(body) {
       clienteName, subtotal, descBulto, total, pagado, saldoVenta,
       condicion, medioPago, estado, nota,
       estadoDeposito, fechaArmado, '', '', JSON.stringify(devs), totalDevoluciones,
-      saldoAnterior, saldoAnteriorDesc, vendedor
+      saldoAnterior, saldoAnteriorDesc, vendedor, facturaAHecha ? 'SI' : ''
     ]);
 
     const deductions = Array.isArray(body.stockDeductions) ? body.stockDeductions : [];
@@ -706,6 +859,7 @@ function handleRegisterSale_(body) {
       saldoAnterior: saldoAnterior,
       saldoAnteriorDesc: saldoAnteriorDesc,
       vendedor: vendedor,
+      facturaAHecha: facturaAHecha,
       clientBalance: clientBalance
     };
   } finally {
@@ -792,6 +946,10 @@ function handleGetOrders_(ss) {
       direccion: cliMeta.direccion || '',
       telefono: cliMeta.telefono || '',
       zona: cliMeta.zona || '',
+      cuit: cliMeta.cuit || '',
+      remitoFactura: cliMeta.remitoFactura || '',
+      vaEtiquetado: cliMeta.vaEtiquetado || '',
+      etiquetadoPct: cliMeta.etiquetadoPct !== undefined ? cliMeta.etiquetadoPct : 0,
       clientSaldo: typeof cliMeta.saldo === 'number' ? cliMeta.saldo : 0,
       subtotal: round2_(v.SUBTOTAL),
       descBulto: round2_(v.DESC_BULTO),
@@ -810,6 +968,7 @@ function handleGetOrders_(ss) {
       fechaEntrega: String(v.FECHA_ENTREGA || '').trim(),
       fechaCobroAcordada: String(v.FECHA_COBRO_ACORDADA || '').trim(),
       vendedor: String(v.VENDEDOR || '').trim(),
+      facturaAHecha: isTruthyFlag_(v.FACTURA_A_HECHA),
       isManualDebt: isManualDebtRow_(v),
       devoluciones: devoluciones,
       items: items
@@ -876,6 +1035,12 @@ function handleSaveOrderPacking_(body) {
       ? String(body.vendedor || '').trim()
       : String(row[22] || '').trim();
     row[22] = vendedor;
+    const facturaAHecha = body.facturaAHecha !== undefined
+      ? isTruthyFlag_(body.facturaAHecha)
+      : isTruthyFlag_(row[23]);
+    if (body.facturaAHecha !== undefined) {
+      row[23] = facturaAHecha ? 'SI' : 'NO';
+    }
     ventasSh.getRange(rowIdx, 1, 1, HEADERS.VENTAS.length).setValues([row]);
 
     const items = Array.isArray(body.items) ? body.items : [];
@@ -944,6 +1109,7 @@ function handleSaveOrderPacking_(body) {
       saldoVenta: saldoVenta,
       estado: estado,
       vendedor: vendedor,
+      facturaAHecha: facturaAHecha,
       clientBalance: clientBalance
     };
   } finally {
@@ -1002,6 +1168,12 @@ function handleConfirmDelivery_(body) {
     row[14] = 'ENTREGADO';
     row[16] = fecha;
     row[17] = fechaCobroAcordada;
+    const facturaAHecha = body.facturaAHecha !== undefined
+      ? isTruthyFlag_(body.facturaAHecha)
+      : isTruthyFlag_(row[23]);
+    if (body.facturaAHecha !== undefined) {
+      row[23] = facturaAHecha ? 'SI' : 'NO';
+    }
     ventasSh.getRange(rowIdx, 1, 1, HEADERS.VENTAS.length).setValues([row]);
 
     const clientBalance = findClientBalance_(ss, codigo, clienteName);
@@ -1016,6 +1188,7 @@ function handleConfirmDelivery_(body) {
       estado: estado,
       fechaCobroAcordada: fechaCobroAcordada,
       nota: finalNota,
+      facturaAHecha: facturaAHecha,
       clientBalance: clientBalance
     };
   } finally {
@@ -1036,6 +1209,25 @@ function handleReopenOrder_(body) {
     if (rowIdx < 2) throw new Error('No se encontró la venta ' + saleId + '.');
     ventasSh.getRange(rowIdx, 15).setValue('EN_ESPERA');
     return { ok: true, saleId: saleId, estadoDeposito: 'EN_ESPERA' };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function handleSetOrderFacturaA_(body) {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(15000);
+  try {
+    const info = ensureSheets_(false);
+    const ss = info.ss;
+    const saleId = String(body.saleId || '').trim();
+    if (!saleId) throw new Error('Falta ID de venta.');
+    const ventasSh = ss.getSheetByName(SHEET_NAMES.VENTAS);
+    const rowIdx = findVentaRowIndex_(ventasSh, saleId);
+    if (rowIdx < 2) throw new Error('No se encontró la venta ' + saleId + '.');
+    const done = isTruthyFlag_(body.facturaAHecha);
+    ventasSh.getRange(rowIdx, 24).setValue(done ? 'SI' : 'NO');
+    return { ok: true, saleId: saleId, facturaAHecha: done };
   } finally {
     lock.releaseLock();
   }
@@ -1082,6 +1274,7 @@ function handleCancelOrder_(body) {
     row[19] = 0;
     row[20] = 0;
     row[21] = '';
+    row[23] = '';
     ventasSh.getRange(rowIdx, 1, 1, HEADERS.VENTAS.length).setValues([row]);
 
     const detSh = ss.getSheetByName(SHEET_NAMES.VENTAS_DETALLE);
@@ -1221,7 +1414,8 @@ function handleRegisterDebt_(body) {
       0,
       0,
       '',
-      vendedor
+      vendedor,
+      ''
     ]);
 
     const clientBalance = findClientBalance_(ss, codigo, clienteName);
@@ -1360,6 +1554,7 @@ function doPost(e) {
     if (action === 'getClients') return jsonOut_(handleGetClients_(ss));
     if (action === 'getClientLedger') return jsonOut_(handleGetClientLedger_(ss, body));
     if (action === 'createClient') return jsonOut_(handleCreateClient_(body));
+    if (action === 'updateClientFiscal') return jsonOut_(handleUpdateClientFiscal_(body));
     if (action === 'registerSale') return jsonOut_(handleRegisterSale_(body));
     if (action === 'registerPayment') return jsonOut_(handleRegisterPayment_(body));
     if (action === 'registerDebt') return jsonOut_(handleRegisterDebt_(body));
@@ -1369,6 +1564,7 @@ function doPost(e) {
     if (action === 'saveOrderPacking') return jsonOut_(handleSaveOrderPacking_(body));
     if (action === 'confirmDelivery') return jsonOut_(handleConfirmDelivery_(body));
     if (action === 'reopenOrderToPacking') return jsonOut_(handleReopenOrder_(body));
+    if (action === 'setOrderFacturaA') return jsonOut_(handleSetOrderFacturaA_(body));
     if (action === 'cancelOrder') return jsonOut_(handleCancelOrder_(body));
 
     throw new Error('Acción desconocida: ' + action);
