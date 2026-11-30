@@ -6555,12 +6555,14 @@
     {
       "ean": "7791274201882",
       "name": "GO TO BE BODY CREAM GLOW IN PROGRESS 340",
+      "desc": "",
       "price": 7310,
       "tab": "algabo",
       "cat": "GO TO BE",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/gotobe_body_cream_340_glowinprogress-f40046fcb33ffcbbf017799819471709-480-0.webp",
       "brand": "ALGABO",
+      "stock": 4,
       "catalogName": "CREMA CORPORAL GLOW IN PROGRESS 340 ML",
       "bulto": 12,
       "descuentoBulto": 3
@@ -6568,12 +6570,14 @@
     {
       "ean": "7791274201905",
       "name": "GO TO BE BODY CREAM THE PLOT TWIST 340",
+      "desc": "",
       "price": 7310,
       "tab": "algabo",
       "cat": "GO TO BE",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/gotobe_body_cream_340_plotwist-3e9d887a946845561d17799819325281-480-0.webp",
       "brand": "ALGABO",
+      "stock": 1,
       "catalogName": "CREMA CORPORAL THE PLOT TWIST 340 ML",
       "bulto": 12,
       "descuentoBulto": 3
@@ -6778,12 +6782,14 @@
     {
       "ean": "7791274000119",
       "name": "BABY COLONIA DULCES MIMOS 125",
+      "desc": "",
       "price": 3310,
       "tab": "algabo",
       "cat": "BEBE",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/colonia-x125-dulces-mimos-copia11-63fe74d46feda036c916384715912034-480-0.webp",
       "brand": "ALGABO",
+      "stock": 3,
       "catalogName": "COLONIA PARA BEBE DULCE MIMOS 125 ML",
       "bulto": 15,
       "descuentoBulto": 3
@@ -7101,12 +7107,14 @@
     {
       "ean": "7791274197017",
       "name": "BABY WIPES 20",
+      "desc": "",
       "price": 1540,
       "tab": "algabo",
       "cat": "BEBE",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-baby-toallitas-humedas-x20-u-77912741970171-693ec200f6a9e4479e16897066158459-480-0.webp",
       "brand": "ALGABO",
+      "stock": 85,
       "catalogName": "TOALLITAS HUMEDAS 20 UD",
       "bulto": 48,
       "descuentoBulto": 3
@@ -7540,12 +7548,14 @@
     {
       "ean": "7791274201790",
       "name": "ALGABO ROLL ON MEN 60",
+      "desc": "",
       "price": 1770,
       "tab": "algabo",
       "cat": "HOMBRE",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-men-roll-on-antitranspirante-x60-ml-7791274201790-0c02118bd680cde8b617654586877595-480-0.webp",
       "brand": "ALGABO",
+      "stock": 3,
       "catalogName": "DESODORANTE BOLILLA HOMBRE 60 ML",
       "bulto": 24,
       "descuentoBulto": 3
@@ -7776,12 +7786,14 @@
     {
       "ean": "7791274196416",
       "name": "ALGABO FOOT DP 200",
+      "desc": "",
       "price": 2390,
       "tab": "algabo",
       "cat": "TALCOS",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-foot-polvo-pedico-x200-g-repuesto-economico-doypack-77912741964161-39120d935a4ede8ce616897074896751-480-0.webp",
       "brand": "ALGABO",
+      "stock": 12,
       "catalogName": "REPUESTO TALCO PARA PIES 200 ML",
       "bulto": 24,
       "descuentoBulto": 3
@@ -7984,12 +7996,14 @@
     {
       "ean": "7791274188350",
       "name": "ALGABO TALCO PERF FLORAL 250",
+      "desc": "",
       "price": 2770,
       "tab": "algabo",
       "cat": "TALCOS",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-talco-x250-floral-779127418835011-2c0d8c7fe272728f3516487569670206-480-0.webp",
       "brand": "ALGABO",
+      "stock": 3,
       "catalogName": "TALCO PERFUMADO FLORAL 250 ML",
       "bulto": 12,
       "descuentoBulto": 3
@@ -7997,12 +8011,14 @@
     {
       "ean": "7791274196461",
       "name": "ALGABO TALCO PERF BOLSITA 200",
+      "desc": "",
       "price": 1920,
       "tab": "algabo",
       "cat": "TALCOS",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-talco-x200-perfumado-77912741964782-3039c189b4c9b9b09216897082595929-480-0.webp",
       "brand": "ALGABO",
+      "stock": 1,
       "catalogName": "REPUESTO TALCO PERFUMADO 200 ML",
       "bulto": 24,
       "descuentoBulto": 3
@@ -8023,12 +8039,14 @@
     {
       "ean": "7791274198793",
       "name": "ALGABO ENJUAGUE BUCAL 250",
+      "desc": "",
       "price": 3540,
       "tab": "algabo",
       "cat": "HIGIENE BUCAL",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-enjuage-bucal-x250-ml-arctic-menthol-7791274198793-5787660e30461d07d117655424880025-480-0.webp",
       "brand": "ALGABO",
+      "stock": 2,
       "catalogName": "ENJUAGUE BUCAL MENTOL 250 ML",
       "bulto": 12,
       "descuentoBulto": 3
@@ -8036,12 +8054,14 @@
     {
       "ean": "7791274196485",
       "name": "ALGABO ENJUAGUE BUCAL 500",
+      "desc": "",
       "price": 4390,
       "tab": "algabo",
       "cat": "HIGIENE BUCAL",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-enjuage-bucal-x500-ml-arctic-menthol-7791274196485-1b3c85b87f61c25e8f17655424045553-480-0.webp",
       "brand": "ALGABO",
+      "stock": 2,
       "catalogName": "ENJUAGUE BUCAL MENTOL 500 ML",
       "bulto": 12,
       "descuentoBulto": 3
@@ -8088,12 +8108,14 @@
     {
       "ean": "7791274201653",
       "name": "ALGABO ENJ BUCAL ANTIBAC 250",
+      "desc": "",
       "price": 3540,
       "tab": "algabo",
       "cat": "HIGIENE BUCAL",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/7791274201653-bd70fadfeceab4f08017600167273663-480-0.webp",
       "brand": "ALGABO",
+      "stock": 1,
       "catalogName": "ENJUAGUE BUCAL ANTIBACTERIAL 250 ML",
       "bulto": 12,
       "descuentoBulto": 3
@@ -8101,12 +8123,14 @@
     {
       "ean": "7791274201646",
       "name": "ALGABO ENJ BUCAL ANTIBAC  500",
+      "desc": "",
       "price": 4390,
       "tab": "algabo",
       "cat": "HIGIENE BUCAL",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/diseno-sin-titulo-2-056891546ef1ba824117600166726678-480-0.webp",
       "brand": "ALGABO",
+      "stock": 4,
       "catalogName": "ENJUAGUE BUCAL ANTIBACTERIAL 500 ML",
       "bulto": 12,
       "descuentoBulto": 3
@@ -8114,12 +8138,14 @@
     {
       "ean": "7791274200847",
       "name": "ALGABO ENJ BUCAL S/ALCOHOL 250",
+      "desc": "",
       "price": 3540,
       "tab": "algabo",
       "cat": "HIGIENE BUCAL",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-enjuage-bucal-x250-ml-cool-mint-7791274200847-268508d8bf2a22f2a417084557692532-480-0.webp",
       "brand": "ALGABO",
+      "stock": 14,
       "catalogName": "ENJUAGUE BUCAL SIN ALCOHOL 250 ML",
       "bulto": 12,
       "descuentoBulto": 3
@@ -8166,12 +8192,14 @@
     {
       "ean": "7791274199561",
       "name": "ALGABO JAB LIQ KAR-AGU 221",
+      "desc": "",
       "price": 2540,
       "tab": "algabo",
       "cat": "MANOS",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-jabon-liquido-x221-karite-y-aguacate-77912741995611-00968dd16e536c008016849381625134-480-0.webp",
       "brand": "ALGABO",
+      "stock": 13,
       "catalogName": "JAB. LIQ. PARA MANOS KARITE Y PALTA 221 ML",
       "bulto": 18,
       "descuentoBulto": 3
@@ -8192,12 +8220,14 @@
     {
       "ean": "7791274193408",
       "name": "ALGABO JAB LIQ CITRUS 300",
+      "desc": "",
       "price": 2620,
       "tab": "algabo",
       "cat": "MANOS",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-jabon-liquido-x300-citrus-splash-77912741934081-950dc141a5ee7fc31016560771661600-480-0.webp",
       "brand": "ALGABO",
+      "stock": 2,
       "catalogName": "JAB. LIQ. PARA MANOS CITRUS 300 ML",
       "bulto": 12,
       "descuentoBulto": 3
@@ -8257,12 +8287,14 @@
     {
       "ean": "7791274000485",
       "name": "ALGABO JAB LIQ CREMOSO 300",
+      "desc": "",
       "price": 2620,
       "tab": "algabo",
       "cat": "MANOS",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-jabon-liquido-x300-cream-77912740004851-307ca5c0ed477ac16216560773154056-480-0.webp",
       "brand": "ALGABO",
+      "stock": 4,
       "catalogName": "JAB. LIQ. PARA MANOS CREMOSO 300 ML",
       "bulto": 12,
       "descuentoBulto": 3
@@ -8374,12 +8406,14 @@
     {
       "ean": "7791274193392",
       "name": "ALGABO JAB LIQ GREEN TEA 300",
+      "desc": "",
       "price": 2620,
       "tab": "algabo",
       "cat": "MANOS",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-jabon-liquido-x300-greem-tea-77912741933921-d9c9b6b7c14fdbed5516560769010970-480-0.webp",
       "brand": "ALGABO",
+      "stock": 1,
       "catalogName": "JAB. LIQ. PARA MANOS TE VERDE 300 ML",
       "bulto": 12,
       "descuentoBulto": 3
@@ -8465,12 +8499,14 @@
     {
       "ean": "7791274200243",
       "name": "ULTRA SANITI GEL 250",
+      "desc": "",
       "price": 2920,
       "tab": "algabo",
       "cat": "MANOS",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-ultra-x250-ml-alcohol-en-gel-77912742002431-3fe19bb1061aa7eda916487618099237-480-0.webp",
       "brand": "ALGABO",
+      "stock": 22,
       "catalogName": "ALCOHOL EN GEL CON DISPENSER 250 ML",
       "bulto": 15,
       "descuentoBulto": 3
@@ -8839,12 +8875,14 @@
     {
       "ean": "7791274201721",
       "name": "ALGABO CARE ESPONJA EXFOLIANTE",
+      "desc": "",
       "price": 5770,
       "tab": "algabo",
       "cat": "CUIDADO",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-care-esponja-exfoliante-7791274201721-fa920f28088cefb08117629580790202-480-0.webp",
       "brand": "ALGABO",
+      "stock": 33,
       "catalogName": "ESPONJA EXFOLIANTE 1 UD",
       "bulto": 60,
       "descuentoBulto": 3
@@ -8943,12 +8981,14 @@
     {
       "ean": "7791274198564",
       "name": "ALGABO WIPES MICELARES 25",
+      "desc": "",
       "price": 2850,
       "tab": "algabo",
       "cat": "CUIDADO",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-micelar-toallitas-micelares-desmaquillantes-x25-u-7791274198564-b9e0c413a67003703117231300354888-480-0.webp",
       "brand": "ALGABO",
+      "stock": 38,
       "catalogName": "TOALLITAS HUMEDAS CON AGUA MICELAR 25 UD",
       "bulto": 24,
       "descuentoBulto": 3
@@ -8984,12 +9024,14 @@
     {
       "ean": "7791274197710",
       "name": "ALGABO WIPES DESMAQ 25",
+      "desc": "",
       "price": 2310,
       "tab": "algabo",
       "cat": "CUIDADO",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-toallitas-desmaquillantes-x25-u-7791274197710-5d26356738f8d37ad217231301344126-480-0.webp",
       "brand": "ALGABO",
+      "stock": 3,
       "catalogName": "TOALLITAS DESMAQUILLANTES 25 UD",
       "bulto": 24,
       "descuentoBulto": 3
@@ -9051,12 +9093,14 @@
     {
       "ean": "7791274199653",
       "name": "ALGABO HISOPOS ZIPPER 125",
+      "desc": "",
       "price": 1690,
       "tab": "algabo",
       "cat": "CUIDADO",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-hisopos-x125-u-bolsa-7791274199653-2d2d7aa1bdd60f956317605435922596-480-0.webp",
       "brand": "ALGABO",
+      "stock": 90,
       "catalogName": "HISOPOS CIERRE ZIPPER 125 UD",
       "bulto": 48,
       "descuentoBulto": 3
@@ -9168,12 +9212,14 @@
     {
       "ean": "7791274004711",
       "name": "ALGABO CREMA AVENA-KARITÉ 400",
+      "desc": "",
       "price": 5130,
       "tab": "algabo",
       "cat": "CUIDADO",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-natural-crema-corporal-pomo-x400-ml-avena-y-karite-779127400471111-856672b9d1d5a4ca3316681736810184-480-0.webp",
       "brand": "ALGABO",
+      "stock": 10,
       "catalogName": "CREMA CORPORAL C/DISP. AVENA 400 ML",
       "bulto": 12,
       "descuentoBulto": 3
@@ -9207,12 +9253,14 @@
     {
       "ean": "7791274201509",
       "name": "ALGABO CREM FACIAL ANTIAGE 100",
+      "desc": "",
       "price": 5130,
       "tab": "algabo",
       "cat": "CUIDADO",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-crema-facial-x100-ml-antiarrugas-7791274201509-7df9cca11c2a4e4fd417424749753953-480-0.webp",
       "brand": "ALGABO",
+      "stock": 8,
       "catalogName": "CREMA FACIAL ANTIAGE 100 ML",
       "bulto": 12,
       "descuentoBulto": 3
@@ -9220,12 +9268,14 @@
     {
       "ean": "7791274201516",
       "name": "ALGABO CREM FACIAL HUMECT 100",
+      "desc": "",
       "price": 5130,
       "tab": "algabo",
       "cat": "CUIDADO",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-crema-facial-x100-ml-humectante-7791274201516-ad95b726216724588117424753002996-480-0.webp",
       "brand": "ALGABO",
+      "stock": 9,
       "catalogName": "CREMA FACIAL HUMECTANTE 100 ML",
       "bulto": 12,
       "descuentoBulto": 3
@@ -9356,12 +9406,14 @@
     {
       "ean": "7791274197871",
       "name": "ALGABO BAÑO NATURAL POMO 200",
+      "desc": "",
       "price": 3200,
       "tab": "algabo",
       "cat": "SALUD CAPILAR",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-control-bano-de-crema-pomo-x200-barro-natural-77912741978712-6740f9acb044b7c36516564395121158-480-0.webp",
       "brand": "ALGABO",
+      "stock": 15,
       "catalogName": "TRATAMIENTO BAÑO NATURAL EN POMO 200 ML",
       "bulto": 12,
       "descuentoBulto": 3
@@ -9369,12 +9421,14 @@
     {
       "ean": "7791274009365",
       "name": "ALGABO BAÑO NATURAL ARGAN 350",
+      "desc": "",
       "price": 4390,
       "tab": "algabo",
       "cat": "SALUD CAPILAR",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-control-bano-de-crema-pote-x350-bano-natural-77912740093651-d56148175354fb861616564394354078-480-0.webp",
       "brand": "ALGABO",
+      "stock": 13,
       "catalogName": "TRATAMIENTO BAÑO NATURAL EN POTE 350 ML",
       "bulto": 6,
       "descuentoBulto": 3
@@ -9382,12 +9436,14 @@
     {
       "ean": "7791274197864",
       "name": "ALGABO BARRO VEGETAL POMO 200",
+      "desc": "",
       "price": 3200,
       "tab": "algabo",
       "cat": "SALUD CAPILAR",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-control-bano-de-crema-pomo-x200-barro-vegetal-77912741978641-7b87597e6bad9a3ef316564396803083-480-0.webp",
       "brand": "ALGABO",
+      "stock": 3,
       "catalogName": "TRATAMIENTO BARRO VEGETAL EN POMO 200 ML",
       "bulto": 12,
       "descuentoBulto": 3
@@ -9395,12 +9451,14 @@
     {
       "ean": "7791274087004",
       "name": "ALGABO BARRO VEGETAL POTE 350",
+      "desc": "",
       "price": 4390,
       "tab": "algabo",
       "cat": "SALUD CAPILAR",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-control-bano-de-crema-pote-x350-barro-vegetal-77912740870041-e0754fe31cbe1e3a1c16564396219224-480-0.webp",
       "brand": "ALGABO",
+      "stock": 1,
       "catalogName": "TRATAMIENTO BARRO VEGETAL EN POTE 350 ML",
       "bulto": 6,
       "descuentoBulto": 3
@@ -9408,12 +9466,14 @@
     {
       "ean": "7791274005121",
       "name": "ALGABO CREMA PEINAR ARGÁN 300",
+      "desc": "",
       "price": 3310,
       "tab": "algabo",
       "cat": "SALUD CAPILAR",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-crema-para-peinar-x300-ml-keratina-7791274001482-6c020c047044387ff317605439448860-480-0.webp",
       "brand": "ALGABO",
+      "stock": 6,
       "catalogName": "CREMA PARA PEINAR CON ARGA 300 ML",
       "bulto": 12,
       "descuentoBulto": 3
@@ -9421,12 +9481,14 @@
     {
       "ean": "7791274190131",
       "name": "ALGABO CREMA PEINAR RIZADO 300",
+      "desc": "",
       "price": 3310,
       "tab": "algabo",
       "cat": "SALUD CAPILAR",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-crema-para-peinar-x300-ml-rizados-7791274190131-3dc3399e6ada7f67a517605439854419-480-0.webp",
       "brand": "ALGABO",
+      "stock": 1,
       "catalogName": "CREMA PARA PEINAR RIZADO 300 ML",
       "bulto": 12,
       "descuentoBulto": 3
@@ -9434,12 +9496,14 @@
     {
       "ean": "7791274001482",
       "name": "ALGABO CREMA PEINAR KERAT 300",
+      "desc": "",
       "price": 3310,
       "tab": "algabo",
       "cat": "SALUD CAPILAR",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-crema-para-peinar-x300-ml-argan-7791274005121-a96edc3481be46426917605440214173-480-0.webp",
       "brand": "ALGABO",
+      "stock": 21,
       "catalogName": "CREMA PARA PEINAR CON KERATINA 300 ML",
       "bulto": 12,
       "descuentoBulto": 3
@@ -9761,12 +9825,14 @@
     {
       "ean": "7791274199455",
       "name": "ALGABO SH MANZ Y MAGNO EP 930",
+      "desc": "",
       "price": 2920,
       "tab": "algabo",
       "cat": "SH & AC CLASICO",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-natural-shampoo-x930-ml-ecopack-brillo-77912741994551-39bb2887f981b61c4716897064987330-480-0.webp",
       "brand": "ALGABO",
+      "stock": 9,
       "catalogName": "REPUESTO SHAMPOO MANZANILLA 930 ML",
       "bulto": 12,
       "descuentoBulto": 3
@@ -9774,12 +9840,14 @@
     {
       "ean": "7791274199493",
       "name": "ALGABO AC MANZ Y MAGN EP 930",
+      "desc": "",
       "price": 2920,
       "tab": "algabo",
       "cat": "SH & AC CLASICO",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-natural-acondicionador-x930-ml-ecopack-brillo-77912741994931-465e1bbdfd2d4cc03a16897076891692-480-0.webp",
       "brand": "ALGABO",
+      "stock": 10,
       "catalogName": "REPUESTO ACOND. MANZANILLA 930 ML",
       "bulto": 12,
       "descuentoBulto": 3
@@ -10012,12 +10080,14 @@
     {
       "ean": "7791274197857",
       "name": "VAIS PERF TELA SUAVE BRISA 250",
+      "desc": "",
       "price": 3390,
       "tab": "vais",
       "cat": "PERFUMINAS",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/vais-aromatizante-de-telas-x250-ml-suave-brisa-77912741978571-1a73ce0856c6eba37616566168575144-480-0.webp",
       "brand": "VAIS",
+      "stock": 17,
       "catalogName": "PERF. TEXTIL SUAVE BRISA 250 ML",
       "bulto": 16,
       "descuentoBulto": 3
@@ -10025,12 +10095,14 @@
     {
       "ean": "7791274198779",
       "name": "VAIS PERF CÁLIDA PRIM DP 250",
+      "desc": "",
       "price": 2590,
       "tab": "vais",
       "cat": "PERFUMINAS",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/vais-aromatizante-de-telas-x250-ml-calida-primavera-doypack-7791274198779-9608c386a12fcf5dab17480087490998-480-0.webp",
       "brand": "VAIS",
+      "stock": 6,
       "catalogName": "REPUESTO PERF. TEXTIL CALIDA PRIMAVERA 250 ML",
       "bulto": 12,
       "descuentoBulto": 3
