@@ -2445,14 +2445,17 @@
       "name": "HOME SPRAY SAPHIRUS - Sandia Pepino",
       "desc": "",
       "price": 7500,
-      "tab": "sandra-marzzan",
-      "cat": "TEXTIL 250 ML",
+      "tab": "saphirus",
+      "cat": "HOME SPRAY 500 ML",
       "subcat": "",
       "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQQNODDhHuLaqDTHdQHVzB0F66qyTNsMIzMszyYkT3TRg&s=10",
       "brand": "SANDRA MARZZAN",
       "catalogName": "SANDIA PEPINO",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "lists": [
+        "sandra-marzzan"
+      ]
     },
     {
       "ean": "7798184684033",
