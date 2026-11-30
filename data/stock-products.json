@@ -15209,6 +15209,20 @@
       "catalogName": "DIFUSOR DE AUTO VERBENA 10 ML",
       "stock": 16,
       "bulto": 20
+    },
+    {
+      "ean": "77983312",
+      "name": "DIFUSOR DE AUTO ACQUA 10 ML",
+      "desc": "",
+      "price": 4700,
+      "tab": "sandra-marzzan",
+      "cat": "AUTO",
+      "subcat": "",
+      "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRG1INdfJs6PA7YWd7u_uADeGpAEC0vLCDFgEZxO3deTg&s=10",
+      "brand": "SANDRA MARZZAN",
+      "catalogName": "DIFUSOR DE AUTO ACQUA 10 ML",
+      "stock": 15,
+      "bulto": 20
     }
   ]
 }
