@@ -6843,17 +6843,16 @@
     {
       "ean": "7791274200663",
       "name": "BABY OLEO CALCAREO 500",
-      "price": 5690,
+      "desc": "",
+      "price": 5300,
       "tab": "algabo",
-      "cat": "BEBE",
+      "cat": "ASANA",
       "subcat": "",
-      "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-baby-oleo-calcareo-x500-ml-7791274200663-a6027003742c649db817187211837353-480-0.webp",
+      "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRtRdV_LFnADS3rcG0H-khs4TZ7x0jcMOWp-zSpRpo0nw&s",
       "brand": "ALGABO",
-      "catalogName": "OLEO CALCAREO 500 ML",
-      "stock": 3,
-      "bulto": 12,
-      "descuentoBulto": 3,
-      "deleted": true
+      "catalogName": "OLEO CARCALEO PARA BEBE 500ML",
+      "stock": 2,
+      "bulto": 12
     },
     {
       "ean": "7791274200649",
