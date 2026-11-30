@@ -2358,15 +2358,19 @@
     {
       "ean": "7798184686877",
       "name": "DIFUSOR AROMATICO SAPHIRUS 125 ML - Fresias & Bergamota",
+      "desc": "",
       "price": 3950,
-      "tab": "sandra-marzzan",
-      "cat": "TEXTIL 250 ML",
+      "tab": "saphirus",
+      "cat": "DIFUSOR 125 ML",
       "subcat": "",
       "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTzD1qyJeGeLYfJ_1IGqu9IwaM7lGK8cwDVUDqm8wkFEA&s=10",
       "brand": "SANDRA MARZZAN",
       "catalogName": "VAINILLA ALMEND 250 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "lists": [
+        "sandra-marzzan"
+      ]
     },
     {
       "ean": "7798184689038",
