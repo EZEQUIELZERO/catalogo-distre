@@ -15428,6 +15428,18 @@
       "stock": 2,
       "catalogName": "PETALOS FLORALES",
       "bulto": 12
+    },
+    {
+      "ean": "22222",
+      "name": "AROMATIZADOR ECONOMICO A PILAS",
+      "desc": "",
+      "price": 15500,
+      "tab": "saphirus",
+      "cat": "APARATOS",
+      "subcat": "",
+      "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQSqpAC2lRBZMftIhnK975mFmzOKEvIq-OmTKRnKLURXg&s=10",
+      "brand": "SAPHIRUS",
+      "stock": 5
     }
   ]
 }
