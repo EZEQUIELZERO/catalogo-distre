@@ -6926,12 +6926,14 @@
     {
       "ean": "7791274202070",
       "name": "BABY JABON DE GLICERINA 80",
+      "desc": "",
       "price": 1170,
       "tab": "algabo",
       "cat": "BEBE",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-baby-jabon-de-glicerina-7791274202070-4609c627920a56535a17787833399913-480-0.webp",
       "brand": "ALGABO",
+      "stock": 3,
       "catalogName": "JABON PARA BEBE DE GLICERINA 80 GR",
       "bulto": 24,
       "descuentoBulto": 3
@@ -7746,12 +7748,14 @@
     {
       "ean": "7791274187742",
       "name": "ALGABO FOOT 100",
+      "desc": "",
       "price": 1770,
       "tab": "algabo",
       "cat": "TALCOS",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-foot-polvo-pedico-x100-g-77912741877421-f3a79f955fbfb2b1d716564411541619-480-0.webp",
       "brand": "ALGABO",
+      "stock": 17,
       "catalogName": "TALCO PARA PIES 100 ML",
       "bulto": 12,
       "descuentoBulto": 3
@@ -8500,12 +8504,14 @@
     {
       "ean": "7791274202148",
       "name": "ALGABO JAB TOCADOR FLOWER MIX 80",
+      "desc": "",
       "price": 800,
       "tab": "algabo",
       "cat": "MANOS",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-jabon-cremoso-x80-g-flower-mix-7791274202148-2c2165c4528f4c6fae17661549029921-480-0.webp",
       "brand": "ALGABO",
+      "stock": 112,
       "catalogName": "JABON DE TOCADOR FLOWER MIX X1 UD 80 GR",
       "bulto": 80,
       "descuentoBulto": 3
@@ -8513,12 +8519,14 @@
     {
       "ean": "7791274202131",
       "name": "ALGABO JAB TOCADOR FLOWER MIX 3X80",
+      "desc": "",
       "price": 2220,
       "tab": "algabo",
       "cat": "MANOS",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-jabon-cremoso-3-x80-g-flower-mix-7791274202131-eb007192c4e26e50a617661549926417-480-0.webp",
       "brand": "ALGABO",
+      "stock": 22,
       "catalogName": "JABON DE TOCADOR FLOWER MIX X3 UD 80 GR",
       "bulto": 60,
       "descuentoBulto": 3
@@ -8526,12 +8534,14 @@
     {
       "ean": "7791274202155",
       "name": "ALGABO JAB TOCADOR CREAM 80",
+      "desc": "",
       "price": 800,
       "tab": "algabo",
       "cat": "MANOS",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-jabon-cremoso-x80-g-cream-7791274202155-a116e697623648ffda17661547789428-480-0.webp",
       "brand": "ALGABO",
+      "stock": 111,
       "catalogName": "JABON DE TOCADOR CREMOSO X1 UD 80 GR",
       "bulto": 80,
       "descuentoBulto": 3
@@ -8552,12 +8562,14 @@
     {
       "ean": "7791274202087",
       "name": "ALGABO JAB GLICERINA FLORAL RAIN 90",
+      "desc": "",
       "price": 1050,
       "tab": "algabo",
       "cat": "MANOS",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/fotos-productos-nuevoes-1000x1000-y-jabones-editado-f5aa4800e453873b5617764364034151-480-0.webp",
       "brand": "ALGABO",
+      "stock": 5,
       "catalogName": "JABON DE TOCADOR GLICERINA FLORAL RAIN X1 UD 90 GR",
       "bulto": 24,
       "descuentoBulto": 3
@@ -10261,12 +10273,14 @@
     {
       "ean": "7791274192661",
       "name": "SALLY COLONIA 50",
+      "desc": "",
       "price": 6310,
       "tab": "algabo",
       "cat": "KIDS",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/sally-unicornio-colonia-x50-77912741926611-9cf019a74c3684a12716028822165825-480-0.webp",
       "brand": "ALGABO",
+      "stock": 1,
       "catalogName": "COLONIA SALLY 50 ML",
       "bulto": 12,
       "descuentoBulto": 3
@@ -10300,12 +10314,14 @@
     {
       "ean": "7791274199813",
       "name": "ZOMBIES COLONIA 125 ML",
+      "desc": "",
       "price": 6160,
       "tab": "algabo",
       "cat": "KIDS",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/ultra-zombies-body-splash-x125-estuche1-3d4e67a5d6a4e2049e16188355117478-480-0.webp",
       "brand": "ALGABO",
+      "stock": 6,
       "catalogName": "COLONIA EN SPRAY ZOMBIES 125 ML",
       "bulto": 12,
       "descuentoBulto": 3
@@ -10378,12 +10394,14 @@
     {
       "ean": "7791274002649",
       "name": "AVENGERS CAP AMERI COLONIA 125",
+      "desc": "",
       "price": 6460,
       "tab": "algabo",
       "cat": "KIDS",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/avengers-body-splash-x125-ironman-77912740026321-7c1b2d6cc67ab7ecff16365599183250-480-0.webp",
       "brand": "ALGABO",
+      "stock": 1,
       "catalogName": "COLONIA EN SPRAY CAPITAN AMERICA 125 ML",
       "bulto": 12,
       "descuentoBulto": 3
@@ -10404,12 +10422,14 @@
     {
       "ean": "7791274002632",
       "name": "AVENGERS IRON MAN COLONIA 125",
+      "desc": "",
       "price": 6460,
       "tab": "algabo",
       "cat": "KIDS",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/avengers-body-splash-x125-capitan-america-77912740026491-e35f13abc0a40df58d16365602614517-480-0.webp",
       "brand": "ALGABO",
+      "stock": 2,
       "catalogName": "COLONIA EN SPRAY IRON MAN 125 ML",
       "bulto": 12,
       "descuentoBulto": 3
