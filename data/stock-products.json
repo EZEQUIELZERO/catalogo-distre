@@ -3232,7 +3232,7 @@
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/06/saphirus-aerosoles-cony.jpg",
       "brand": "SAPHIRUS",
-      "stock": 1,
+      "stock": 0,
       "catalogName": "CONY",
       "bulto": 12,
       "descuentoBulto": 3
@@ -3435,7 +3435,7 @@
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/06/saphirus-aerosoles-uva.jpg",
       "brand": "SAPHIRUS",
-      "stock": 1,
+      "stock": 0,
       "catalogName": "UVA",
       "bulto": 12,
       "descuentoBulto": 3
@@ -3528,7 +3528,7 @@
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2026/06/20260604-aerosol-blossom-rouge-saphirus.webp",
       "brand": "SAPHIRUS",
-      "stock": 6,
+      "stock": 4,
       "catalogName": "BLOSSOM ROUGE",
       "bulto": 12,
       "descuentoBulto": 3
@@ -3569,7 +3569,7 @@
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/06/saphirus-aerosoles-bubblegum.jpg",
       "brand": "SAPHIRUS",
-      "stock": 2,
+      "stock": 0,
       "catalogName": "BUBBLEGUM",
       "bulto": 12,
       "descuentoBulto": 3
@@ -3753,7 +3753,7 @@
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/06/saphirus-aerosoles-linah.jpg",
       "brand": "SAPHIRUS",
-      "stock": 1,
+      "stock": 0,
       "catalogName": "LINAH",
       "bulto": 12,
       "descuentoBulto": 3
@@ -3848,7 +3848,7 @@
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2026/06/20260527-aerosol-golden-lord-saphirus.webp",
       "brand": "SAPHIRUS",
-      "stock": 1,
+      "stock": 0,
       "catalogName": "GOLDEN LORD",
       "bulto": 12,
       "descuentoBulto": 3
@@ -4019,7 +4019,7 @@
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/06/saphirus-aerosoles-paula.jpg",
       "brand": "SAPHIRUS",
-      "stock": 2,
+      "stock": 0,
       "catalogName": "PAULA",
       "bulto": 12,
       "descuentoBulto": 3
@@ -4073,7 +4073,7 @@
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/06/saphirus-aerosoles-frutilla-700x700.jpg",
       "brand": "SAPHIRUS",
-      "stock": 1,
+      "stock": 0,
       "catalogName": "FRUTILLA",
       "bulto": 12,
       "descuentoBulto": 3
@@ -4207,7 +4207,7 @@
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/06/saphirus-aerosoles-antitabaco.jpg",
       "brand": "SAPHIRUS",
-      "stock": 1,
+      "stock": 0,
       "catalogName": "ANTITABACO",
       "bulto": 12,
       "descuentoBulto": 3
@@ -8240,7 +8240,7 @@
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-hilo-dental-con-mango-floss-picks-x25-u-7791274201585-66a935acf5600cf3ba17655410158470-480-0.webp",
       "brand": "ALGABO",
-      "stock": 33,
+      "stock": 27,
       "catalogName": "HILO DENTAL CON MANGO 25 UDS",
       "bulto": 120,
       "descuentoBulto": 3
@@ -9243,7 +9243,7 @@
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-algodon-premium-x75-g-7791274201332-c009e1a0fc65080e9a17303937155431-480-0.png",
       "brand": "ALGABO",
-      "stock": 100,
+      "stock": 94,
       "catalogName": "ALGODON PREMIUM 75 GR",
       "bulto": 120,
       "descuentoBulto": 3
@@ -9286,7 +9286,7 @@
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-hisopos-x125-u-bolsa-7791274199653-2d2d7aa1bdd60f956317605435922596-480-0.webp",
       "brand": "ALGABO",
-      "stock": 90,
+      "stock": 84,
       "catalogName": "HISOPOS CIERRE ZIPPER 125 UD",
       "bulto": 48,
       "descuentoBulto": 3
@@ -11396,7 +11396,7 @@
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/002/063/283/products/aromatizadores_500-azahares-b1dcd6198ea7f017c517930393590973-1024-1024.webp",
       "brand": "SANDRA MARZZAN",
-      "stock": 8,
+      "stock": 7,
       "catalogName": "AZAHARES",
       "bulto": 12,
       "descuentoBulto": 3
@@ -11411,7 +11411,7 @@
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/002/063/283/products/aromatizadores_500-burbuja-de-jabon-e77df7ebe0140d6adc17930395745134-1024-1024.webp",
       "brand": "SANDRA MARZZAN",
-      "stock": 7,
+      "stock": 6,
       "catalogName": "BURBUJAS DE JABÓN",
       "bulto": 12,
       "descuentoBulto": 3
@@ -11536,7 +11536,7 @@
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/002/063/283/products/aromatizadores_500-maderas-de-oriente-6b118384b3e8865a6517930398708550-1024-1024.webp",
       "brand": "SANDRA MARZZAN",
-      "stock": 4,
+      "stock": 3,
       "catalogName": "MADERAS DE ORIENTE",
       "bulto": 12,
       "descuentoBulto": 3
@@ -11603,7 +11603,7 @@
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/002/063/283/products/aromatizadores_500-suavechito-eb25f7213dd0bd783c17930392879436-1024-1024.webp",
       "brand": "SANDRA MARZZAN",
-      "stock": 36,
+      "stock": 35,
       "catalogName": "SUAVECHITO",
       "bulto": 12,
       "descuentoBulto": 3
@@ -11618,7 +11618,7 @@
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/002/063/283/products/aromatizadores_500-suavidad-floral-83489c0230fc78f25617930395224333-1024-1024.webp",
       "brand": "SANDRA MARZZAN",
-      "stock": 10,
+      "stock": 9,
       "catalogName": "SUAVIDAD FLORAL",
       "bulto": 12,
       "descuentoBulto": 3
@@ -11672,7 +11672,7 @@
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/002/063/283/products/aromatizadores_500-verbena-cb9451d4c79a6d5f5517930393079400-1024-1024.webp",
       "brand": "SANDRA MARZZAN",
-      "stock": 5,
+      "stock": 4,
       "catalogName": "VERBENA",
       "bulto": 12,
       "descuentoBulto": 3
@@ -14431,7 +14431,7 @@
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2026/10/20261020-difusor-colgante-gossip-princess-saphirus-fb-700x700.webp",
       "brand": "SAPHIRUS",
-      "stock": 16,
+      "stock": 15,
       "catalogName": "GOSSIP PRINCESS",
       "bulto": 24,
       "descuentoBulto": 3
@@ -14446,7 +14446,7 @@
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2026/10/20261020-difusor-colgante-paraiso-rose-saphirus-fb-700x700.webp",
       "brand": "SAPHIRUS",
-      "stock": 15,
+      "stock": 14,
       "catalogName": "PARAISO ROSE",
       "bulto": 24,
       "descuentoBulto": 3
@@ -14491,7 +14491,7 @@
       "subcat": "",
       "img": "https://aromatessen-saphirus.com.ar/wp-content/uploads/2026/10/20261020-difusor-colgante-elixir-oriental-saphirus-fb.webp",
       "brand": "SAPHIRUS",
-      "stock": 15,
+      "stock": 14,
       "catalogName": "TASCANI DEO ACTITUD",
       "bulto": 24,
       "descuentoBulto": 3
@@ -14506,7 +14506,7 @@
       "subcat": "",
       "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQB2nAHqyRCaMvFSAAn8LOVZfLJYMsM4SDb9BpL0m_Vs9NY4KNAjbDovyA&s=10",
       "brand": "SAPHIRUS",
-      "stock": 17,
+      "stock": 16,
       "catalogName": "TASCANI DEO SINGULAR",
       "bulto": 24,
       "descuentoBulto": 3
@@ -15439,7 +15439,7 @@
       "subcat": "",
       "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQSqpAC2lRBZMftIhnK975mFmzOKEvIq-OmTKRnKLURXg&s=10",
       "brand": "SAPHIRUS",
-      "stock": 5
+      "stock": 2
     }
   ]
 }
