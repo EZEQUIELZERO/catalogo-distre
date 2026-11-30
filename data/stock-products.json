@@ -3175,12 +3175,14 @@
     {
       "ean": "7798184680226",
       "name": "AEROSOL SAPHIRUS - CONY",
+      "desc": "",
       "price": 5600,
       "tab": "saphirus",
       "cat": "AEROSOL",
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/06/saphirus-aerosoles-cony.jpg",
       "brand": "SAPHIRUS",
+      "stock": 1,
       "catalogName": "CONY",
       "bulto": 12,
       "descuentoBulto": 3
@@ -3227,12 +3229,14 @@
     {
       "ean": "7798184680264",
       "name": "AEROSOL SAPHIRUS - FLORES BLANCAS",
+      "desc": "",
       "price": 5600,
       "tab": "saphirus",
       "cat": "AEROSOL",
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/06/saphirus-aerosoles-flores-blancas.jpg",
       "brand": "SAPHIRUS",
+      "stock": 2,
       "catalogName": "FLORES BLANCAS",
       "bulto": 12,
       "descuentoBulto": 3
@@ -3253,12 +3257,14 @@
     {
       "ean": "7798184680288",
       "name": "AEROSOL SAPHIRUS - LIMÓN",
+      "desc": "",
       "price": 5600,
       "tab": "saphirus",
       "cat": "AEROSOL",
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/06/saphirus-aerosoles-limon.jpg",
       "brand": "SAPHIRUS",
+      "stock": 2,
       "catalogName": "LIMÓN",
       "bulto": 12,
       "descuentoBulto": 3
@@ -3331,12 +3337,14 @@
     {
       "ean": "7798184680325",
       "name": "AEROSOL SAPHIRUS - VAINILLA",
+      "desc": "",
       "price": 5600,
       "tab": "saphirus",
       "cat": "AEROSOL",
       "subcat": "",
       "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRvI3L9TRwHVHCdREkc1Z2NoamIEehzh4S5FSVdCSA3ARCvNsTk-CbIuHE&s=10",
       "brand": "SAPHIRUS",
+      "stock": 2,
       "catalogName": "VAINILLA",
       "bulto": 12,
       "descuentoBulto": 3
@@ -3370,12 +3378,14 @@
     {
       "ean": "7798184680363",
       "name": "AEROSOL SAPHIRUS - UVA",
+      "desc": "",
       "price": 5600,
       "tab": "saphirus",
       "cat": "AEROSOL",
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/06/saphirus-aerosoles-uva.jpg",
       "brand": "SAPHIRUS",
+      "stock": 1,
       "catalogName": "UVA",
       "bulto": 12,
       "descuentoBulto": 3
@@ -3461,12 +3471,14 @@
     {
       "ean": "7798444553512",
       "name": "AEROSOL SAPHIRUS - BLOSSOM ROUGE",
+      "desc": "",
       "price": 5600,
       "tab": "saphirus",
       "cat": "AEROSOL",
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2026/06/20260604-aerosol-blossom-rouge-saphirus.webp",
       "brand": "SAPHIRUS",
+      "stock": 9,
       "catalogName": "BLOSSOM ROUGE",
       "bulto": 12,
       "descuentoBulto": 3
@@ -3500,12 +3512,14 @@
     {
       "ean": "7798184680462",
       "name": "AEROSOL SAPHIRUS - BUBBLEGUM",
+      "desc": "",
       "price": 5600,
       "tab": "saphirus",
       "cat": "AEROSOL",
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/06/saphirus-aerosoles-bubblegum.jpg",
       "brand": "SAPHIRUS",
+      "stock": 2,
       "catalogName": "BUBBLEGUM",
       "bulto": 12,
       "descuentoBulto": 3
@@ -3682,12 +3696,14 @@
     {
       "ean": "7798184680639",
       "name": "AEROSOL SAPHIRUS - LINAH",
+      "desc": "",
       "price": 5600,
       "tab": "saphirus",
       "cat": "AEROSOL",
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/06/saphirus-aerosoles-linah.jpg",
       "brand": "SAPHIRUS",
+      "stock": 1,
       "catalogName": "LINAH",
       "bulto": 12,
       "descuentoBulto": 3
@@ -3747,12 +3763,14 @@
     {
       "ean": "7798184680684",
       "name": "AEROSOL SAPHIRUS - BEBE",
+      "desc": "",
       "price": 5600,
       "tab": "saphirus",
       "cat": "AEROSOL",
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/06/saphirus-aerosoles-bebe.jpg",
       "brand": "SAPHIRUS",
+      "stock": 3,
       "catalogName": "BEBE",
       "bulto": 12,
       "descuentoBulto": 3
@@ -3773,12 +3791,14 @@
     {
       "ean": "7798444553581",
       "name": "AEROSOL SAPHIRUS - GOLDEN LORD",
+      "desc": "",
       "price": 5600,
       "tab": "saphirus",
       "cat": "AEROSOL",
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2026/06/20260527-aerosol-golden-lord-saphirus.webp",
       "brand": "SAPHIRUS",
+      "stock": 3,
       "catalogName": "GOLDEN LORD",
       "bulto": 12,
       "descuentoBulto": 3
@@ -3942,12 +3962,14 @@
     {
       "ean": "7798184682091",
       "name": "AEROSOL SAPHIRUS - PAULA",
+      "desc": "",
       "price": 5600,
       "tab": "saphirus",
       "cat": "AEROSOL",
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/06/saphirus-aerosoles-paula.jpg",
       "brand": "SAPHIRUS",
+      "stock": 2,
       "catalogName": "PAULA",
       "bulto": 12,
       "descuentoBulto": 3
@@ -3994,12 +4016,14 @@
     {
       "ean": "7798184682992",
       "name": "AEROSOL SAPHIRUS - FRUTILLA",
+      "desc": "",
       "price": 5600,
       "tab": "saphirus",
       "cat": "AEROSOL",
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/06/saphirus-aerosoles-frutilla-700x700.jpg",
       "brand": "SAPHIRUS",
+      "stock": 1,
       "catalogName": "FRUTILLA",
       "bulto": 12,
       "descuentoBulto": 3
@@ -4072,12 +4096,14 @@
     {
       "ean": "7798184684583",
       "name": "AEROSOL SAPHIRUS - BREEZE",
+      "desc": "",
       "price": 5600,
       "tab": "saphirus",
       "cat": "AEROSOL",
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/06/saphirus-aerosoles-breeze.jpg",
       "brand": "SAPHIRUS",
+      "stock": 2,
       "catalogName": "BREEZE",
       "bulto": 12,
       "descuentoBulto": 3
@@ -4124,12 +4150,14 @@
     {
       "ean": "7798184684941",
       "name": "AEROSOL SAPHIRUS - ANTITABACO",
+      "desc": "",
       "price": 5600,
       "tab": "saphirus",
       "cat": "AEROSOL",
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/06/saphirus-aerosoles-antitabaco.jpg",
       "brand": "SAPHIRUS",
+      "stock": 3,
       "catalogName": "ANTITABACO",
       "bulto": 12,
       "descuentoBulto": 3
