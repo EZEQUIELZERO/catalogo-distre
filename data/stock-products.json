@@ -10948,14 +10948,15 @@
     {
       "ean": "7791274088780",
       "name": "VAIS LIMPIAVIDRIOS GATILLO 500",
+      "desc": "",
       "price": 2920,
       "tab": "vais",
       "cat": "HOGAR",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/vais-gatillo-x500-ml-limpiador-liquido-vidrios-y-multiuso-7791274088780-bb4fdd590736b9886b17144949487443-480-0.webp",
       "brand": "VAIS",
+      "stock": 15,
       "catalogName": "LIMPIAVIDRIOS CON GATILLO 500 ML",
-      "stock": 16,
       "bulto": 12,
       "descuentoBulto": 3
     },
