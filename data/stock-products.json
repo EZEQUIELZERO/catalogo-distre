@@ -2341,15 +2341,19 @@
     {
       "ean": "7798184686860",
       "name": "DIFUSOR AROMATICO SAPHIRUS 125 ML - Cookies & Cream",
+      "desc": "",
       "price": 3950,
-      "tab": "sandra-marzzan",
-      "cat": "TEXTIL 250 ML",
+      "tab": "saphirus",
+      "cat": "DIFUSOR 125 ML",
       "subcat": "",
       "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSiet1pQkDnjDaLAc8ur3pXIogfVvW6pro25pZj6F5xWw&s=10",
       "brand": "SANDRA MARZZAN",
       "catalogName": "COCO HABA TONKA 250 ML",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "lists": [
+        "sandra-marzzan"
+      ]
     },
     {
       "ean": "7798184686877",
