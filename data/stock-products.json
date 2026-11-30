@@ -2411,14 +2411,17 @@
       "name": "HOME SPRAY SAPHIRUS - Coco & Maracuya",
       "desc": "",
       "price": 7500,
-      "tab": "sandra-marzzan",
-      "cat": "TEXTIL 250 ML",
+      "tab": "saphirus",
+      "cat": "HOME SPRAY 500 ML",
       "subcat": "",
       "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSTPeB9DxlciZZWfx7l1Fr-hNxci8trNiTkwQ834qcMsw&s=10",
       "brand": "SANDRA MARZZAN",
       "catalogName": "COCO Y MARACUYA",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "lists": [
+        "sandra-marzzan"
+      ]
     },
     {
       "ean": "7798184684019",
