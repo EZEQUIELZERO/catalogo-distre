@@ -15405,14 +15405,14 @@
       "ean": "7798444550450",
       "name": "SAHUMERIO SAPHIRUS HIERBAS - FRUTOS PATAGONICOS",
       "desc": "",
-      "price": 2000,
+      "price": 1600,
       "tab": "saphirus",
       "cat": "SAHUMERIO MUSALA",
       "subcat": "",
       "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRgg407JCLlDYBjbACkvfsHNnmtadqaVdUuD64V8t8jkA&s",
       "brand": "SAPHIRUS",
-      "catalogName": "FRUTOS PATAGONICOS",
       "stock": 5,
+      "catalogName": "FRUTOS PATAGONICOS",
       "bulto": 12
     },
     {
