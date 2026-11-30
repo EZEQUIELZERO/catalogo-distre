@@ -2428,14 +2428,17 @@
       "name": "HOME SPRAY SAPHIRUS - Naranja Pomelo",
       "desc": "",
       "price": 7500,
-      "tab": "sandra-marzzan",
-      "cat": "TEXTIL 250 ML",
+      "tab": "saphirus",
+      "cat": "HOME SPRAY 500 ML",
       "subcat": "",
       "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQmtqntth2fWXagYZPifWq8JUQIss6u1hwIY7xMMEkh9Q&s=10",
       "brand": "SANDRA MARZZAN",
       "catalogName": "NARANJA POMELO",
       "bulto": 12,
-      "descuentoBulto": 3
+      "descuentoBulto": 3,
+      "lists": [
+        "sandra-marzzan"
+      ]
     },
     {
       "ean": "7798184684026",
