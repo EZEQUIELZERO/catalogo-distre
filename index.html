@@ -1194,6 +1194,33 @@
   }
   .remito-preview-frame .remito-half-box,
   .remito-preview-frame .remito-card{min-height:138mm;}
+  .rc-designer-grid{
+    display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:16px;align-items:start;
+  }
+  @media(max-width:900px){.rc-designer-grid{grid-template-columns:1fr;}}
+  .rc-controls-col{display:flex;flex-direction:column;gap:12px;}
+  .rc-section-box{
+    background:var(--bg-soft);border:1px solid var(--border);border-radius:12px;
+    padding:11px 13px;display:flex;flex-direction:column;gap:8px;
+  }
+  .rc-section-title{
+    font-size:.76rem;font-weight:800;text-transform:uppercase;letter-spacing:.4px;color:var(--text-dim);margin:0;
+  }
+  .rc-presets-row{display:flex;gap:6px;flex-wrap:wrap;}
+  .rc-preset-btn{
+    padding:6px 10px;border-radius:999px;border:1px solid var(--border);
+    background:var(--card);color:var(--text);font-size:.74rem;font-weight:700;cursor:pointer;transition:all .15s;
+  }
+  .rc-preset-btn:hover{border-color:var(--accent);transform:translateY(-1px);}
+  .rc-preview-col{position:sticky;top:0;display:flex;flex-direction:column;gap:8px;}
+  .rc-live-frame{
+    background:#cbd5e1;border:1px solid #94a3b8;border-radius:10px;padding:10px;
+    max-height:66vh;overflow:auto;
+  }
+  .rc-live-sheet{
+    background:#ffffff;color:#000000;padding:5mm 6mm;border-radius:4px;
+    box-shadow:0 4px 14px rgba(0,0,0,.18);zoom:.86;
+  }
 
   .dep-client-fiscal-card{
     background:var(--card);border:1.5px solid var(--border);border-radius:12px;
@@ -2886,76 +2913,143 @@
 
 <!-- ================= MODAL PERSONALIZAR REMITO (SOLO ADMIN) ================= -->
 <div class="overlay" id="remitoConfigOverlay">
-  <div class="modal" style="max-width:600px;">
+  <div class="modal" style="max-width:980px;">
     <button class="modal-close" id="rcClose" aria-label="Cerrar">✕</button>
     <div class="admin-body">
-      <h2>🎨 Personalizar diseño del Remito</h2>
-      <p class="admin-note">Los ajustes se guardan en el sitio (y localmente) para todos los remitos que imprimas desde Depósito.</p>
-
-      <div class="field-row">
-        <div class="field"><label for="rcTitle">Encabezado / Razón social (opcional, ej: DISTRIBUIDORA DISTRE)</label><input type="text" id="rcTitle" class="price-input" placeholder="Ej: DISTRE DISTRIBUIDORA"></div>
-        <div class="field"><label for="rcSubtitle">Subtítulo (teléfono / dirección, opcional)</label><input type="text" id="rcSubtitle" class="price-input" placeholder="Ej: Tel 2920... · Viedma"></div>
-      </div>
-      <div class="field" style="margin-top:10px;"><label for="rcFooter">Pie del remito (opcional)</label><input type="text" id="rcFooter" class="price-input" placeholder="Ej: Documento no válido como factura"></div>
-
-      <div class="field-row" style="margin-top:10px;">
-        <div class="field"><label for="rcPageMode">Formato de página por defecto</label>
-          <select id="rcPageMode" class="price-input">
-            <option value="auto">Automático (½ A4 hasta 25 ítems · A4 · Multipágina)</option>
-            <option value="half">Siempre ½ Hoja A4</option>
-            <option value="half-dup">½ Hoja A4 duplicado (2 por hoja)</option>
-            <option value="full">Siempre Hoja A4 completa / Multipágina</option>
-          </select>
-        </div>
-        <div class="field"><label for="rcFontSize">Tamaño de letra</label>
-          <select id="rcFontSize" class="price-input">
-            <option value="compact">Compacta (entran más ítems)</option>
-            <option value="normal">Normal</option>
-            <option value="large">Grande</option>
-          </select>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-right:34px;margin-bottom:10px;">
+        <div>
+          <h2 style="margin:0;">🎨 Diseñador y Personalización del Remito</h2>
+          <p class="admin-note" style="margin:3px 0 0;">Ajustá contraste, tipografía, bordes, colores y contenido con vista previa en vivo antes de guardar.</p>
         </div>
       </div>
 
-      <div class="color-grid" style="margin-top:12px;">
-        <div class="color-item">
-          <label for="rcHeaderBg">Fondo cabecera</label>
-          <div class="color-input-row">
-            <input type="color" id="rcHeaderBg" value="#7f7f7f">
-            <span class="color-hex" id="rcHeaderBgHex">#7f7f7f</span>
+      <div class="rc-designer-grid">
+        <div class="rc-controls-col">
+          <div class="rc-section-box">
+            <div class="rc-section-title">1. Estilos rápidos (1 clic)</div>
+            <div class="rc-presets-row">
+              <button type="button" class="rc-preset-btn" data-rc-preset="contrast_bw">⬛ Alto contraste B/N</button>
+              <button type="button" class="rc-preset-btn" data-rc-preset="clean_light">⬜ Clásico limpio (ahorro tinta)</button>
+              <button type="button" class="rc-preset-btn" data-rc-preset="exec_blue">🟦 Azul ejecutivo</button>
+              <button type="button" class="rc-preset-btn" data-rc-preset="distre_green">🟩 Verde Distre</button>
+            </div>
+          </div>
+
+          <div class="rc-section-box">
+            <div class="rc-section-title">2. Encabezado y pie</div>
+            <div class="field-row">
+              <div class="field"><label for="rcTitle">Razón social / Título (opcional)</label><input type="text" id="rcTitle" class="price-input" placeholder="Ej: DISTRE DISTRIBUIDORA"></div>
+              <div class="field"><label for="rcSubtitle">Subtítulo (teléfono / dirección)</label><input type="text" id="rcSubtitle" class="price-input" placeholder="Ej: Tel 2920... · Viedma"></div>
+            </div>
+            <div class="field"><label for="rcFooter">Pie del remito (opcional)</label><input type="text" id="rcFooter" class="price-input" placeholder="Ej: Documento no válido como factura"></div>
+          </div>
+
+          <div class="rc-section-box">
+            <div class="rc-section-title">3. Contraste, tipografía y página</div>
+            <div class="field-row">
+              <div class="field"><label for="rcPageMode">Formato de página</label>
+                <select id="rcPageMode" class="price-input">
+                  <option value="auto">Automático (½ A4 hasta 25 · A4 · Multipágina)</option>
+                  <option value="half">Siempre ½ Hoja A4</option>
+                  <option value="half-dup">½ Hoja A4 duplicado (2 por hoja)</option>
+                  <option value="full">Siempre Hoja A4 completa / Multipágina</option>
+                </select>
+              </div>
+              <div class="field"><label for="rcFontSize">Tamaño de letra</label>
+                <select id="rcFontSize" class="price-input">
+                  <option value="compact">Compacta (entran más ítems)</option>
+                  <option value="normal">Normal</option>
+                  <option value="large">Grande (máxima lectura)</option>
+                </select>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field"><label for="rcFontFamily">Tipografía</label>
+                <select id="rcFontFamily" class="price-input">
+                  <option value="Arial, Helvetica, sans-serif">Arial / Helvetica (clásica nítida)</option>
+                  <option value="'Segoe UI', Tahoma, Geneva, Verdana, sans-serif">Segoe UI / Moderna</option>
+                  <option value="Verdana, Geneva, sans-serif">Verdana (ancha y legible)</option>
+                  <option value="'Courier New', Courier, monospace">Monoespacio (tipo ticket/matriz)</option>
+                </select>
+              </div>
+              <div class="field"><label for="rcBorderWeight">Grosor de líneas / bordes</label>
+                <select id="rcBorderWeight" class="price-input">
+                  <option value="thin">Fino</option>
+                  <option value="medium">Medio (recomendado)</option>
+                  <option value="bold">Grueso (muy marcado)</option>
+                </select>
+              </div>
+            </div>
+            <label class="sale-stock-check"><input type="checkbox" id="rcHighContrast" checked> <span><b>Modo alto contraste al imprimir</b> (letra negro puro #000000 y bordes nítidos)</span></label>
+          </div>
+
+          <div class="rc-section-box">
+            <div class="rc-section-title">4. Colores y filas</div>
+            <div class="color-grid">
+              <div class="color-item">
+                <label for="rcHeaderBg">Fondo cabecera</label>
+                <div class="color-input-row">
+                  <input type="color" id="rcHeaderBg" value="#111111">
+                  <span class="color-hex" id="rcHeaderBgHex">#111111</span>
+                </div>
+              </div>
+              <div class="color-item">
+                <label for="rcHeaderText">Texto cabecera</label>
+                <div class="color-input-row">
+                  <input type="color" id="rcHeaderText" value="#ffffff">
+                  <span class="color-hex" id="rcHeaderTextHex">#ffffff</span>
+                </div>
+              </div>
+              <div class="color-item">
+                <label for="rcSubHeaderBg">Subcabecera y totales</label>
+                <div class="color-input-row">
+                  <input type="color" id="rcSubHeaderBg" value="#e5e7eb">
+                  <span class="color-hex" id="rcSubHeaderBgHex">#e5e7eb</span>
+                </div>
+              </div>
+              <div class="color-item">
+                <label for="rcZebraBg">Fondo filas alternadas</label>
+                <div class="color-input-row">
+                  <input type="color" id="rcZebraBg" value="#f3f4f6">
+                  <span class="color-hex" id="rcZebraBgHex">#f3f4f6</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="rc-section-box">
+            <div class="rc-section-title">5. Datos visibles</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;font-size:.8rem;">
+              <label class="sale-stock-check"><input type="checkbox" id="rcShowMeta"> Fecha y N° venta</label>
+              <label class="sale-stock-check"><input type="checkbox" id="rcShowClientAddr"> Dirección y localidad</label>
+              <label class="sale-stock-check"><input type="checkbox" id="rcShowClientCuit"> CUIT / Condición fiscal</label>
+              <label class="sale-stock-check"><input type="checkbox" id="rcShowUnitPrice"> Columna precio unitario</label>
+              <label class="sale-stock-check"><input type="checkbox" id="rcShowEan"> Código EAN</label>
+              <label class="sale-stock-check"><input type="checkbox" id="rcZebraRows"> Filas alternadas (cebra)</label>
+              <label class="sale-stock-check"><input type="checkbox" id="rcShowEmptyReturns"> Bloque DEVUELVE vacío</label>
+              <label class="sale-stock-check"><input type="checkbox" id="rcShowSignature"> Firma y aclaración</label>
+              <label class="sale-stock-check"><input type="checkbox" id="rcShowCutLine"> Línea de corte en ½ A4</label>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-whatsapp btn-auto" id="rcSaveBtn">💾 Guardar diseño</button>
+            <button type="button" class="btn btn-gray btn-auto" id="rcResetBtn">↺ Alto contraste por defecto</button>
+            <button type="button" class="btn btn-close btn-auto" id="rcCancelBtn">Cerrar</button>
+          </div>
+          <p class="admin-note" id="rcStatus" style="margin:0;"></p>
+        </div>
+
+        <div class="rc-preview-col">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+            <strong style="font-size:.86rem;">👁️ Vista previa en vivo</strong>
+            <span class="admin-note" id="rcLiveBadge" style="margin:0;font-size:.74rem;"></span>
+          </div>
+          <div class="rc-live-frame">
+            <div class="rc-live-sheet" id="rcLivePreview"></div>
           </div>
         </div>
-        <div class="color-item">
-          <label for="rcSubHeaderBg">Fondo subcabecera y totales</label>
-          <div class="color-input-row">
-            <input type="color" id="rcSubHeaderBg" value="#b7b7b7">
-            <span class="color-hex" id="rcSubHeaderBgHex">#b7b7b7</span>
-          </div>
-        </div>
-        <div class="color-item">
-          <label for="rcHeaderText">Color texto cabecera</label>
-          <div class="color-input-row">
-            <input type="color" id="rcHeaderText" value="#111111">
-            <span class="color-hex" id="rcHeaderTextHex">#111111</span>
-          </div>
-        </div>
       </div>
-
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px;font-size:.82rem;">
-        <label class="sale-stock-check"><input type="checkbox" id="rcShowMeta"> Mostrar fecha y N° venta</label>
-        <label class="sale-stock-check"><input type="checkbox" id="rcShowClientAddr"> Mostrar dirección y localidad</label>
-        <label class="sale-stock-check"><input type="checkbox" id="rcShowUnitPrice"> Mostrar columna precio unitario</label>
-        <label class="sale-stock-check"><input type="checkbox" id="rcShowEan"> Mostrar código EAN</label>
-        <label class="sale-stock-check"><input type="checkbox" id="rcShowEmptyReturns"> Incluir bloque DEVUELVE vacío</label>
-        <label class="sale-stock-check"><input type="checkbox" id="rcShowSignature"> Incluir línea de firma y aclaración</label>
-        <label class="sale-stock-check"><input type="checkbox" id="rcShowCutLine"> Línea de corte en ½ A4</label>
-      </div>
-
-      <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;">
-        <button type="button" class="btn btn-whatsapp btn-auto" id="rcSaveBtn">💾 Guardar diseño</button>
-        <button type="button" class="btn btn-gray btn-auto" id="rcResetBtn">↺ Estilo clásico</button>
-        <button type="button" class="btn btn-close btn-auto" id="rcCancelBtn">Cerrar</button>
-      </div>
-      <p class="admin-note" id="rcStatus"></p>
     </div>
   </div>
 </div>
@@ -4182,13 +4276,19 @@ const DEFAULT_REMITO_CONFIG = {
   title: "",
   subtitle: "",
   footerNote: "",
-  headerBg: "#7f7f7f",
-  headerText: "#111111",
-  subHeaderBg: "#b7b7b7",
+  headerBg: "#111111",
+  headerText: "#ffffff",
+  subHeaderBg: "#e5e7eb",
   pageMode: "auto",
   fontSize: "normal",
+  fontFamily: "Arial, Helvetica, sans-serif",
+  highContrast: true,
+  borderWeight: "medium",
+  zebraRows: false,
+  zebraBg: "#f3f4f6",
   showMeta: true,
   showClientAddr: true,
+  showClientCuit: false,
   showUnitPrice: true,
   showEan: false,
   showEmptyReturns: false,
@@ -8990,20 +9090,32 @@ function buildRemitoSingleCardHtml(order, cfg, copyLabel = '', isHalfBox = false
   const saldoAntDesc = String(order.saldoAnteriorDesc || '').trim() || 'SALDO ANTERIOR';
   const grandTotal = Math.round((netTotal + saldoAnt) * 100) / 100;
 
+  const highContrast = cfg.highContrast !== false;
+  const inkColor = highContrast ? '#000000' : '#111111';
+  const mutedInk = highContrast ? '#111111' : '#333333';
+  const borderColor = highContrast ? '#000000' : '#333333';
+  const blankLineColor = highContrast ? '#888888' : '#c5c5c5';
+  const bw = cfg.borderWeight === 'bold' ? '2px' : (cfg.borderWeight === 'thin' ? '0.8px' : '1.25px');
+  const bwHead = cfg.borderWeight === 'bold' ? '2.5px' : (cfg.borderWeight === 'thin' ? '1.2px' : '1.8px');
+  const fontFamily = cfg.fontFamily || 'Arial, Helvetica, sans-serif';
+  const rowWeight = highContrast ? '700' : '600';
+  const zebraEnabled = !!cfg.zebraRows;
+  const zebraBg = cfg.zebraBg || '#f3f4f6';
+
   let fontScale, cellPad, rowH;
   if(isHalfBox){
-    fontScale = cfg.fontSize === 'compact' ? '8.2px' : (cfg.fontSize === 'large' ? '9.8px' : '9px');
-    cellPad = cfg.fontSize === 'compact' ? '1px 5px' : (cfg.fontSize === 'large' ? '2px 6px' : '1.5px 5px');
+    fontScale = cfg.fontSize === 'compact' ? '8.5px' : (cfg.fontSize === 'large' ? '10.2px' : '9.3px');
+    cellPad = cfg.fontSize === 'compact' ? '1.2px 5px' : (cfg.fontSize === 'large' ? '2.2px 6px' : '1.6px 5px');
     rowH = cfg.fontSize === 'compact' ? '13.5px' : (cfg.fontSize === 'large' ? '16.5px' : '15px');
   } else {
-    fontScale = cfg.fontSize === 'compact' ? '9px' : (cfg.fontSize === 'large' ? '11px' : '9.8px');
-    cellPad = cfg.fontSize === 'compact' ? '1.5px 5px' : (cfg.fontSize === 'large' ? '3px 7px' : '2px 6px');
+    fontScale = cfg.fontSize === 'compact' ? '9.3px' : (cfg.fontSize === 'large' ? '11.4px' : '10.2px');
+    cellPad = cfg.fontSize === 'compact' ? '1.5px 5px' : (cfg.fontSize === 'large' ? '3px 7px' : '2.2px 6px');
     rowH = cfg.fontSize === 'compact' ? '15px' : (cfg.fontSize === 'large' ? '19px' : '16.5px');
   }
 
-  const headerBg = cfg.headerBg || '#7f7f7f';
-  const headerText = cfg.headerText || '#111111';
-  const subBg = cfg.subHeaderBg || '#b7b7b7';
+  const headerBg = cfg.headerBg || '#111111';
+  const headerText = cfg.headerText || '#ffffff';
+  const subBg = cfg.subHeaderBg || '#e5e7eb';
   const colSpanProd = 1;
   const totalCols = cfg.showUnitPrice ? 4 : 3;
 
@@ -9024,108 +9136,123 @@ function buildRemitoSingleCardHtml(order, cfg, copyLabel = '', isHalfBox = false
   }
 
   const customBanner = (cfg.title || cfg.subtitle)
-    ? `<div style="display:flex;justify-content:space-between;align-items:baseline;border-bottom:1.5px solid #222;padding:2px 6px;margin-bottom:3px;font-size:.92em;">
-         <b>${escapeHtml(cfg.title || '')}</b>
-         <span>${escapeHtml(cfg.subtitle || '')}</span>
+    ? `<div style="display:flex;justify-content:space-between;align-items:baseline;border-bottom:${bwHead} solid ${borderColor};padding:2px 6px;margin-bottom:3px;font-size:.94em;color:${inkColor};">
+         <b style="font-weight:900;">${escapeHtml(cfg.title || '')}</b>
+         <span style="font-weight:700;">${escapeHtml(cfg.subtitle || '')}</span>
        </div>`
     : '';
-  const metaLine = (cfg.showMeta || cfg.showClientAddr || copyLabel)
-    ? `<div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:.86em;color:#333;padding:1px 4px 3px;">
-         <span>${cfg.showMeta ? `<b>${escapeHtml(order.saleId)}</b> · ${escapeHtml(order.fecha || '')}` : ''}${cfg.showClientAddr && (order.localidad || order.direccion) ? ` · ${escapeHtml([order.localidad, order.direccion].filter(Boolean).join(' - '))}` : ''}</span>
-         ${copyLabel ? `<b>${escapeHtml(copyLabel)}</b>` : ''}
+  const metaParts = [];
+  if(cfg.showMeta) metaParts.push(`<b>${escapeHtml(order.saleId)}</b> · ${escapeHtml(order.fecha || '')}`);
+  if(cfg.showClientAddr && (order.localidad || order.direccion)){
+    metaParts.push(escapeHtml([order.localidad, order.direccion].filter(Boolean).join(' - ')));
+  }
+  if(cfg.showClientCuit){
+    const cMeta = typeof resolveOrderClientMeta === 'function' ? resolveOrderClientMeta(order) : order;
+    const cuitTxt = cMeta.cuit ? `CUIT ${escapeHtml(cMeta.cuit)}` : '';
+    const rfTxt = cMeta.remitoFactura ? escapeHtml(cMeta.remitoFactura) : '';
+    const fiscalStr = [rfTxt, cuitTxt].filter(Boolean).join(' · ');
+    if(fiscalStr) metaParts.push(`<b>${fiscalStr}</b>`);
+  }
+  const metaLine = (metaParts.length || copyLabel)
+    ? `<div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:.88em;color:${mutedInk};font-weight:600;padding:1px 4px 3px;">
+         <span>${metaParts.join(' · ')}</span>
+         ${copyLabel ? `<b style="color:${inkColor};font-weight:900;">${escapeHtml(copyLabel)}</b>` : ''}
        </div>`
     : '';
 
-  const rowsHtml = activeItems.map(it => `
-    <tr style="height:${rowH};">
-      <td style="padding:${cellPad};border:1px solid #444;font-weight:600;line-height:1.15;">${escapeHtml(getSystemDescription(it.ean, it.descripcion))}${cfg.showEan && it.ean ? ` <span style="color:#555;font-weight:400;font-size:.85em;">(${escapeHtml(it.ean)})</span>` : ''}</td>
-      <td style="padding:${cellPad};border:1px solid #444;text-align:center;font-weight:600;width:42px;line-height:1.15;">${Number(it.cantArmada) || 0}</td>
-      ${cfg.showUnitPrice ? `<td style="padding:${cellPad};border:1px solid #444;text-align:right;white-space:nowrap;width:76px;line-height:1.15;">${formatPrice(it.precioUnitario || 0)}</td>` : ''}
-      <td style="padding:${cellPad};border:1px solid #444;text-align:right;font-weight:700;white-space:nowrap;width:88px;line-height:1.15;">${formatPrice(it.total || 0)}</td>
-    </tr>`).join('');
+  const rowsHtml = activeItems.map((it, idx) => {
+    const bgAttr = (zebraEnabled && idx % 2 === 1) ? `background:${zebraBg};` : '';
+    return `
+    <tr style="height:${rowH};${bgAttr}">
+      <td style="padding:${cellPad};border:${bw} solid ${borderColor};color:${inkColor};font-weight:${rowWeight};line-height:1.15;">${escapeHtml(getSystemDescription(it.ean, it.descripcion))}${cfg.showEan && it.ean ? ` <span style="color:${mutedInk};font-weight:600;font-size:.85em;">(${escapeHtml(it.ean)})</span>` : ''}</td>
+      <td style="padding:${cellPad};border:${bw} solid ${borderColor};color:${inkColor};text-align:center;font-weight:700;width:42px;line-height:1.15;">${Number(it.cantArmada) || 0}</td>
+      ${cfg.showUnitPrice ? `<td style="padding:${cellPad};border:${bw} solid ${borderColor};color:${inkColor};text-align:right;font-weight:600;white-space:nowrap;width:76px;line-height:1.15;">${formatPrice(it.precioUnitario || 0)}</td>` : ''}
+      <td style="padding:${cellPad};border:${bw} solid ${borderColor};color:${inkColor};text-align:right;font-weight:800;white-space:nowrap;width:88px;line-height:1.15;">${formatPrice(it.total || 0)}</td>
+    </tr>`;
+  }).join('');
 
   const blankRowCells = `
-      <td style="padding:${cellPad};border-left:1px solid #444;border-right:1px solid #444;border-bottom:1px solid #c5c5c5;line-height:1.15;">&nbsp;</td>
-      <td style="padding:${cellPad};border-left:1px solid #444;border-right:1px solid #444;border-bottom:1px solid #c5c5c5;width:42px;line-height:1.15;">&nbsp;</td>
-      ${cfg.showUnitPrice ? `<td style="padding:${cellPad};border-left:1px solid #444;border-right:1px solid #444;border-bottom:1px solid #c5c5c5;width:76px;line-height:1.15;">&nbsp;</td>` : ''}
-      <td style="padding:${cellPad};border-left:1px solid #444;border-right:1px solid #444;border-bottom:1px solid #c5c5c5;width:88px;line-height:1.15;">&nbsp;</td>`;
+      <td style="padding:${cellPad};border-left:${bw} solid ${borderColor};border-right:${bw} solid ${borderColor};border-bottom:1px solid ${blankLineColor};line-height:1.15;">&nbsp;</td>
+      <td style="padding:${cellPad};border-left:${bw} solid ${borderColor};border-right:${bw} solid ${borderColor};border-bottom:1px solid ${blankLineColor};width:42px;line-height:1.15;">&nbsp;</td>
+      ${cfg.showUnitPrice ? `<td style="padding:${cellPad};border-left:${bw} solid ${borderColor};border-right:${bw} solid ${borderColor};border-bottom:1px solid ${blankLineColor};width:76px;line-height:1.15;">&nbsp;</td>` : ''}
+      <td style="padding:${cellPad};border-left:${bw} solid ${borderColor};border-right:${bw} solid ${borderColor};border-bottom:1px solid ${blankLineColor};width:88px;line-height:1.15;">&nbsp;</td>`;
   const blankRowsHtml = Array.from({ length: blankCount }, () => `<tr class="remito-blank-row" style="height:${rowH};">${blankRowCells}</tr>`).join('');
 
   let returnsHtml = '';
   if(devs.length > 0 || saldoAnt > 0 || cfg.showEmptyReturns){
     const devBlock = (devs.length > 0 || cfg.showEmptyReturns)
-      ? `<tr><td colspan="${totalCols}" style="padding:${cellPad};font-weight:800;border-bottom:1.5px solid #222;text-transform:uppercase;">DEVUELVE</td></tr>`
+      ? `<tr><td colspan="${totalCols}" style="padding:${cellPad};font-weight:900;color:${inkColor};border-bottom:${bwHead} solid ${borderColor};text-transform:uppercase;">DEVUELVE</td></tr>`
         + (devs.length > 0
           ? devs.map(d => `
               <tr style="height:${rowH};">
-                <td style="padding:${cellPad};border:1px solid #888;line-height:1.15;">${escapeHtml(d.descripcion || '')}</td>
-                <td style="padding:${cellPad};border:1px solid #888;text-align:center;width:42px;line-height:1.15;"></td>
-                ${cfg.showUnitPrice ? `<td style="padding:${cellPad};border:1px solid #888;width:76px;line-height:1.15;"></td>` : ''}
-                <td style="padding:${cellPad};border:1px solid #888;text-align:right;font-weight:700;width:88px;line-height:1.15;">-${formatPrice(d.monto || 0)}</td>
+                <td style="padding:${cellPad};border:${bw} solid ${borderColor};color:${inkColor};font-weight:${rowWeight};line-height:1.15;">${escapeHtml(d.descripcion || '')}</td>
+                <td style="padding:${cellPad};border:${bw} solid ${borderColor};text-align:center;width:42px;line-height:1.15;"></td>
+                ${cfg.showUnitPrice ? `<td style="padding:${cellPad};border:${bw} solid ${borderColor};width:76px;line-height:1.15;"></td>` : ''}
+                <td style="padding:${cellPad};border:${bw} solid ${borderColor};color:${inkColor};text-align:right;font-weight:800;width:88px;line-height:1.15;">-${formatPrice(d.monto || 0)}</td>
               </tr>`).join('')
-          : `<tr><td colspan="${totalCols}" style="padding:${cellPad};border:1px solid #aaa;height:16px;"></td></tr>`)
+          : `<tr><td colspan="${totalCols}" style="padding:${cellPad};border:${bw} solid ${borderColor};height:16px;"></td></tr>`)
       : '';
     const saldoRowHtml = saldoAnt > 0
       ? `<tr style="height:${rowH};">
-           <td style="padding:${cellPad};border:1px solid #888;font-weight:700;line-height:1.15;">+ ${escapeHtml(saldoAntDesc)}</td>
-           <td style="padding:${cellPad};border:1px solid #888;text-align:center;width:42px;line-height:1.15;"></td>
-           ${cfg.showUnitPrice ? `<td style="padding:${cellPad};border:1px solid #888;width:76px;line-height:1.15;"></td>` : ''}
-           <td style="padding:${cellPad};border:1px solid #888;text-align:right;font-weight:700;width:88px;line-height:1.15;">+${formatPrice(saldoAnt)}</td>
+           <td style="padding:${cellPad};border:${bw} solid ${borderColor};color:${inkColor};font-weight:800;line-height:1.15;">+ ${escapeHtml(saldoAntDesc)}</td>
+           <td style="padding:${cellPad};border:${bw} solid ${borderColor};text-align:center;width:42px;line-height:1.15;"></td>
+           ${cfg.showUnitPrice ? `<td style="padding:${cellPad};border:${bw} solid ${borderColor};width:76px;line-height:1.15;"></td>` : ''}
+           <td style="padding:${cellPad};border:${bw} solid ${borderColor};color:${inkColor};text-align:right;font-weight:800;width:88px;line-height:1.15;">+${formatPrice(saldoAnt)}</td>
          </tr>`
       : '';
 
     returnsHtml = `
-      <table style="width:100%;border-collapse:collapse;margin-top:6px;font-size:${fontScale};color:#111;">
+      <table style="width:100%;border-collapse:collapse;margin-top:6px;font-size:${fontScale};color:${inkColor};font-family:${fontFamily};">
         ${devBlock}
         ${saldoRowHtml}
-        <tr style="background:${subBg};">
-          <td colspan="${totalCols - 1}" style="padding:${cellPad};border:1px solid #222;font-weight:800;">TOTAL QUEDA ENTONCES:</td>
-          <td style="padding:${cellPad};border:1px solid #222;text-align:right;font-weight:900;white-space:nowrap;">${formatPrice(grandTotal)}</td>
+        <tr style="background:${subBg};color:${inkColor};">
+          <td colspan="${totalCols - 1}" style="padding:${cellPad};border:${bwHead} solid ${borderColor};font-weight:900;">TOTAL QUEDA ENTONCES:</td>
+          <td style="padding:${cellPad};border:${bwHead} solid ${borderColor};text-align:right;font-weight:900;white-space:nowrap;">${formatPrice(grandTotal)}</td>
         </tr>
       </table>`;
   }
 
   const sigHtml = cfg.showSignature
-    ? `<div style="display:flex;justify-content:space-between;gap:24px;margin-top:12px;font-size:.85em;color:#222;">
-         <div style="flex:1;border-top:1px solid #333;padding-top:3px;text-align:center;">Firma quien recibe</div>
-         <div style="flex:1;border-top:1px solid #333;padding-top:3px;text-align:center;">Aclaración / DNI</div>
+    ? `<div style="display:flex;justify-content:space-between;gap:24px;margin-top:12px;font-size:.86em;color:${inkColor};font-weight:700;">
+         <div style="flex:1;border-top:${bw} solid ${borderColor};padding-top:3px;text-align:center;">Firma quien recibe</div>
+         <div style="flex:1;border-top:${bw} solid ${borderColor};padding-top:3px;text-align:center;">Aclaración / DNI</div>
        </div>`
     : '';
   const footerHtml = cfg.footerNote
-    ? `<div style="margin-top:4px;font-size:.82em;color:#444;text-align:center;">${escapeHtml(cfg.footerNote)}</div>`
+    ? `<div style="margin-top:4px;font-size:.84em;color:${mutedInk};font-weight:600;text-align:center;">${escapeHtml(cfg.footerNote)}</div>`
     : '';
 
   return `
-  <div class="remito-card ${isHalfBox ? 'remito-half-box' : ''}" style="font-family:Arial,Helvetica,sans-serif;font-size:${fontScale};color:#111;background:#fff;min-height:138mm;">
+  <div class="remito-card ${isHalfBox ? 'remito-half-box' : ''}" style="font-family:${fontFamily};font-size:${fontScale};color:${inkColor};background:#fff;min-height:138mm;">
     ${customBanner}
     ${metaLine}
-    <table style="width:100%;border-collapse:collapse;color:#111;">
+    <table style="width:100%;border-collapse:collapse;color:${inkColor};font-family:${fontFamily};">
       <thead>
         <tr style="background:${headerBg};color:${headerText};">
-          <th colspan="${totalCols - 1}" style="padding:3px 6px;border:1.5px solid #222;text-align:center;font-size:1.08em;font-weight:900;text-transform:uppercase;">${escapeHtml(order.cliente)}</th>
-          <th style="padding:3px 6px;border:1.5px solid #222;text-align:center;font-size:1.05em;font-weight:900;">${totalUnidades}</th>
+          <th colspan="${totalCols - 1}" style="padding:4px 6px;border:${bwHead} solid ${borderColor};text-align:center;font-size:1.1em;font-weight:900;text-transform:uppercase;">${escapeHtml(order.cliente)}</th>
+          <th style="padding:4px 6px;border:${bwHead} solid ${borderColor};text-align:center;font-size:1.06em;font-weight:900;">${totalUnidades}</th>
         </tr>
-        <tr style="background:${subBg};color:#111;">
-          <th style="padding:2px 5px;border:1px solid #222;text-align:left;font-weight:800;">PRODUCTO</th>
-          <th style="padding:2px 5px;border:1px solid #222;text-align:center;font-weight:800;">UD</th>
-          ${cfg.showUnitPrice ? `<th style="padding:2px 5px;border:1px solid #222;text-align:right;font-weight:800;">PRECIO</th>` : ''}
-          <th style="padding:2px 5px;border:1px solid #222;text-align:right;font-weight:800;">TOTAL</th>
+        <tr style="background:${subBg};color:${inkColor};">
+          <th style="padding:2.5px 5px;border:${bw} solid ${borderColor};text-align:left;font-weight:900;">PRODUCTO</th>
+          <th style="padding:2.5px 5px;border:${bw} solid ${borderColor};text-align:center;font-weight:900;">UD</th>
+          ${cfg.showUnitPrice ? `<th style="padding:2.5px 5px;border:${bw} solid ${borderColor};text-align:right;font-weight:900;">PRECIO</th>` : ''}
+          <th style="padding:2.5px 5px;border:${bw} solid ${borderColor};text-align:right;font-weight:900;">TOTAL</th>
         </tr>
       </thead>
       <tbody>
-        ${(rowsHtml || blankRowsHtml) ? (rowsHtml + blankRowsHtml) : `<tr><td colspan="${totalCols}" style="padding:10px;border:1px solid #444;text-align:center;color:#666;">Sin artículos</td></tr>`}
+        ${(rowsHtml || blankRowsHtml) ? (rowsHtml + blankRowsHtml) : `<tr><td colspan="${totalCols}" style="padding:10px;border:${bw} solid ${borderColor};text-align:center;color:${mutedInk};font-weight:700;">Sin artículos</td></tr>`}
       </tbody>
       <tfoot>
-        <tr style="background:${subBg};color:#111;">
-          <td colspan="${colSpanProd}" style="padding:3px 6px;border:1.5px solid #222;text-align:right;font-weight:800;">TOTAL DE ARTICULOS</td>
-          <td style="padding:3px 6px;border:1.5px solid #222;text-align:center;font-weight:900;">${totalUnidades}</td>
-          ${cfg.showUnitPrice ? `<td style="padding:3px 6px;border:1.5px solid #222;"></td>` : ''}
-          <td style="padding:3px 6px;border:1.5px solid #222;text-align:right;font-weight:900;white-space:nowrap;">${formatPrice(itemsSub)}</td>
+        <tr style="background:${subBg};color:${inkColor};">
+          <td colspan="${colSpanProd}" style="padding:3px 6px;border:${bwHead} solid ${borderColor};text-align:right;font-weight:900;">TOTAL DE ARTICULOS</td>
+          <td style="padding:3px 6px;border:${bwHead} solid ${borderColor};text-align:center;font-weight:900;">${totalUnidades}</td>
+          ${cfg.showUnitPrice ? `<td style="padding:3px 6px;border:${bwHead} solid ${borderColor};"></td>` : ''}
+          <td style="padding:3px 6px;border:${bwHead} solid ${borderColor};text-align:right;font-weight:900;white-space:nowrap;">${formatPrice(itemsSub)}</td>
         </tr>
       </tfoot>
     </table>
     ${returnsHtml}
-    ${order.nota ? `<div style="margin-top:4px;font-size:.86em;color:#222;"><b>Nota:</b> ${escapeHtml(order.nota)}</div>` : ''}
+    ${order.nota ? `<div style="margin-top:4px;font-size:.86em;color:${inkColor};font-weight:600;"><b>Nota:</b> ${escapeHtml(order.nota)}</div>` : ''}
     ${sigHtml}
     ${footerHtml}
   </div>`;
@@ -9136,8 +9263,9 @@ function buildRemitoDocumentHtml(order, cfg, modeOverride = null){
   const isAuto = !reqMode || reqMode === 'auto';
   const activeCount = (order.items || []).filter(it => (Number(it.cantArmada) || 0) > 0).length;
   const effectiveMode = resolveRemitoMode(order, cfg, modeOverride);
+  const cutColor = cfg.highContrast !== false ? '#222' : '#888';
   const cutLineHtml = cfg.showCutLine
-    ? `<div style="border-top:1.5px dashed #888;margin:3mm 0;text-align:center;font-family:Arial,sans-serif;font-size:9px;color:#666;line-height:0;"><span style="background:#fff;padding:0 6px;">✂ cortar por aquí (½ Hoja A4)</span></div>`
+    ? `<div style="border-top:1.5px dashed ${cutColor};margin:3mm 0;text-align:center;font-family:Arial,sans-serif;font-size:9px;color:${cutColor};font-weight:700;line-height:0;"><span style="background:#fff;padding:0 6px;">✂ cortar por aquí (½ Hoja A4)</span></div>`
     : `<div style="height:3mm;"></div>`;
 
   let bodyInner = '';
@@ -9160,6 +9288,8 @@ function buildRemitoDocumentHtml(order, cfg, modeOverride = null){
     }
   }
 
+  const inkColor = cfg.highContrast !== false ? '#000000' : '#111111';
+  const fontFamily = cfg.fontFamily || 'Arial, Helvetica, sans-serif';
   const fullDoc = `<!DOCTYPE html>
 <html lang="es">
 <head>
@@ -9167,8 +9297,8 @@ function buildRemitoDocumentHtml(order, cfg, modeOverride = null){
 <title>Remito - ${escapeHtml(order.cliente)} (${escapeHtml(order.saleId)})</title>
 <style>
   @page { size: A4 portrait; margin: 6mm 7mm; }
-  * { box-sizing: border-box; }
-  body { margin: 0; padding: 0; background: #fff; color: #111; }
+  * { box-sizing: border-box; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  body { margin: 0; padding: 0; background: #fff; color: ${inkColor}; font-family: ${fontFamily}; }
   thead { display: table-header-group; }
   tfoot { display: table-row-group; }
   tr { break-inside: avoid; page-break-inside: avoid; }
@@ -9230,27 +9360,150 @@ function printRemitoOrder(){
   }, 250);
 }
 
-function openRemitoConfigModal(){
-  const cfg = getRemitoConfig();
+const REMITO_PRESETS = {
+  contrast_bw: {
+    headerBg: '#111111',
+    headerText: '#ffffff',
+    subHeaderBg: '#e5e7eb',
+    zebraBg: '#f3f4f6',
+    highContrast: true,
+    borderWeight: 'bold',
+    zebraRows: false
+  },
+  clean_light: {
+    headerBg: '#f3f4f6',
+    headerText: '#000000',
+    subHeaderBg: '#ffffff',
+    zebraBg: '#f9fafb',
+    highContrast: true,
+    borderWeight: 'medium',
+    zebraRows: false
+  },
+  exec_blue: {
+    headerBg: '#1e3a5f',
+    headerText: '#ffffff',
+    subHeaderBg: '#dbeafe',
+    zebraBg: '#f1f5f9',
+    highContrast: true,
+    borderWeight: 'medium',
+    zebraRows: true
+  },
+  distre_green: {
+    headerBg: '#14532d',
+    headerText: '#ffffff',
+    subHeaderBg: '#dcfce7',
+    zebraBg: '#f0fdf4',
+    highContrast: true,
+    borderWeight: 'medium',
+    zebraRows: true
+  }
+};
+
+function getSampleRemitoOrder(){
+  const source = remitoTargetOrder || activeDepOrder || (Array.isArray(ordersCache) && ordersCache[0]) || null;
+  if(source && Array.isArray(source.items) && source.items.length > 0){
+    const hasArm = source.items.some(it => (Number(it.cantArmada) || 0) > 0);
+    if(hasArm) return source;
+    return {
+      ...source,
+      items: source.items.map(it => ({ ...it, cantArmada: Math.max(1, Number(it.cantPedida || it.cantidad) || 1) }))
+    };
+  }
+  return {
+    saleId: 'V-EJEMPLO-101',
+    fecha: '29/11/2026 14:30',
+    cliente: 'COMERCIO EJEMPLO',
+    localidad: 'VIEDMA',
+    direccion: 'BELGRANO 450',
+    cuit: '30-71234567-9',
+    remitoFactura: 'FACTURA A',
+    nota: 'Entregar por la tarde',
+    saldoAnterior: 0,
+    devoluciones: [],
+    items: [
+      { ean: '7798184681865', descripcion: 'SAHUMERIO FLORES BLANCAS', cantArmada: 4, precioUnitario: 3200, total: 12800 },
+      { ean: '7798184681902', descripcion: 'SAHUMERIO LIMON', cantArmada: 2, precioUnitario: 3200, total: 6400 },
+      { ean: '7798184681919', descripcion: 'SAHUMERIO LINAH', cantArmada: 3, precioUnitario: 3200, total: 9600 }
+    ]
+  };
+}
+
+function fillRemitoDesignerForm(cfg){
   document.getElementById('rcTitle').value = cfg.title || '';
   document.getElementById('rcSubtitle').value = cfg.subtitle || '';
   document.getElementById('rcFooter').value = cfg.footerNote || '';
   document.getElementById('rcPageMode').value = cfg.pageMode || 'auto';
   document.getElementById('rcFontSize').value = cfg.fontSize || 'normal';
-  document.getElementById('rcHeaderBg').value = cfg.headerBg || '#7f7f7f';
-  document.getElementById('rcHeaderBgHex').textContent = cfg.headerBg || '#7f7f7f';
-  document.getElementById('rcSubHeaderBg').value = cfg.subHeaderBg || '#b7b7b7';
-  document.getElementById('rcSubHeaderBgHex').textContent = cfg.subHeaderBg || '#b7b7b7';
-  document.getElementById('rcHeaderText').value = cfg.headerText || '#111111';
-  document.getElementById('rcHeaderTextHex').textContent = cfg.headerText || '#111111';
+  if(document.getElementById('rcFontFamily')) document.getElementById('rcFontFamily').value = cfg.fontFamily || 'Arial, Helvetica, sans-serif';
+  if(document.getElementById('rcBorderWeight')) document.getElementById('rcBorderWeight').value = cfg.borderWeight || 'medium';
+  if(document.getElementById('rcHighContrast')) document.getElementById('rcHighContrast').checked = cfg.highContrast !== false;
+
+  const hBg = cfg.headerBg || '#111111';
+  const hTxt = cfg.headerText || '#ffffff';
+  const sBg = cfg.subHeaderBg || '#e5e7eb';
+  const zBg = cfg.zebraBg || '#f3f4f6';
+  document.getElementById('rcHeaderBg').value = hBg;
+  document.getElementById('rcHeaderBgHex').textContent = hBg;
+  document.getElementById('rcHeaderText').value = hTxt;
+  document.getElementById('rcHeaderTextHex').textContent = hTxt;
+  document.getElementById('rcSubHeaderBg').value = sBg;
+  document.getElementById('rcSubHeaderBgHex').textContent = sBg;
+  if(document.getElementById('rcZebraBg')) document.getElementById('rcZebraBg').value = zBg;
+  if(document.getElementById('rcZebraBgHex')) document.getElementById('rcZebraBgHex').textContent = zBg;
+
   document.getElementById('rcShowMeta').checked = !!cfg.showMeta;
   document.getElementById('rcShowClientAddr').checked = !!cfg.showClientAddr;
+  if(document.getElementById('rcShowClientCuit')) document.getElementById('rcShowClientCuit').checked = !!cfg.showClientCuit;
   document.getElementById('rcShowUnitPrice').checked = !!cfg.showUnitPrice;
   document.getElementById('rcShowEan').checked = !!cfg.showEan;
+  if(document.getElementById('rcZebraRows')) document.getElementById('rcZebraRows').checked = !!cfg.zebraRows;
   document.getElementById('rcShowEmptyReturns').checked = !!cfg.showEmptyReturns;
   document.getElementById('rcShowSignature').checked = !!cfg.showSignature;
   document.getElementById('rcShowCutLine').checked = !!cfg.showCutLine;
+}
+
+function readRemitoDesignerForm(){
+  return {
+    title: document.getElementById('rcTitle')?.value.trim() || '',
+    subtitle: document.getElementById('rcSubtitle')?.value.trim() || '',
+    footerNote: document.getElementById('rcFooter')?.value.trim() || '',
+    pageMode: document.getElementById('rcPageMode')?.value || 'auto',
+    fontSize: document.getElementById('rcFontSize')?.value || 'normal',
+    fontFamily: document.getElementById('rcFontFamily')?.value || 'Arial, Helvetica, sans-serif',
+    borderWeight: document.getElementById('rcBorderWeight')?.value || 'medium',
+    highContrast: document.getElementById('rcHighContrast') ? document.getElementById('rcHighContrast').checked : true,
+    headerBg: document.getElementById('rcHeaderBg')?.value || '#111111',
+    headerText: document.getElementById('rcHeaderText')?.value || '#ffffff',
+    subHeaderBg: document.getElementById('rcSubHeaderBg')?.value || '#e5e7eb',
+    zebraBg: document.getElementById('rcZebraBg')?.value || '#f3f4f6',
+    showMeta: !!document.getElementById('rcShowMeta')?.checked,
+    showClientAddr: !!document.getElementById('rcShowClientAddr')?.checked,
+    showClientCuit: !!document.getElementById('rcShowClientCuit')?.checked,
+    showUnitPrice: !!document.getElementById('rcShowUnitPrice')?.checked,
+    showEan: !!document.getElementById('rcShowEan')?.checked,
+    zebraRows: !!document.getElementById('rcZebraRows')?.checked,
+    showEmptyReturns: !!document.getElementById('rcShowEmptyReturns')?.checked,
+    showSignature: !!document.getElementById('rcShowSignature')?.checked,
+    showCutLine: !!document.getElementById('rcShowCutLine')?.checked
+  };
+}
+
+function renderRemitoDesignerLivePreview(){
+  const liveEl = document.getElementById('rcLivePreview');
+  if(!liveEl) return;
+  const draftCfg = readRemitoDesignerForm();
+  const sample = getSampleRemitoOrder();
+  const built = buildRemitoDocumentHtml(sample, draftCfg, draftCfg.pageMode);
+  liveEl.innerHTML = built.bodyInner;
+  const badgeEl = document.getElementById('rcLiveBadge');
+  if(badgeEl) badgeEl.textContent = built.layoutLabel;
+}
+
+function openRemitoConfigModal(){
+  const cfg = getRemitoConfig();
+  fillRemitoDesignerForm(cfg);
   document.getElementById('rcStatus').textContent = '';
+  renderRemitoDesignerLivePreview();
   openOverlayEl(remitoConfigOverlay);
 }
 
@@ -9748,10 +10001,26 @@ document.getElementById('remitoExportExcelBtn')?.addEventListener('click', () =>
 });
 document.getElementById('remitoOpenCfgFromPrevBtn')?.addEventListener('click', openRemitoConfigModal);
 
-['rcHeaderBg','rcSubHeaderBg','rcHeaderText'].forEach(id => {
+['rcHeaderBg','rcSubHeaderBg','rcHeaderText','rcZebraBg'].forEach(id => {
   document.getElementById(id)?.addEventListener('input', e => {
     const hex = document.getElementById(id + 'Hex');
     if(hex) hex.textContent = e.target.value;
+    renderRemitoDesignerLivePreview();
+  });
+});
+['rcTitle','rcSubtitle','rcFooter','rcPageMode','rcFontSize','rcFontFamily','rcBorderWeight','rcHighContrast','rcShowMeta','rcShowClientAddr','rcShowClientCuit','rcShowUnitPrice','rcShowEan','rcZebraRows','rcShowEmptyReturns','rcShowSignature','rcShowCutLine'].forEach(id => {
+  const el = document.getElementById(id);
+  if(!el) return;
+  const ev = (el.type === 'text' || el.tagName === 'TEXTAREA') ? 'input' : 'change';
+  el.addEventListener(ev, renderRemitoDesignerLivePreview);
+});
+document.querySelectorAll('[data-rc-preset]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const preset = REMITO_PRESETS[btn.dataset.rcPreset];
+    if(!preset) return;
+    const merged = { ...readRemitoDesignerForm(), ...preset };
+    fillRemitoDesignerForm(merged);
+    renderRemitoDesignerLivePreview();
   });
 });
 document.getElementById('rcClose')?.addEventListener('click', () => closeOverlayEl(remitoConfigOverlay));
@@ -9759,30 +10028,15 @@ document.getElementById('rcCancelBtn')?.addEventListener('click', () => closeOve
 document.getElementById('rcResetBtn')?.addEventListener('click', () => {
   siteConfig.remito = { ...DEFAULT_REMITO_CONFIG };
   storageSet('distre_remito_cfg', JSON.stringify(siteConfig.remito));
-  openRemitoConfigModal();
+  fillRemitoDesignerForm(siteConfig.remito);
+  renderRemitoDesignerLivePreview();
   if(remitoPreviewOverlay?.classList.contains('open')) renderRemitoPreview();
-  showToast('Estilo clásico restaurado');
+  showToast('Estilo alto contraste restaurado');
 });
 document.getElementById('rcSaveBtn')?.addEventListener('click', async () => {
   const statusEl = document.getElementById('rcStatus');
   const btn = document.getElementById('rcSaveBtn');
-  const nextRemito = {
-    title: document.getElementById('rcTitle').value.trim(),
-    subtitle: document.getElementById('rcSubtitle').value.trim(),
-    footerNote: document.getElementById('rcFooter').value.trim(),
-    pageMode: document.getElementById('rcPageMode').value,
-    fontSize: document.getElementById('rcFontSize').value,
-    headerBg: document.getElementById('rcHeaderBg').value,
-    subHeaderBg: document.getElementById('rcSubHeaderBg').value,
-    headerText: document.getElementById('rcHeaderText').value,
-    showMeta: document.getElementById('rcShowMeta').checked,
-    showClientAddr: document.getElementById('rcShowClientAddr').checked,
-    showUnitPrice: document.getElementById('rcShowUnitPrice').checked,
-    showEan: document.getElementById('rcShowEan').checked,
-    showEmptyReturns: document.getElementById('rcShowEmptyReturns').checked,
-    showSignature: document.getElementById('rcShowSignature').checked,
-    showCutLine: document.getElementById('rcShowCutLine').checked
-  };
+  const nextRemito = readRemitoDesignerForm();
   siteConfig.remito = nextRemito;
   storageSet('distre_remito_cfg', JSON.stringify(nextRemito));
   if(remitoPreviewOverlay?.classList.contains('open')) renderRemitoPreview();

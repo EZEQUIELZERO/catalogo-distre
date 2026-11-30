@@ -692,3 +692,13 @@ Fecha: 2026-11-29
   - Acceso desde la barra superior (**📥 Pedidos clientes** con contador en vivo) y desde la nueva pestaña **📥 De clientes** en Depósito.
   - Permite **✅ Confirmar y registrar venta** (elige condición de pago, medio, vendedor, nota y descuento opcional en `EN STOCK`, registra la venta en Google Sheets `VENTAS` → Depósito `Para armar` y marca el pedido como `CONFIRMADO` con su `ID_VENTA`) o **❌ Rechazar** (`RECHAZADO`).
 Archivos: apps-script/Code.gs, apps-script/INSTRUCCIONES.md, data/site-config.json, index.html, NOTASDEVER.MD
+
+### #054 - Remito de alto contraste para impresión y panel diseñador mejorado con vista previa en vivo
+Fecha: 2026-11-29
+- **Mayor contraste al imprimir (`buildRemitoSingleCardHtml`, `buildRemitoDocumentHtml`, `data/site-config.json`)**:
+  - Activado por defecto el modo alto contraste (`highContrast: true`): tinta negro puro `#000000`, bordes nítidos configurables (`thin`, `medium`, `bold`), cabecera por defecto `#111111` con texto `#ffffff` y subcabecera `#e5e7eb`, pesos tipográficos reforzados y regla CSS `print-color-adjust: exact` para que el navegador no atenúe colores ni líneas al imprimir o generar PDF.
+- **Panel diseñador mejorado con vista previa en vivo (`#remitoConfigOverlay`, `REMITO_PRESETS`)**:
+  - Rediseño en 2 columnas (controles a la izquierda + vista previa en vivo `#rcLivePreview` a la derecha que se actualiza al instante).
+  - **4 estilos rápidos de 1 clic**: `⬛ Alto contraste B/N`, `⬜ Clásico limpio (ahorro tinta)`, `🟦 Azul ejecutivo` y `🟩 Verde Distre`.
+  - Nuevas opciones personalizables: selector de tipografía (`rcFontFamily`), grosor de bordes (`rcBorderWeight`), modo alto contraste (`rcHighContrast`), filas alternadas cebra (`rcZebraRows` + `rcZebraBg`) y opción de mostrar CUIT / condición fiscal (`rcShowClientCuit`).
+Archivos: data/site-config.json, index.html, NOTASDEVER.MD
