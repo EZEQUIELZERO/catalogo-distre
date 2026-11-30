@@ -6857,12 +6857,14 @@
     {
       "ean": "7791274200649",
       "name": "BABY OLEO CALCAREO DP 500",
+      "desc": "",
       "price": 5080,
       "tab": "algabo",
       "cat": "BEBE",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-baby-oleo-calcareo-x500-ml-recarga-economica-7791274200649-254bdeab073acc279817183824684025-480-0.webp",
       "brand": "ALGABO",
+      "stock": 6,
       "catalogName": "REPUESTO OLEO CALCAREO 500 ML",
       "bulto": 8,
       "descuentoBulto": 3
@@ -6870,12 +6872,14 @@
     {
       "ean": "7791274200656",
       "name": "BABY OLEO CALCAREO EP 900",
+      "desc": "",
       "price": 8160,
       "tab": "algabo",
       "cat": "BEBE",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-baby-oleo-calcareo-x900-ml-7791274200656-f2041f62718583bb5417183825576397-480-0.webp",
       "brand": "ALGABO",
+      "stock": 3,
       "catalogName": "REPUESTO OLEO CALCAREO 900 ML",
       "bulto": 12,
       "descuentoBulto": 3
@@ -6961,12 +6965,14 @@
     {
       "ean": "7791274200151",
       "name": "BABY SHAMPOO MANZANILLA 200",
+      "desc": "",
       "price": 3080,
       "tab": "algabo",
       "cat": "BEBE",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-baby-shampoo-x200-ml-manzanilla-779127420015111-63788b365e513c0cb516565159075069-480-0.webp",
       "brand": "ALGABO",
+      "stock": 5,
       "catalogName": "SHAMPOO PARA BEBE MANZANILLA 200 ML",
       "bulto": 12,
       "descuentoBulto": 3
@@ -6974,12 +6980,14 @@
     {
       "ean": "7791274192319",
       "name": "BABY SHAMPOO EXTRA SUAVE 200",
+      "desc": "",
       "price": 3080,
       "tab": "algabo",
       "cat": "BEBE",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-baby-shampoo-x200-ml-extra-suave-779127419231911-1492241998f8c9f80e16504826346686-480-0.webp",
       "brand": "ALGABO",
+      "stock": 2,
       "catalogName": "SHAMPOO PARA BEBE EXTRA SUAVE 200 ML",
       "bulto": 12,
       "descuentoBulto": 3
@@ -7338,12 +7346,14 @@
     {
       "ean": "7791274087622",
       "name": "KIDS SHAMPOO CHICLE 350",
+      "desc": "",
       "price": 3390,
       "tab": "algabo",
       "cat": "KIDS",
       "subcat": "",
       "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ9lFYdln_mDUqNoXPZeWI_SupqgmMqWU2oXBPXfuXI_g&s=10",
       "brand": "ALGABO",
+      "stock": 8,
       "catalogName": "SHAMPOO KIDS CHICLE 350 ML",
       "bulto": 12,
       "descuentoBulto": 3
@@ -7351,12 +7361,14 @@
     {
       "ean": "7791274192593",
       "name": "KIDS SHAMPOO MELOCOTÓN 350",
+      "desc": "",
       "price": 3390,
       "tab": "algabo",
       "cat": "KIDS",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-kids-shampoo-x350-melocoton-779127419259311-037d54a6267208e2ef16565145927916-480-0.webp",
       "brand": "ALGABO",
+      "stock": 10,
       "catalogName": "SHAMPOO KIDS MELOCOTON 350 ML",
       "bulto": 12,
       "descuentoBulto": 3
@@ -7364,12 +7376,14 @@
     {
       "ean": "7791274087615",
       "name": "KIDS SHAMPOO SANDÍA DULCE 350",
+      "desc": "",
       "price": 3390,
       "tab": "algabo",
       "cat": "KIDS",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-kids-shampoo-x350-sandia-dulce-77912740876151-a4a99c31b016df04f216565293025691-480-0.webp",
       "brand": "ALGABO",
+      "stock": 11,
       "catalogName": "SHAMPOO KIDS SANDIA DULCE 350 ML",
       "bulto": 12,
       "descuentoBulto": 3
@@ -7377,12 +7391,14 @@
     {
       "ean": "7791274004391",
       "name": "KIDS ACO SANDÍA DULCE 350",
+      "desc": "",
       "price": 3390,
       "tab": "algabo",
       "cat": "KIDS",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-kids-acondicionador-x350-sandia-dulce-77912740043911-4dceef171b55d59e5616565267169054-480-0.webp",
       "brand": "ALGABO",
+      "stock": 1,
       "catalogName": "ACONDICIONADOR KIDS SANDIA DULCE 350 ML",
       "bulto": 12,
       "descuentoBulto": 3
@@ -7390,12 +7406,14 @@
     {
       "ean": "7791274199899",
       "name": "KIDS ZERO SH PIOJOS 500",
+      "desc": "",
       "price": 6000,
       "tab": "algabo",
       "cat": "KIDS",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-piojos-y-liendres-x500-ml-shampoo-77912741998991-62fb9102216d24f9e716813054031298-480-0.webp",
       "brand": "ALGABO",
+      "stock": 4,
       "catalogName": "SHAMPOO PARA PIOJOS 500 ML",
       "bulto": 11,
       "descuentoBulto": 3
@@ -8586,12 +8604,14 @@
     {
       "ean": "7791274005299",
       "name": "ALGABO QUITA C/KERATINA 50",
+      "desc": "",
       "price": 1220,
       "tab": "algabo",
       "cat": "QUITAESMALTE",
       "subcat": "",
       "img": "https://cdn.batitienda.com/baticloud/images/product_picture_2237d82d37f3418c8577551f5a55ef94_638772912274007303_0_m.webp",
       "brand": "ALGABO",
+      "stock": 5,
       "catalogName": "QUITAESMALTE CON KERATINA 50 ML",
       "bulto": 24,
       "descuentoBulto": 3
@@ -8625,12 +8645,14 @@
     {
       "ean": "7791274005329",
       "name": "ALGABO QUITA C/KERATINA 100",
+      "desc": "",
       "price": 1720,
       "tab": "algabo",
       "cat": "QUITAESMALTE",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-quitaesmalte-x100-keratina-77912740053291-743a482dd0ad8f8a3316564400445787-480-0.webp",
       "brand": "ALGABO",
+      "stock": 16,
       "catalogName": "QUITAESMALTE CON KERATINA 100 ML",
       "bulto": 24,
       "descuentoBulto": 3
@@ -8638,12 +8660,14 @@
     {
       "ean": "7791274005305",
       "name": "ALGABO QUITA FORTALECEDOR 100",
+      "desc": "",
       "price": 1720,
       "tab": "algabo",
       "cat": "QUITAESMALTE",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-quitaesmalte-x100-fortalecedor-77912740053051-0cab90bf16d459796716564407468857-480-0.webp",
       "brand": "ALGABO",
+      "stock": 13,
       "catalogName": "QUITAESMALTE FORTLECEDOR 100 ML",
       "bulto": 24,
       "descuentoBulto": 3
@@ -8651,12 +8675,14 @@
     {
       "ean": "7791274005312",
       "name": "ALGABO QUITA HUMECTANTE 100",
+      "desc": "",
       "price": 1720,
       "tab": "algabo",
       "cat": "QUITAESMALTE",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-quitaesmalte-x100-humectante-77912740053122-73ed97b9916cb6a33616564407117486-480-0.webp",
       "brand": "ALGABO",
+      "stock": 15,
       "catalogName": "QUITAESMALTE HUMECTANTE 100 ML",
       "bulto": 24,
       "descuentoBulto": 3
@@ -8664,12 +8690,14 @@
     {
       "ean": "7791274201158",
       "name": "ALGABO QUITA C/KERATINA 200",
+      "desc": "",
       "price": 2740,
       "tab": "algabo",
       "cat": "QUITAESMALTE",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-quitaesmalte-x200-ml-keratina-7791274201158-78e3018ddb7930b11417169216409993-480-0.webp",
       "brand": "ALGABO",
+      "stock": 19,
       "catalogName": "QUITAESMALTE CON KERATINA 200 ML",
       "bulto": 22,
       "descuentoBulto": 3
@@ -8677,12 +8705,14 @@
     {
       "ean": "7791274201134",
       "name": "ALGABO QUITA FORTALECEDOR 200",
+      "desc": "",
       "price": 2740,
       "tab": "algabo",
       "cat": "QUITAESMALTE",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-quitaesmalte-x100-fortalecedor-77912740053051-bd5ddf74c09c7e2bca17169214938723-480-0.png",
       "brand": "ALGABO",
+      "stock": 16,
       "catalogName": "QUITAESMALTE FORTLECEDOR 200 ML",
       "bulto": 22,
       "descuentoBulto": 3
@@ -8690,12 +8720,14 @@
     {
       "ean": "7791274201141",
       "name": "ALGABO QUITA HUMECTANTE 200",
+      "desc": "",
       "price": 2740,
       "tab": "algabo",
       "cat": "QUITAESMALTE",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-quitaesmalte-x200-ml-humectante-7791274201141-2e0f9dae830d05c7c417169214233568-480-0.webp",
       "brand": "ALGABO",
+      "stock": 12,
       "catalogName": "QUITAESMALTE HUMECTANTE 200 ML",
       "bulto": 22,
       "descuentoBulto": 3
@@ -8912,12 +8944,14 @@
     {
       "ean": "7791274197512",
       "name": "ALGABO DISCOS DESMAQ 80",
+      "desc": "",
       "price": 2430,
       "tab": "algabo",
       "cat": "CUIDADO",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-control-discos-de-algodon-x80u-77912741975121-de95be13ce0879375916577593737433-480-0.webp",
       "brand": "ALGABO",
+      "stock": 23,
       "catalogName": "DISCOS DESMAQUILLANTES 80 UD",
       "bulto": 36,
       "descuentoBulto": 3
@@ -8990,12 +9024,14 @@
     {
       "ean": "7791274005237",
       "name": "ALGABO HISOPOS TUBO 100",
+      "desc": "",
       "price": 1690,
       "tab": "algabo",
       "cat": "CUIDADO",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-hisopos-x100-u-7791274005237-c4d19070cd6e2940bc17605437281566-480-0.webp",
       "brand": "ALGABO",
+      "stock": 68,
       "catalogName": "HISOPOS 100 UD",
       "bulto": 48,
       "descuentoBulto": 3
@@ -9399,12 +9435,14 @@
     {
       "ean": "7791274202346",
       "name": "ALGABO AC 0% OLIVA Y ARGÁN EP 300",
+      "desc": "",
       "price": 2030,
       "tab": "algabo",
       "cat": "SH & AC 0%",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/tienda_algabo-sin-sal-x300-ml-acondicionador-oliva-argan-fortalecedor-7791274201783-5651bf96519fc4d33a17787726747952-480-0.webp",
       "brand": "ALGABO",
+      "stock": 3,
       "catalogName": "REPUESTO ACOND. 0% OLIVA Y ARGAN 300 ML",
       "bulto": 12,
       "descuentoBulto": 3
@@ -9412,12 +9450,14 @@
     {
       "ean": "7791274202339",
       "name": "ALGABO ACO 0% ACAÍ Y ROMERO EP 300",
+      "desc": "",
       "price": 2030,
       "tab": "algabo",
       "cat": "SH & AC 0%",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/tienda_algabo-sin-sal-x300-ml-acondicionador-acai-romero-antioxidante-7791274201776-09508fcda2ae528e1f17792055858462-480-0.webp",
       "brand": "ALGABO",
+      "stock": 3,
       "catalogName": "REPUESTO ACOND. 0% ACAI Y ROMERO 300 ML",
       "bulto": 12,
       "descuentoBulto": 3
@@ -9425,12 +9465,14 @@
     {
       "ean": "7791274202322",
       "name": "ALGABO ACO 0% AVOCADO Y ARGÁN EP 300",
+      "desc": "",
       "price": 2030,
       "tab": "algabo",
       "cat": "SH & AC 0%",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/tienda_algabo-sin-sal-x300-ml-acondicionador-avocado-y-aceite-de-argan-ondas-y-rizos-7791274201769-1a872dbead89252ace17792066126997-480-0.png",
       "brand": "ALGABO",
+      "stock": 9,
       "catalogName": "REPUESTO ACOND. 0% AVOCADO Y ARGAN 300 ML",
       "bulto": 12,
       "descuentoBulto": 3
@@ -9438,12 +9480,14 @@
     {
       "ean": "7791274202360",
       "name": "ALGABO SH 0% ACAÍ Y ROMERO EP 300",
+      "desc": "",
       "price": 2030,
       "tab": "algabo",
       "cat": "SH & AC 0%",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/tienda_algabo-sin-sal-x300-ml-shampoo-acai-romero-antioxidante-7791274201738-b217a62d88690b705117764338218356-480-0.png",
       "brand": "ALGABO",
+      "stock": 3,
       "catalogName": "REPUESTO SHAMPOO 0% OLIVA Y ARGAN 300 ML",
       "bulto": 12,
       "descuentoBulto": 3
@@ -9451,12 +9495,14 @@
     {
       "ean": "7791274202315",
       "name": "ALGABO SH 0% AVOCADO Y ARGÁN EP 300",
+      "desc": "",
       "price": 2030,
       "tab": "algabo",
       "cat": "SH & AC 0%",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/tienda_algabo-sin-sal-x300-ml-shampoo-avocado-y-aceite-de-argan-ondas-y-rizos-7791274201752-c1f476464709d929e817764340424268-480-0.webp",
       "brand": "ALGABO",
+      "stock": 3,
       "catalogName": "REPUESTO SHAMPOO 0% ACAI Y ROMERO 300 ML",
       "bulto": 12,
       "descuentoBulto": 3
@@ -9477,12 +9523,14 @@
     {
       "ean": "7791274200571",
       "name": "ALGABO SH 0% AÇAÍ Y ROMERO 750",
+      "desc": "",
       "price": 3660,
       "tab": "algabo",
       "cat": "SH & AC 0%",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/tienda_algabo-sin-sal-x750-ml-shampoo-acai-romero-antioxidante-7791274200571-2d320467efd8a1839017764305992325-480-0.webp",
       "brand": "ALGABO",
+      "stock": 32,
       "catalogName": "ACOND. 0% OLIVA Y ARGAN 750 ML",
       "bulto": 15,
       "descuentoBulto": 3
@@ -9490,12 +9538,14 @@
     {
       "ean": "7791274200588",
       "name": "ALGABO SH 0% OLIVA Y ARGÁN 750",
+      "desc": "",
       "price": 3660,
       "tab": "algabo",
       "cat": "SH & AC 0%",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/tienda_algabo-sin-sal-x750-ml-shampoo-oliva-argan-fortalecedor-7791274200588-a1269c3f7f080524dc17764308016555-640-0.webp?_gl=1*7u1c59*_gcl_au*MjEyMTU2NzEwMS4xNzkzMTE1ODAxLjE1ODgzNzAzNjAuMTc5NTA0NTM3MC4xNzk1MDQ4MjEyLjE1NjExNTA5NDQuMTc5NDk2NTMzMy4xNzk1MDQ4MjEy*_ga*MTk3NTU4ODkwMy4xNzkzMTE1ODAx*_ga_2NFZDBKLY4*czE3OTUwNDUzNjkkbzkkZzEkdDE3OTUwNDgyMjckajYwJGwwJGgw",
       "brand": "ALGABO",
+      "stock": 26,
       "catalogName": "ACOND. 0% ACAI Y ROMERO 750 ML",
       "bulto": 15,
       "descuentoBulto": 3
@@ -9503,12 +9553,14 @@
     {
       "ean": "7791274201356",
       "name": "ALGABO SH 0% AVOCADO Y ARGÁN 750",
+      "desc": "",
       "price": 3660,
       "tab": "algabo",
       "cat": "SH & AC 0%",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/tienda_algabo-sin-sal-x750-ml-shampoo-avocado-y-aceite-de-argan-ondas-y-rizos-7791274201356-6ac31beb6c27e5df4617764306730436-480-0.webp",
       "brand": "ALGABO",
+      "stock": 31,
       "catalogName": "ACOND. 0% AVOCADO Y ARGAN 750 ML",
       "bulto": 15,
       "descuentoBulto": 3
@@ -9516,12 +9568,14 @@
     {
       "ean": "7791274200595",
       "name": "ALGABO AC 0% AÇAÍ Y ROMERO 750",
+      "desc": "",
       "price": 3660,
       "tab": "algabo",
       "cat": "SH & AC 0%",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-sin-sal-x750-ml-acondicionador-acai-romero-7791274200595-c4ca1586a4375aa71d17232161944845-480-0.webp",
       "brand": "ALGABO",
+      "stock": 30,
       "catalogName": "SHAMPOO 0% OLIVA Y ARGAN 750 Ml",
       "bulto": 15,
       "descuentoBulto": 3
@@ -9529,12 +9583,14 @@
     {
       "ean": "7791274200601",
       "name": "ALGABO AC 0% OLIVA Y ARGÁN 750",
+      "desc": "",
       "price": 3660,
       "tab": "algabo",
       "cat": "SH & AC 0%",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/tienda_algabo-sin-sal-x750-ml-acondicionador-oliva-argan-fortalecedor-7791274200601-a264414b9b1084ad2617764310223970-480-0.webp",
       "brand": "ALGABO",
+      "stock": 39,
       "catalogName": "SHAMPOO 0% ACAI Y ROMERO 750 ML",
       "bulto": 15,
       "descuentoBulto": 3
@@ -9542,12 +9598,14 @@
     {
       "ean": "7791274201363",
       "name": "ALGABO AC 0% AVOCADO Y ARGÁN 750",
+      "desc": "",
       "price": 3660,
       "tab": "algabo",
       "cat": "SH & AC 0%",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/tienda_algabo-sin-sal-x750-ml-acondicionador-acai-romero-antioxidante-7791274200595-70d1a54ea8be17ac1317764308638587-480-0.webp",
       "brand": "ALGABO",
+      "stock": 45,
       "catalogName": "SHAMPOO 0% AVOCADO Y ARGAN 750 ML",
       "bulto": 15,
       "descuentoBulto": 3
@@ -9555,12 +9613,14 @@
     {
       "ean": "7791274196959",
       "name": "ALGABO SH AGUAC Y ARGÁN EP 300",
+      "desc": "",
       "price": 1690,
       "tab": "algabo",
       "cat": "SH & AC CLASICO",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-natural-shampoo-x300-ml-ecopack-hidratacion-77912741969591-ce6e5d1baf349e5cdc16566222599462-480-0.webp",
       "brand": "ALGABO",
+      "stock": 6,
       "catalogName": "REPUESTO SHAMPOO AGUACATE 300 ML",
       "bulto": 12,
       "descuentoBulto": 3
@@ -9568,12 +9628,14 @@
     {
       "ean": "7791274196980",
       "name": "ALGABO AC AGUAC Y ARGÁN EP 300",
+      "desc": "",
       "price": 1690,
       "tab": "algabo",
       "cat": "SH & AC CLASICO",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-natural-acondicionador-x300-ml-ecopack-hidratacion-779127419698011-7fbdb1338bc82cb71516813985656571-480-0.webp",
       "brand": "ALGABO",
+      "stock": 3,
       "catalogName": "REPUESTO ACOND. AGUACATE 300 ML",
       "bulto": 12,
       "descuentoBulto": 3
@@ -9581,12 +9643,14 @@
     {
       "ean": "7791274198151",
       "name": "ALGABO SH AGUACATE Y ARGÁN 930",
+      "desc": "",
       "price": 3140,
       "tab": "algabo",
       "cat": "SH & AC CLASICO",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-natural-shampoo-x930-ml-hidratacion-779127419815111-ed841841c020777eaa16564536586369-480-0.webp",
       "brand": "ALGABO",
+      "stock": 28,
       "catalogName": "SHAMPOO AGUACATE 930 ML",
       "bulto": 12,
       "descuentoBulto": 3
@@ -9737,12 +9801,14 @@
     {
       "ean": "7791274198168",
       "name": "ALGABO SH COCO Y LECHE 930",
+      "desc": "",
       "price": 3140,
       "tab": "algabo",
       "cat": "SH & AC CLASICO",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-natural-shampoo-x930-ml-suavidad-77912741981681-e804d070c5bd44e1ed16566231509939-480-0.webp",
       "brand": "ALGABO",
+      "stock": 31,
       "catalogName": "SHAMPOO COCO Y LECHE 930 ML",
       "bulto": 12,
       "descuentoBulto": 3
@@ -9750,12 +9816,14 @@
     {
       "ean": "7791274198199",
       "name": "ALGABO AC COCO Y LECHE 930",
+      "desc": "",
       "price": 3140,
       "tab": "algabo",
       "cat": "SH & AC CLASICO",
       "subcat": "",
       "img": "https://www.lacoopeencasa.coop/media/lcec/publico/articulos/8/1/6/8167011e14d47e69ef87476eaacda699",
       "brand": "ALGABO",
+      "stock": 8,
       "catalogName": "ACONDICIONADOR COCO Y LECHE 930 ML",
       "bulto": 12,
       "descuentoBulto": 3
@@ -9997,12 +10065,14 @@
     {
       "ean": "7791274088780",
       "name": "VAIS LIMPIAVIDRIOS GATILLO 500",
+      "desc": "",
       "price": 2920,
       "tab": "vais",
       "cat": "HOGAR",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/vais-gatillo-x500-ml-limpiador-liquido-vidrios-y-multiuso-7791274088780-bb4fdd590736b9886b17144949487443-480-0.webp",
       "brand": "VAIS",
+      "stock": 26,
       "catalogName": "LIMPIAVIDRIOS CON GATILLO 500 ML",
       "bulto": 12,
       "descuentoBulto": 3
@@ -10010,12 +10080,14 @@
     {
       "ean": "7791274200939",
       "name": "VAIS LIMPIAVIDRIOS DP 500",
+      "desc": "",
       "price": 1460,
       "tab": "vais",
       "cat": "HOGAR",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/vais-doypack-x500-ml-limpiador-liquido-vidrios-y-multiuso-7791274200939-b4d617644f4be93e2316963432716152-480-0.webp",
       "brand": "VAIS",
+      "stock": 1,
       "catalogName": "REPUESTO LIMPIAVIDRIOS 500 ML",
       "bulto": 20,
       "descuentoBulto": 3
@@ -10023,12 +10095,14 @@
     {
       "ean": "7791274200281",
       "name": "VAIS LIMPIAVIDRIOS EP 900",
+      "desc": "",
       "price": 2310,
       "tab": "vais",
       "cat": "HOGAR",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/vais-ecopack-x800-ml-limpiador-liquido-vidrios-y-multiuso-77912742002811-e012a6fb99e36e87a916759756490760-480-0.webp",
       "brand": "VAIS",
+      "stock": 24,
       "catalogName": "REPUESTO LIMPIAVIDRIOS 900 ML",
       "bulto": 12,
       "descuentoBulto": 3
@@ -10036,12 +10110,14 @@
     {
       "ean": "7791274190360",
       "name": "VAIS ANTIGRASA GATILLO 500",
+      "desc": "",
       "price": 3080,
       "tab": "vais",
       "cat": "HOGAR",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/vais-gatillo-x500-ml-limpiador-liquido-antigrasa-7791274190360-20349bef5bb441f60d17144949826252-480-0.webp",
       "brand": "VAIS",
+      "stock": 28,
       "catalogName": "ANTIGRASA CON GATILLO 500 ML",
       "bulto": 12,
       "descuentoBulto": 3
@@ -10049,12 +10125,14 @@
     {
       "ean": "7791274200922",
       "name": "VAIS ANTIGRASA DP 500",
+      "desc": "",
       "price": 1660,
       "tab": "vais",
       "cat": "HOGAR",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/vais-doypack-x500-ml-limpiador-liquido-antigrasa-7791274200922-7ae13639f868530dde16963427766369-480-0.webp",
       "brand": "VAIS",
+      "stock": 14,
       "catalogName": "REPUESTO ANTIGRASA 500 ML",
       "bulto": 20,
       "descuentoBulto": 3
@@ -10075,12 +10153,14 @@
     {
       "ean": "7791274200311",
       "name": "VAIS BAÑO GATILLO 500",
+      "desc": "",
       "price": 3080,
       "tab": "vais",
       "cat": "HOGAR",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/vais-gatillo-x500-ml-limpiador-liquido-bano-7791274200311-8fab7456464b7b192c17144949110098-480-0.webp",
       "brand": "VAIS",
+      "stock": 9,
       "catalogName": "LIMPIADOR DE BAÑO CON GATILLO 500 ML",
       "bulto": 12,
       "descuentoBulto": 3
@@ -10114,12 +10194,14 @@
     {
       "ean": "7791274088995",
       "name": "VAIS APRESTO GATILLO 500",
+      "desc": "",
       "price": 3690,
       "tab": "vais",
       "cat": "HOGAR",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/vais-gatillo-x500-ml-apresto-7791274088995-770c47312ac82d0e4216988655924709-480-0.webp",
       "brand": "VAIS",
+      "stock": 12,
       "catalogName": "APRESTO CON GATILLO 500 ML",
       "bulto": 12,
       "descuentoBulto": 3
