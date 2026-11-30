@@ -14845,6 +14845,20 @@
       "subcat": "",
       "img": "",
       "brand": "SANDRA MARZZAN"
+    },
+    {
+      "ean": "7791274197987",
+      "name": "SPIDERMAN JAB LIQ BT 300",
+      "desc": "",
+      "price": 7200,
+      "tab": "algabo",
+      "cat": "ASANA",
+      "subcat": "",
+      "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTg-D1a0-sKBLY6clTYzCpZlgPEsAV84rPcm_yCJiakEQ&s",
+      "brand": "ALGABO",
+      "catalogName": "JABON LIQUIDO SPIDERMA 300ML",
+      "stock": 5,
+      "bulto": 6
     }
   ]
 }
