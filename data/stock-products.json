@@ -7628,12 +7628,14 @@
     {
       "ean": "7791274196454",
       "name": "ALGABO GEL EXT FUERTE POMO 150",
+      "desc": "",
       "price": 2350,
       "tab": "algabo",
       "cat": "GELES",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-gel-azul-x150-pomo-fijacion-extra-fuerte-779127419645411-00af2465786d5188d216759567256862-480-0.webp",
       "brand": "ALGABO",
+      "stock": 72,
       "catalogName": "POMO EXTRA FUERTE 150 ML",
       "bulto": 24,
       "descuentoBulto": 3
@@ -7654,12 +7656,14 @@
     {
       "ean": "7791274189326",
       "name": "ALGABO GEL EF. HÚMEDO POMO 200",
+      "desc": "",
       "price": 2540,
       "tab": "algabo",
       "cat": "GELES",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-gel-amarillo-x200-pomo-efecto-humedo-77912741893261-a0f4c8a5f9b1f4078e16759558147729-480-0.webp",
       "brand": "ALGABO",
+      "stock": 1,
       "catalogName": "POMO EFECTO HUMEDO 200 ML",
       "bulto": 12,
       "descuentoBulto": 3
@@ -7680,12 +7684,14 @@
     {
       "ean": "7791274196294",
       "name": "ALGABO GEL EXT BRILLO POTE 350",
+      "desc": "",
       "price": 3850,
       "tab": "algabo",
       "cat": "GELES",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-gel-extra-brillo-y-control-x350-g-pote-7791274196294-081e23f16632328e0617605438497562-480-0.webp",
       "brand": "ALGABO",
+      "stock": 2,
       "catalogName": "POTE EXTRA BRILLO 350 ML",
       "bulto": 6,
       "descuentoBulto": 3
@@ -7693,12 +7699,14 @@
     {
       "ean": "7791274196287",
       "name": "ALGABO GEL EF. HÚMEDO POTE 350",
+      "desc": "",
       "price": 3850,
       "tab": "algabo",
       "cat": "GELES",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-gel-efecto-humedo-x350-g-pote-77791274196287-d4ba9a166038f7b7c217605437967619-480-0.webp",
       "brand": "ALGABO",
+      "stock": 2,
       "catalogName": "POTE EFECTO HUMEDO 350 ML",
       "bulto": 6,
       "descuentoBulto": 3
@@ -8069,12 +8077,14 @@
     {
       "ean": "7791274201585",
       "name": "ALGABO HILO DENTAL C/ MANGO MENTOL X 25",
+      "desc": "",
       "price": 1850,
       "tab": "algabo",
       "cat": "HIGIENE BUCAL",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-hilo-dental-con-mango-floss-picks-x25-u-7791274201585-66a935acf5600cf3ba17655410158470-480-0.webp",
       "brand": "ALGABO",
+      "stock": 33,
       "catalogName": "HILO DENTAL CON MANGO 25 UDS",
       "bulto": 120,
       "descuentoBulto": 3
@@ -9052,12 +9062,14 @@
     {
       "ean": "7791274201332",
       "name": "ALGABO ALGODÓN PREMIUM 75",
+      "desc": "",
       "price": 1460,
       "tab": "algabo",
       "cat": "CUIDADO",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-algodon-premium-x75-g-7791274201332-c009e1a0fc65080e9a17303937155431-480-0.png",
       "brand": "ALGABO",
+      "stock": 100,
       "catalogName": "ALGODON PREMIUM 75 GR",
       "bulto": 120,
       "descuentoBulto": 3
@@ -9173,12 +9185,14 @@
     {
       "ean": "7791274004407",
       "name": "ALGABO CREMA AVENA-KARITÉ 200",
+      "desc": "",
       "price": 3620,
       "tab": "algabo",
       "cat": "CUIDADO",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-natural-crema-corporal-pomo-x200-ml-avena-y-karite-779127400440711-e9b8a22714dc1938da16681736943499-480-0.webp",
       "brand": "ALGABO",
+      "stock": 6,
       "catalogName": "CREMA CORPORAL EN POMO AVENA 200 ML",
       "bulto": 12,
       "descuentoBulto": 3
@@ -9186,12 +9200,14 @@
     {
       "ean": "7791274004414",
       "name": "ALGABO CREMA MIEL-ALMENDRA 200",
+      "desc": "",
       "price": 3620,
       "tab": "algabo",
       "cat": "CUIDADO",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-natural-crema-corporal-pomo-x200-ml-miel-y-almendras-77912740044141-4adc3b5db5e93b216016504849693698-480-0.webp",
       "brand": "ALGABO",
+      "stock": 9,
       "catalogName": "CREMA CORPORAL EN POMO MIEL 200 ML",
       "bulto": 12,
       "descuentoBulto": 3
@@ -9199,12 +9215,14 @@
     {
       "ean": "7791274004421",
       "name": "ALGABO CREMA ALOE-MANZ 200",
+      "desc": "",
       "price": 3620,
       "tab": "algabo",
       "cat": "CUIDADO",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-natural-crema-corporal-pomo-x200-ml-aloe-y-manzanilla-779127400442111-9a46bef514ca76218b16681747661134-480-0.webp",
       "brand": "ALGABO",
+      "stock": 6,
       "catalogName": "CREMA CORPORAL EN POMO ALOE 200 ML",
       "bulto": 12,
       "descuentoBulto": 3
@@ -9227,12 +9245,14 @@
     {
       "ean": "7791274004728",
       "name": "ALGABO CREMA MIEL-ALMENDRA 400",
+      "desc": "",
       "price": 5130,
       "tab": "algabo",
       "cat": "CUIDADO",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-natural-crema-corporal-pomo-x400-ml-miel-y-almendras-779127400472811-a5a3bd50b8a659fd9916681721975656-480-0.webp",
       "brand": "ALGABO",
+      "stock": 5,
       "catalogName": "CREMA CORPORAL C/DISP. MIEL 400 ML",
       "bulto": 12,
       "descuentoBulto": 3
@@ -9240,12 +9260,14 @@
     {
       "ean": "7791274004704",
       "name": "ALGABO CREMA ALOE-MANZ 400",
+      "desc": "",
       "price": 5130,
       "tab": "algabo",
       "cat": "CUIDADO",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-natural-crema-corporal-pomo-x400-ml-aloe-y-manzanilla-779127400470411-f8a3779839c186f11b16681748018300-480-0.webp",
       "brand": "ALGABO",
+      "stock": 11,
       "catalogName": "CREMA CORPORAL C/DISP. ALOE 400 ML",
       "bulto": 12,
       "descuentoBulto": 3
@@ -13739,12 +13761,14 @@
     {
       "ean": "7790000000904",
       "name": "ALGABO CARE ESPONJA FLOR",
+      "desc": "",
       "price": null,
       "tab": "algabo",
       "cat": "CUIDADO",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-care-esponja-flor-7791274201677-2b6bf75944dc9d763417629574297747-480-0.webp",
       "brand": "ALGABO",
+      "stock": 25,
       "catalogName": "ESPONJA FLOR 1 UD",
       "bulto": 60,
       "descuentoBulto": 3
