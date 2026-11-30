@@ -7142,7 +7142,7 @@
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-baby-toallitas-humedas-x20-u-77912741970171-693ec200f6a9e4479e16897066158459-480-0.webp",
       "brand": "ALGABO",
-      "stock": 85,
+      "stock": 37,
       "catalogName": "TOALLITAS HUMEDAS 20 UD",
       "bulto": 48,
       "descuentoBulto": 3
@@ -7150,12 +7150,14 @@
     {
       "ean": "7791274197024",
       "name": "BABY WIPES 48",
+      "desc": "",
       "price": 2770,
       "tab": "algabo",
       "cat": "BEBE",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-baby-toallitas-humedas-x48-u-77912741970241-dcd9f5636db5cc400f16831274636447-480-0.webp",
       "brand": "ALGABO",
+      "stock": 0,
       "catalogName": "TOALLITAS HUMEDAS 48 UD",
       "bulto": 24,
       "descuentoBulto": 3
@@ -7563,12 +7565,14 @@
     {
       "ean": "7791274199622",
       "name": "ALGABO MEN TALCO 180",
+      "desc": "",
       "price": 2920,
       "tab": "algabo",
       "cat": "HOMBRE",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/tienda-algabo-men-desodorante-en-polvo-x180-g-7791274199622-533d2e2335fca2087f17888906536304-480-0.webp",
       "brand": "ALGABO",
+      "stock": 0,
       "catalogName": "TALCO PARA HOMBRE 180 GR",
       "bulto": 12,
       "descuentoBulto": 3
@@ -7980,12 +7984,14 @@
     {
       "ean": "7791274200885",
       "name": "ALGABO FOOT ATT ANTIBAC 153",
+      "desc": "",
       "price": 3620,
       "tab": "algabo",
       "cat": "TALCOS",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-foot-desodorante-antibacterial-x153-ml-para-pies-77912742007311-beb65ddf00f35ea48116734438560991-480-0.webp",
       "brand": "ALGABO",
+      "stock": 0,
       "catalogName": "DESODORANTE PARA PIES ANTIBACTERIAL 153 ML",
       "bulto": 12,
       "descuentoBulto": 3
@@ -8217,12 +8223,14 @@
     {
       "ean": "7791274198458",
       "name": "ALGABO JAB LIQ COCOMIEL DP 220",
+      "desc": "",
       "price": 1310,
       "tab": "algabo",
       "cat": "MANOS",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-jabon-liquido-x220-repuesto-economico-coco-y-miel-77912741984581-5822db34904b86592f16935085835493-480-0.webp",
       "brand": "ALGABO",
+      "stock": 0,
       "catalogName": "REPUESTO JAB. LIQ. PARA MANOS COCO Y MIEL 221 ML",
       "bulto": 20,
       "descuentoBulto": 3
@@ -8245,12 +8253,14 @@
     {
       "ean": "7791274198465",
       "name": "ALGABO JAB LIQ KAR-AGU DP 220",
+      "desc": "",
       "price": 1310,
       "tab": "algabo",
       "cat": "MANOS",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-jabon-liquido-x220-repuesto-karite-y-aguacate-779127419846511-14fa95e14a79dfa30016487533709754-480-0.webp",
       "brand": "ALGABO",
+      "stock": 0,
       "catalogName": "REPUESTO JAB. LIQ. PARA MANOS KARITE Y PALTA 221 ML",
       "bulto": 20,
       "descuentoBulto": 3
@@ -8312,12 +8322,14 @@
     {
       "ean": "7791274000737",
       "name": "ALGABO JAB LIQ COCONUT DP 300",
+      "desc": "",
       "price": 1770,
       "tab": "algabo",
       "cat": "MANOS",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-jabon-liquido-x300-ml-coconut-dream-doypack-77912740007371-3f40ac1761f8a0674b16814015972651-480-0.webp",
       "brand": "ALGABO",
+      "stock": 0,
       "catalogName": "REPUESTO JAB. LIQ. PARA MANOS COCONUT 300 ML",
       "bulto": 12,
       "descuentoBulto": 3
@@ -8431,12 +8443,14 @@
     {
       "ean": "7791274000744",
       "name": "ALGABO JAB LIQ F BOSQUE DP 300",
+      "desc": "",
       "price": 1770,
       "tab": "algabo",
       "cat": "MANOS",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-jabon-liquido-x300-ml-sweet-berries-doypack-77912740007442-5aabe65ca0db8b392216897057089450-480-0.webp",
       "brand": "ALGABO",
+      "stock": 0,
       "catalogName": "REPUESTO JAB. LIQ. PARA FRUTOS DEL BOSQUE 300 ML",
       "bulto": 12,
       "descuentoBulto": 3
@@ -9538,7 +9552,7 @@
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-crema-para-peinar-x300-ml-rizados-7791274190131-3dc3399e6ada7f67a517605439854419-480-0.webp",
       "brand": "ALGABO",
-      "stock": 1,
+      "stock": 0,
       "catalogName": "CREMA PARA PEINAR RIZADO 300 ML",
       "bulto": 12,
       "descuentoBulto": 3
