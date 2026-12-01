@@ -174,12 +174,14 @@
     {
       "ean": "7798184680110",
       "name": "AROMATIZANTE TEXTIL SAPHIRUS 250 ML - Coco - Vai",
+      "desc": "",
       "price": 3820,
       "tab": "saphirus",
       "cat": "TEXTIL 250 ML",
       "subcat": "",
       "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQdsn2kBOeXl8ozG1iMs7wY3ZvfIkqQS6kF601v6VIbYw&s=10",
       "brand": "SAPHIRUS",
+      "stock": 1,
       "catalogName": "COCO - VAI",
       "bulto": 12,
       "descuentoBulto": 3
@@ -265,12 +267,14 @@
     {
       "ean": "7798184680189",
       "name": "AROMATIZANTE TEXTIL SAPHIRUS 250 ML - Rocio",
+      "desc": "",
       "price": 3820,
       "tab": "saphirus",
       "cat": "TEXTIL 250 ML",
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/04/saphirus-textil-rocio.jpg",
       "brand": "SAPHIRUS",
+      "stock": 1,
       "catalogName": "ROCIO",
       "bulto": 12,
       "descuentoBulto": 3
@@ -581,12 +585,14 @@
     {
       "ean": "7798444553796",
       "name": "AROMATIZANTE TEXTIL SAPHIRUS 250 ML - Celestial Wings",
+      "desc": "",
       "price": 3820,
       "tab": "saphirus",
       "cat": "TEXTIL 250 ML",
       "subcat": "",
       "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQpvPrAbcM8N032PxWxYFbTorJZ8oPDqnKREYOvnQBhrw&s=10",
       "brand": "SAPHIRUS",
+      "stock": 1,
       "catalogName": "CELESTIAL WINGS",
       "bulto": 12,
       "descuentoBulto": 3
@@ -1075,12 +1081,14 @@
     {
       "ean": "7798184686624",
       "name": "AROMATIZANTE TEXTIL SAPHIRUS 250 ML - Frutos Patagonicos",
+      "desc": "",
       "price": 3820,
       "tab": "saphirus",
       "cat": "TEXTIL 250 ML",
       "subcat": "",
       "img": "https://borcas.com.ar/wp-content/uploads/2025/10/AROMATIZANTE-TEXTIL-FRUTOS-PATAGONICOS-250ML.jpg",
       "brand": "SAPHIRUS",
+      "stock": 1,
       "catalogName": "FRUTOS PATAGONICOS",
       "bulto": 12,
       "descuentoBulto": 3
@@ -1484,6 +1492,7 @@
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/06/saphirus-difusores-cony.jpg",
       "brand": "SAPHIRUS",
+      "stock": 1,
       "catalogName": "CONY",
       "bulto": 12,
       "descuentoBulto": 3
@@ -1498,6 +1507,7 @@
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/06/saphirus-difusores-flores-blancas.jpg",
       "brand": "SAPHIRUS",
+      "stock": 1,
       "catalogName": "FLORES BLANCAS",
       "bulto": 12,
       "descuentoBulto": 3
@@ -1526,7 +1536,7 @@
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/06/saphirus-difusores-limon.jpg",
       "brand": "SAPHIRUS",
-      "stock": 1,
+      "stock": 2,
       "catalogName": "LIMON",
       "bulto": 12,
       "descuentoBulto": 3
@@ -1634,7 +1644,7 @@
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/06/saphirus-difusores-lavanda.jpg",
       "brand": "SAPHIRUS",
-      "stock": 1,
+      "stock": 2,
       "catalogName": "LAVANDA",
       "bulto": 12,
       "descuentoBulto": 3
@@ -1798,12 +1808,14 @@
     {
       "ean": "7798184681223",
       "name": "DIFUSOR AROMATICO SAPHIRUS 125 ML - Damasco",
+      "desc": "",
       "price": 5400,
       "tab": "saphirus",
       "cat": "DIFUSOR 125 ML",
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/06/saphirus-difusores-damasco.jpg",
       "brand": "SAPHIRUS",
+      "stock": 1,
       "catalogName": "DAMASCO",
       "bulto": 12,
       "descuentoBulto": 3
@@ -1863,12 +1875,14 @@
     {
       "ean": "7798184681346",
       "name": "DIFUSOR AROMATICO SAPHIRUS 125 ML - Marino",
+      "desc": "",
       "price": 5400,
       "tab": "saphirus",
       "cat": "DIFUSOR 125 ML",
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/06/saphirus-difusores-marino.jpg",
       "brand": "SAPHIRUS",
+      "stock": 2,
       "catalogName": "MARINO",
       "bulto": 12,
       "descuentoBulto": 3
@@ -2019,12 +2033,14 @@
     {
       "ean": "7798184682343",
       "name": "DIFUSOR AROMATICO SAPHIRUS 125 ML - Paula",
+      "desc": "",
       "price": 5400,
       "tab": "saphirus",
       "cat": "DIFUSOR 125 ML",
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/06/saphirus-difusores-paula.jpg",
       "brand": "SAPHIRUS",
+      "stock": 1,
       "catalogName": "PAULA",
       "bulto": 12,
       "descuentoBulto": 3
@@ -4504,12 +4520,14 @@
     {
       "ean": "7798444550986",
       "name": "AROMATIZANTE TEXTIL - DISNEY LOTSO",
+      "desc": "",
       "price": 3820,
       "tab": "saphirus",
       "cat": "DISNEY TEXTIL",
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2025/12/20251125-textil-disney-lotso-430x430.webp",
       "brand": "SAPHIRUS",
+      "stock": 1,
       "catalogName": "LOTSO",
       "bulto": 12,
       "descuentoBulto": 3
@@ -4591,7 +4609,7 @@
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2025/12/20251125-textil-disney-minnie.webp",
       "brand": "SAPHIRUS",
-      "stock": 1,
+      "stock": 3,
       "catalogName": "MINNIE",
       "bulto": 12,
       "descuentoBulto": 3
@@ -6951,7 +6969,7 @@
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/colonia-x125-dulces-mimos-copia11-63fe74d46feda036c916384715912034-480-0.webp",
       "brand": "ALGABO",
-      "stock": 3,
+      "stock": 11,
       "catalogName": "COLONIA PARA BEBE DULCE MIMOS 125 ML",
       "bulto": 15,
       "descuentoBulto": 3
@@ -6959,12 +6977,14 @@
     {
       "ean": "7791274192234",
       "name": "BABY COLONIA DULCES MIMOS 200",
+      "desc": "",
       "price": 3850,
       "tab": "algabo",
       "cat": "BEBE",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-baby-colonia-x200-ml-dulces-mimos-77912741922341-e9ebd8bc001c214abc16565165956426-480-0.webp",
       "brand": "ALGABO",
+      "stock": 3,
       "catalogName": "COLONIA PARA BEBE DULCE MIMOS 200 ML",
       "bulto": 12,
       "descuentoBulto": 3
@@ -6972,12 +6992,14 @@
     {
       "ean": "7791274192241",
       "name": "BABY COLONIA SUAVE BRISA 200",
+      "desc": "",
       "price": 3850,
       "tab": "algabo",
       "cat": "BEBE",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-baby-colonia-x200-ml-suave-brisa-779127419224111-8d7e5c224ef4d995b516565164308488-480-0.webp",
       "brand": "ALGABO",
+      "stock": 4,
       "catalogName": "COLONIA PARA BEBE SUAVE BRISA 200 ML",
       "bulto": 12,
       "descuentoBulto": 3
@@ -6992,7 +7014,7 @@
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-baby-polvo-de-fecula-x200-g-779127419654611-ac030f1a93df1143f116565152993727-480-0.webp",
       "brand": "ALGABO",
-      "stock": 0,
+      "stock": 3,
       "catalogName": "FECULA TALCO PARA BEBE 200 ML",
       "bulto": 12,
       "descuentoBulto": 3
@@ -7173,12 +7195,14 @@
     {
       "ean": "7791274196508",
       "name": "BABY SHAMPOO MANZANILLA 444",
+      "desc": "",
       "price": 4540,
       "tab": "algabo",
       "cat": "BEBE",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-baby-shampoo-x444-ml-manzanilla-779127419650811-94ea5984ca89ef65cd16504837221297-480-0.webp",
       "brand": "ALGABO",
+      "stock": 2,
       "catalogName": "SHAMPOO PARA BEBE MANZANILLA 444 ML",
       "bulto": 12,
       "descuentoBulto": 3
@@ -7212,12 +7236,14 @@
     {
       "ean": "7791274200694",
       "name": "BABY ACO MANZANILLA 444",
+      "desc": "",
       "price": 4540,
       "tab": "algabo",
       "cat": "BEBE",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-baby-acondicionador-x444-ml-cabellos-suaves-779127420068711-a93fb7858669d89c2a16593665707418-480-0.webp",
       "brand": "ALGABO",
+      "stock": 3,
       "catalogName": "ACONDICIONADOR PARA BEBE MANZANILLA 444 ML",
       "bulto": 12,
       "descuentoBulto": 3
@@ -14565,7 +14591,7 @@
       "subcat": "",
       "img": "",
       "brand": "SAPHIRUS",
-      "stock": 4,
+      "stock": 6,
       "catalogName": "SOFT LOVE",
       "bulto": 12
     },
@@ -14579,7 +14605,7 @@
       "subcat": "",
       "img": "",
       "brand": "SAPHIRUS",
-      "stock": 2,
+      "stock": 3,
       "bulto": 12
     },
     {
@@ -14592,7 +14618,7 @@
       "subcat": "",
       "img": "",
       "brand": "SAPHIRUS",
-      "stock": 4,
+      "stock": 6,
       "bulto": 12
     },
     {
