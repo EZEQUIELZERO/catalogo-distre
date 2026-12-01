@@ -1147,13 +1147,17 @@
   .dep-items-wrap{
     overflow-x:auto;border:1px solid var(--border);border-radius:12px;background:var(--card);
   }
-  .dep-items-table{width:100%;border-collapse:collapse;font-size:.8rem;min-width:640px;}
+  .dep-items-table{width:100%;border-collapse:collapse;font-size:.8rem;min-width:740px;}
   .dep-items-table th,.dep-items-table td{padding:9px 10px;border-bottom:1px solid var(--border);text-align:left;vertical-align:middle;}
   .dep-items-table th{background:var(--bg-soft);font-size:.7rem;text-transform:uppercase;letter-spacing:.4px;color:var(--text-dim);}
   .dep-items-table tr:last-child td{border-bottom:none;}
   .dep-items-table tr.row-ok{background:rgba(37,211,102,.06);}
   .dep-items-table tr.row-short{background:rgba(212,138,24,.07);}
   .dep-items-table tr.row-added{background:rgba(59,130,246,.07);}
+  .dep-etiq-cell{text-align:right;white-space:nowrap;}
+  .dep-etiq-price{font-family:monospace;font-weight:800;color:#1d4ed8;display:block;line-height:1.15;}
+  .dep-etiq-pct{font-size:.68rem;font-weight:700;color:var(--text-dim);display:block;}
+  [data-tab-theme=""] .dep-etiq-price,[data-tab-theme="oscuro"] .dep-etiq-price{color:#93c5fd;}
   .dep-qty-ctrl{display:inline-flex;align-items:center;gap:4px;}
   .dep-qty-ctrl input{width:58px;text-align:center;padding:5px 6px;font-weight:700;}
   .dep-mini-btn{
@@ -2047,6 +2051,7 @@
                   <th style="width:160px;text-align:center;">Armado</th>
                   <th style="width:110px;text-align:center;">Estado</th>
                   <th style="width:92px;text-align:right;">Precio</th>
+                  <th id="depColEtiquetadoHead" style="width:118px;text-align:right;">🏷️ Etiquetado</th>
                   <th style="width:96px;text-align:right;">Total</th>
                   <th style="width:46px;"></th>
                 </tr>
@@ -6403,6 +6408,11 @@ function formatClientEtiquetadoText(etiq){
     ? `Va etiquetado (${etiq.pct}%)`
     : 'Va etiquetado (% sin especificar)';
 }
+function calcEtiquetadoUnitPrice(unitPrice, pct){
+  const base = Math.max(0, Number(unitPrice) || 0);
+  const p = Math.max(0, Math.min(100, Number(pct) || 0));
+  return Math.round(base * (1 + p / 100) * 100) / 100;
+}
 function getClientInvoiceInfo(remitoFactura, cuit){
   const raw = String(remitoFactura || '').trim();
   const up = raw.toUpperCase();
@@ -8180,6 +8190,9 @@ function updateDepClientDebtBanner(){
     }
   }
   renderDepClientPackingInfo(client || (activeDepOrder && !activeDepOrder._isNew ? activeDepOrder : null));
+  if(activeDepOrder && activeDepOrder._isNew){
+    renderDepWorkspace();
+  }
   if(!banner) return;
   if(!client){
     banner.style.display = 'none';
@@ -8396,8 +8409,10 @@ function renderDepClientPackingInfo(clientOrOrder){
         depFiscalEditOpen = false;
         if(activeDepOrder && activeDepOrder._isNew){
           populateDepClientSelect(getClientKey(updatedClient));
+        } else if(activeDepOrder){
+          renderDepWorkspace();
         } else {
-          renderDepClientPackingInfo(activeDepOrder || updatedClient);
+          renderDepClientPackingInfo(updatedClient);
         }
         renderClientsSection();
         showToast(`✅ Datos de etiquetado y facturación actualizados (${updatedClient.cliente})`);
@@ -8631,9 +8646,22 @@ function renderDepWorkspace(){
   document.getElementById('depProgressText').textContent = `${totalArm} / ${totalPed} unidades armadas (${pct}%)`;
   document.getElementById('depProgressFill').style.width = `${pct}%`;
 
+  const clientMeta = resolveOrderClientMeta(o);
+  const etiqInfo = parseClientEtiquetado(clientMeta.vaEtiquetado, clientMeta.etiquetadoPct);
+  const etiqColHead = document.getElementById('depColEtiquetadoHead');
+  if(etiqColHead){
+    if(etiqInfo.enabled && typeof etiqInfo.pct === 'number' && etiqInfo.pct > 0){
+      etiqColHead.textContent = `🏷️ Etiquetado (+${etiqInfo.pct}%)`;
+    } else if(etiqInfo.enabled){
+      etiqColHead.textContent = '🏷️ Etiquetado';
+    } else {
+      etiqColHead.textContent = '🏷️ Etiquetado (0%)';
+    }
+  }
+
   const tbody = document.getElementById('depItemsList');
   if(o.items.length === 0){
-    tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:var(--text-dim);padding:18px;">Sin productos en el pedido.</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;color:var(--text-dim);padding:18px;">Sin productos en el pedido.</td></tr>`;
   } else {
     tbody.innerHTML = o.items.map((it, idx) => {
       const ped = it.cantPedida || 0;
@@ -8661,6 +8689,17 @@ function renderDepWorkspace(){
       const curStockTag = stockInfo && typeof stockInfo.stock === 'number'
         ? ` · Stk actual EN STOCK: ${stockInfo.stock}`
         : ' · (Solo catálogo / sin stock vinculado)';
+      let etiqCellHtml = `<td class="dep-etiq-cell" data-dep-etiq-cell="${idx}" style="color:var(--text-dim);">—</td>`;
+      if(etiqInfo.enabled && typeof etiqInfo.pct === 'number' && etiqInfo.pct > 0){
+        const etiqUnitVal = calcEtiquetadoUnitPrice(it.precioUnitario, etiqInfo.pct);
+        etiqCellHtml = `
+          <td class="dep-etiq-cell" data-dep-etiq-cell="${idx}">
+            <span class="dep-etiq-price">${formatPrice(etiqUnitVal)}</span>
+            <span class="dep-etiq-pct">+${etiqInfo.pct}%</span>
+          </td>`;
+      } else if(etiqInfo.enabled){
+        etiqCellHtml = `<td class="dep-etiq-cell" data-dep-etiq-cell="${idx}"><span class="dep-etiq-pct">Sin %</span></td>`;
+      }
       return `
       <tr class="${rowCls}">
         <td>
@@ -8678,6 +8717,7 @@ function renderDepWorkspace(){
         </td>
         <td style="text-align:center;">${diffBadge}</td>
         <td style="text-align:right;font-family:monospace;">${formatPrice(it.precioUnitario)}</td>
+        ${etiqCellHtml}
         <td style="text-align:right;font-weight:800;">${formatPrice(it.total)}</td>
         <td style="text-align:center;"><button type="button" class="cart-remove" data-dep-del="${idx}" title="Quitar / poner en 0">🗑</button></td>
       </tr>`;

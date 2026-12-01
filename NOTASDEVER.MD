@@ -714,3 +714,13 @@ Fecha: 2026-12-01
   - Al confirmar **✂️ Finalizar pedido y separar faltantes**, `saveActiveDepOrder('LISTO', { separateMissing: true })` calcula primero `computePackingStockDeltas` sobre las cantidades reales (para devolver cualquier unidad previamente descontada que no salió), depura del pedido finalizado los ítems en 0 u ajusta `cantPedida = cantArmada` (cobro y remito solo por lo armado), y asienta los faltantes en la nueva hoja **`FALTANTES`** (`ESTADO = 'PENDIENTE'`) **sin descontar stock ni sumar deuda**.
   - Nueva subpestaña **`⚠ Faltantes`** en **🏭 Depósito** (`getMissingItems`, `updateMissingStatus`) con filtros (`Pendientes`, `Pasados a pedido`, `Resueltos`, `Todos`), búsqueda, exportación a Excel (`exportMissingItemsExcel`), botones **✓ Marcar resuelto** / **↩ Reabrir pendiente** y **🛒 Armar pedido** para precargar un nuevo pedido en Depósito con los faltantes pendientes del cliente (marcándolos automáticamente como `EN_PEDIDO` al guardarlo).
 Archivos: apps-script/Code.gs, apps-script/INSTRUCCIONES.md, index.html, NOTASDEVER.MD
+
+### #056 - Columna de Etiquetado (% recargo por producto) en armado de Depósito (excluida del remito)
+Fecha: 2026-12-01
+- **Tabla de armado en Depósito (`index.html`: `#depColEtiquetadoHead`, `#depItemsList`, `calcEtiquetadoUnitPrice`)**:
+  - Agregada la columna **🏷️ Etiquetado** entre **Precio** y **Total** únicamente en la interfaz de armado de pedidos (`#depWorkspaceView`).
+  - Calcula por producto el precio individual con el recargo del porcentaje de etiquetado asignado al cliente: `Precio unitario × (1 + % / 100)` (ej: `$ 3.200` con `50%` → `$ 4.800`; con `100%` → `$ 6.400`), o muestra `—` cuando el cliente no lleva etiquetado (`0%`).
+  - Actualización en vivo al elegir cliente en **➕ Nuevo pedido** (`updateDepClientDebtBanner`), al reasignar cliente (`#dccSaveBtn`) o al editar inline el porcentaje de etiquetado del cliente (`#depSaveFiscalBtn`).
+- **Aislamiento del remito**:
+  - `buildRemitoSingleCardHtml` y `buildRemitoDocumentHtml` no se modificaron, por lo que esta columna no aparece en el remito ni al imprimir/generar PDF.
+Archivos: index.html, NOTASDEVER.MD
