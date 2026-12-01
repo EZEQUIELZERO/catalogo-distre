@@ -1270,6 +1270,50 @@
   .dep-ready-filter-btn:hover{border-color:var(--accent);color:var(--text);}
   .dep-ready-filter-btn.active{background:var(--accent-soft);color:var(--accent);border-color:var(--accent);}
 
+  /* ---------- FALTANTES DE ARMADO Y CAMBIO DE CLIENTE ---------- */
+  .dep-missing-card{
+    background:var(--card);border:1.5px solid var(--border);border-radius:12px;
+    padding:12px 14px;margin-bottom:10px;display:flex;flex-direction:column;gap:8px;
+  }
+  .dep-missing-card.is-pending{border-color:rgba(217,119,6,.48);background:rgba(217,119,6,.04);}
+  .dep-missing-card.is-resolved{opacity:.88;}
+  .dep-missing-head{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  }
+  .dep-missing-pill{
+    display:inline-flex;align-items:center;gap:4px;font-size:.71rem;font-weight:800;
+    padding:2px 8px;border-radius:999px;border:1px solid var(--border);
+  }
+  .dep-missing-pill.pendiente{background:rgba(217,119,6,.16);border-color:rgba(217,119,6,.5);color:#b45309;}
+  .dep-missing-pill.en_pedido{background:rgba(59,130,246,.14);border-color:rgba(59,130,246,.42);color:#1d4ed8;}
+  .dep-missing-pill.resuelto{background:rgba(37,211,102,.15);border-color:rgba(37,211,102,.45);color:#186732;}
+  .dep-missing-pill.nostock{background:var(--bg-soft);border-color:var(--border);color:var(--text-dim);}
+  [data-tab-theme=""] .dep-missing-pill.pendiente,[data-tab-theme="oscuro"] .dep-missing-pill.pendiente{color:#fbbf24;}
+  [data-tab-theme=""] .dep-missing-pill.en_pedido,[data-tab-theme="oscuro"] .dep-missing-pill.en_pedido{color:#93c5fd;}
+  [data-tab-theme=""] .dep-missing-pill.resuelto,[data-tab-theme="oscuro"] .dep-missing-pill.resuelto{color:#73bd89;}
+  .dep-missing-row{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+    padding:8px 10px;border-radius:8px;background:var(--bg-soft);border:1px solid var(--border);
+    font-size:.82rem;
+  }
+  .dep-missing-qty{
+    display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:.76rem;color:var(--text-dim);
+  }
+  .dep-missing-qty strong{color:var(--danger);font-size:.84rem;}
+  .dep-from-missing-banner{
+    background:rgba(59,130,246,.12);border:1.5px solid rgba(59,130,246,.4);color:var(--text);
+    border-radius:10px;padding:10px 12px;font-size:.82rem;display:flex;
+    align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  }
+  .dep-missing-preview-list{
+    max-height:240px;overflow:auto;border:1px solid var(--border);border-radius:10px;
+    background:var(--bg-soft);padding:8px;display:flex;flex-direction:column;gap:6px;margin:10px 0;
+  }
+  .dep-missing-preview-item{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:.82rem;
+    padding:6px 8px;border-radius:8px;background:var(--card);border:1px solid var(--border);
+  }
+
   /* ---------- PORTAL PEDIDOS CLIENTES (ARCHIVO DRIVE SEPARADO) ---------- */
   .portal-order-card{
     background:var(--card);border:1.5px solid var(--border);border-radius:12px;
@@ -1769,6 +1813,17 @@
             <button type="button" class="dep-tab-btn" data-dep-tab="ready">✅ Pedidos listos <span class="dep-count-pill" id="depCountReady">0</span></button>
             <button type="button" class="dep-tab-btn" data-dep-tab="delivered">🚚 Entregados <span class="dep-count-pill" id="depCountDelivered">0</span></button>
             <button type="button" class="dep-tab-btn" data-dep-tab="cancelled">❌ Cancelados <span class="dep-count-pill" id="depCountCancelled">0</span></button>
+            <button type="button" class="dep-tab-btn" data-dep-tab="missing">⚠ Faltantes <span class="dep-count-pill" id="depCountMissing">0</span></button>
+          </div>
+          <div id="depMissingFilterBar" class="dep-ready-filters" style="display:none;margin-bottom:10px;justify-content:space-between;">
+            <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+              <span style="font-size:.74rem;font-weight:700;color:var(--text-dim);">Faltantes al armar (sin descontar stock):</span>
+              <button type="button" class="dep-ready-filter-btn active" data-dep-missing-filter="PENDIENTE">⏳ Pendientes</button>
+              <button type="button" class="dep-ready-filter-btn" data-dep-missing-filter="EN_PEDIDO">🛒 Pasados a pedido</button>
+              <button type="button" class="dep-ready-filter-btn" data-dep-missing-filter="RESUELTO">✅ Resueltos</button>
+              <button type="button" class="dep-ready-filter-btn" data-dep-missing-filter="ALL">Todos</button>
+            </div>
+            <button type="button" class="btn btn-gold btn-auto" id="depExportMissingBtn" style="margin:0;padding:5px 11px;font-size:.75rem;">📊 Exportar Excel</button>
           </div>
           <div id="depPortalFilterBar" class="dep-ready-filters" style="display:none;margin-bottom:10px;">
             <span style="font-size:.74rem;font-weight:700;color:var(--text-dim);">Pedidos portal clientes:</span>
@@ -1801,8 +1856,13 @@
                 <div id="depWsMeta" class="admin-note" style="margin:2px 0 0;"></div>
               </div>
             </div>
-            <button type="button" class="btn btn-gray btn-auto" id="depMatchAllBtn" style="margin:0;padding:8px 12px;font-size:.78rem;">✓ Armar todo igual a lo pedido</button>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+              <button type="button" class="btn btn-gold btn-auto" id="depChangeClientBtn" style="display:none;margin:0;padding:8px 12px;font-size:.78rem;">👤 Cambiar cliente</button>
+              <button type="button" class="btn btn-gray btn-auto" id="depMatchAllBtn" style="margin:0;padding:8px 12px;font-size:.78rem;">✓ Armar todo igual a lo pedido</button>
+            </div>
           </div>
+
+          <div id="depFromMissingBanner" class="dep-from-missing-banner" style="display:none;"></div>
 
           <div class="dep-tool-card" id="depNewClientBar" style="display:none;">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
@@ -2880,6 +2940,53 @@
         <button type="button" class="btn btn-close btn-auto" id="cpoCancelBtn">Cancelar</button>
       </div>
       <p class="admin-note" id="cpoStatus" style="margin-top:8px;"></p>
+    </div>
+  </div>
+</div>
+
+<!-- ================= MODAL CAMBIAR CLIENTE DE PEDIDO (SOLO ADMIN EN DEPÓSITO) ================= -->
+<div class="overlay" id="depChangeClientOverlay">
+  <div class="modal" style="max-width:520px;">
+    <button class="modal-close" id="dccClose" aria-label="Cerrar">✕</button>
+    <div class="admin-body">
+      <h2 style="margin-bottom:4px;">👤 Cambiar cliente del pedido</h2>
+      <p class="admin-note" id="dccSubtitle" style="margin:0 0 12px;"></p>
+      <div class="field">
+        <label for="dccSearch">Buscar nuevo cliente</label>
+        <input type="text" id="dccSearch" class="price-input" placeholder="🔍 Nombre, código o localidad...">
+      </div>
+      <div class="field" style="margin-top:8px;">
+        <label for="dccSelect">Cliente destino *</label>
+        <select id="dccSelect" class="price-input"></select>
+      </div>
+      <p class="admin-note" style="margin:8px 0 0;">Se actualizarán el pedido en <b>VENTAS</b>, sus cobros vinculados, los movimientos de stock y sus faltantes, recalculando las cuentas corrientes de ambos clientes.</p>
+      <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-whatsapp btn-auto" id="dccSaveBtn">💾 Guardar cambio de cliente</button>
+        <button type="button" class="btn btn-close btn-auto" id="dccCancelBtn">Cancelar</button>
+      </div>
+      <p class="admin-note" id="dccStatus" style="margin-top:8px;"></p>
+    </div>
+  </div>
+</div>
+
+<!-- ================= MODAL SEPARAR FALTANTES AL FINALIZAR PEDIDO ================= -->
+<div class="overlay" id="depMissingConfirmOverlay">
+  <div class="modal" style="max-width:600px;">
+    <button class="modal-close" id="dmcClose" aria-label="Cerrar">✕</button>
+    <div class="admin-body">
+      <h2 style="margin-bottom:4px;">⚠ Pedido con productos incompletos</h2>
+      <p class="admin-note" id="dmcSummary" style="margin:0 0 8px;"></p>
+      <div class="dep-missing-preview-list" id="dmcItemsList"></div>
+      <div class="field">
+        <label for="dmcNote">Observación para el registro de faltantes (opcional)</label>
+        <input type="text" id="dmcNote" class="price-input" placeholder="Ej: Sin stock en depósito / queda pendiente para próxima entrega...">
+      </div>
+      <p class="admin-note" style="margin:8px 0 0;">Los faltantes quedarán asentados en la hoja <b>FALTANTES</b> y en la pestaña <b>⚠ Faltantes</b> de Depósito <b>sin descontar stock ni cobrarle al cliente</b>. El pedido actual quedará listo solo con las unidades realmente armadas.</p>
+      <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-whatsapp btn-auto" id="dmcConfirmBtn">✂️ Finalizar pedido y separar faltantes</button>
+        <button type="button" class="btn btn-gray btn-auto" id="dmcKeepAsIsBtn">Finalizar sin registrar faltantes</button>
+        <button type="button" class="btn btn-close btn-auto" id="dmcCancelBtn">Volver al armado</button>
+      </div>
     </div>
   </div>
 </div>
@@ -3993,7 +4100,7 @@ function isPortalConfigured(){
 const ROLE_SHEETS_ACTIONS = {
   vendedor: new Set(['getClients', 'createClient', 'updateClientFiscal', 'registerSale', 'getClientLedger', 'getClientPortalOrders', 'confirmClientPortalOrder', 'rejectClientPortalOrder']),
   cliente: new Set([]),
-  deposito: new Set(['getOrders', 'getClients', 'createClient', 'updateClientFiscal', 'registerSale', 'saveOrderPacking', 'confirmDelivery', 'reopenOrderToPacking', 'setOrderFacturaA', 'cancelOrder', 'registerPayment', 'getClientLedger', 'getClientPortalOrders', 'confirmClientPortalOrder', 'rejectClientPortalOrder'])
+  deposito: new Set(['getOrders', 'getClients', 'createClient', 'updateClientFiscal', 'registerSale', 'saveOrderPacking', 'confirmDelivery', 'reopenOrderToPacking', 'setOrderFacturaA', 'getMissingItems', 'updateMissingStatus', 'cancelOrder', 'registerPayment', 'getClientLedger', 'getClientPortalOrders', 'confirmClientPortalOrder', 'rejectClientPortalOrder'])
 };
 async function sheetsApi(action, payload = {}){
   const role = getCurrentRole();
@@ -5037,6 +5144,8 @@ const reportsExportOverlay = document.getElementById('reportsExportOverlay');
 const myAccountOverlay = document.getElementById('myAccountOverlay');
 const portalOrdersOverlay = document.getElementById('portalOrdersOverlay');
 const confirmPortalOrderOverlay = document.getElementById('confirmPortalOrderOverlay');
+const depChangeClientOverlay = document.getElementById('depChangeClientOverlay');
+const depMissingConfirmOverlay = document.getElementById('depMissingConfirmOverlay');
 
 document.getElementById('adminIconBtn').addEventListener('click', () => {
   const role = getCurrentRole();
@@ -5181,12 +5290,23 @@ function performLogout(){
   if(typeof confirmPortalOrderOverlay !== 'undefined' && confirmPortalOrderOverlay?.classList.contains('open')){
     closeOverlayEl(confirmPortalOrderOverlay);
   }
+  if(typeof depChangeClientOverlay !== 'undefined' && depChangeClientOverlay?.classList.contains('open')){
+    closeOverlayEl(depChangeClientOverlay);
+  }
+  if(typeof depMissingConfirmOverlay !== 'undefined' && depMissingConfirmOverlay?.classList.contains('open')){
+    closeOverlayEl(depMissingConfirmOverlay);
+  }
   currentUser = null;
   isAdmin = false;
   saveSessionUser(null);
   saveSessionPortalPassword(null);
   if(typeof portalOrdersCache !== 'undefined') portalOrdersCache = [];
   if(typeof portalOrdersLoaded !== 'undefined') portalOrdersLoaded = false;
+  if(typeof missingItemsCache !== 'undefined') missingItemsCache = [];
+  if(typeof missingItemsLoaded !== 'undefined') missingItemsLoaded = false;
+  if(typeof depDraftFromMissingIds !== 'undefined') depDraftFromMissingIds = [];
+  if(typeof depChangeClientTargetId !== 'undefined') depChangeClientTargetId = null;
+  if(typeof depMissingConfirmState !== 'undefined') depMissingConfirmState = null;
   syncAdminAuthUI();
   setActiveCatalog('stock', { force: true, silent: true });
   showToast('Sesión cerrada');
@@ -5230,6 +5350,7 @@ function switchAdminSection(section){
     renderDepositoSection();
     loadOrdersFromSheets(false);
     if(typeof loadPortalOrdersFromSheets === 'function') loadPortalOrdersFromSheets(false);
+    if(typeof loadMissingItemsFromSheets === 'function') loadMissingItemsFromSheets(false);
     if(isSheetsConfigured() && !clientsLoaded && typeof loadClientsFromSheets === 'function'){
       loadClientsFromSheets(false).then(() => {
         if(typeof renderDepositoSection === 'function') renderDepositoSection();
@@ -7254,6 +7375,14 @@ let depQuickAddQty = 1;
 let remitoTargetOrder = null;
 let deliveryTargetOrder = null;
 let cancelTargetOrder = null;
+let missingItemsCache = [];
+let missingItemsLoaded = false;
+let missingItemsLoading = false;
+let missingItemsLoadPromise = null;
+let activeDepMissingFilter = 'PENDIENTE';
+let depChangeClientTargetId = null;
+let depMissingConfirmState = null;
+let depDraftFromMissingIds = [];
 
 function findOrderInCache(saleId){
   return ordersCache.find(o => o.saleId === saleId) || null;
@@ -7406,6 +7535,42 @@ async function loadOrdersFromSheets(force = false){
     }
   })();
   return ordersLoadPromise;
+}
+
+function syncMissingBadge(){
+  const pendingCount = (missingItemsCache || []).filter(m => String(m.estado || 'PENDIENTE').toUpperCase() === 'PENDIENTE').length;
+  const el = document.getElementById('depCountMissing');
+  if(el) el.textContent = String(pendingCount);
+}
+
+async function loadMissingItemsFromSheets(force = false){
+  if(!canAccessDeposito() || !isSheetsConfigured()) return [];
+  if(missingItemsLoadPromise) return missingItemsLoadPromise;
+  if(missingItemsLoaded && !force) return missingItemsCache;
+  missingItemsLoading = true;
+  const listEl = document.getElementById('depOrdersList');
+  if(listEl && activeDepTab === 'missing' && !missingItemsLoaded){
+    listEl.innerHTML = `<div class="admin-empty">Cargando faltantes desde Google Sheets...</div>`;
+  }
+  missingItemsLoadPromise = (async () => {
+    try{
+      const res = await sheetsApi('getMissingItems');
+      missingItemsCache = Array.isArray(res.missingItems) ? res.missingItems : [];
+      missingItemsLoaded = true;
+      syncMissingBadge();
+      if(typeof renderDepositoSection === 'function') renderDepositoSection();
+      return missingItemsCache;
+    }catch(e){
+      if(listEl && activeDepTab === 'missing'){
+        listEl.innerHTML = `<div class="admin-empty" style="color:var(--danger);">❌ ${escapeHtml(e.message)}</div>`;
+      }
+      return [];
+    }finally{
+      missingItemsLoading = false;
+      missingItemsLoadPromise = null;
+    }
+  })();
+  return missingItemsLoadPromise;
 }
 
 let portalOrdersCache = [];
@@ -7704,6 +7869,7 @@ function renderDepositoSection(){
   const cancEl = document.getElementById('depCountCancelled');
   if(cancEl) cancEl.textContent = counts.cancelled;
   syncPortalBadges();
+  syncMissingBadge();
 
   document.querySelectorAll('[data-dep-tab]').forEach(btn => {
     btn.classList.toggle('active', btn.dataset.depTab === activeDepTab);
@@ -7725,10 +7891,22 @@ function renderDepositoSection(){
     });
   }
 
+  const missingFilterBar = document.getElementById('depMissingFilterBar');
+  if(missingFilterBar){
+    missingFilterBar.style.display = activeDepTab === 'missing' ? 'flex' : 'none';
+    missingFilterBar.querySelectorAll('[data-dep-missing-filter]').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.depMissingFilter === activeDepMissingFilter);
+    });
+  }
+
   const listEl = document.getElementById('depOrdersList');
   const q = (document.getElementById('depSearchInput')?.value || '').trim().toLowerCase();
   if(activeDepTab === 'client_portal'){
     renderPortalOrdersCards(listEl, activeDepPortalFilter, q);
+    return;
+  }
+  if(activeDepTab === 'missing'){
+    renderMissingItemsView(listEl, q);
     return;
   }
 
@@ -7806,9 +7984,13 @@ function renderDepositoSection(){
     const flagsHtml = flags.length ? `<div class="dep-order-flags">${flags.join('')}</div>` : '';
 
     let actionsHtml = '';
+    const adminChClientBtn = isAdmin
+      ? `<button type="button" class="btn btn-gray btn-auto" data-dep-chclient="${safeId}" title="Cambiar cliente del pedido (solo Admin)">👤 Cliente</button>`
+      : '';
     if(st === 'PARA_ARMAR' || st === 'EN_ESPERA'){
       actionsHtml = `
         <button type="button" class="btn btn-gold btn-auto" data-dep-open="${safeId}">🔧 ${st === 'EN_ESPERA' ? 'Continuar armado' : 'Armar pedido'}</button>
+        ${adminChClientBtn}
         <button type="button" class="btn btn-gray btn-auto" data-dep-remito="${safeId}">🖨️ Remito</button>
         <button type="button" class="btn btn-danger btn-auto" data-dep-cancel="${safeId}">❌ Cancelar</button>`;
     } else if(st === 'LISTO'){
@@ -7819,6 +8001,7 @@ function renderDepositoSection(){
           <span>${faDone ? '✅ Factura A hecha' : '☐ Factura A hecha'}</span>
         </label>
         <button type="button" class="btn btn-whatsapp btn-auto" data-dep-deliver="${safeId}">🚚 Confirmar entrega y pago</button>
+        ${adminChClientBtn}
         <button type="button" class="btn btn-gray btn-auto" data-dep-remito="${safeId}">🖨️ Remito</button>
         <button type="button" class="btn btn-close btn-auto" data-dep-reopen="${safeId}">✏ Modificar</button>
         <button type="button" class="btn btn-danger btn-auto" data-dep-cancel="${safeId}">❌ Cancelar</button>`;
@@ -7830,6 +8013,7 @@ function renderDepositoSection(){
         : '';
       actionsHtml = `
         ${collectBtn}
+        ${adminChClientBtn}
         <button type="button" class="btn btn-gray btn-auto" data-dep-remito="${safeId}">🖨️ Remito</button>`;
     }
 
@@ -7854,6 +8038,7 @@ function renderDepositoSection(){
   }).join('');
 
   listEl.querySelectorAll('[data-dep-open]').forEach(b => b.addEventListener('click', () => openDepWorkspace(b.dataset.depOpen)));
+  listEl.querySelectorAll('[data-dep-chclient]').forEach(b => b.addEventListener('click', () => openChangeOrderClientModal(b.dataset.depChclient)));
   listEl.querySelectorAll('[data-dep-fa]').forEach(inp => inp.addEventListener('change', () => toggleOrderFacturaA(inp.dataset.depFa, inp.checked, inp)));
   listEl.querySelectorAll('[data-dep-remito]').forEach(b => b.addEventListener('click', () => {
     const o = findOrderInCache(b.dataset.depRemito);
@@ -8225,13 +8410,14 @@ function renderDepClientPackingInfo(clientOrOrder){
   }
 }
 
-async function openNewDepOrderWorkspace(){
+async function openNewDepOrderWorkspace(opts = {}){
   if(!canAccessDeposito()) return;
   if(!isSheetsConfigured()){
     showToast(canAccessAdminSection('general') ? 'Configurá la conexión con Google Sheets en General para crear pedidos' : 'Falta configurar Google Sheets desde el panel Admin.');
     if(canAccessAdminSection('general')) switchAdminSection('general');
     return;
   }
+  if(!opts.preserveFromMissing) depDraftFromMissingIds = [];
   activeDepOrder = {
     _isNew: true,
     saleId: 'BORRADOR',
@@ -8303,6 +8489,7 @@ async function openNewDepOrderWorkspace(){
 function openDepWorkspace(saleId){
   const order = findOrderInCache(saleId);
   if(!order) return;
+  depDraftFromMissingIds = [];
   activeDepOrder = buildDraftOrderClone(order);
   depScannedItem = null;
   depFiscalEditOpen = false;
@@ -8416,6 +8603,24 @@ function renderDepWorkspace(){
   if(!depFiscalEditOpen) renderDepClientPackingInfo(o);
 
   const st = String(o.estadoDeposito || 'PARA_ARMAR').toUpperCase();
+  const chClientBtn = document.getElementById('depChangeClientBtn');
+  if(chClientBtn) chClientBtn.style.display = (isAdmin && !isNewDraft && st !== 'CANCELADO') ? '' : 'none';
+  const fromMissingBanner = document.getElementById('depFromMissingBanner');
+  if(fromMissingBanner){
+    if(isNewDraft && depDraftFromMissingIds.length > 0){
+      fromMissingBanner.style.display = '';
+      fromMissingBanner.innerHTML = `
+        <span>🛒 Armado desde <b>${depDraftFromMissingIds.length}</b> faltante(s) pendiente(s). Al crear el pedido pasarán a estado <b>En pedido</b>.</span>
+        <button type="button" class="btn btn-close btn-auto" id="depUnlinkMissingBtn" style="margin:0;padding:4px 10px;font-size:.74rem;">Desvincular</button>`;
+      document.getElementById('depUnlinkMissingBtn')?.addEventListener('click', () => {
+        depDraftFromMissingIds = [];
+        renderDepWorkspace();
+      });
+    } else {
+      fromMissingBanner.style.display = 'none';
+      fromMissingBanner.innerHTML = '';
+    }
+  }
   const badge = document.getElementById('depWsStatusBadge');
   badge.className = 'dep-status-pill ' + st.toLowerCase();
   badge.textContent = isNewDraft ? 'Nuevo' : (st === 'PARA_ARMAR' ? 'Para armar' : (st === 'EN_ESPERA' ? 'En espera' : (st === 'LISTO' ? 'Listo' : 'Entregado')));
@@ -8930,6 +9135,25 @@ async function saveNewDepOrder(nextStatus){
     if(res.clientBalance) upsertClientInCache(res.clientBalance);
     renderClientsSection();
 
+    if(depDraftFromMissingIds.length > 0){
+      const linkedIds = [...depDraftFromMissingIds];
+      try{
+        await sheetsApi('updateMissingStatus', {
+          ids: linkedIds,
+          estado: 'EN_PEDIDO',
+          saleIdDestino: o.saleId
+        });
+        const idSet = new Set(linkedIds);
+        const nowLbl = new Date().toLocaleString('es-AR', { dateStyle: 'short', timeStyle: 'short' });
+        missingItemsCache = (missingItemsCache || []).map(m => idSet.has(m.id)
+          ? { ...m, estado: 'EN_PEDIDO', saleIdDestino: o.saleId, fechaResolucion: nowLbl }
+          : m
+        );
+        syncMissingBadge();
+      }catch(_){ /* no bloquear creación del pedido si falló la actualización de estado */ }
+      depDraftFromMissingIds = [];
+    }
+
     if(nextStatus === 'LISTO'){
       activeDepOrder = null;
       activeDepTab = 'ready';
@@ -8948,7 +9172,7 @@ async function saveNewDepOrder(nextStatus){
   }
 }
 
-async function saveActiveDepOrder(nextStatus){
+async function saveActiveDepOrder(nextStatus, options = {}){
   if(!activeDepOrder) return;
   if(activeDepOrder._isNew) return saveNewDepOrder(nextStatus);
   const o = activeDepOrder;
@@ -8966,11 +9190,51 @@ async function saveActiveDepOrder(nextStatus){
   finishBtn.disabled = true;
   if(cancelBtn) cancelBtn.disabled = true;
 
+  // Calcular deltas de stock ANTES de depurar ítems faltantes para que cualquier unidad faltante
+  // previamente descontada siga siendo devuelta a EN STOCK (y los faltantes no descuenten nada).
   const { adjustments } = computePackingStockDeltas(o.items);
   const gh = getGithubConfig();
   const canUpdateGithub = !!(gh.repo && gh.token);
   let stockApplied = (adjustments.length === 0);
   let ghNote = '';
+
+  const separateMissing = !!(nextStatus === 'LISTO' && options && options.separateMissing);
+  const rawMissingList = separateMissing && Array.isArray(options.missingItems) ? options.missingItems : [];
+  const missingNote = separateMissing ? String(options.missingNote || '').trim() : '';
+  const missingPayload = rawMissingList.map(m => ({
+    ean: m.ean || '',
+    codigo: m.codigo || '',
+    name: getSystemDescription(m.ean, m.name || m.producto || ''),
+    cantPedida: m.cantPedida || 0,
+    cantArmada: m.cantArmada || 0,
+    cantFaltante: m.cantFaltante || 0,
+    precioUnit: m.precioUnit || 0,
+    observaciones: missingNote || 'Faltante al armar pedido'
+  })).filter(m => m.cantFaltante > 0);
+
+  if(separateMissing && missingPayload.length){
+    // Trabajar sobre una copia para calcular totales sin mutar activeDepOrder hasta que GitHub y Sheets confirmen
+  }
+  const finalItems = (separateMissing && missingPayload.length)
+    ? (o.items || []).filter(it => (Number(it.cantArmada) || 0) > 0).map(it => ({
+        ...it,
+        cantPedida: Math.max(0, Math.round(Number(it.cantArmada) || 0))
+      }))
+    : o.items;
+  const payloadDraft = (separateMissing && missingPayload.length)
+    ? recomputeDraftOrderTotals({ ...o, items: JSON.parse(JSON.stringify(finalItems)) }) || { ...o, items: finalItems }
+    : o;
+  // recomputeDraftOrderTotals mutates its arg and returns undefined, so ensure computed clone:
+  const computedDraft = (() => {
+    if(!(separateMissing && missingPayload.length)) return o;
+    const d = {
+      ...o,
+      devoluciones: Array.isArray(o.devoluciones) ? JSON.parse(JSON.stringify(o.devoluciones)) : [],
+      items: JSON.parse(JSON.stringify(finalItems))
+    };
+    recomputeDraftOrderTotals(d);
+    return d;
+  })();
 
   try{
     if(adjustments.length > 0){
@@ -8999,7 +9263,7 @@ async function saveActiveDepOrder(nextStatus){
     }
 
     const sentAdjustments = stockApplied ? adjustments : [];
-    const itemsPayload = o.items.map(it => {
+    const itemsPayload = (computedDraft.items || []).map(it => {
       const inEnStock = !!findBaseProduct(it.ean, 'stock');
       const nextDescontada = !inEnStock
         ? 0
@@ -9021,19 +9285,25 @@ async function saveActiveDepOrder(nextStatus){
       saleId: o.saleId,
       nextStatus,
       items: itemsPayload,
-      devoluciones: o.devoluciones,
-      subtotal: o.subtotal,
-      descBulto: o.descBulto,
-      totalDevoluciones: o.totalDevoluciones,
-      total: o.total,
-      saldoAnterior: o.saldoAnterior || 0,
-      saldoAnteriorDesc: o.saldoAnterior > 0 ? (o.saldoAnteriorDesc || 'SALDO ANTERIOR') : '',
+      devoluciones: computedDraft.devoluciones,
+      subtotal: computedDraft.subtotal,
+      descBulto: computedDraft.descBulto,
+      totalDevoluciones: computedDraft.totalDevoluciones,
+      total: computedDraft.total,
+      saldoAnterior: computedDraft.saldoAnterior || 0,
+      saldoAnteriorDesc: computedDraft.saldoAnterior > 0 ? (computedDraft.saldoAnteriorDesc || 'SALDO ANTERIOR') : '',
       nota: o.nota,
       vendedor: o.vendedor || '',
       facturaAHecha: !!o.facturaAHecha,
-      stockAdjustments: sentAdjustments
+      stockAdjustments: sentAdjustments,
+      missingItems: missingPayload,
+      missingNote: missingNote
     });
 
+    if(separateMissing && missingPayload.length){
+      o.items = computedDraft.items;
+      recomputeDraftOrderTotals(o);
+    }
     o.items.forEach(it => {
       const inEnStock = !!findBaseProduct(it.ean, 'stock');
       if(!inEnStock) it.cantDescontada = 0;
@@ -9049,11 +9319,19 @@ async function saveActiveDepOrder(nextStatus){
     upsertOrderInCache(JSON.parse(JSON.stringify(o)));
     if(res.clientBalance) upsertClientInCache(res.clientBalance);
 
+    let missingToast = '';
+    if(Array.isArray(res.createdMissing) && res.createdMissing.length > 0){
+      missingItemsCache = [...res.createdMissing.slice().reverse(), ...(missingItemsCache || [])];
+      missingItemsLoaded = true;
+      syncMissingBadge();
+      missingToast = ` · ⚠ ${res.createdMissing.length} faltante(s) asentado(s) sin descontar stock`;
+    }
+
     if(nextStatus === 'LISTO'){
       activeDepOrder = null;
       activeDepTab = 'ready';
       renderDepositoSection();
-      showToast(`✅ Pedido ${o.saleId} listo para entregar.${ghNote}`);
+      showToast(`✅ Pedido ${o.saleId} listo para entregar.${ghNote}${missingToast}`);
     } else {
       renderDepWorkspace();
       statusEl.textContent = `⏳ Armado parcial guardado (${o.saleId}).${ghNote}`;
@@ -9066,6 +9344,304 @@ async function saveActiveDepOrder(nextStatus){
     finishBtn.disabled = false;
     if(cancelBtn) cancelBtn.disabled = false;
   }
+}
+
+/* ---------- CAMBIAR CLIENTE DE PEDIDO (SOLO ADMIN) & FALTANTES AL ARMAR ---------- */
+function renderChangeClientSelect(selectKeyOverride = null){
+  const sel = document.getElementById('dccSelect');
+  if(!sel) return;
+  const q = (document.getElementById('dccSearch')?.value || '').trim().toLowerCase();
+  const prev = selectKeyOverride || sel.value;
+  const list = (clientsCache || []).filter(c => {
+    if(!q) return true;
+    return String(c.cliente || '').toLowerCase().includes(q)
+      || String(c.codigo || '').toLowerCase().includes(q)
+      || String(c.localidad || '').toLowerCase().includes(q);
+  }).sort((a, b) => String(a.cliente || '').localeCompare(String(b.cliente || ''), 'es'));
+  if(list.length === 0){
+    sel.innerHTML = `<option value="">— Sin clientes que coincidan —</option>`;
+    return;
+  }
+  sel.innerHTML = list.map(c => {
+    const key = getClientKey(c);
+    const meta = [c.codigo ? `#${c.codigo}` : '', c.localidad || ''].filter(Boolean).join(' · ');
+    return `<option value="${escapeHtml(key)}">${escapeHtml(c.cliente)}${meta ? ` (${escapeHtml(meta)})` : ''}</option>`;
+  }).join('');
+  if(prev && list.some(c => getClientKey(c) === prev)) sel.value = prev;
+}
+
+async function openChangeOrderClientModal(saleId){
+  if(!isAdmin){
+    showToast('❌ Solo el Administrador puede cambiar el cliente de un pedido.');
+    return;
+  }
+  const order = findOrderInCache(saleId);
+  if(!order) return;
+  depChangeClientTargetId = saleId;
+  const sub = document.getElementById('dccSubtitle');
+  if(sub) sub.textContent = `Pedido ${order.saleId} · Cliente actual: ${order.cliente}${order.codigo ? ' (#' + order.codigo + ')' : ''}`;
+  const srch = document.getElementById('dccSearch');
+  if(srch) srch.value = '';
+  const st = document.getElementById('dccStatus');
+  if(st) st.textContent = '';
+
+  const curKey = order.codigo ? 'C:' + order.codigo : 'N:' + order.cliente;
+  renderChangeClientSelect(curKey);
+  openOverlayEl(depChangeClientOverlay);
+  if(!clientsLoaded && typeof loadClientsFromSheets === 'function'){
+    if(st) st.textContent = 'Cargando lista de clientes...';
+    await loadClientsFromSheets(false);
+    if(st) st.textContent = '';
+    renderChangeClientSelect(curKey);
+  }
+  setTimeout(() => srch?.focus(), 0);
+}
+
+function getMissingItemsFromOrder(order){
+  if(!order || order._isNew) return [];
+  const out = [];
+  (order.items || []).forEach(it => {
+    const ped = Math.max(0, Math.round(Number(it.cantPedida) || 0));
+    const arm = Math.max(0, Math.round(Number(it.cantArmada) || 0));
+    if(ped > arm){
+      const base = getCatalogLookupInfo(it.ean);
+      out.push({
+        ean: String(it.ean || '').trim(),
+        codigo: String((base && (base.stock || base.codigoInterno)) || it.codigo || '').trim(),
+        name: getSystemDescription(it.ean, it.descripcion || (base && base.name) || it.ean),
+        cantPedida: ped,
+        cantArmada: arm,
+        cantFaltante: ped - arm,
+        precioUnit: Number(it.precioUnitario) || 0
+      });
+    }
+  });
+  return out;
+}
+
+function openDepMissingConfirmModal(order, missingList){
+  if(!order || !missingList || !missingList.length) return;
+  depMissingConfirmState = { saleId: order.saleId, missingItems: missingList };
+  const totalFalt = missingList.reduce((a, m) => a + m.cantFaltante, 0);
+  const sumEl = document.getElementById('dmcSummary');
+  if(sumEl){
+    sumEl.innerHTML = `Pedido <b>${escapeHtml(order.saleId)}</b> (${escapeHtml(order.cliente)}): hay <b>${missingList.length}</b> producto(s) incompleto(s) (<b>${totalFalt} u.</b> sin armar).`;
+  }
+  const listEl = document.getElementById('dmcItemsList');
+  if(listEl){
+    listEl.innerHTML = missingList.map(m => `
+      <div class="dep-missing-preview-item">
+        <div>
+          <div style="font-weight:700;">${escapeHtml(m.name)}</div>
+          <div style="font-size:.73rem;color:var(--text-dim);">EAN ${escapeHtml(m.ean)} · Pedido: ${m.cantPedida} · Armado: ${m.cantArmada}</div>
+        </div>
+        <span class="dep-diff-pill zero">Faltan ${m.cantFaltante}</span>
+      </div>`).join('');
+  }
+  const noteEl = document.getElementById('dmcNote');
+  if(noteEl) noteEl.value = '';
+  openOverlayEl(depMissingConfirmOverlay);
+}
+
+function handleDepFinishClick(){
+  if(!activeDepOrder) return;
+  if(activeDepOrder._isNew){
+    saveNewDepOrder('LISTO');
+    return;
+  }
+  const missing = getMissingItemsFromOrder(activeDepOrder);
+  if(missing.length > 0){
+    openDepMissingConfirmModal(activeDepOrder, missing);
+    return;
+  }
+  saveActiveDepOrder('LISTO');
+}
+
+function renderMissingItemsView(listEl, q){
+  if(!listEl) return;
+  if(!missingItemsLoaded && missingItemsLoading){
+    listEl.innerHTML = `<div class="admin-empty">Cargando faltantes desde Google Sheets...</div>`;
+    return;
+  }
+  const filtered = (missingItemsCache || []).filter(m => {
+    const st = String(m.estado || 'PENDIENTE').toUpperCase();
+    if(activeDepMissingFilter !== 'ALL' && st !== activeDepMissingFilter) return false;
+    if(!q) return true;
+    const prodDesc = getSystemDescription(m.ean, m.producto || m.ean);
+    return String(m.cliente || '').toLowerCase().includes(q)
+      || String(m.saleIdOrigen || '').toLowerCase().includes(q)
+      || String(m.saleIdDestino || '').toLowerCase().includes(q)
+      || String(prodDesc || '').toLowerCase().includes(q)
+      || String(m.ean || '').toLowerCase().includes(q)
+      || String(m.observaciones || '').toLowerCase().includes(q);
+  });
+
+  if(filtered.length === 0){
+    listEl.innerHTML = `<div class="admin-empty">${q ? 'No hay faltantes que coincidan con la búsqueda.' : 'No hay faltantes en este filtro.'}</div>`;
+    return;
+  }
+
+  // Contar cuántos pendientes tiene cada cliente para ofrecer "Armar pedido con todos sus pendientes"
+  const pendingIdsByClient = {};
+  (missingItemsCache || []).forEach(m => {
+    if(String(m.estado || 'PENDIENTE').toUpperCase() !== 'PENDIENTE') return;
+    const key = m.codCliente ? ('C:' + m.codCliente) : ('N:' + String(m.cliente || '').trim().toUpperCase());
+    if(!pendingIdsByClient[key]) pendingIdsByClient[key] = [];
+    pendingIdsByClient[key].push(m.id);
+  });
+
+  listEl.innerHTML = filtered.map(m => {
+    const st = String(m.estado || 'PENDIENTE').toUpperCase();
+    const stCls = st.toLowerCase();
+    const stLbl = st === 'PENDIENTE' ? '⏳ Pendiente' : (st === 'EN_PEDIDO' ? '🛒 En pedido' : '✅ Resuelto');
+    const cKey = m.codCliente ? ('C:' + m.codCliente) : ('N:' + String(m.cliente || '').trim().toUpperCase());
+    const clientPendingIds = pendingIdsByClient[cKey] || [];
+    const prodName = getSystemDescription(m.ean, m.producto || m.ean);
+    const safeId = escapeHtml(m.id);
+
+    let actionsHtml = '';
+    if(st === 'PENDIENTE'){
+      actionsHtml = `
+        <button type="button" class="btn btn-gold btn-auto" data-miss-to-order="${safeId}" style="margin:0;padding:5px 10px;font-size:.75rem;">🛒 Armar pedido${clientPendingIds.length > 1 ? ` (${clientPendingIds.length} del cliente)` : ''}</button>
+        <button type="button" class="btn btn-whatsapp btn-auto" data-miss-resolve="${safeId}" style="margin:0;padding:5px 10px;font-size:.75rem;">✓ Marcar resuelto</button>`;
+    } else {
+      actionsHtml = `
+        <button type="button" class="btn btn-gray btn-auto" data-miss-reopen="${safeId}" style="margin:0;padding:5px 10px;font-size:.75rem;">↩ Reabrir pendiente</button>`;
+    }
+
+    return `
+    <div class="dep-missing-card ${st === 'PENDIENTE' ? 'is-pending' : 'is-resolved'}">
+      <div class="dep-missing-head">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <strong style="font-size:.94rem;">${escapeHtml(m.cliente || 'Cliente')}</strong>
+          ${m.codCliente ? `<span class="client-code-pill">#${escapeHtml(m.codCliente)}</span>` : ''}
+          <span class="dep-missing-pill ${stCls}">${stLbl}</span>
+          <span class="dep-missing-pill nostock">Sin descontar stock</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+          ${actionsHtml}
+        </div>
+      </div>
+      <div class="dep-missing-row">
+        <div>
+          <div style="font-weight:700;">${escapeHtml(prodName)}</div>
+          <div style="font-size:.73rem;color:var(--text-dim);">
+            EAN ${escapeHtml(m.ean || '-')}${m.codigo ? ' · Cód ' + escapeHtml(m.codigo) : ''} · Origen: <b>${escapeHtml(m.saleIdOrigen || '-')}</b> · ${escapeHtml(m.fecha || '')}
+            ${m.observaciones ? `<br>📝 ${escapeHtml(m.observaciones)}` : ''}
+            ${m.saleIdDestino ? `<br>🛒 Pedido nuevo: <b>${escapeHtml(m.saleIdDestino)}</b>` : ''}
+            ${m.fechaResolucion && !m.saleIdDestino ? ` · Resuelto: ${escapeHtml(m.fechaResolucion)}` : ''}
+          </div>
+        </div>
+        <div class="dep-missing-qty">
+          <span>Pedido: <b>${m.cantPedida}</b></span>
+          <span>·</span>
+          <span>Armado: <b>${m.cantArmada}</b></span>
+          <span>·</span>
+          <span>Faltó: <strong>${m.cantFaltante} u.</strong></span>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+
+  listEl.querySelectorAll('[data-miss-resolve]').forEach(btn => btn.addEventListener('click', () => {
+    updateMissingStatusAction([btn.dataset.missResolve], 'RESUELTO');
+  }));
+  listEl.querySelectorAll('[data-miss-reopen]').forEach(btn => btn.addEventListener('click', () => {
+    updateMissingStatusAction([btn.dataset.missReopen], 'PENDIENTE');
+  }));
+  listEl.querySelectorAll('[data-miss-to-order]').forEach(btn => btn.addEventListener('click', () => {
+    createOrderFromMissingItemId(btn.dataset.missToOrder);
+  }));
+}
+
+async function updateMissingStatusAction(ids, nextEstado){
+  if(!ids || !ids.length) return;
+  try{
+    const res = await sheetsApi('updateMissingStatus', { ids, estado: nextEstado });
+    const updMap = new Map((res.updated || []).map(u => [u.id, u]));
+    missingItemsCache = (missingItemsCache || []).map(m => {
+      const u = updMap.get(m.id);
+      if(!u) return m;
+      return {
+        ...m,
+        estado: u.estado || nextEstado,
+        fechaResolucion: u.fechaResolucion !== undefined ? u.fechaResolucion : m.fechaResolucion,
+        saleIdDestino: u.saleIdDestino !== undefined ? u.saleIdDestino : m.saleIdDestino
+      };
+    });
+    syncMissingBadge();
+    renderDepositoSection();
+    showToast(nextEstado === 'RESUELTO' ? '✅ Faltante marcado como resuelto' : '↩ Faltante reabierto como pendiente');
+  }catch(e){
+    showToast('❌ ' + e.message);
+  }
+}
+
+async function createOrderFromMissingItemId(missingId){
+  const item = (missingItemsCache || []).find(m => m.id === missingId);
+  if(!item) return;
+  const targetKey = item.codCliente ? ('C:' + item.codCliente) : ('N:' + String(item.cliente || '').trim().toUpperCase());
+  const clientPending = (missingItemsCache || []).filter(m => {
+    if(String(m.estado || 'PENDIENTE').toUpperCase() !== 'PENDIENTE') return false;
+    const k = m.codCliente ? ('C:' + m.codCliente) : ('N:' + String(m.cliente || '').trim().toUpperCase());
+    return k === targetKey;
+  });
+  const selected = clientPending.length ? clientPending : [item];
+  depDraftFromMissingIds = selected.map(m => m.id);
+  await openNewDepOrderWorkspace({ preserveFromMissing: true });
+  const matchedClient = (clientsCache || []).find(c =>
+    (item.codCliente && String(c.codigo) === String(item.codCliente))
+    || (String(c.cliente || '').trim().toUpperCase() === String(item.cliente || '').trim().toUpperCase())
+  );
+  if(matchedClient){
+    populateDepClientSelect(getClientKey(matchedClient));
+  }
+  selected.forEach(m => {
+    const base = getCatalogLookupInfo(m.ean);
+    addOrUpdateOrderItem({
+      ean: m.ean || m.codigo || m.producto,
+      name: getSystemDescription(m.ean, m.producto || (base && base.name) || ''),
+      price: (base && typeof base.price === 'number') ? base.price : (Number(m.precioUnit) || 0),
+      bulto: base ? base.bulto : null,
+      descuentoBulto: base ? base.descuentoBulto : null
+    }, m.cantFaltante || 1, 'add');
+  });
+  renderDepWorkspace();
+  showToast(`🛒 Nuevo pedido pre-armado con ${selected.length} faltante(s) de ${item.cliente}`);
+}
+
+function exportMissingItemsExcel(){
+  const q = (document.getElementById('depSearchInput')?.value || '').trim().toLowerCase();
+  const rowsData = (missingItemsCache || []).filter(m => {
+    const st = String(m.estado || 'PENDIENTE').toUpperCase();
+    if(activeDepMissingFilter !== 'ALL' && st !== activeDepMissingFilter) return false;
+    if(!q) return true;
+    const prodDesc = getSystemDescription(m.ean, m.producto || m.ean);
+    return String(m.cliente || '').toLowerCase().includes(q)
+      || String(m.saleIdOrigen || '').toLowerCase().includes(q)
+      || String(prodDesc || '').toLowerCase().includes(q)
+      || String(m.ean || '').toLowerCase().includes(q);
+  });
+  if(rowsData.length === 0){
+    showToast('No hay faltantes para exportar con el filtro actual');
+    return;
+  }
+  const bytes = buildMultiSheetXlsxBytes([{
+    name: 'Faltantes',
+    headers: ['ID', 'FECHA', 'PEDIDO_ORIGEN', 'COD_CLIENTE', 'CLIENTE', 'EAN', 'PRODUCTO', 'PEDIDO', 'ARMADO', 'FALTANTE', 'PRECIO_UNIT', 'OBSERVACIONES', 'ESTADO', 'PEDIDO_DESTINO'],
+    colTypes: ['text','text','text','text','text','text','text','num','num','num','currency','text','text','text'],
+    colWidths: [18,16,14,12,26,16,38,10,10,10,14,32,14,16],
+    rows: rowsData.map(m => [
+      m.id, m.fecha, m.saleIdOrigen, m.codCliente, m.cliente, m.ean,
+      getSystemDescription(m.ean, m.producto || m.ean),
+      m.cantPedida, m.cantArmada, m.cantFaltante, m.precioUnit,
+      m.observaciones, m.estado, m.saleIdDestino || ''
+    ])
+  }]);
+  const today = new Date().toISOString().slice(0, 10);
+  const filename = `faltantes-deposito-${today}.xlsx`;
+  triggerBlobDownload(bytes, filename, 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+  showToast(`📊 Faltantes exportados (${rowsData.length} registro/s) → ${filename}`);
 }
 
 /* ---------- REMITO A4 / 1/2 A4 PERSONALIZABLE ---------- */
@@ -9700,7 +10276,8 @@ document.getElementById('depNewDeductStock')?.addEventListener('change', () => r
 document.getElementById('depRefreshBtn')?.addEventListener('click', async () => {
   await Promise.all([
     loadOrdersFromSheets(true),
-    typeof loadPortalOrdersFromSheets === 'function' ? loadPortalOrdersFromSheets(true) : Promise.resolve([])
+    typeof loadPortalOrdersFromSheets === 'function' ? loadPortalOrdersFromSheets(true) : Promise.resolve([]),
+    typeof loadMissingItemsFromSheets === 'function' ? loadMissingItemsFromSheets(true) : Promise.resolve([])
   ]);
   if(isSheetsConfigured() && typeof loadClientsFromSheets === 'function'){
     await loadClientsFromSheets(true);
@@ -9730,6 +10307,13 @@ document.querySelectorAll('[data-dep-fa-filter]').forEach(btn => {
     renderDepositoSection();
   });
 });
+document.querySelectorAll('[data-dep-missing-filter]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    activeDepMissingFilter = btn.dataset.depMissingFilter || 'PENDIENTE';
+    renderDepositoSection();
+  });
+});
+document.getElementById('depExportMissingBtn')?.addEventListener('click', exportMissingItemsExcel);
 
 document.getElementById('poClose')?.addEventListener('click', () => closeOverlayEl(portalOrdersOverlay));
 document.getElementById('poRefreshBtn')?.addEventListener('click', async () => {
@@ -9982,7 +10566,100 @@ document.getElementById('depLoadClientDebtBtn')?.addEventListener('click', () =>
   showToast(`Saldo anterior de ${formatPrice(availDebt)} sumado al pedido`);
 });
 document.getElementById('depSavePartialBtn')?.addEventListener('click', () => saveActiveDepOrder('EN_ESPERA'));
-document.getElementById('depFinishOrderBtn')?.addEventListener('click', () => saveActiveDepOrder('LISTO'));
+document.getElementById('depFinishOrderBtn')?.addEventListener('click', handleDepFinishClick);
+document.getElementById('depChangeClientBtn')?.addEventListener('click', () => {
+  if(activeDepOrder && !activeDepOrder._isNew) openChangeOrderClientModal(activeDepOrder.saleId);
+});
+document.getElementById('dccClose')?.addEventListener('click', () => closeOverlayEl(depChangeClientOverlay));
+document.getElementById('dccCancelBtn')?.addEventListener('click', () => closeOverlayEl(depChangeClientOverlay));
+document.getElementById('dccSearch')?.addEventListener('input', () => renderChangeClientSelect());
+document.getElementById('dccSaveBtn')?.addEventListener('click', async () => {
+  if(!isAdmin || !depChangeClientTargetId) return;
+  const selKey = document.getElementById('dccSelect')?.value || '';
+  const client = findClientByKey(selKey);
+  const statusEl = document.getElementById('dccStatus');
+  const saveBtn = document.getElementById('dccSaveBtn');
+  if(!client){
+    if(statusEl) statusEl.textContent = '❌ Elegí un cliente válido.';
+    return;
+  }
+  const order = findOrderInCache(depChangeClientTargetId);
+  if(!order){
+    if(statusEl) statusEl.textContent = '❌ No se encontró el pedido.';
+    return;
+  }
+  if(saveBtn) saveBtn.disabled = true;
+  if(statusEl) statusEl.textContent = 'Actualizando cliente del pedido en Sheets...';
+  try{
+    const res = await sheetsApi('changeOrderClient', {
+      saleId: order.saleId,
+      newCodigo: client.codigo || '',
+      newCliente: client.cliente
+    });
+    const nextCod = res.newCodigo !== undefined ? String(res.newCodigo || '') : (client.codigo || '');
+    const nextCli = res.newCliente || client.cliente;
+    const clientPatch = {
+      codigo: nextCod,
+      cliente: nextCli,
+      localidad: client.localidad || '',
+      direccion: client.direccion || '',
+      telefono: client.telefono || '',
+      cuit: client.cuit || '',
+      remitoFactura: client.remitoFactura || '',
+      vaEtiquetado: client.vaEtiquetado || '',
+      etiquetadoPct: client.etiquetadoPct !== undefined ? client.etiquetadoPct : 0
+    };
+    Object.assign(order, clientPatch);
+    upsertOrderInCache(order);
+    if(activeDepOrder && activeDepOrder.saleId === order.saleId){
+      Object.assign(activeDepOrder, clientPatch);
+    }
+    if(Array.isArray(missingItemsCache)){
+      missingItemsCache = missingItemsCache.map(m => m.saleIdOrigen === order.saleId
+        ? { ...m, codCliente: nextCod, cliente: nextCli }
+        : m
+      );
+    }
+    if(res.oldClientBalance) upsertClientInCache(res.oldClientBalance);
+    if(res.newClientBalance) upsertClientInCache(res.newClientBalance);
+    renderClientsSection();
+    depFiscalEditOpen = false;
+    if(activeDepOrder && activeDepOrder.saleId === order.saleId){
+      renderDepWorkspace();
+    } else {
+      renderDepositoSection();
+    }
+    closeOverlayEl(depChangeClientOverlay);
+    showToast(`✅ Cliente de ${order.saleId} actualizado a ${nextCli}`);
+  }catch(e){
+    if(statusEl) statusEl.textContent = '❌ ' + e.message;
+  }finally{
+    if(saveBtn) saveBtn.disabled = false;
+  }
+});
+document.getElementById('dmcClose')?.addEventListener('click', () => closeOverlayEl(depMissingConfirmOverlay));
+document.getElementById('dmcCancelBtn')?.addEventListener('click', () => closeOverlayEl(depMissingConfirmOverlay));
+document.getElementById('dmcConfirmBtn')?.addEventListener('click', async () => {
+  const st = depMissingConfirmState;
+  const note = document.getElementById('dmcNote')?.value.trim() || '';
+  depMissingConfirmState = null;
+  closeOverlayEl(depMissingConfirmOverlay);
+  if(st && st.missingItems && activeDepOrder && activeDepOrder.saleId === st.saleId){
+    await saveActiveDepOrder('LISTO', {
+      separateMissing: true,
+      missingItems: st.missingItems,
+      missingNote: note
+    });
+  }
+});
+document.getElementById('dmcKeepAsIsBtn')?.addEventListener('click', async () => {
+  const st = depMissingConfirmState;
+  depMissingConfirmState = null;
+  closeOverlayEl(depMissingConfirmOverlay);
+  if(st && activeDepOrder && activeDepOrder.saleId === st.saleId){
+    await saveActiveDepOrder('LISTO', { separateMissing: false });
+  }
+});
 document.getElementById('depPrintRemitoBtn')?.addEventListener('click', () => {
   if(!activeDepOrder) return;
   activeDepOrder.nota = document.getElementById('depOrderNote')?.value.trim() || '';
@@ -13997,12 +14674,12 @@ function renderCartModal(){
 /* ======================================================
    CIERRE GENÉRICO DE MODALES (click afuera / ESC)
    ====================================================== */
-[overlay, loginOverlay, cartOverlay, editOverlay, clientFormOverlay, clientDetailOverlay, remitoPreviewOverlay, remitoConfigOverlay, deliveryOverlay, cancelOrderOverlay, reportsExportOverlay, myAccountOverlay, portalOrdersOverlay, confirmPortalOrderOverlay].filter(Boolean).forEach(ov => {
+[overlay, loginOverlay, cartOverlay, editOverlay, clientFormOverlay, clientDetailOverlay, remitoPreviewOverlay, remitoConfigOverlay, deliveryOverlay, cancelOrderOverlay, reportsExportOverlay, myAccountOverlay, portalOrdersOverlay, confirmPortalOrderOverlay, depChangeClientOverlay, depMissingConfirmOverlay].filter(Boolean).forEach(ov => {
   ov.addEventListener('click', (e) => { if(e.target === ov) closeOverlayEl(ov); });
 });
 document.addEventListener('keydown', (e) => {
   if(e.key === 'Escape'){
-    [overlay, loginOverlay, cartOverlay, editOverlay, clientFormOverlay, clientDetailOverlay, remitoPreviewOverlay, remitoConfigOverlay, deliveryOverlay, cancelOrderOverlay, reportsExportOverlay, myAccountOverlay, portalOrdersOverlay, confirmPortalOrderOverlay].filter(Boolean).forEach(ov => {
+    [overlay, loginOverlay, cartOverlay, editOverlay, clientFormOverlay, clientDetailOverlay, remitoPreviewOverlay, remitoConfigOverlay, deliveryOverlay, cancelOrderOverlay, reportsExportOverlay, myAccountOverlay, portalOrdersOverlay, confirmPortalOrderOverlay, depChangeClientOverlay, depMissingConfirmOverlay].filter(Boolean).forEach(ov => {
       if(ov.classList.contains('open')) closeOverlayEl(ov);
     });
   }

@@ -22,7 +22,8 @@ const SHEET_NAMES = {
   VENTAS_DETALLE: 'VENTAS_DETALLE',
   COBROS: 'COBROS',
   MOVIMIENTOS_STOCK: 'MOVIMIENTOS_STOCK',
-  STOCK_ACTUAL: 'STOCK_ACTUAL'
+  STOCK_ACTUAL: 'STOCK_ACTUAL',
+  FALTANTES: 'FALTANTES'
 };
 
 const HEADERS = {
@@ -51,6 +52,12 @@ const HEADERS = {
   STOCK_ACTUAL: [
     'EAN', 'CODIGO_INTERNO', 'MARCA', 'FAMILIA', 'DESCRIPCION',
     'PRECIO', 'STOCK', 'ACTUALIZADO'
+  ],
+  FALTANTES: [
+    'ID_FALTANTE', 'FECHA', 'ID_VENTA_ORIGEN', 'COD_CLIENTE', 'CLIENTE',
+    'EAN', 'CODIGO', 'PRODUCTO', 'CANT_PEDIDA', 'CANT_ARMADA',
+    'CANT_FALTANTE', 'PRECIO_UNIT', 'OBSERVACIONES', 'ESTADO',
+    'FECHA_RESOLUCION', 'ID_VENTA_DESTINO'
   ]
 };
 
@@ -378,6 +385,7 @@ function ensureSheets_(applyFormulas) {
   ensureAdminSheet_(ss, SHEET_NAMES.COBROS, HEADERS.COBROS);
   ensureAdminSheet_(ss, SHEET_NAMES.MOVIMIENTOS_STOCK, HEADERS.MOVIMIENTOS_STOCK);
   ensureAdminSheet_(ss, SHEET_NAMES.STOCK_ACTUAL, HEADERS.STOCK_ACTUAL);
+  ensureAdminSheet_(ss, SHEET_NAMES.FALTANTES, HEADERS.FALTANTES);
 
   if (clientsSh.getMaxColumns() < 21) {
     clientsSh.insertColumnsAfter(clientsSh.getMaxColumns(), 21 - clientsSh.getMaxColumns());
@@ -1268,6 +1276,65 @@ function handleSaveOrderPacking_(body) {
       updateStockActualRows_(ss.getSheetByName(SHEET_NAMES.STOCK_ACTUAL), stockAdj, fecha);
     }
 
+    const missingItems = Array.isArray(body.missingItems) ? body.missingItems : [];
+    const createdMissing = [];
+    if (missingItems.length) {
+      let faltSh = ss.getSheetByName(SHEET_NAMES.FALTANTES);
+      if (!faltSh) {
+        ensureAdminSheet_(ss, SHEET_NAMES.FALTANTES, HEADERS.FALTANTES);
+        faltSh = ss.getSheetByName(SHEET_NAMES.FALTANTES);
+      }
+      const faltRows = [];
+      missingItems.forEach(function (m, idx) {
+        const cantFaltante = Math.max(0, Math.round(toNum_(m.cantFaltante != null ? m.cantFaltante : (toNum_(m.cantPedida) - toNum_(m.cantArmada)))));
+        if (!cantFaltante) return;
+        const faltId = String(m.id || '').trim() || ('FAL-' + Date.now() + '-' + (idx + 1));
+        const cantPedida = Math.max(cantFaltante, Math.round(toNum_(m.cantPedida)));
+        const cantArmada = Math.max(0, Math.round(toNum_(m.cantArmada)));
+        const precioUnit = Math.max(0, toNum_(m.precioUnit != null ? m.precioUnit : m.precio));
+        const row = [
+          faltId,
+          fecha,
+          saleId,
+          codigo,
+          clienteName,
+          String(m.ean || ''),
+          String(m.codigo || ''),
+          String(m.name || m.producto || ''),
+          cantPedida,
+          cantArmada,
+          cantFaltante,
+          precioUnit,
+          String(m.observaciones || body.missingNote || 'Faltante al armar pedido'),
+          'PENDIENTE',
+          '',
+          ''
+        ];
+        faltRows.push(row);
+        createdMissing.push({
+          id: faltId,
+          fecha: fecha,
+          saleIdOrigen: saleId,
+          codCliente: codigo,
+          cliente: clienteName,
+          ean: row[5],
+          codigo: row[6],
+          producto: row[7],
+          cantPedida: cantPedida,
+          cantArmada: cantArmada,
+          cantFaltante: cantFaltante,
+          precioUnit: precioUnit,
+          observaciones: row[12],
+          estado: 'PENDIENTE',
+          fechaResolucion: '',
+          saleIdDestino: ''
+        });
+      });
+      if (faltRows.length) {
+        faltSh.getRange(faltSh.getLastRow() + 1, 1, faltRows.length, HEADERS.FALTANTES.length).setValues(faltRows);
+      }
+    }
+
     const clientBalance = findClientBalance_(ss, codigo, clienteName);
     return {
       ok: true,
@@ -1281,6 +1348,7 @@ function handleSaveOrderPacking_(body) {
       estado: estado,
       vendedor: vendedor,
       facturaAHecha: facturaAHecha,
+      createdMissing: createdMissing,
       clientBalance: clientBalance
     };
   } finally {
@@ -1941,6 +2009,208 @@ function handleRejectClientPortalOrder_(ss, body) {
   }
 }
 
+function handleChangeOrderClient_(body) {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    const info = ensureSheets_(false);
+    const ss = info.ss;
+    const saleId = String(body.saleId || '').trim();
+    if (!saleId) throw new Error('Falta ID de venta.');
+
+    const reqCodigo = String(body.newCodigo || body.codigo || '').trim();
+    const reqCliente = String(body.newCliente || body.cliente || '').trim();
+    if (!reqCodigo && !reqCliente) throw new Error('Indicá el nuevo cliente.');
+
+    const ventasSh = ss.getSheetByName(SHEET_NAMES.VENTAS);
+    const rowIdx = findVentaRowIndex_(ventasSh, saleId);
+    if (rowIdx < 2) throw new Error('No se encontró la venta ' + saleId + '.');
+
+    const row = ventasSh.getRange(rowIdx, 1, 1, HEADERS.VENTAS.length).getValues()[0];
+    const oldCodigo = String(row[3] || '').trim();
+    const oldCliente = String(row[4] || '').trim();
+
+    const clientsPayload = getClientsPayload_(ss);
+    const reqUp = normName_(reqCliente);
+    let targetClient = clientsPayload.clients.find(function (c) {
+      return (reqCodigo && c.codigo === reqCodigo) || (reqUp && normName_(c.cliente) === reqUp);
+    });
+    let newCodigo = reqCodigo;
+    let newCliente = reqCliente;
+    if (targetClient) {
+      newCodigo = ensureClientCodigoOnSheet_(info.clientsSh, info.headerRow, targetClient);
+      newCliente = String(targetClient.cliente || reqCliente).trim();
+    }
+    if (!newCliente) throw new Error('Nombre de cliente inválido.');
+
+    // 1) Actualizar VENTAS cols COD_CLIENTE (col 4 / idx 3) y CLIENTE (col 5 / idx 4)
+    row[3] = newCodigo;
+    row[4] = newCliente;
+    ventasSh.getRange(rowIdx, 1, 1, HEADERS.VENTAS.length).setValues([row]);
+
+    // 2) Actualizar COBROS vinculados al ID_VENTA (cols: 3 COD_CLIENTE, 4 CLIENTE, 5 ID_VENTA)
+    const cobSh = ss.getSheetByName(SHEET_NAMES.COBROS);
+    if (cobSh && cobSh.getLastRow() > 1) {
+      const cobLast = cobSh.getLastRow();
+      const cobCols = Math.max(HEADERS.COBROS.length, cobSh.getLastColumn());
+      const cobData = cobSh.getRange(2, 1, cobLast - 1, cobCols).getValues();
+      let cobChanged = false;
+      for (let i = 0; i < cobData.length; i++) {
+        if (String(cobData[i][4] || '').trim() === saleId) {
+          cobData[i][2] = newCodigo;
+          cobData[i][3] = newCliente;
+          cobChanged = true;
+        }
+      }
+      if (cobChanged) {
+        cobSh.getRange(2, 1, cobLast - 1, cobCols).setValues(cobData);
+      }
+    }
+
+    // 3) Actualizar MOVIMIENTOS_STOCK vinculados a REFERENCIA (col 3 idx 2 -> col 10 idx 9 CLIENTE)
+    const movSh = ss.getSheetByName(SHEET_NAMES.MOVIMIENTOS_STOCK);
+    if (movSh && movSh.getLastRow() > 1) {
+      const movLast = movSh.getLastRow();
+      const movCols = Math.max(HEADERS.MOVIMIENTOS_STOCK.length, movSh.getLastColumn());
+      const movData = movSh.getRange(2, 1, movLast - 1, movCols).getValues();
+      let movChanged = false;
+      for (let i = 0; i < movData.length; i++) {
+        if (String(movData[i][2] || '').trim() === saleId) {
+          movData[i][9] = newCliente;
+          movChanged = true;
+        }
+      }
+      if (movChanged) {
+        movSh.getRange(2, 1, movLast - 1, movCols).setValues(movData);
+      }
+    }
+
+    // 4) Actualizar FALTANTES vinculados a ID_VENTA_ORIGEN (col 3 idx 2 -> cols 4 idx 3 COD_CLIENTE, 5 idx 4 CLIENTE)
+    const faltSh = ss.getSheetByName(SHEET_NAMES.FALTANTES);
+    if (faltSh && faltSh.getLastRow() > 1) {
+      const faltLast = faltSh.getLastRow();
+      const faltCols = Math.max(HEADERS.FALTANTES.length, faltSh.getLastColumn());
+      const faltData = faltSh.getRange(2, 1, faltLast - 1, faltCols).getValues();
+      let faltChanged = false;
+      for (let i = 0; i < faltData.length; i++) {
+        if (String(faltData[i][2] || '').trim() === saleId) {
+          faltData[i][3] = newCodigo;
+          faltData[i][4] = newCliente;
+          faltChanged = true;
+        }
+      }
+      if (faltChanged) {
+        faltSh.getRange(2, 1, faltLast - 1, faltCols).setValues(faltData);
+      }
+    }
+
+    const oldClientBalance = (oldCodigo || oldCliente) ? findClientBalance_(ss, oldCodigo, oldCliente) : null;
+    const newClientBalance = findClientBalance_(ss, newCodigo, newCliente);
+    return {
+      ok: true,
+      saleId: saleId,
+      oldCodigo: oldCodigo,
+      oldCliente: oldCliente,
+      newCodigo: newCodigo,
+      newCliente: newCliente,
+      oldClientBalance: oldClientBalance,
+      newClientBalance: newClientBalance
+    };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function handleGetMissingItems_(ss) {
+  let faltSh = ss.getSheetByName(SHEET_NAMES.FALTANTES);
+  if (!faltSh) {
+    ensureAdminSheet_(ss, SHEET_NAMES.FALTANTES, HEADERS.FALTANTES);
+    return { ok: true, missingItems: [] };
+  }
+  const rows = readSheetObjects_(ss, SHEET_NAMES.FALTANTES);
+  const missingItems = rows.map(function (r) {
+    return {
+      id: String(r.ID_FALTANTE || '').trim(),
+      fecha: String(r.FECHA || '').trim(),
+      saleIdOrigen: String(r.ID_VENTA_ORIGEN || '').trim(),
+      codCliente: String(r.COD_CLIENTE || '').trim(),
+      cliente: String(r.CLIENTE || '').trim(),
+      ean: String(r.EAN || '').trim(),
+      codigo: String(r.CODIGO || '').trim(),
+      producto: String(r.PRODUCTO || '').trim(),
+      cantPedida: toNum_(r.CANT_PEDIDA),
+      cantArmada: toNum_(r.CANT_ARMADA),
+      cantFaltante: toNum_(r.CANT_FALTANTE),
+      precioUnit: toNum_(r.PRECIO_UNIT),
+      observaciones: String(r.OBSERVACIONES || '').trim(),
+      estado: String(r.ESTADO || 'PENDIENTE').trim().toUpperCase(),
+      fechaResolucion: String(r.FECHA_RESOLUCION || '').trim(),
+      saleIdDestino: String(r.ID_VENTA_DESTINO || '').trim()
+    };
+  }).filter(function (x) { return Boolean(x.id || x.producto); });
+  missingItems.reverse();
+  return { ok: true, missingItems: missingItems };
+}
+
+function handleUpdateMissingStatus_(body) {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    const info = ensureSheets_(false);
+    const ss = info.ss;
+    const faltSh = ss.getSheetByName(SHEET_NAMES.FALTANTES);
+    if (!faltSh || faltSh.getLastRow() <= 1) {
+      throw new Error('No hay faltantes registrados.');
+    }
+
+    const idsInput = Array.isArray(body.ids)
+      ? body.ids.map(function (x) { return String(x || '').trim(); }).filter(Boolean)
+      : (body.id ? [String(body.id).trim()] : []);
+    if (!idsInput.length) throw new Error('Falta ID de faltante.');
+
+    const estado = String(body.estado || 'RESUELTO').trim().toUpperCase();
+    const saleIdDestino = body.saleIdDestino !== undefined ? String(body.saleIdDestino || '').trim() : null;
+    const obs = body.observaciones !== undefined ? String(body.observaciones || '').trim() : null;
+    const fechaRes = estado === 'PENDIENTE' ? '' : formatDate_(ss, new Date());
+
+    const lastRow = faltSh.getLastRow();
+    const cols = Math.max(HEADERS.FALTANTES.length, faltSh.getLastColumn());
+    const data = faltSh.getRange(2, 1, lastRow - 1, cols).getValues();
+    const idSet = {};
+    idsInput.forEach(function (id) { idSet[id] = true; });
+    const updated = [];
+
+    for (let i = 0; i < data.length; i++) {
+      const id = String(data[i][0] || '').trim();
+      if (!idSet[id]) continue;
+      data[i][13] = estado;
+      data[i][14] = fechaRes;
+      if (saleIdDestino !== null) {
+        data[i][15] = saleIdDestino;
+      } else if (estado === 'PENDIENTE') {
+        data[i][15] = '';
+      }
+      if (obs !== null) {
+        data[i][12] = obs;
+      }
+      updated.push({
+        id: id,
+        estado: estado,
+        fechaResolucion: data[i][14],
+        saleIdDestino: data[i][15]
+      });
+    }
+
+    if (!updated.length) {
+      throw new Error('No se encontraron los faltantes seleccionados.');
+    }
+    faltSh.getRange(2, 1, lastRow - 1, cols).setValues(data);
+    return { ok: true, updated: updated };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
 function doGet(e) {
   try {
     const p = (e && e.parameter) || {};
@@ -1950,6 +2220,7 @@ function doGet(e) {
     if (p.action === 'getClientLedger') return jsonOut_(handleGetClientLedger_(ss, p));
     if (p.action === 'getOrders') return jsonOut_(handleGetOrders_(ss));
     if (p.action === 'getClientPortalOrders') return jsonOut_(handleGetClientPortalOrders_(ss));
+    if (p.action === 'getMissingItems') return jsonOut_(handleGetMissingItems_(ss));
     if (p.action === 'getReportsData') return jsonOut_(handleGetReportsData_(ss));
     return jsonOut_({
       ok: true,
@@ -1998,6 +2269,9 @@ function doPost(e) {
     if (action === 'confirmDelivery') return jsonOut_(handleConfirmDelivery_(body));
     if (action === 'reopenOrderToPacking') return jsonOut_(handleReopenOrder_(body));
     if (action === 'setOrderFacturaA') return jsonOut_(handleSetOrderFacturaA_(body));
+    if (action === 'changeOrderClient') return jsonOut_(handleChangeOrderClient_(body));
+    if (action === 'getMissingItems') return jsonOut_(handleGetMissingItems_(ss));
+    if (action === 'updateMissingStatus') return jsonOut_(handleUpdateMissingStatus_(body));
     if (action === 'cancelOrder') return jsonOut_(handleCancelOrder_(body));
 
     throw new Error('Acción desconocida: ' + action);

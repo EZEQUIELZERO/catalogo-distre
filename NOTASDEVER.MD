@@ -702,3 +702,15 @@ Fecha: 2026-11-29
   - **4 estilos rápidos de 1 clic**: `⬛ Alto contraste B/N`, `⬜ Clásico limpio (ahorro tinta)`, `🟦 Azul ejecutivo` y `🟩 Verde Distre`.
   - Nuevas opciones personalizables: selector de tipografía (`rcFontFamily`), grosor de bordes (`rcBorderWeight`), modo alto contraste (`rcHighContrast`), filas alternadas cebra (`rcZebraRows` + `rcZebraBg`) y opción de mostrar CUIT / condición fiscal (`rcShowClientCuit`).
 Archivos: data/site-config.json, index.html, NOTASDEVER.MD
+
+### #055 - Cambiar cliente de un pedido en Depósito (solo Admin) y separar faltantes al finalizar armado sin descontar stock
+Fecha: 2026-12-01
+- **Cambio de cliente en Depósito exclusivo de Admin (`changeOrderClient`, `#depChangeClientBtn`, `#depChangeClientOverlay`)**:
+  - Estando logueado como **Administrador** (`isAdmin`), en el módulo **🏭 Depósito** (tanto en la tarjeta del pedido como dentro del armado `#depWorkspaceView`) aparece el botón **👤 Cambiar cliente**.
+  - Al guardar, `handleChangeOrderClient_` en `apps-script/Code.gs` reasigna `COD_CLIENTE` y `CLIENTE` en `VENTAS`, los registros vinculados en `COBROS`, `MOVIMIENTOS_STOCK` y `FALTANTES`, y devuelve los saldos actualizados de ambos clientes para refrescar la UI.
+  - Los usuarios con rol `Depósito` (`ROLE_SHEETS_ACTIONS.deposito`) y demás roles no ven ni tienen habilitada esta acción.
+- **Separar productos faltantes al finalizar armado sin descontar stock (`FALTANTES`, `#depMissingConfirmOverlay`, subpestaña `⚠ Faltantes`)**:
+  - Al finalizar el armado (`#depFinishOrderBtn`) de un pedido que tenga ítems incompletos (`cantPedida > cantArmada`), se muestra `#depMissingConfirmOverlay` listando las cantidades faltantes con su descripción del sistema y una observación opcional.
+  - Al confirmar **✂️ Finalizar pedido y separar faltantes**, `saveActiveDepOrder('LISTO', { separateMissing: true })` calcula primero `computePackingStockDeltas` sobre las cantidades reales (para devolver cualquier unidad previamente descontada que no salió), depura del pedido finalizado los ítems en 0 u ajusta `cantPedida = cantArmada` (cobro y remito solo por lo armado), y asienta los faltantes en la nueva hoja **`FALTANTES`** (`ESTADO = 'PENDIENTE'`) **sin descontar stock ni sumar deuda**.
+  - Nueva subpestaña **`⚠ Faltantes`** en **🏭 Depósito** (`getMissingItems`, `updateMissingStatus`) con filtros (`Pendientes`, `Pasados a pedido`, `Resueltos`, `Todos`), búsqueda, exportación a Excel (`exportMissingItemsExcel`), botones **✓ Marcar resuelto** / **↩ Reabrir pendiente** y **🛒 Armar pedido** para precargar un nuevo pedido en Depósito con los faltantes pendientes del cliente (marcándolos automáticamente como `EN_PEDIDO` al guardarlo).
+Archivos: apps-script/Code.gs, apps-script/INSTRUCCIONES.md, index.html, NOTASDEVER.MD

@@ -21,6 +21,7 @@ Seguí estos pasos una sola vez para habilitar **Clientes, Cuentas Corrientes, V
    - **`COBROS`**: pagos totales, parciales y cobranzas de cuenta corriente.
    - **`MOVIMIENTOS_STOCK`**: historial automático de bajas, devoluciones y ajustes de stock por ventas, armado en Depósito y cancelaciones (`CANCELACION_PEDIDO`).
    - **`STOCK_ACTUAL`**: stock vinculado desde el catálogo **EN STOCK**.
+   - **`FALTANTES`**: registro de productos que quedaron incompletos al finalizar un pedido en **Depósito** (`ID_FALTANTE`, pedido origen, cliente, EAN, código, producto, cantidades pedida/armada/faltante, estado `PENDIENTE`/`EN_PEDIDO`/`RESUELTO` y pedido destino), **sin descontar stock ni cobrarle al cliente**.
    - Archivo separado en Google Drive **`CATALOGO-DISTRE-PEDIDOS-CLIENTES.json`**: bandeja intermedia donde llegan los pedidos enviados por usuarios con rol **Cliente** antes de ser confirmados.
 
 ## 3. Publicar como Aplicación Web
