@@ -724,3 +724,17 @@ Fecha: 2026-12-01
 - **Aislamiento del remito**:
   - `buildRemitoSingleCardHtml` y `buildRemitoDocumentHtml` no se modificaron, por lo que esta columna no aparece en el remito ni al imprimir/generar PDF.
 Archivos: index.html, NOTASDEVER.MD
+
+### #057 - Pestaña "🚚 Rutas" para repartidores, entregas móviles con rechazos y DEVOLUCIONES a confirmar en Depósito
+Fecha: 2026-12-01
+- **Nueva pestaña `🚚 Rutas` (`#adminSectionRutas`, rol `Repartidor` en `ROLE_LABELS`/`ROLE_SHEETS_ACTIONS` y asignación desde Depósito)**:
+  - Agregado el rol **`Repartidor`** en **🔐 Usuarios** (`#usrRole`) con acceso exclusivo a **`🚚 Rutas`** (y acceso directo también para **Admin**, **Depósito** y **Vendedor** desde `#headerRutasBtn`).
+  - Admin y Depósito pueden enviar pedidos listos a ruta uno por uno (**🚚 Enviar a Ruta** / `#routeAssignOverlay`) o en lote desde **➕ Agregar pedidos a ruta** (`assignOrderRoute`, guardando `EN_RUTA`, `RUTA_NOMBRE`, `REPARTIDOR` y `RUTA_ORDEN` en `VENTAS`).
+  - Diseño optimizado para móvil y tablet: tarjetas táctiles con número de parada, accesos rápidos a **Mapa**, **WhatsApp** y **Llamar**, vista previa de productos del remito, filtros por estado (`En ruta` / `Entregados`), repartidor y búsqueda.
+- **Entrega, forma de pago, rechazos del remito y `DEVOLUCIONES` de clientes (`handleConfirmDelivery_`, `#deliveryOverlay`)**:
+  - En el modal de entrega (`#deliveryOverlay`), botones táctiles rápidos para elegir condición y forma de pago (`Pagó todo`, `Pago parcial`, `Queda en Cta. Cte.`, `Ya estaba pago`; `Efectivo`, `Transferencia`, `Cheque`, `Otro`).
+  - **Productos del remito (rechazados)**: stepper táctil (`−`/`+`) por ítem para descontar unidades rechazadas al entregar; actualiza `VENTAS_DETALLE`, descuenta automáticamente el importe del total a cobrar del cliente y registra el rechazo en la nueva hoja **`DEVOLUCIONES`** (`ORIGEN = 'RECHAZO_ENTREGA'`, `ESTADO_STOCK = 'PENDIENTE_DEPOSITO'`).
+  - **DEVOLUCIONES del cliente**: buscador rápido por código **EAN (+ Enter)** o menú desplegable del catálogo con cantidad y motivo; descuenta el monto directo del remito/cuenta del cliente y asienta la devolución en **`DEVOLUCIONES`** (`ORIGEN = 'DEVOLUCION_CLIENTE'`).
+- **Confirmación de reingreso de stock en Depósito (`↩️ Devoluciones`, `getReturns`, `handleConfirmReturnRestock_`)**:
+  - Nueva subpestaña **`↩️ Devoluciones`** en **🏭 Depósito** (`#depCountReturns`) donde Administrador o personal de Depósito confirman **✅ Confirmar reingreso al stock** (suma unidades en `EN STOCK`, registra `REINGRESO_DEVOLUCION` en `MOVIMIENTOS_STOCK` y ajusta `CANT_DESCONTADA` para rechazos) o **🗑 Descartar** (sin sumar stock), más exportación a Excel (`exportReturnsExcel`).
+Archivos: apps-script/Code.gs, apps-script/INSTRUCCIONES.md, index.html, NOTASDEVER.MD

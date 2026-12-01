@@ -23,7 +23,8 @@ const SHEET_NAMES = {
   COBROS: 'COBROS',
   MOVIMIENTOS_STOCK: 'MOVIMIENTOS_STOCK',
   STOCK_ACTUAL: 'STOCK_ACTUAL',
-  FALTANTES: 'FALTANTES'
+  FALTANTES: 'FALTANTES',
+  DEVOLUCIONES: 'DEVOLUCIONES'
 };
 
 const HEADERS = {
@@ -34,7 +35,8 @@ const HEADERS = {
     'CONDICION', 'MEDIO_PAGO', 'ESTADO', 'NOTA',
     'ESTADO_DEPOSITO', 'FECHA_ARMADO', 'FECHA_ENTREGA',
     'FECHA_COBRO_ACORDADA', 'DEVOLUCIONES_JSON', 'TOTAL_DEVOLUCIONES',
-    'SALDO_ANTERIOR', 'SALDO_ANTERIOR_DESC', 'VENDEDOR', 'FACTURA_A_HECHA'
+    'SALDO_ANTERIOR', 'SALDO_ANTERIOR_DESC', 'VENDEDOR', 'FACTURA_A_HECHA',
+    'EN_RUTA', 'RUTA_NOMBRE', 'REPARTIDOR', 'RUTA_ORDEN'
   ],
   VENTAS_DETALLE: [
     'ID_VENTA', 'FECHA', 'CATALOGO', 'EAN', 'DESCRIPCION',
@@ -58,6 +60,12 @@ const HEADERS = {
     'EAN', 'CODIGO', 'PRODUCTO', 'CANT_PEDIDA', 'CANT_ARMADA',
     'CANT_FALTANTE', 'PRECIO_UNIT', 'OBSERVACIONES', 'ESTADO',
     'FECHA_RESOLUCION', 'ID_VENTA_DESTINO'
+  ],
+  DEVOLUCIONES: [
+    'ID_DEVOLUCION', 'FECHA', 'ID_VENTA', 'COD_CLIENTE', 'CLIENTE',
+    'ORIGEN', 'EAN', 'PRODUCTO', 'CANTIDAD', 'PRECIO_UNIT',
+    'MONTO_DESCUENTO', 'MOTIVO', 'REGISTRADO_POR', 'ESTADO_STOCK',
+    'FECHA_CONFIRMACION', 'CONFIRMADO_POR', 'STOCK_ACTUALIZADO_WEB'
   ]
 };
 
@@ -386,6 +394,7 @@ function ensureSheets_(applyFormulas) {
   ensureAdminSheet_(ss, SHEET_NAMES.MOVIMIENTOS_STOCK, HEADERS.MOVIMIENTOS_STOCK);
   ensureAdminSheet_(ss, SHEET_NAMES.STOCK_ACTUAL, HEADERS.STOCK_ACTUAL);
   ensureAdminSheet_(ss, SHEET_NAMES.FALTANTES, HEADERS.FALTANTES);
+  ensureAdminSheet_(ss, SHEET_NAMES.DEVOLUCIONES, HEADERS.DEVOLUCIONES);
 
   if (clientsSh.getMaxColumns() < 21) {
     clientsSh.insertColumnsAfter(clientsSh.getMaxColumns(), 21 - clientsSh.getMaxColumns());
@@ -965,7 +974,8 @@ function registerSaleUnlocked_(body) {
     clienteName, subtotal, descBulto, total, pagado, saldoVenta,
     condicion, medioPago, estado, nota,
     estadoDeposito, fechaArmado, '', '', JSON.stringify(devs), totalDevoluciones,
-    saldoAnterior, saldoAnteriorDesc, vendedor, facturaAHecha ? 'SI' : ''
+    saldoAnterior, saldoAnteriorDesc, vendedor, facturaAHecha ? 'SI' : '',
+    '', '', '', ''
   ]);
 
   const deductions = Array.isArray(body.stockDeductions) ? body.stockDeductions : [];
@@ -1148,6 +1158,10 @@ function handleGetOrders_(ss) {
       fechaCobroAcordada: String(v.FECHA_COBRO_ACORDADA || '').trim(),
       vendedor: String(v.VENDEDOR || '').trim(),
       facturaAHecha: isTruthyFlag_(v.FACTURA_A_HECHA),
+      enRuta: isTruthyFlag_(v.EN_RUTA),
+      rutaNombre: String(v.RUTA_NOMBRE || '').trim(),
+      repartidor: String(v.REPARTIDOR || '').trim(),
+      rutaOrden: toNum_(v.RUTA_ORDEN),
       isManualDebt: isManualDebtRow_(v),
       devoluciones: devoluciones,
       items: items
@@ -1358,7 +1372,7 @@ function handleSaveOrderPacking_(body) {
 
 function handleConfirmDelivery_(body) {
   const lock = LockService.getScriptLock();
-  lock.waitLock(15000);
+  lock.waitLock(20000);
   try {
     const info = ensureSheets_(false);
     const ss = info.ss;
@@ -1374,9 +1388,185 @@ function handleConfirmDelivery_(body) {
     const row = ventasSh.getRange(rowIdx, 1, 1, HEADERS.VENTAS.length).getValues()[0];
     const codigo = String(row[3] || '').trim();
     const clienteName = String(row[4] || '').trim();
-    const total = round2_(row[7]);
     const saldoAnterior = Math.max(0, round2_(row[20]));
     let pagado = round2_(row[8]);
+    const entregadoPor = String(body.entregadoPor || '').trim();
+
+    let devs = [];
+    try {
+      const parsedDevs = JSON.parse(String(row[18] || '[]'));
+      if (Array.isArray(parsedDevs)) devs = parsedDevs;
+    } catch (e) {}
+
+    const rejectedItems = Array.isArray(body.rejectedItems) ? body.rejectedItems : [];
+    const extraReturns = Array.isArray(body.extraReturns) ? body.extraReturns : [];
+    const hasReturnAdjustments = rejectedItems.some(function (r) { return Math.max(0, Math.round(toNum_(r.cantRechazada))) > 0; })
+      || extraReturns.some(function (r) { return Math.max(0, Math.round(toNum_(r.cantidad))) > 0; });
+
+    const createdReturns = [];
+    let updatedOrderItems = null;
+
+    if (hasReturnAdjustments) {
+      const detSh = ss.getSheetByName(SHEET_NAMES.VENTAS_DETALLE);
+      const detCols = HEADERS.VENTAS_DETALLE.length;
+      const detLast = detSh ? detSh.getLastRow() : 1;
+      const allDet = (detSh && detLast > 1)
+        ? detSh.getRange(2, 1, detLast - 1, Math.max(detCols, detSh.getLastColumn())).getValues()
+        : [];
+      const orderDetRows = [];
+      allDet.forEach(function (r, idx) {
+        if (String(r[0] || '').trim() === saleId) {
+          orderDetRows.push({ rowIndex: idx, data: r });
+        }
+      });
+
+      const returnRowsToInsert = [];
+      let retSeq = 1;
+      const makeRetId = function () {
+        return 'DEV-' + now.getTime() + '-' + (retSeq++);
+      };
+
+      rejectedItems.forEach(function (rej) {
+        const cantRej = Math.max(0, Math.round(toNum_(rej.cantRechazada)));
+        if (!cantRej) return;
+        const rejEan = String(rej.ean || '').trim();
+        let remaining = cantRej;
+        let matchedUnit = round2_(rej.precioUnit);
+        let matchedDesc = String(rej.descripcion || rej.producto || rej.name || rejEan).trim();
+
+        for (let k = 0; k < orderDetRows.length && remaining > 0; k++) {
+          const dr = orderDetRows[k].data;
+          const drEan = String(dr[3] || '').trim();
+          const drDesc = String(dr[4] || '').trim();
+          const isMatch = rejEan ? (drEan === rejEan) : (matchedDesc && drDesc === matchedDesc);
+          if (!isMatch) continue;
+          const curQty = Math.max(0, Math.round(toNum_(dr[9] !== '' && dr[9] !== null ? dr[9] : dr[5])));
+          if (curQty <= 0) continue;
+          const take = Math.min(curQty, remaining);
+          const nextQty = Math.max(0, curQty - take);
+          const unitP = round2_(dr[6]) || matchedUnit;
+          dr[5] = nextQty;
+          dr[7] = round2_(nextQty * unitP);
+          dr[9] = nextQty;
+          matchedUnit = unitP;
+          if (!matchedDesc) matchedDesc = drDesc;
+          remaining -= take;
+        }
+
+        const effectiveRej = cantRej - remaining > 0 ? cantRej - remaining : cantRej;
+        const montoDesc = round2_(rej.montoDescuento != null ? toNum_(rej.montoDescuento) : (effectiveRej * matchedUnit));
+        const retId = makeRetId();
+        const motivo = String(rej.motivo || 'Rechazado en entrega').trim();
+        const retRow = [
+          retId, fecha, saleId, /^\d+$/.test(codigo) ? Number(codigo) : codigo, clienteName,
+          'RECHAZO_ENTREGA', rejEan, matchedDesc, effectiveRej, matchedUnit,
+          montoDesc, motivo, entregadoPor, 'PENDIENTE_DEPOSITO', '', '', ''
+        ];
+        returnRowsToInsert.push(retRow);
+        createdReturns.push({
+          id: retId, fecha: fecha, saleId: saleId, codCliente: codigo, cliente: clienteName,
+          origen: 'RECHAZO_ENTREGA', ean: rejEan, producto: matchedDesc, cantidad: effectiveRej,
+          precioUnit: matchedUnit, montoDescuento: montoDesc, motivo: motivo,
+          registradoPor: entregadoPor, estadoStock: 'PENDIENTE_DEPOSITO',
+          fechaConfirmacion: '', confirmadoPor: '', stockActualizadoWeb: ''
+        });
+      });
+
+      if (detSh && orderDetRows.length) {
+        const paddedAll = allDet.map(function (r) {
+          const out = [];
+          for (let c = 0; c < detCols; c++) out.push(r[c] !== undefined ? r[c] : '');
+          return out;
+        });
+        detSh.getRange(2, 1, paddedAll.length, detCols).setValues(paddedAll);
+      }
+
+      let itemsNetSum = 0;
+      updatedOrderItems = orderDetRows.map(function (entry) {
+        const dr = entry.data;
+        const t = round2_(dr[7]);
+        itemsNetSum = round2_(itemsNetSum + t);
+        return {
+          ean: String(dr[3] || '').trim(),
+          descripcion: String(dr[4] || '').trim(),
+          catalogo: String(dr[2] || '').trim(),
+          cantidad: toNum_(dr[5]),
+          cantPedida: toNum_(dr[8]),
+          cantArmada: toNum_(dr[9]),
+          cantDescontada: toNum_(dr[10]),
+          precioUnitario: round2_(dr[6]),
+          total: t
+        };
+      });
+
+      extraReturns.forEach(function (ext) {
+        const qty = Math.max(0, Math.round(toNum_(ext.cantidad)));
+        if (!qty) return;
+        const extEan = String(ext.ean || '').trim();
+        const extDesc = String(ext.descripcion || ext.producto || ext.name || extEan || 'Devolución').trim();
+        const unitP = Math.max(0, round2_(ext.precioUnit));
+        const montoDesc = round2_(ext.monto != null ? toNum_(ext.monto) : (qty * unitP));
+        const motivo = String(ext.motivo || 'Devolución de cliente en entrega').trim();
+        devs.push({
+          descripcion: extDesc + ' x' + qty + (motivo ? ' (' + motivo + ')' : ''),
+          monto: montoDesc,
+          ean: extEan,
+          cantidad: qty,
+          precioUnit: unitP,
+          origen: 'DEVOLUCION_CLIENTE'
+        });
+        const retId = makeRetId();
+        const retRow = [
+          retId, fecha, saleId, /^\d+$/.test(codigo) ? Number(codigo) : codigo, clienteName,
+          'DEVOLUCION_CLIENTE', extEan, extDesc, qty, unitP,
+          montoDesc, motivo, entregadoPor, 'PENDIENTE_DEPOSITO', '', '', ''
+        ];
+        returnRowsToInsert.push(retRow);
+        createdReturns.push({
+          id: retId, fecha: fecha, saleId: saleId, codCliente: codigo, cliente: clienteName,
+          origen: 'DEVOLUCION_CLIENTE', ean: extEan, producto: extDesc, cantidad: qty,
+          precioUnit: unitP, montoDescuento: montoDesc, motivo: motivo,
+          registradoPor: entregadoPor, estadoStock: 'PENDIENTE_DEPOSITO',
+          fechaConfirmacion: '', confirmadoPor: '', stockActualizadoWeb: ''
+        });
+      });
+
+      if (returnRowsToInsert.length) {
+        let devSh = ss.getSheetByName(SHEET_NAMES.DEVOLUCIONES);
+        if (!devSh) {
+          ensureAdminSheet_(ss, SHEET_NAMES.DEVOLUCIONES, HEADERS.DEVOLUCIONES);
+          devSh = ss.getSheetByName(SHEET_NAMES.DEVOLUCIONES);
+        }
+        devSh.getRange(devSh.getLastRow() + 1, 1, returnRowsToInsert.length, HEADERS.DEVOLUCIONES.length).setValues(returnRowsToInsert);
+      }
+
+      const newTotalDevs = round2_(devs.reduce(function (a, d) { return a + Math.max(0, toNum_(d.monto)); }, 0));
+      const baseItemsTotal = updatedOrderItems.length
+        ? itemsNetSum
+        : Math.max(0, round2_(toNum_(row[7]) + toNum_(row[19])));
+      const rawNewTotal = round2_(baseItemsTotal - newTotalDevs);
+      const nextTotal = Math.max(0, rawNewTotal);
+      const excessCredit = rawNewTotal < 0 ? round2_(Math.abs(rawNewTotal)) : 0;
+
+      row[5] = baseItemsTotal;
+      row[7] = nextTotal;
+      row[18] = JSON.stringify(devs);
+      row[19] = newTotalDevs;
+
+      if (excessCredit > 0) {
+        const credId = makeId_(ss, 'C', now);
+        const cobrosSh = ss.getSheetByName(SHEET_NAMES.COBROS);
+        cobrosSh.appendRow([
+          credId, fecha, /^\d+$/.test(codigo) ? Number(codigo) : codigo,
+          clienteName, saleId, excessCredit, 'Nota de crédito / Devolución',
+          'Saldo a favor por devolución mayor al total del remito (' + saleId + ')'
+        ]);
+      }
+    }
+
+    const total = round2_(row[7]);
+    const totalDevoluciones = round2_(row[19]);
+    const subtotal = round2_(row[5]);
     const monto = round2_(body.monto);
     const medioPago = String(body.medioPago || row[11] || '').trim();
     const fechaCobroAcordada = String(body.fechaCobroAcordada || '').trim();
@@ -1389,7 +1579,7 @@ function handleConfirmDelivery_(body) {
       cobrosSh.appendRow([
         cobroId, fecha, /^\d+$/.test(codigo) ? Number(codigo) : codigo,
         clienteName, saleId, monto, medioPago,
-        notaEntrega || 'Cobro al confirmar entrega en Depósito'
+        notaEntrega || (entregadoPor ? ('Cobro en entrega (' + entregadoPor + ')') : 'Cobro al confirmar entrega en Depósito')
       ]);
       pagado = round2_(pagado + monto);
     }
@@ -1397,7 +1587,11 @@ function handleConfirmDelivery_(body) {
     const saldoVenta = Math.max(0, round2_(total + saldoAnterior - pagado));
     const estado = saldoVenta <= 0 ? 'PAGADO' : (pagado > 0 ? 'PARCIAL' : 'PENDIENTE');
     const prevNota = String(row[13] || '').trim();
-    const finalNota = notaEntrega ? (prevNota ? prevNota + ' | Entrega: ' + notaEntrega : 'Entrega: ' + notaEntrega) : prevNota;
+    const driverTag = entregadoPor ? (' [' + entregadoPor + ']') : '';
+    const extraNoteTxt = notaEntrega
+      ? ('Entrega' + driverTag + ': ' + notaEntrega)
+      : (createdReturns.length && entregadoPor ? ('Entrega' + driverTag + ': Con devolución/rechazo') : '');
+    const finalNota = extraNoteTxt ? (prevNota ? prevNota + ' | ' + extraNoteTxt : extraNoteTxt) : prevNota;
 
     row[8] = pagado;
     row[9] = saldoVenta;
@@ -1416,20 +1610,27 @@ function handleConfirmDelivery_(body) {
     ventasSh.getRange(rowIdx, 1, 1, HEADERS.VENTAS.length).setValues([row]);
 
     const clientBalance = findClientBalance_(ss, codigo, clienteName);
-    return {
+    const out = {
       ok: true,
       saleId: saleId,
       cobroId: cobroId,
       estadoDeposito: 'ENTREGADO',
       fechaEntrega: fecha,
+      subtotal: subtotal,
+      total: total,
+      totalDevoluciones: totalDevoluciones,
+      devoluciones: devs,
       pagado: pagado,
       saldoVenta: saldoVenta,
       estado: estado,
       fechaCobroAcordada: fechaCobroAcordada,
       nota: finalNota,
       facturaAHecha: facturaAHecha,
+      createdReturns: createdReturns,
       clientBalance: clientBalance
     };
+    if (updatedOrderItems) out.items = updatedOrderItems;
+    return out;
   } finally {
     lock.releaseLock();
   }
@@ -1654,7 +1855,8 @@ function handleRegisterDebt_(body) {
       0,
       '',
       vendedor,
-      ''
+      '',
+      '', '', '', ''
     ]);
 
     const clientBalance = findClientBalance_(ss, codigo, clienteName);
@@ -2104,6 +2306,25 @@ function handleChangeOrderClient_(body) {
       }
     }
 
+    // 5) Actualizar DEVOLUCIONES vinculadas a ID_VENTA (col 3 idx 2 -> cols 4 idx 3 COD_CLIENTE, 5 idx 4 CLIENTE)
+    const devSh = ss.getSheetByName(SHEET_NAMES.DEVOLUCIONES);
+    if (devSh && devSh.getLastRow() > 1) {
+      const devLast = devSh.getLastRow();
+      const devCols = Math.max(HEADERS.DEVOLUCIONES.length, devSh.getLastColumn());
+      const devData = devSh.getRange(2, 1, devLast - 1, devCols).getValues();
+      let devChanged = false;
+      for (let i = 0; i < devData.length; i++) {
+        if (String(devData[i][2] || '').trim() === saleId) {
+          devData[i][3] = newCodigo;
+          devData[i][4] = newCliente;
+          devChanged = true;
+        }
+      }
+      if (devChanged) {
+        devSh.getRange(2, 1, devLast - 1, devCols).setValues(devData);
+      }
+    }
+
     const oldClientBalance = (oldCodigo || oldCliente) ? findClientBalance_(ss, oldCodigo, oldCliente) : null;
     const newClientBalance = findClientBalance_(ss, newCodigo, newCliente);
     return {
@@ -2211,6 +2432,252 @@ function handleUpdateMissingStatus_(body) {
   }
 }
 
+function handleAssignOrderRoute_(body) {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(15000);
+  try {
+    const info = ensureSheets_(false);
+    const ss = info.ss;
+    const ventasSh = ss.getSheetByName(SHEET_NAMES.VENTAS);
+    const lastRow = ventasSh ? ventasSh.getLastRow() : 1;
+    if (!ventasSh || lastRow <= 1) throw new Error('No hay pedidos en VENTAS.');
+
+    const rawIds = Array.isArray(body.saleIds)
+      ? body.saleIds.map(function (x) { return String(x || '').trim(); }).filter(Boolean)
+      : (body.saleId ? [String(body.saleId).trim()] : []);
+    if (!rawIds.length) throw new Error('Indicá al menos un pedido para asignar a ruta.');
+
+    const enRuta = body.enRuta === false ? false : true;
+    const rutaNombre = enRuta ? String(body.rutaNombre || 'Ruta del día').trim() : '';
+    const repartidor = enRuta ? String(body.repartidor || '').trim() : '';
+    const explicitOrder = (body.rutaOrden !== undefined && body.rutaOrden !== null && String(body.rutaOrden).trim() !== '')
+      ? toNum_(body.rutaOrden)
+      : null;
+
+    const totalCols = HEADERS.VENTAS.length;
+    const data = ventasSh.getRange(2, 1, lastRow - 1, Math.max(totalCols, ventasSh.getLastColumn())).getValues();
+    let maxOrder = 0;
+    data.forEach(function (r) {
+      const o = toNum_(r[27]);
+      if (o > maxOrder) maxOrder = o;
+    });
+
+    const idSet = {};
+    rawIds.forEach(function (id) { idSet[id] = true; });
+    const updated = [];
+
+    for (let i = 0; i < data.length; i++) {
+      const r = data[i];
+      const sid = String(r[0] || '').trim();
+      if (!idSet[sid]) continue;
+      while (r.length < totalCols) r.push('');
+      if (enRuta) {
+        r[24] = 'SI';
+        r[25] = rutaNombre;
+        r[26] = repartidor;
+        if (explicitOrder !== null) {
+          r[27] = explicitOrder;
+        } else if (!toNum_(r[27])) {
+          maxOrder += 1;
+          r[27] = maxOrder;
+        }
+      } else {
+        r[24] = '';
+        r[25] = '';
+        r[26] = '';
+        r[27] = '';
+      }
+      updated.push({
+        saleId: sid,
+        enRuta: enRuta,
+        rutaNombre: r[25],
+        repartidor: r[26],
+        rutaOrden: toNum_(r[27])
+      });
+    }
+    if (!updated.length) throw new Error('No se encontraron los pedidos indicados.');
+
+    const normalizedData = data.map(function (r) {
+      const row = [];
+      for (let c = 0; c < totalCols; c++) row.push(r[c] !== undefined ? r[c] : '');
+      return row;
+    });
+    ventasSh.getRange(2, 1, normalizedData.length, totalCols).setValues(normalizedData);
+    return { ok: true, updated: updated };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function handleGetReturns_(ss) {
+  let devSh = ss.getSheetByName(SHEET_NAMES.DEVOLUCIONES);
+  if (!devSh) {
+    ensureAdminSheet_(ss, SHEET_NAMES.DEVOLUCIONES, HEADERS.DEVOLUCIONES);
+    return { ok: true, returns: [] };
+  }
+  const rows = readSheetObjects_(ss, SHEET_NAMES.DEVOLUCIONES);
+  const returns = rows.map(function (r) {
+    return {
+      id: String(r.ID_DEVOLUCION || '').trim(),
+      fecha: String(r.FECHA || '').trim(),
+      saleId: String(r.ID_VENTA || '').trim(),
+      codCliente: String(r.COD_CLIENTE || '').trim(),
+      cliente: String(r.CLIENTE || '').trim(),
+      origen: String(r.ORIGEN || '').trim().toUpperCase(),
+      ean: String(r.EAN || '').trim(),
+      producto: String(r.PRODUCTO || '').trim(),
+      cantidad: toNum_(r.CANTIDAD),
+      precioUnit: round2_(r.PRECIO_UNIT),
+      montoDescuento: round2_(r.MONTO_DESCUENTO),
+      motivo: String(r.MOTIVO || '').trim(),
+      registradoPor: String(r.REGISTRADO_POR || '').trim(),
+      estadoStock: String(r.ESTADO_STOCK || 'PENDIENTE_DEPOSITO').trim().toUpperCase(),
+      fechaConfirmacion: String(r.FECHA_CONFIRMACION || '').trim(),
+      confirmadoPor: String(r.CONFIRMADO_POR || '').trim(),
+      stockActualizadoWeb: String(r.STOCK_ACTUALIZADO_WEB || '').trim()
+    };
+  }).filter(function (x) { return Boolean(x.id || x.producto); });
+  returns.reverse();
+  return { ok: true, returns: returns };
+}
+
+function handleConfirmReturnRestock_(body) {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    const info = ensureSheets_(false);
+    const ss = info.ss;
+    const devSh = ss.getSheetByName(SHEET_NAMES.DEVOLUCIONES);
+    if (!devSh || devSh.getLastRow() <= 1) {
+      throw new Error('No hay devoluciones registradas.');
+    }
+
+    const idsInput = Array.isArray(body.ids)
+      ? body.ids.map(function (x) { return String(x || '').trim(); }).filter(Boolean)
+      : (body.id ? [String(body.id).trim()] : []);
+    if (!idsInput.length) throw new Error('Falta ID de devolución.');
+
+    const actionMode = String(body.actionMode || 'REINGRESADO').trim().toUpperCase();
+    if (actionMode !== 'REINGRESADO' && actionMode !== 'DESCARTADO') {
+      throw new Error('Acción de devolución inválida.');
+    }
+    const confirmadoPor = String(body.confirmadoPor || '').trim();
+    const stockUpdatedWeb = body.stockUpdatedWeb ? 'SI' : 'NO';
+    const fecha = formatDate_(ss, new Date());
+
+    const lastRow = devSh.getLastRow();
+    const cols = Math.max(HEADERS.DEVOLUCIONES.length, devSh.getLastColumn());
+    const data = devSh.getRange(2, 1, lastRow - 1, cols).getValues();
+    const idSet = {};
+    idsInput.forEach(function (id) { idSet[id] = true; });
+
+    const matchedRows = [];
+    for (let i = 0; i < data.length; i++) {
+      const id = String(data[i][0] || '').trim();
+      if (!idSet[id]) continue;
+      const curEstado = String(data[i][13] || 'PENDIENTE_DEPOSITO').trim().toUpperCase();
+      if (curEstado !== 'PENDIENTE_DEPOSITO') {
+        throw new Error('La devolución ' + id + ' ya fue procesada (' + curEstado + ').');
+      }
+      data[i][13] = actionMode;
+      data[i][14] = fecha;
+      data[i][15] = confirmadoPor;
+      data[i][16] = actionMode === 'REINGRESADO' ? stockUpdatedWeb : 'NO';
+      matchedRows.push(data[i]);
+    }
+    if (!matchedRows.length) throw new Error('No se encontraron devoluciones pendientes.');
+
+    const paddedDev = data.map(function (r) {
+      const out = [];
+      for (let c = 0; c < HEADERS.DEVOLUCIONES.length; c++) out.push(r[c] !== undefined ? r[c] : '');
+      return out;
+    });
+    devSh.getRange(2, 1, paddedDev.length, HEADERS.DEVOLUCIONES.length).setValues(paddedDev);
+
+    if (actionMode === 'REINGRESADO') {
+      const movSh = ss.getSheetByName(SHEET_NAMES.MOVIMIENTOS_STOCK);
+      const stockAdj = Array.isArray(body.stockAdjustments) ? body.stockAdjustments : [];
+      const movRows = [];
+      if (stockAdj.length) {
+        stockAdj.forEach(function (d) {
+          const qtyPos = Math.abs(toNum_(d.delta));
+          movRows.push([
+            fecha, 'REINGRESO_DEVOLUCION', String(d.saleId || matchedRows[0][2] || ''), 'EN STOCK',
+            String(d.ean || ''), String(d.name || ''),
+            qtyPos, toNum_(d.prevStock), toNum_(d.newStock),
+            String(d.cliente || matchedRows[0][4] || '')
+          ]);
+        });
+        updateStockActualRows_(ss.getSheetByName(SHEET_NAMES.STOCK_ACTUAL), stockAdj, fecha);
+      } else {
+        matchedRows.forEach(function (mr) {
+          const qty = Math.abs(toNum_(mr[8]));
+          if (!qty) return;
+          movRows.push([
+            fecha, 'REINGRESO_DEVOLUCION', String(mr[2] || ''), 'EN STOCK',
+            String(mr[6] || ''), String(mr[7] || ''),
+            qty, '', '', String(mr[4] || '')
+          ]);
+        });
+      }
+      if (movRows.length && movSh) {
+        movSh.getRange(movSh.getLastRow() + 1, 1, movRows.length, HEADERS.MOVIMIENTOS_STOCK.length).setValues(movRows);
+      }
+
+      // Si vino de RECHAZO_ENTREGA, restar CANT_DESCONTADA en VENTAS_DETALLE para evitar doble devolución si luego se cancela
+      const detSh = ss.getSheetByName(SHEET_NAMES.VENTAS_DETALLE);
+      const rejections = matchedRows.filter(function (mr) { return String(mr[5] || '').trim().toUpperCase() === 'RECHAZO_ENTREGA'; });
+      if (detSh && detSh.getLastRow() > 1 && rejections.length) {
+        const detCols = HEADERS.VENTAS_DETALLE.length;
+        const detLast = detSh.getLastRow();
+        const detData = detSh.getRange(2, 1, detLast - 1, Math.max(detCols, detSh.getLastColumn())).getValues();
+        let detChanged = false;
+        rejections.forEach(function (mr) {
+          const sId = String(mr[2] || '').trim();
+          const eanStr = String(mr[6] || '').trim();
+          const prodStr = String(mr[7] || '').trim();
+          let rem = Math.max(0, Math.round(toNum_(mr[8])));
+          for (let d = 0; d < detData.length && rem > 0; d++) {
+            if (String(detData[d][0] || '').trim() !== sId) continue;
+            const dEan = String(detData[d][3] || '').trim();
+            const dProd = String(detData[d][4] || '').trim();
+            if (eanStr ? (dEan !== eanStr) : (dProd !== prodStr)) continue;
+            const curDesc = Math.max(0, Math.round(toNum_(detData[d][10])));
+            if (curDesc <= 0) continue;
+            const sub = Math.min(curDesc, rem);
+            detData[d][10] = curDesc - sub;
+            rem -= sub;
+            detChanged = true;
+          }
+        });
+        if (detChanged) {
+          const paddedDet = detData.map(function (r) {
+            const out = [];
+            for (let c = 0; c < detCols; c++) out.push(r[c] !== undefined ? r[c] : '');
+            return out;
+          });
+          detSh.getRange(2, 1, paddedDet.length, detCols).setValues(paddedDet);
+        }
+      }
+    }
+
+    return {
+      ok: true,
+      updated: matchedRows.map(function (mr) {
+        return {
+          id: String(mr[0] || '').trim(),
+          estadoStock: String(mr[13] || '').trim(),
+          fechaConfirmacion: String(mr[14] || '').trim(),
+          confirmadoPor: String(mr[15] || '').trim(),
+          stockActualizadoWeb: String(mr[16] || '').trim()
+        };
+      })
+    };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
 function doGet(e) {
   try {
     const p = (e && e.parameter) || {};
@@ -2221,6 +2688,7 @@ function doGet(e) {
     if (p.action === 'getOrders') return jsonOut_(handleGetOrders_(ss));
     if (p.action === 'getClientPortalOrders') return jsonOut_(handleGetClientPortalOrders_(ss));
     if (p.action === 'getMissingItems') return jsonOut_(handleGetMissingItems_(ss));
+    if (p.action === 'getReturns') return jsonOut_(handleGetReturns_(ss));
     if (p.action === 'getReportsData') return jsonOut_(handleGetReportsData_(ss));
     return jsonOut_({
       ok: true,
@@ -2272,6 +2740,9 @@ function doPost(e) {
     if (action === 'changeOrderClient') return jsonOut_(handleChangeOrderClient_(body));
     if (action === 'getMissingItems') return jsonOut_(handleGetMissingItems_(ss));
     if (action === 'updateMissingStatus') return jsonOut_(handleUpdateMissingStatus_(body));
+    if (action === 'assignOrderRoute') return jsonOut_(handleAssignOrderRoute_(body));
+    if (action === 'getReturns') return jsonOut_(handleGetReturns_(ss));
+    if (action === 'confirmReturnRestock') return jsonOut_(handleConfirmReturnRestock_(body));
     if (action === 'cancelOrder') return jsonOut_(handleCancelOrder_(body));
 
     throw new Error('Acción desconocida: ' + action);

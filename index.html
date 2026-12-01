@@ -1502,8 +1502,129 @@
   .usr-role-badge.role-vendedor{background:rgba(37,99,235,.15);color:#2563eb;border:1px solid rgba(37,99,235,.35);}
   .usr-role-badge.role-cliente{background:rgba(22,163,74,.16);color:#15803d;border:1px solid rgba(22,163,74,.38);}
   .usr-role-badge.role-deposito{background:rgba(217,119,6,.18);color:#b45309;border:1px solid rgba(217,119,6,.4);}
+  .usr-role-badge.role-repartidor{background:rgba(8,145,178,.16);color:#0e7490;border:1px solid rgba(8,145,178,.38);}
   [data-tab-theme=""] .usr-role-badge.role-cliente,[data-tab-theme="oscuro"] .usr-role-badge.role-cliente{color:#73bd89;}
   [data-tab-theme=""] .usr-role-badge.role-admin,[data-tab-theme="oscuro"] .usr-role-badge.role-admin{color:#c4b5fd;}
+  [data-tab-theme=""] .usr-role-badge.role-repartidor,[data-tab-theme="oscuro"] .usr-role-badge.role-repartidor{color:#67e8f9;}
+
+  /* ---------- RUTAS DE REPARTO & DEVOLUCIONES (MOBILE / TABLET FIRST) ---------- */
+  .dep-info-pill.route-on{background:rgba(8,145,178,.15);border-color:rgba(8,145,178,.45);color:#0e7490;}
+  [data-tab-theme=""] .dep-info-pill.route-on,[data-tab-theme="oscuro"] .dep-info-pill.route-on{color:#67e8f9;}
+  .dep-return-card{
+    background:var(--card);border:1.5px solid var(--border);border-radius:12px;
+    padding:12px 14px;margin-bottom:10px;display:flex;flex-direction:column;gap:8px;
+  }
+  .dep-return-card.is-pending{border-color:rgba(217,119,6,.55);background:rgba(217,119,6,.04);}
+  .dep-return-pill{
+    display:inline-flex;align-items:center;gap:4px;font-size:.71rem;font-weight:800;
+    padding:2px 8px;border-radius:999px;border:1px solid var(--border);
+  }
+  .dep-return-pill.pendiente_deposito{background:rgba(217,119,6,.16);border-color:rgba(217,119,6,.5);color:#b45309;}
+  .dep-return-pill.reingresado{background:rgba(37,211,102,.15);border-color:rgba(37,211,102,.45);color:#186732;}
+  .dep-return-pill.descartado{background:rgba(224,85,95,.14);border-color:rgba(224,85,95,.42);color:var(--danger);}
+  .dep-return-pill.origen{background:rgba(59,130,246,.13);border-color:rgba(59,130,246,.38);color:#1d4ed8;}
+  [data-tab-theme=""] .dep-return-pill.reingresado,[data-tab-theme="oscuro"] .dep-return-pill.reingresado{color:#73bd89;}
+  [data-tab-theme=""] .dep-return-pill.origen,[data-tab-theme="oscuro"] .dep-return-pill.origen{color:#93c5fd;}
+
+  .ruta-kpi-grid{
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px;
+  }
+  .ruta-kpi-card{
+    background:var(--card);border:1px solid var(--border);border-radius:12px;padding:10px 12px;
+    display:flex;flex-direction:column;gap:2px;
+  }
+  .ruta-kpi-card small{font-size:.68rem;text-transform:uppercase;color:var(--text-dim);font-weight:800;letter-spacing:.3px;}
+  .ruta-kpi-card strong{font-size:1.12rem;color:var(--text);}
+  .ruta-assign-box{
+    background:var(--bg-soft);border:1.5px solid var(--border);border-radius:14px;
+    padding:14px;margin-bottom:14px;display:flex;flex-direction:column;gap:10px;
+  }
+  .ruta-assign-list{
+    max-height:240px;overflow:auto;display:flex;flex-direction:column;gap:6px;
+  }
+  .ruta-assign-item{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 10px;
+    background:var(--card);border:1px solid var(--border);border-radius:10px;cursor:pointer;font-size:.82rem;
+  }
+  .ruta-assign-item input{width:18px;height:18px;accent-color:var(--accent);flex-shrink:0;}
+  .ruta-card{
+    background:var(--card);border:1.5px solid var(--border);border-radius:14px;
+    padding:14px;margin-bottom:12px;display:flex;flex-direction:column;gap:10px;
+    box-shadow:0 4px 14px rgba(0,0,0,.04);
+  }
+  .ruta-card.is-delivered{opacity:.9;border-color:rgba(37,211,102,.4);}
+  .ruta-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap;}
+  .ruta-stop-badge{
+    display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:28px;
+    padding:0 8px;border-radius:999px;background:var(--accent);color:#fff;font-weight:900;font-size:.82rem;
+  }
+  .ruta-amount-box{
+    background:var(--bg-soft);border:1px solid var(--border);border-radius:10px;padding:8px 12px;
+    text-align:right;min-width:132px;
+  }
+  .ruta-amount-box small{display:block;font-size:.68rem;text-transform:uppercase;color:var(--text-dim);font-weight:800;}
+  .ruta-amount-box b{font-size:1.08rem;color:var(--text);}
+  .ruta-quick-links{display:flex;gap:8px;flex-wrap:wrap;}
+  .ruta-quick-links a,.ruta-quick-links button{
+    display:inline-flex;align-items:center;gap:5px;padding:8px 12px;border-radius:9px;
+    border:1px solid var(--border);background:var(--bg-soft);color:var(--text);
+    text-decoration:none;font-size:.78rem;font-weight:700;cursor:pointer;min-height:38px;
+  }
+  .ruta-items-preview{
+    background:var(--bg-soft);border:1px solid var(--border);border-radius:10px;
+    padding:8px 10px;font-size:.79rem;display:flex;flex-direction:column;gap:4px;
+  }
+  .ruta-cta-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
+  .ruta-cta-main{flex:1;min-width:210px;min-height:46px;font-size:.9rem !important;font-weight:800;}
+
+  .del-section-card{
+    border:1.5px solid var(--border);border-radius:12px;background:var(--bg-soft);
+    padding:10px 12px;margin-top:10px;
+  }
+  .del-section-head{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;
+    background:none;border:none;color:var(--text);font-weight:800;font-size:.85rem;
+    cursor:pointer;padding:2px 0;text-align:left;min-height:36px;
+  }
+  .del-reject-row{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    background:var(--card);border:1px solid var(--border);border-radius:9px;
+    padding:8px 10px;margin-top:6px;font-size:.8rem;flex-wrap:wrap;
+  }
+  .del-stepper{display:inline-flex;align-items:center;gap:6px;}
+  .del-stepper button{
+    min-width:38px;min-height:38px;border-radius:8px;border:1px solid var(--border);
+    background:var(--bg-soft);color:var(--text);font-size:1rem;font-weight:900;cursor:pointer;
+  }
+  .del-stepper span{min-width:26px;text-align:center;font-weight:900;font-size:.92rem;}
+  .del-totals-box{
+    background:var(--card);border:1.5px solid var(--accent);border-radius:12px;
+    padding:10px 12px;margin-top:10px;font-size:.84rem;display:flex;flex-direction:column;gap:4px;
+  }
+  .del-totals-net{
+    display:flex;align-items:center;justify-content:space-between;font-size:1.05rem;
+    font-weight:900;border-top:1px dashed var(--border);padding-top:6px;margin-top:2px;
+  }
+  .del-chips-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:6px;}
+  .del-chip-btn{
+    padding:9px 10px;border-radius:9px;border:1.5px solid var(--border);background:var(--card);
+    color:var(--text);font-size:.78rem;font-weight:800;cursor:pointer;text-align:left;min-height:42px;
+  }
+  .del-chip-btn.active{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);}
+  .del-ret-item{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    background:var(--card);border:1px solid var(--border);border-radius:9px;
+    padding:7px 10px;margin-top:6px;font-size:.79rem;
+  }
+  @media(max-width:680px){
+    .ruta-kpi-grid{grid-template-columns:1fr 1fr;}
+    .ruta-kpi-grid .ruta-kpi-card:last-child{grid-column:1 / -1;}
+    .ruta-card-head{flex-direction:column;}
+    .ruta-amount-box{width:100%;text-align:left;display:flex;align-items:center;justify-content:space-between;}
+    .ruta-cta-main{width:100%;}
+    .del-chips-row{grid-template-columns:1fr;}
+    #deliveryOverlay .modal{padding:14px;width:98vw;max-height:94vh;}
+  }
   .myacc-data-grid{
     display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px;margin-bottom:14px;
   }
@@ -1533,6 +1654,7 @@
     <div class="counter" id="counter"></div>
     <span class="admin-logged-pill" id="adminLoggedPill" style="display:none;cursor:pointer;" title="Sesión activa">👤 Admin</span>
     <button type="button" class="btn btn-gold btn-auto" id="headerQuickActionBtn" style="display:none;margin:0;padding:6px 11px;font-size:.75rem;"></button>
+    <button type="button" class="btn btn-gray btn-auto" id="headerRutasBtn" style="display:none;margin:0;padding:6px 10px;font-size:.75rem;">🚚 Rutas</button>
     <button type="button" class="btn btn-gray btn-auto" id="headerPortalOrdersBtn" style="display:none;margin:0;padding:6px 10px;font-size:.75rem;">📥 Pedidos clientes <span class="header-portal-badge" id="headerPortalBadge" style="display:none;">0</span></button>
     <button type="button" class="btn btn-close btn-auto" id="headerLogoutBtn" style="display:none;margin:0;padding:6px 10px;font-size:.74rem;">Salir</button>
     <button class="icon-btn" id="adminIconBtn" title="Iniciar sesión / Panel" aria-label="Iniciar sesión / Panel">
@@ -1676,6 +1798,7 @@
       <button class="admin-subnav-btn" data-section="scanstock">📷 Cargar Stock</button>
       <button class="admin-subnav-btn" data-section="clients">👥 Clientes</button>
       <button class="admin-subnav-btn" data-section="deposito">🏭 Depósito</button>
+      <button class="admin-subnav-btn" data-section="rutas">🚚 Rutas</button>
       <button class="admin-subnav-btn" data-section="reportes">📊 Reportes</button>
       <button class="admin-subnav-btn" data-section="users">🔐 Usuarios</button>
       <button class="admin-subnav-btn" data-section="addproduct">Agregar producto</button>
@@ -1818,6 +1941,17 @@
             <button type="button" class="dep-tab-btn" data-dep-tab="delivered">🚚 Entregados <span class="dep-count-pill" id="depCountDelivered">0</span></button>
             <button type="button" class="dep-tab-btn" data-dep-tab="cancelled">❌ Cancelados <span class="dep-count-pill" id="depCountCancelled">0</span></button>
             <button type="button" class="dep-tab-btn" data-dep-tab="missing">⚠ Faltantes <span class="dep-count-pill" id="depCountMissing">0</span></button>
+            <button type="button" class="dep-tab-btn" data-dep-tab="returns">↩️ Devoluciones <span class="dep-count-pill" id="depCountReturns">0</span></button>
+          </div>
+          <div id="depReturnsFilterBar" class="dep-ready-filters" style="display:none;margin-bottom:10px;justify-content:space-between;">
+            <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+              <span style="font-size:.74rem;font-weight:700;color:var(--text-dim);">Devoluciones / rechazos de entrega:</span>
+              <button type="button" class="dep-ready-filter-btn active" data-dep-ret-filter="PENDIENTE_DEPOSITO">⏳ Pendiente reingreso</button>
+              <button type="button" class="dep-ready-filter-btn" data-dep-ret-filter="REINGRESADO">✅ Reingresados al stock</button>
+              <button type="button" class="dep-ready-filter-btn" data-dep-ret-filter="DESCARTADO">🗑 Descartados</button>
+              <button type="button" class="dep-ready-filter-btn" data-dep-ret-filter="ALL">Todos</button>
+            </div>
+            <button type="button" class="btn btn-gold btn-auto" id="depExportReturnsBtn" style="margin:0;padding:5px 11px;font-size:.75rem;">📊 Exportar Excel</button>
           </div>
           <div id="depMissingFilterBar" class="dep-ready-filters" style="display:none;margin-bottom:10px;justify-content:space-between;">
             <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
@@ -2235,6 +2369,79 @@
         <div id="repContentView"></div>
       </div>
 
+      <!-- ---------- SECCIÓN RUTAS DE REPARTO (ADMIN / DEPÓSITO / REPARTIDOR / VENDEDOR) ---------- -->
+      <div class="admin-section" id="adminSectionRutas" style="display:none;">
+        <div class="toggle-all-row">
+          <div>
+            <div class="admin-section-title" style="margin:0;">🚚 Rutas de Reparto</div>
+            <div style="font-size:.76rem;color:var(--text-dim);margin-top:2px;">Pedidos cargados a ruta para entregar, cobrar o registrar rechazos y devoluciones.</div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-whatsapp btn-auto" id="rutaToggleAssignBtn" style="display:none;margin:0;padding:8px 12px;font-size:.8rem;">➕ Agregar pedidos a ruta</button>
+            <button type="button" class="btn btn-gray btn-auto" id="rutaRefreshBtn" style="margin:0;padding:8px 12px;font-size:.8rem;">🔄 Actualizar</button>
+          </div>
+        </div>
+
+        <div id="rutaNotConfiguredBox" class="scan-notfound-card" style="display:none;margin-bottom:14px;">
+          <div class="scan-notfound-title">Falta conectar Google Sheets (<code>CATALOGO-DISTRE-BASE</code>)</div>
+          <div class="admin-note" style="margin:0;">Pedile al administrador configurar Google Sheets en Admin → General para ver y gestionar las rutas de reparto.</div>
+        </div>
+
+        <div id="rutaAssignPanel" class="ruta-assign-box" style="display:none;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+            <strong style="font-size:.9rem;">📦 Cargar pedidos armados a una ruta</strong>
+            <button type="button" class="btn btn-close btn-auto" id="rutaCloseAssignBtn" style="margin:0;padding:4px 10px;font-size:.75rem;">Cerrar</button>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="rutaBatchName">Nombre de ruta / zona</label>
+              <input type="text" id="rutaBatchName" class="price-input" placeholder="Ej: Patagones Centro / Viedma Mañana" value="Ruta del día">
+            </div>
+            <div class="field">
+              <label for="rutaBatchDriver">Repartidor asignado (opcional)</label>
+              <select id="rutaBatchDriver" class="price-input"></select>
+            </div>
+          </div>
+          <div style="font-size:.76rem;font-weight:700;color:var(--text-dim);">Pedidos Listos para entregar sin ruta asignada:</div>
+          <div id="rutaBatchCandidates" class="ruta-assign-list"></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <button type="button" class="btn btn-whatsapp btn-auto" id="rutaBatchSaveBtn">🚚 Agregar seleccionados a la ruta</button>
+            <span class="admin-note" id="rutaBatchStatus" style="margin:0;"></span>
+          </div>
+        </div>
+
+        <div class="ruta-kpi-grid">
+          <div class="ruta-kpi-card">
+            <small>Por entregar en ruta</small>
+            <strong id="rutaKpiPending">0</strong>
+          </div>
+          <div class="ruta-kpi-card">
+            <small>Entregados de ruta</small>
+            <strong id="rutaKpiDelivered">0</strong>
+          </div>
+          <div class="ruta-kpi-card">
+            <small>Pendiente a cobrar</small>
+            <strong id="rutaKpiToCollect">$ 0</strong>
+          </div>
+        </div>
+
+        <div class="dep-subtabs" style="margin-bottom:10px;">
+          <button type="button" class="dep-tab-btn active" data-ruta-tab="pending">🚚 En ruta <span class="dep-count-pill" id="rutaCountPending">0</span></button>
+          <button type="button" class="dep-tab-btn" data-ruta-tab="delivered">✅ Entregados <span class="dep-count-pill" id="rutaCountDelivered">0</span></button>
+        </div>
+
+        <div class="field-row" style="margin-bottom:10px;">
+          <div class="field">
+            <input type="text" id="rutaSearchInput" class="price-input" placeholder="🔍 Buscar por cliente, N° venta, localidad o ruta...">
+          </div>
+          <div class="field">
+            <select id="rutaDriverFilter" class="price-input"></select>
+          </div>
+        </div>
+
+        <div id="rutaOrdersList"></div>
+      </div>
+
       <!-- ---------- SECCIÓN USUARIOS Y ROLES (SOLO ADMIN) ---------- -->
       <div class="admin-section" id="adminSectionUsers" style="display:none;">
         <div class="toggle-all-row">
@@ -2264,7 +2471,8 @@
               <select id="usrRole" class="price-input">
                 <option value="vendedor">Vendedor — Catálogo COMPLETO + EN STOCK, vender y crear clientes</option>
                 <option value="cliente">Cliente — Solo EN STOCK, pedir a su nombre y ver su saldo/datos</option>
-                <option value="deposito">Depósito — Solo accede a la pestaña Depósito</option>
+                <option value="deposito">Depósito — Accede a Depósito y Rutas</option>
+                <option value="repartidor">Repartidor — Solo accede a la pestaña Rutas (entregas y devoluciones)</option>
                 <option value="admin">Admin — Control total</option>
               </select>
             </div>
@@ -3166,19 +3374,110 @@
   </div>
 </div>
 
-<!-- ================= MODAL CONFIRMAR ENTREGA Y PAGO (SOLO ADMIN) ================= -->
+<!-- ================= MODAL ASIGNAR PEDIDO A RUTA (ADMIN / DEPÓSITO) ================= -->
+<div class="overlay" id="routeAssignOverlay">
+  <div class="modal" style="max-width:480px;">
+    <button class="modal-close" id="raClose" aria-label="Cerrar">✕</button>
+    <div class="admin-body">
+      <h2 style="margin-bottom:4px;">🚚 Asignar a Ruta de Reparto</h2>
+      <p class="admin-note" id="raTitle" style="font-weight:700;color:var(--text);margin-bottom:12px;"></p>
+      <div class="field">
+        <label for="raRouteName">Nombre de ruta / zona</label>
+        <input type="text" id="raRouteName" class="price-input" placeholder="Ej: Zona Norte / Reparto tarde" value="Ruta del día">
+      </div>
+      <div class="field-row" style="margin-top:8px;">
+        <div class="field">
+          <label for="raDriver">Repartidor</label>
+          <select id="raDriver" class="price-input"></select>
+        </div>
+        <div class="field">
+          <label for="raOrderNum">N° de parada (opcional)</label>
+          <input type="number" id="raOrderNum" class="price-input" min="1" step="1" placeholder="Auto">
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-whatsapp btn-auto" id="raSaveBtn">🚚 Guardar en ruta</button>
+        <button type="button" class="btn btn-danger btn-auto" id="raRemoveBtn" style="display:none;">Quitar de ruta</button>
+        <button type="button" class="btn btn-close btn-auto" id="raCancelBtn">Cancelar</button>
+      </div>
+      <p class="admin-note" id="raStatus" style="margin-top:8px;"></p>
+    </div>
+  </div>
+</div>
+
+<!-- ================= MODAL CONFIRMAR ENTREGA Y PAGO ================= -->
 <div class="overlay" id="deliveryOverlay">
-  <div class="modal" style="max-width:540px;">
+  <div class="modal" style="max-width:640px;">
     <button class="modal-close" id="delClose" aria-label="Cerrar">✕</button>
     <div class="admin-body">
-      <h2>🚚 Confirmar entrega y pago</h2>
+      <h2 style="margin-bottom:4px;">🚚 Confirmar entrega y pago</h2>
       <p class="admin-note" id="delTitle" style="font-weight:700;color:var(--text);margin-bottom:4px;"></p>
-      <p class="admin-note" id="delSummary" style="margin-bottom:10px;"></p>
-      <div id="delFiscalAlert" class="sale-debt-banner" style="display:none;margin-bottom:10px;"></div>
-      <label class="sale-stock-check" id="delFacturaAWrap" style="margin-bottom:12px;"><input type="checkbox" id="delFacturaACheck"> <span>🧾 <b>Factura A hecha</b></span></label>
+      <p class="admin-note" id="delSummary" style="margin-bottom:8px;"></p>
+      <div id="delFiscalAlert" class="sale-debt-banner" style="display:none;margin-bottom:8px;"></div>
+      <label class="sale-stock-check" id="delFacturaAWrap" style="margin-bottom:8px;"><input type="checkbox" id="delFacturaACheck"> <span>🧾 <b>Factura A hecha</b></span></label>
 
-      <div class="field"><label for="delPayMode">¿Cómo abonó al recibir el pedido?</label>
-        <select id="delPayMode" class="price-input">
+      <!-- 1) Rechazos de productos del remito -->
+      <div class="del-section-card" id="delRejectSection">
+        <button type="button" class="del-section-head" id="delRejectToggleBtn">
+          <span>📦 Productos del remito (descontar rechazados) <span class="dep-count-pill" id="delRejectBadge">0 u.</span></span>
+          <span id="delRejectArrow" style="font-size:.76rem;color:var(--text-dim);">▼ Ver / descontar</span>
+        </button>
+        <div id="delRejectPanel" style="display:none;margin-top:6px;">
+          <div style="font-size:.73rem;color:var(--text-dim);margin-bottom:4px;">Si el cliente rechazó unidades del remito, descontalas acá. Pasan a <b>DEVOLUCIONES</b> en Depósito para confirmar reingreso al stock y se restan de su cuenta.</div>
+          <div id="delRejectList"></div>
+        </div>
+      </div>
+
+      <!-- 2) DEVOLUCIONES del cliente (por menú o EAN) -->
+      <div class="del-section-card" id="delExtraRetSection">
+        <button type="button" class="del-section-head" id="delExtraRetToggleBtn">
+          <span>↩️ DEVOLUCIONES del cliente (descontar del remito) <span class="dep-count-pill" id="delExtraRetBadge">0</span></span>
+          <span id="delExtraRetArrow" style="font-size:.76rem;color:var(--accent);">+ Agregar devolución</span>
+        </button>
+        <div id="delExtraRetPanel" style="display:none;margin-top:8px;">
+          <div class="field">
+            <label for="delRetSearch">Buscar por código EAN (+ Enter) o nombre del producto</label>
+            <input type="text" id="delRetSearch" class="price-input" autocomplete="off" placeholder="🔍 Escaneá o escribí EAN / nombre...">
+          </div>
+          <div class="field" style="margin-top:6px;">
+            <label for="delRetSelect">Producto a devolver *</label>
+            <select id="delRetSelect" class="price-input"></select>
+          </div>
+          <div class="field-row" style="margin-top:6px;">
+            <div class="field">
+              <label for="delRetQty">Cantidad</label>
+              <div class="del-stepper">
+                <button type="button" id="delRetQtyDec">−</button>
+                <input type="number" id="delRetQty" class="price-input" min="1" step="1" value="1" style="max-width:72px;text-align:center;font-weight:800;">
+                <button type="button" id="delRetQtyInc">+</button>
+              </div>
+            </div>
+            <div class="field">
+              <label for="delRetPrice">Precio unit. a descontar ($)</label>
+              <input type="number" id="delRetPrice" class="price-input" min="0" step="0.01" placeholder="0">
+            </div>
+          </div>
+          <div class="field" style="margin-top:6px;">
+            <label for="delRetReason">Motivo (opcional)</label>
+            <input type="text" id="delRetReason" class="price-input" placeholder="Ej: Envase dañado / cambio / vencido">
+          </div>
+          <button type="button" class="btn btn-gold btn-auto" id="delRetAddBtn" style="margin-top:8px;min-height:42px;width:100%;">➕ Agregar DEVOLUCIÓN y descontar del remito</button>
+          <div id="delExtraRetList"></div>
+        </div>
+      </div>
+
+      <!-- 3) Resumen de importes recalculado en vivo -->
+      <div class="del-totals-box" id="delLiveTotalsBox"></div>
+
+      <!-- 4) Forma de pago rápida (táctil + select sincronizados) -->
+      <div class="field" style="margin-top:10px;"><label for="delPayMode">¿Cómo abonó al recibir el pedido?</label>
+        <div class="del-chips-row" id="delPayModeChips">
+          <button type="button" class="del-chip-btn active" data-del-mode="paid">💵 Pagó todo</button>
+          <button type="button" class="del-chip-btn" data-del-mode="partial">💳 Pago parcial</button>
+          <button type="button" class="del-chip-btn" data-del-mode="promise">📅 Queda en Cta. Cte.</button>
+          <button type="button" class="del-chip-btn" data-del-mode="already_paid">✅ Ya estaba pago</button>
+        </div>
+        <select id="delPayMode" class="price-input" style="margin-top:6px;">
           <option value="paid">💵 Pagó el total pendiente ahora</option>
           <option value="partial">💳 Cobro parcial + acuerdo fecha para el resto</option>
           <option value="promise">📅 Queda pendiente en Cta. Cte. / Acordó fecha de cobro</option>
@@ -3189,10 +3488,10 @@
       <div class="field-row" style="margin-top:10px;">
         <div class="field" id="delAmountWrap">
           <label for="delAmount">Monto cobrado ($)</label>
-          <input type="number" id="delAmount" class="price-input" min="0" step="0.01" placeholder="0">
+          <input type="number" id="delAmount" class="price-input" min="0" step="0.01" placeholder="0" style="font-size:1.05rem;font-weight:800;">
         </div>
         <div class="field" id="delMethodWrap">
-          <label for="delMethod">Medio de pago</label>
+          <label for="delMethod">Forma de pago</label>
           <select id="delMethod" class="price-input">
             <option value="Efectivo">Efectivo</option>
             <option value="Transferencia">Transferencia</option>
@@ -3213,8 +3512,8 @@
       </div>
 
       <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;">
-        <button type="button" class="btn btn-whatsapp btn-auto" id="delConfirmBtn">✅ Confirmar entrega</button>
-        <button type="button" class="btn btn-close btn-auto" id="delCancelBtn">Cancelar</button>
+        <button type="button" class="btn btn-whatsapp btn-auto" id="delConfirmBtn" style="flex:1;min-height:46px;font-size:.94rem;">✅ Confirmar entrega</button>
+        <button type="button" class="btn btn-close btn-auto" id="delCancelBtn" style="min-height:46px;">Cancelar</button>
       </div>
       <p class="admin-note" id="delStatus"></p>
     </div>
@@ -3360,7 +3659,7 @@ const ADMIN_PASS = "editor2026";
 const VENDEDOR_USER = "VENDEDOR";
 const VENDEDOR_PASS = "vende2026";
 const USERS_PATH = "data/users.json";
-const ROLE_LABELS = { admin: 'Admin', vendedor: 'Vendedor', cliente: 'Cliente', deposito: 'Depósito' };
+const ROLE_LABELS = { admin: 'Admin', vendedor: 'Vendedor', cliente: 'Cliente', deposito: 'Depósito', repartidor: 'Repartidor' };
 // Nota: esta es una protección simple del lado del cliente, pensada para
 // evitar ediciones accidentales, no para seguridad real (el código fuente
 // es visible para cualquiera que inspeccione la página).
@@ -3922,12 +4221,16 @@ function canViewCompleteCatalog(){ const r = getCurrentRole(); return r === 'adm
 function canSellToAnyClient(){ const r = getCurrentRole(); return r === 'admin' || r === 'vendedor'; }
 function canCreateClient(){ const r = getCurrentRole(); return r === 'admin' || r === 'vendedor'; }
 function canAccessDeposito(){ const r = getCurrentRole(); return r === 'admin' || r === 'deposito'; }
+function canAccessRutas(){ const r = getCurrentRole(); return r === 'admin' || r === 'deposito' || r === 'repartidor' || r === 'vendedor'; }
+function canManageRoutes(){ const r = getCurrentRole(); return r === 'admin' || r === 'deposito'; }
 function canPlaceSelfOrder(){ return getCurrentRole() === 'cliente'; }
 function canViewOwnAccount(){ return getCurrentRole() === 'cliente'; }
 function canAccessAdminSection(section){
   const r = getCurrentRole();
   if(r === 'admin') return true;
-  if(r === 'deposito') return section === 'deposito';
+  if(r === 'deposito') return section === 'deposito' || section === 'rutas';
+  if(r === 'repartidor') return section === 'rutas';
+  if(r === 'vendedor') return section === 'rutas';
   return false;
 }
 function getAllUsers(){
@@ -4103,9 +4406,10 @@ function isPortalConfigured(){
   return !!getPortalApiUrl();
 }
 const ROLE_SHEETS_ACTIONS = {
-  vendedor: new Set(['getClients', 'createClient', 'updateClientFiscal', 'registerSale', 'getClientLedger', 'getClientPortalOrders', 'confirmClientPortalOrder', 'rejectClientPortalOrder']),
+  vendedor: new Set(['getClients', 'getOrders', 'getReturns', 'confirmDelivery', 'createClient', 'updateClientFiscal', 'registerSale', 'getClientLedger', 'getClientPortalOrders', 'confirmClientPortalOrder', 'rejectClientPortalOrder']),
   cliente: new Set([]),
-  deposito: new Set(['getOrders', 'getClients', 'createClient', 'updateClientFiscal', 'registerSale', 'saveOrderPacking', 'confirmDelivery', 'reopenOrderToPacking', 'setOrderFacturaA', 'getMissingItems', 'updateMissingStatus', 'cancelOrder', 'registerPayment', 'getClientLedger', 'getClientPortalOrders', 'confirmClientPortalOrder', 'rejectClientPortalOrder'])
+  deposito: new Set(['getOrders', 'getClients', 'createClient', 'updateClientFiscal', 'registerSale', 'saveOrderPacking', 'confirmDelivery', 'reopenOrderToPacking', 'setOrderFacturaA', 'getMissingItems', 'updateMissingStatus', 'assignOrderRoute', 'getReturns', 'confirmReturnRestock', 'cancelOrder', 'registerPayment', 'getClientLedger', 'getClientPortalOrders', 'confirmClientPortalOrder', 'rejectClientPortalOrder']),
+  repartidor: new Set(['getOrders', 'getClients', 'confirmDelivery', 'getReturns'])
 };
 async function sheetsApi(action, payload = {}){
   const role = getCurrentRole();
@@ -4155,6 +4459,7 @@ function syncAdminAuthUI(){
   isAdmin = (getCurrentRole() === 'admin');
   const pill = document.getElementById('adminLoggedPill');
   const quickBtn = document.getElementById('headerQuickActionBtn');
+  const rutasHdrBtn = document.getElementById('headerRutasBtn');
   const portalInboxBtn = document.getElementById('headerPortalOrdersBtn');
   const logoutHdrBtn = document.getElementById('headerLogoutBtn');
   const iconBtn = document.getElementById('adminIconBtn');
@@ -4165,7 +4470,8 @@ function syncAdminAuthUI(){
         admin: '👤 Admin',
         vendedor: `🧑‍💼 ${currentUser.displayName || currentUser.username}`,
         cliente: `🛒 ${currentUser.clientName || currentUser.displayName || currentUser.username}`,
-        deposito: `🏭 ${currentUser.displayName || currentUser.username}`
+        deposito: `🏭 ${currentUser.displayName || currentUser.username}`,
+        repartidor: `🚚 ${currentUser.displayName || currentUser.username}`
       };
       pill.textContent = labelByRole[role] || '👤 Sesión';
       pill.style.display = '';
@@ -4183,9 +4489,15 @@ function syncAdminAuthUI(){
     } else if(role === 'deposito'){
       quickBtn.textContent = '🏭 Abrir Depósito';
       quickBtn.style.display = '';
+    } else if(role === 'repartidor'){
+      quickBtn.textContent = '🚚 Abrir Rutas';
+      quickBtn.style.display = '';
     } else {
       quickBtn.style.display = 'none';
     }
+  }
+  if(rutasHdrBtn){
+    rutasHdrBtn.style.display = (canAccessRutas() && isSheetsConfigured() && role === 'vendedor') ? '' : 'none';
   }
   if(portalInboxBtn){
     portalInboxBtn.style.display = (canAccessPortalInbox() && isSheetsConfigured()) ? '' : 'none';
@@ -4193,7 +4505,9 @@ function syncAdminAuthUI(){
   if(typeof syncPortalBadges === 'function') syncPortalBadges();
   if(logoutHdrBtn) logoutHdrBtn.style.display = role ? '' : 'none';
   if(iconBtn){
-    iconBtn.title = role === 'admin' ? 'Panel de administración' : (role === 'deposito' ? 'Abrir Depósito' : (role ? 'Sesión activa' : 'Iniciar sesión'));
+    iconBtn.title = role === 'admin'
+      ? 'Panel de administración'
+      : (role === 'deposito' ? 'Abrir Depósito' : (role === 'repartidor' ? 'Abrir Rutas' : (role ? 'Sesión activa' : 'Iniciar sesión')));
   }
   if(typeof syncCatalogUI === 'function') syncCatalogUI();
   if(typeof cartOverlay !== 'undefined' && cartOverlay && cartOverlay.classList.contains('open') && typeof renderCartModal === 'function'){
@@ -5151,10 +5465,12 @@ const portalOrdersOverlay = document.getElementById('portalOrdersOverlay');
 const confirmPortalOrderOverlay = document.getElementById('confirmPortalOrderOverlay');
 const depChangeClientOverlay = document.getElementById('depChangeClientOverlay');
 const depMissingConfirmOverlay = document.getElementById('depMissingConfirmOverlay');
+const routeAssignOverlay = document.getElementById('routeAssignOverlay');
 
 document.getElementById('adminIconBtn').addEventListener('click', () => {
   const role = getCurrentRole();
   if(role === 'admin' || role === 'deposito'){ openAdminPanel(); }
+  else if(role === 'repartidor'){ openAdminPanel('rutas'); }
   else if(role === 'vendedor'){ openClientFormModal(); }
   else if(role === 'cliente'){ openMyAccountModal(); }
   else{
@@ -5165,6 +5481,7 @@ document.getElementById('adminIconBtn').addEventListener('click', () => {
 document.getElementById('adminLoggedPill')?.addEventListener('click', () => {
   const role = getCurrentRole();
   if(role === 'admin' || role === 'deposito') openAdminPanel();
+  else if(role === 'repartidor') openAdminPanel('rutas');
   else if(role === 'cliente') openMyAccountModal();
   else if(role === 'vendedor') openClientFormModal();
 });
@@ -5173,6 +5490,10 @@ document.getElementById('headerQuickActionBtn')?.addEventListener('click', () =>
   if(role === 'vendedor') openClientFormModal();
   else if(role === 'cliente') openMyAccountModal();
   else if(role === 'deposito') openAdminPanel('deposito');
+  else if(role === 'repartidor') openAdminPanel('rutas');
+});
+document.getElementById('headerRutasBtn')?.addEventListener('click', () => {
+  if(canAccessRutas()) openAdminPanel('rutas');
 });
 document.getElementById('headerPortalOrdersBtn')?.addEventListener('click', () => {
   if(typeof openPortalOrdersModal === 'function') openPortalOrdersModal();
@@ -5202,6 +5523,9 @@ function attemptLogin(){
     } else if(user.role === 'deposito'){
       if(activeCatalog !== 'stock') setActiveCatalog('stock', { force: true });
       openAdminPanel('deposito');
+    } else if(user.role === 'repartidor'){
+      if(activeCatalog !== 'stock') setActiveCatalog('stock', { force: true });
+      openAdminPanel('rutas');
     } else if(user.role === 'vendedor'){
       buildFilters();
       renderGrid();
@@ -5226,7 +5550,7 @@ const adminPage = document.getElementById('adminPage');
 
 function openAdminPanel(initialSection = null){
   const role = getCurrentRole();
-  if(role !== 'admin' && role !== 'deposito') return;
+  if(role !== 'admin' && role !== 'deposito' && role !== 'repartidor' && !(role === 'vendedor' && initialSection === 'rutas')) return;
   if(isAdmin){
     document.getElementById('adminWhatsapp').value = whatsappNumber;
     const gh = getGithubConfig();
@@ -5241,8 +5565,8 @@ function openAdminPanel(initialSection = null){
   }
   const headH2 = adminPage.querySelector('.admin-sidebar-head h2');
   const headP = adminPage.querySelector('.admin-sidebar-head p');
-  if(headH2) headH2.textContent = role === 'deposito' ? '🏭 Módulo Depósito' : 'Panel de administración';
-  if(headP) headP.textContent = role === 'deposito' ? 'Armado de pedidos, remitos y entregas.' : 'Gestioná el catálogo, los productos y la configuración de la web.';
+  if(headH2) headH2.textContent = role === 'deposito' ? '🏭 Módulo Depósito' : (role === 'repartidor' ? '🚚 Reparto y Rutas' : (role === 'vendedor' ? '🚚 Rutas de Reparto' : 'Panel de administración'));
+  if(headP) headP.textContent = role === 'deposito' ? 'Armado de pedidos, remitos, rutas y entregas.' : ((role === 'repartidor' || role === 'vendedor') ? 'Entregas en ruta, cobros y devoluciones de clientes.' : 'Gestioná el catálogo, los productos y la configuración de la web.');
 
   document.querySelectorAll('.admin-subnav-btn').forEach(btn => {
     btn.style.display = canAccessAdminSection(btn.dataset.section) ? '' : 'none';
@@ -5251,7 +5575,7 @@ function openAdminPanel(initialSection = null){
   if(footerCfgActions) footerCfgActions.style.display = isAdmin ? '' : 'none';
   const mainNote = adminPage.querySelector('.admin-main-inner > h2');
   const mainSub = adminPage.querySelector('.admin-main-inner > .admin-note');
-  if(mainNote) mainNote.textContent = role === 'deposito' ? '🏭 Depósito — Armado y Entregas' : 'Panel de administración';
+  if(mainNote) mainNote.textContent = role === 'deposito' ? '🏭 Depósito — Armado, Rutas y Entregas' : (role === 'repartidor' || role === 'vendedor' ? '🚚 Rutas de Reparto' : 'Panel de administración');
   if(mainSub) mainSub.style.display = isAdmin ? '' : 'none';
 
   syncAdminAuthUI();
@@ -5265,7 +5589,7 @@ function openAdminPanel(initialSection = null){
   }
   const defaultSec = initialSection && canAccessAdminSection(initialSection)
     ? initialSection
-    : (role === 'deposito' ? 'deposito' : 'general');
+    : (role === 'deposito' ? 'deposito' : ((role === 'repartidor' || role === 'vendedor') ? 'rutas' : 'general'));
   switchAdminSection(defaultSec);
   adminPage.classList.add('open');
   document.body.style.overflow = 'hidden';
@@ -5301,6 +5625,9 @@ function performLogout(){
   if(typeof depMissingConfirmOverlay !== 'undefined' && depMissingConfirmOverlay?.classList.contains('open')){
     closeOverlayEl(depMissingConfirmOverlay);
   }
+  if(typeof routeAssignOverlay !== 'undefined' && routeAssignOverlay?.classList.contains('open')){
+    closeOverlayEl(routeAssignOverlay);
+  }
   currentUser = null;
   isAdmin = false;
   saveSessionUser(null);
@@ -5309,6 +5636,8 @@ function performLogout(){
   if(typeof portalOrdersLoaded !== 'undefined') portalOrdersLoaded = false;
   if(typeof missingItemsCache !== 'undefined') missingItemsCache = [];
   if(typeof missingItemsLoaded !== 'undefined') missingItemsLoaded = false;
+  if(typeof returnsCache !== 'undefined') returnsCache = [];
+  if(typeof returnsLoaded !== 'undefined') returnsLoaded = false;
   if(typeof depDraftFromMissingIds !== 'undefined') depDraftFromMissingIds = [];
   if(typeof depChangeClientTargetId !== 'undefined') depChangeClientTargetId = null;
   if(typeof depMissingConfirmState !== 'undefined') depMissingConfirmState = null;
@@ -5327,6 +5656,7 @@ const ADMIN_SECTION_IDS = {
   scanstock: 'adminSectionScanStock',
   clients: 'adminSectionClients',
   deposito: 'adminSectionDeposito',
+  rutas: 'adminSectionRutas',
   reportes: 'adminSectionReportes',
   users: 'adminSectionUsers',
   addproduct: 'adminSectionAddProduct',
@@ -5344,7 +5674,7 @@ function switchAdminSection(section){
   const targetEl = document.getElementById(ADMIN_SECTION_IDS[section]);
   if(targetEl) targetEl.style.display = '';
   const catBar = document.getElementById('adminCatalogBar');
-  if(catBar) catBar.style.display = (!isAdmin || section === 'reportes' || section === 'users') ? 'none' : '';
+  if(catBar) catBar.style.display = (!isAdmin || section === 'reportes' || section === 'users' || section === 'rutas') ? 'none' : '';
   if(section === 'appearance') renderAppearancePanel();
   if(section === 'products') renderAdminList();
   if(section === 'clients' && typeof renderClientsSection === 'function'){
@@ -5356,9 +5686,20 @@ function switchAdminSection(section){
     loadOrdersFromSheets(false);
     if(typeof loadPortalOrdersFromSheets === 'function') loadPortalOrdersFromSheets(false);
     if(typeof loadMissingItemsFromSheets === 'function') loadMissingItemsFromSheets(false);
+    if(typeof loadReturnsFromSheets === 'function') loadReturnsFromSheets(false);
     if(isSheetsConfigured() && !clientsLoaded && typeof loadClientsFromSheets === 'function'){
       loadClientsFromSheets(false).then(() => {
         if(typeof renderDepositoSection === 'function') renderDepositoSection();
+      });
+    }
+  }
+  if(section === 'rutas' && typeof renderRutasSection === 'function'){
+    renderRutasSection();
+    loadOrdersFromSheets(false);
+    if(typeof loadReturnsFromSheets === 'function') loadReturnsFromSheets(false);
+    if(isSheetsConfigured() && !clientsLoaded && typeof loadClientsFromSheets === 'function'){
+      loadClientsFromSheets(false).then(() => {
+        if(typeof renderRutasSection === 'function') renderRutasSection();
       });
     }
   }
@@ -7393,6 +7734,15 @@ let activeDepMissingFilter = 'PENDIENTE';
 let depChangeClientTargetId = null;
 let depMissingConfirmState = null;
 let depDraftFromMissingIds = [];
+let returnsCache = [];
+let returnsLoaded = false;
+let returnsLoading = false;
+let returnsLoadPromise = null;
+let activeDepReturnsFilter = 'PENDIENTE_DEPOSITO';
+let activeRutaTab = 'pending';
+let routeAssignTargetId = null;
+let delRejectMap = {};
+let delExtraReturns = [];
 
 function findOrderInCache(saleId){
   return ordersCache.find(o => o.saleId === saleId) || null;
@@ -7521,23 +7871,29 @@ async function applyEnStockAdjustments(adjustments, saleId, actionLabel = 'ajust
 }
 
 async function loadOrdersFromSheets(force = false){
-  if(!canAccessDeposito() || !isSheetsConfigured()) return [];
+  if(!(canAccessDeposito() || canAccessRutas()) || !isSheetsConfigured()) return [];
   if(ordersLoadPromise) return ordersLoadPromise;
   if(ordersLoaded && !force) return ordersCache;
   ordersLoading = true;
   const listEl = document.getElementById('depOrdersList');
+  const rutaListEl = document.getElementById('rutaOrdersList');
   if(listEl && !ordersLoaded){
     listEl.innerHTML = `<div class="admin-empty">Cargando pedidos desde Google Sheets...</div>`;
+  }
+  if(rutaListEl && !ordersLoaded){
+    rutaListEl.innerHTML = `<div class="admin-empty">Cargando pedidos de ruta...</div>`;
   }
   ordersLoadPromise = (async () => {
     try{
       const res = await sheetsApi('getOrders');
       ordersCache = Array.isArray(res.orders) ? res.orders : [];
       ordersLoaded = true;
-      renderDepositoSection();
+      if(typeof renderDepositoSection === 'function') renderDepositoSection();
+      if(typeof renderRutasSection === 'function') renderRutasSection();
       return ordersCache;
     }catch(e){
       if(listEl) listEl.innerHTML = `<div class="admin-empty" style="color:var(--danger);">❌ ${escapeHtml(e.message)}</div>`;
+      if(rutaListEl) rutaListEl.innerHTML = `<div class="admin-empty" style="color:var(--danger);">❌ ${escapeHtml(e.message)}</div>`;
       return [];
     }finally{
       ordersLoading = false;
@@ -7551,6 +7907,42 @@ function syncMissingBadge(){
   const pendingCount = (missingItemsCache || []).filter(m => String(m.estado || 'PENDIENTE').toUpperCase() === 'PENDIENTE').length;
   const el = document.getElementById('depCountMissing');
   if(el) el.textContent = String(pendingCount);
+}
+
+function syncReturnsBadge(){
+  const pendingCount = (returnsCache || []).filter(r => String(r.estadoStock || 'PENDIENTE_DEPOSITO').toUpperCase() === 'PENDIENTE_DEPOSITO').length;
+  const el = document.getElementById('depCountReturns');
+  if(el) el.textContent = String(pendingCount);
+}
+
+async function loadReturnsFromSheets(force = false){
+  if(!(canAccessDeposito() || canAccessRutas()) || !isSheetsConfigured()) return [];
+  if(returnsLoadPromise) return returnsLoadPromise;
+  if(returnsLoaded && !force) return returnsCache;
+  returnsLoading = true;
+  const listEl = document.getElementById('depOrdersList');
+  if(listEl && activeDepTab === 'returns' && !returnsLoaded){
+    listEl.innerHTML = `<div class="admin-empty">Cargando devoluciones desde Google Sheets...</div>`;
+  }
+  returnsLoadPromise = (async () => {
+    try{
+      const res = await sheetsApi('getReturns');
+      returnsCache = Array.isArray(res.returns) ? res.returns : [];
+      returnsLoaded = true;
+      syncReturnsBadge();
+      if(typeof renderDepositoSection === 'function') renderDepositoSection();
+      return returnsCache;
+    }catch(e){
+      if(listEl && activeDepTab === 'returns'){
+        listEl.innerHTML = `<div class="admin-empty" style="color:var(--danger);">❌ ${escapeHtml(e.message)}</div>`;
+      }
+      return [];
+    }finally{
+      returnsLoading = false;
+      returnsLoadPromise = null;
+    }
+  })();
+  return returnsLoadPromise;
 }
 
 async function loadMissingItemsFromSheets(force = false){
@@ -7880,6 +8272,7 @@ function renderDepositoSection(){
   if(cancEl) cancEl.textContent = counts.cancelled;
   syncPortalBadges();
   syncMissingBadge();
+  syncReturnsBadge();
 
   document.querySelectorAll('[data-dep-tab]').forEach(btn => {
     btn.classList.toggle('active', btn.dataset.depTab === activeDepTab);
@@ -7909,6 +8302,14 @@ function renderDepositoSection(){
     });
   }
 
+  const returnsFilterBar = document.getElementById('depReturnsFilterBar');
+  if(returnsFilterBar){
+    returnsFilterBar.style.display = activeDepTab === 'returns' ? 'flex' : 'none';
+    returnsFilterBar.querySelectorAll('[data-dep-ret-filter]').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.depRetFilter === activeDepReturnsFilter);
+    });
+  }
+
   const listEl = document.getElementById('depOrdersList');
   const q = (document.getElementById('depSearchInput')?.value || '').trim().toLowerCase();
   if(activeDepTab === 'client_portal'){
@@ -7917,6 +8318,10 @@ function renderDepositoSection(){
   }
   if(activeDepTab === 'missing'){
     renderMissingItemsView(listEl, q);
+    return;
+  }
+  if(activeDepTab === 'returns'){
+    renderReturnsDepView(listEl, q);
     return;
   }
 
@@ -7991,6 +8396,9 @@ function renderDepositoSection(){
     } else if(st === 'LISTO' && inv.llevaFactura){
       flags.push(`<span class="dep-info-pill fa-pending">🧾 Pendiente Factura A</span>`);
     }
+    if(o.enRuta && st === 'LISTO'){
+      flags.push(`<span class="dep-info-pill route-on">🚚 En ruta${o.rutaNombre ? ': ' + escapeHtml(o.rutaNombre) : ''}${o.repartidor ? ' · ' + escapeHtml(o.repartidor) : ''}</span>`);
+    }
     const flagsHtml = flags.length ? `<div class="dep-order-flags">${flags.join('')}</div>` : '';
 
     let actionsHtml = '';
@@ -8011,6 +8419,7 @@ function renderDepositoSection(){
           <span>${faDone ? '✅ Factura A hecha' : '☐ Factura A hecha'}</span>
         </label>
         <button type="button" class="btn btn-whatsapp btn-auto" data-dep-deliver="${safeId}">🚚 Confirmar entrega y pago</button>
+        <button type="button" class="btn btn-gold btn-auto" data-dep-route="${safeId}">${o.enRuta ? '🚚 Editar ruta' : '🚚 Enviar a Ruta'}</button>
         ${adminChClientBtn}
         <button type="button" class="btn btn-gray btn-auto" data-dep-remito="${safeId}">🖨️ Remito</button>
         <button type="button" class="btn btn-close btn-auto" data-dep-reopen="${safeId}">✏ Modificar</button>
@@ -8048,6 +8457,7 @@ function renderDepositoSection(){
   }).join('');
 
   listEl.querySelectorAll('[data-dep-open]').forEach(b => b.addEventListener('click', () => openDepWorkspace(b.dataset.depOpen)));
+  listEl.querySelectorAll('[data-dep-route]').forEach(b => b.addEventListener('click', () => openRouteAssignModal(b.dataset.depRoute)));
   listEl.querySelectorAll('[data-dep-chclient]').forEach(b => b.addEventListener('click', () => openChangeOrderClientModal(b.dataset.depChclient)));
   listEl.querySelectorAll('[data-dep-fa]').forEach(inp => inp.addEventListener('change', () => toggleOrderFacturaA(inp.dataset.depFa, inp.checked, inp)));
   listEl.querySelectorAll('[data-dep-remito]').forEach(b => b.addEventListener('click', () => {
@@ -9684,6 +10094,425 @@ function exportMissingItemsExcel(){
   showToast(`📊 Faltantes exportados (${rowsData.length} registro/s) → ${filename}`);
 }
 
+/* ---------- DEVOLUCIONES EN DEPÓSITO & RUTAS DE REPARTO ---------- */
+function renderReturnsDepView(listEl, q){
+  if(!listEl) return;
+  if(!returnsLoaded && returnsLoading){
+    listEl.innerHTML = `<div class="admin-empty">Cargando devoluciones desde Google Sheets...</div>`;
+    return;
+  }
+  const filtered = (returnsCache || []).filter(r => {
+    const st = String(r.estadoStock || 'PENDIENTE_DEPOSITO').toUpperCase();
+    if(activeDepReturnsFilter !== 'ALL' && st !== activeDepReturnsFilter) return false;
+    if(!q) return true;
+    const prodDesc = getSystemDescription(r.ean, r.producto || r.ean);
+    return String(r.cliente || '').toLowerCase().includes(q)
+      || String(r.saleId || '').toLowerCase().includes(q)
+      || String(prodDesc || '').toLowerCase().includes(q)
+      || String(r.ean || '').toLowerCase().includes(q)
+      || String(r.motivo || '').toLowerCase().includes(q);
+  });
+
+  if(filtered.length === 0){
+    listEl.innerHTML = `<div class="admin-empty">${q ? 'No hay devoluciones que coincidan con la búsqueda.' : 'No hay devoluciones en este filtro.'}</div>`;
+    return;
+  }
+
+  listEl.innerHTML = filtered.map(r => {
+    const st = String(r.estadoStock || 'PENDIENTE_DEPOSITO').toUpperCase();
+    const stCls = st.toLowerCase();
+    const stLbl = st === 'PENDIENTE_DEPOSITO'
+      ? '⏳ Pendiente de reingreso'
+      : (st === 'REINGRESADO' ? '✅ Reingresado al stock' : '🗑 Descartado');
+    const origLbl = String(r.origen || '').toUpperCase() === 'RECHAZO_ENTREGA'
+      ? '📦 Rechazo de remito'
+      : '↩️ Devolución cliente';
+    const prodName = getSystemDescription(r.ean, r.producto || r.ean);
+    const safeId = escapeHtml(r.id);
+
+    let actionsHtml = '';
+    if(st === 'PENDIENTE_DEPOSITO'){
+      actionsHtml = `
+        <button type="button" class="btn btn-whatsapp btn-auto" data-ret-restock="${safeId}" style="margin:0;padding:6px 11px;font-size:.76rem;">✅ Confirmar reingreso al stock (+${Number(r.cantidad) || 0} u.)</button>
+        <button type="button" class="btn btn-danger btn-auto" data-ret-discard="${safeId}" style="margin:0;padding:6px 11px;font-size:.76rem;">🗑 Descartar</button>`;
+    } else {
+      actionsHtml = `<span class="admin-note" style="margin:0;">${r.confirmadoPor ? 'Por ' + escapeHtml(r.confirmadoPor) + ' · ' : ''}${escapeHtml(r.fechaConfirmacion || '')}</span>`;
+    }
+
+    return `
+    <div class="dep-return-card ${st === 'PENDIENTE_DEPOSITO' ? 'is-pending' : ''}">
+      <div class="dep-missing-head">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <strong style="font-size:.94rem;">${escapeHtml(r.cliente || 'Cliente')}</strong>
+          <span class="client-code-pill">${escapeHtml(r.saleId || '-')}</span>
+          <span class="dep-return-pill ${stCls}">${stLbl}</span>
+          <span class="dep-return-pill origen">${origLbl}</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+          ${actionsHtml}
+        </div>
+      </div>
+      <div class="dep-missing-row">
+        <div>
+          <div style="font-weight:700;">${escapeHtml(prodName)}</div>
+          <div style="font-size:.73rem;color:var(--text-dim);">
+            EAN ${escapeHtml(r.ean || '-')} · ${escapeHtml(r.fecha || '')}${r.registradoPor ? ' · Registró: <b>' + escapeHtml(r.registradoPor) + '</b>' : ''}
+            ${r.motivo ? `<br>📝 ${escapeHtml(r.motivo)}` : ''}
+          </div>
+        </div>
+        <div class="dep-missing-qty">
+          <span>Cant: <b>${Number(r.cantidad) || 0} u.</b></span>
+          <span>·</span>
+          <span>Descontado: <strong>${formatPrice(r.montoDescuento || 0)}</strong></span>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+
+  listEl.querySelectorAll('[data-ret-restock]').forEach(btn => btn.addEventListener('click', () => {
+    confirmReturnRestockAction(btn.dataset.retRestock, 'REINGRESADO', btn);
+  }));
+  listEl.querySelectorAll('[data-ret-discard]').forEach(btn => btn.addEventListener('click', () => {
+    confirmReturnRestockAction(btn.dataset.retDiscard, 'DESCARTADO', btn);
+  }));
+}
+
+async function confirmReturnRestockAction(retId, actionMode, btnEl = null){
+  const rec = (returnsCache || []).find(r => r.id === retId);
+  if(!rec) return;
+  if(actionMode === 'DESCARTADO' && !confirm(`¿Descartar devolución de ${rec.cantidad} u. de "${getSystemDescription(rec.ean, rec.producto)}" sin reingresar stock?`)){
+    return;
+  }
+  if(btnEl) btnEl.disabled = true;
+  try{
+    const qty = Math.max(0, Math.round(Number(rec.cantidad) || 0));
+    const stockAdjustments = [];
+    let stockUpdatedWeb = false;
+    if(actionMode === 'REINGRESADO' && qty > 0 && rec.ean){
+      const base = findBaseProduct(rec.ean, 'stock');
+      const gh = getGithubConfig();
+      if(base){
+        const prevStk = typeof base.stock === 'number' && Number.isFinite(base.stock) ? base.stock : 0;
+        const adj = {
+          ean: base.ean,
+          codigoInterno: base.codigoInterno || '',
+          brand: base.brand || '',
+          cat: base.cat || '',
+          name: getSystemDescription(base.ean, rec.producto || base.name),
+          price: base.price,
+          delta: -qty,
+          prevStock: prevStk,
+          newStock: prevStk + qty,
+          saleId: rec.saleId,
+          cliente: rec.cliente
+        };
+        if(gh.repo && gh.token){
+          await applyEnStockAdjustments([adj], rec.saleId || rec.id, 'reingreso devolución');
+          stockUpdatedWeb = true;
+        }
+        stockAdjustments.push(adj);
+      }
+    }
+    const confirmadoPor = (currentUser && (currentUser.displayName || currentUser.username)) || 'Depósito';
+    const res = await sheetsApi('confirmReturnRestock', {
+      ids: [rec.id],
+      actionMode,
+      confirmadoPor,
+      stockUpdatedWeb,
+      stockAdjustments
+    });
+    const upd = Array.isArray(res.updated) ? res.updated[0] : null;
+    rec.estadoStock = (upd && upd.estadoStock) || actionMode;
+    rec.fechaConfirmacion = (upd && upd.fechaConfirmacion) || new Date().toLocaleString('es-AR', { dateStyle: 'short', timeStyle: 'short' });
+    rec.confirmadoPor = (upd && upd.confirmadoPor) || confirmadoPor;
+    rec.stockActualizadoWeb = (upd && upd.stockActualizadoWeb) || (stockUpdatedWeb ? 'SI' : 'NO');
+    if(actionMode === 'REINGRESADO' && String(rec.origen || '').toUpperCase() === 'RECHAZO_ENTREGA'){
+      const ord = findOrderInCache(rec.saleId);
+      if(ord && Array.isArray(ord.items)){
+        const it = ord.items.find(x => String(x.ean || '').trim() === String(rec.ean || '').trim());
+        if(it) it.cantDescontada = Math.max(0, (Number(it.cantDescontada) || 0) - qty);
+      }
+    }
+    syncReturnsBadge();
+    renderDepositoSection();
+    showToast(actionMode === 'REINGRESADO'
+      ? `✅ Reingreso confirmado (+${qty} u.${stockUpdatedWeb ? ' en EN STOCK' : ' en Sheets'})`
+      : `🗑 Devolución descartada (sin reingreso a stock)`);
+  }catch(e){
+    if(btnEl) btnEl.disabled = false;
+    showToast('❌ ' + e.message);
+  }
+}
+
+function exportReturnsExcel(){
+  const q = (document.getElementById('depSearchInput')?.value || '').trim().toLowerCase();
+  const rowsData = (returnsCache || []).filter(r => {
+    const st = String(r.estadoStock || 'PENDIENTE_DEPOSITO').toUpperCase();
+    if(activeDepReturnsFilter !== 'ALL' && st !== activeDepReturnsFilter) return false;
+    if(!q) return true;
+    return String(r.cliente || '').toLowerCase().includes(q)
+      || String(r.saleId || '').toLowerCase().includes(q)
+      || String(getSystemDescription(r.ean, r.producto || r.ean) || '').toLowerCase().includes(q);
+  });
+  if(!rowsData.length){
+    showToast('No hay devoluciones para exportar con el filtro actual');
+    return;
+  }
+  const bytes = buildMultiSheetXlsxBytes([{
+    name: 'Devoluciones',
+    headers: ['ID', 'FECHA', 'VENTA', 'COD_CLIENTE', 'CLIENTE', 'ORIGEN', 'EAN', 'PRODUCTO', 'CANTIDAD', 'PRECIO_UNIT', 'DESCUENTO', 'MOTIVO', 'REGISTRADO_POR', 'ESTADO_STOCK', 'CONFIRMADO_POR'],
+    colTypes: ['text','text','text','text','text','text','text','text','num','currency','currency','text','text','text','text'],
+    colWidths: [18,16,12,12,24,18,16,36,10,13,14,28,16,20,16],
+    rows: rowsData.map(r => [
+      r.id, r.fecha, r.saleId, r.codCliente, r.cliente, r.origen, r.ean,
+      getSystemDescription(r.ean, r.producto || r.ean),
+      r.cantidad, r.precioUnit, r.montoDescuento, r.motivo, r.registradoPor, r.estadoStock, r.confirmadoPor
+    ])
+  }]);
+  const today = new Date().toISOString().slice(0, 10);
+  const filename = `devoluciones-deposito-${today}.xlsx`;
+  triggerBlobDownload(bytes, filename, 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+  showToast(`📊 Devoluciones exportadas (${rowsData.length}) → ${filename}`);
+}
+
+function getDriverOptionsList(){
+  const list = getAllUsers().filter(u => u && u.enabled !== false && ['repartidor', 'vendedor', 'deposito', 'admin'].includes(u.role));
+  const seen = new Set();
+  const out = [];
+  list.forEach(u => {
+    const label = String(u.displayName || u.username || '').trim();
+    const key = label.toUpperCase();
+    if(!label || seen.has(key)) return;
+    seen.add(key);
+    out.push({ value: label, label: `${label} (${ROLE_LABELS[u.role] || u.role})` });
+  });
+  (ordersCache || []).forEach(o => {
+    const d = String(o.repartidor || '').trim();
+    if(d && !seen.has(d.toUpperCase())){
+      seen.add(d.toUpperCase());
+      out.push({ value: d, label: d });
+    }
+  });
+  return out;
+}
+
+function populateRouteDriverSelect(selectEl, includeAllLabel = null, selectedVal = ''){
+  if(!selectEl) return;
+  const opts = getDriverOptionsList();
+  const prev = selectedVal !== undefined && selectedVal !== null ? String(selectedVal) : String(selectEl.value || '');
+  const headOpt = includeAllLabel
+    ? `<option value="">${escapeHtml(includeAllLabel)}</option>`
+    : `<option value="">Sin asignar (cualquier repartidor)</option>`;
+  selectEl.innerHTML = headOpt + opts.map(o => `<option value="${escapeHtml(o.value)}">${escapeHtml(o.label)}</option>`).join('');
+  if(prev && [...selectEl.options].some(opt => opt.value === prev)){
+    selectEl.value = prev;
+  }
+}
+
+function openRouteAssignModal(saleId){
+  if(!canManageRoutes()) return;
+  const order = findOrderInCache(saleId);
+  if(!order) return;
+  routeAssignTargetId = saleId;
+  document.getElementById('raTitle').textContent = `${order.cliente} · ${order.saleId}`;
+  document.getElementById('raRouteName').value = order.rutaNombre || 'Ruta del día';
+  populateRouteDriverSelect(document.getElementById('raDriver'), null, order.repartidor || '');
+  document.getElementById('raOrderNum').value = order.rutaOrden > 0 ? String(order.rutaOrden) : '';
+  document.getElementById('raStatus').textContent = '';
+  const remBtn = document.getElementById('raRemoveBtn');
+  if(remBtn) remBtn.style.display = order.enRuta ? '' : 'none';
+  openOverlayEl(routeAssignOverlay);
+}
+
+function renderRutaAssignPanel(){
+  const panel = document.getElementById('rutaAssignPanel');
+  const box = document.getElementById('rutaBatchCandidates');
+  if(!panel || !box || panel.style.display === 'none') return;
+  populateRouteDriverSelect(document.getElementById('rutaBatchDriver'), null);
+  const candidates = (ordersCache || []).filter(o =>
+    !isManualDebtOrder(o) && String(o.estadoDeposito || '').toUpperCase() === 'LISTO' && !o.enRuta
+  );
+  if(!candidates.length){
+    box.innerHTML = `<div class="admin-empty" style="padding:14px;">Todos los pedidos armados (Listos) ya están asignados a una ruta.</div>`;
+    return;
+  }
+  box.innerHTML = candidates.map(o => {
+    const loc = [o.localidad, o.direccion].filter(Boolean).join(' · ');
+    const netTotal = Math.round(((Number(o.total) || 0) + Math.max(0, Number(o.saldoAnterior) || 0)) * 100) / 100;
+    return `
+      <label class="ruta-assign-item">
+        <span style="display:flex;align-items:center;gap:10px;">
+          <input type="checkbox" class="ruta-cand-chk" value="${escapeHtml(o.saleId)}" checked>
+          <span>
+            <b>${escapeHtml(o.cliente)}</b> <span class="client-code-pill">${escapeHtml(o.saleId)}</span>
+            <br><small style="color:var(--text-dim);">${escapeHtml(loc || 'Sin dirección')} · ${(o.items || []).length} ítem(s)</small>
+          </span>
+        </span>
+        <b>${formatPrice(netTotal)}</b>
+      </label>`;
+  }).join('');
+}
+
+function renderRutasSection(){
+  const sec = document.getElementById('adminSectionRutas');
+  const listEl = document.getElementById('rutaOrdersList');
+  if(!sec || !listEl) return;
+
+  const notCfg = document.getElementById('rutaNotConfiguredBox');
+  const assignBtn = document.getElementById('rutaToggleAssignBtn');
+  if(assignBtn) assignBtn.style.display = canManageRoutes() && isSheetsConfigured() ? '' : 'none';
+  if(!isSheetsConfigured()){
+    if(notCfg) notCfg.style.display = 'flex';
+    listEl.innerHTML = '';
+    return;
+  }
+  if(notCfg) notCfg.style.display = 'none';
+
+  const driverFilterEl = document.getElementById('rutaDriverFilter');
+  const prevDriverFilter = driverFilterEl ? driverFilterEl.value : '';
+  populateRouteDriverSelect(driverFilterEl, '👥 Todos los repartidores', prevDriverFilter);
+
+  renderRutaAssignPanel();
+
+  const routeOrders = (ordersCache || []).filter(o => !isManualDebtOrder(o) && !!o.enRuta && String(o.estadoDeposito || '').toUpperCase() !== 'CANCELADO');
+  const pendingRoute = routeOrders.filter(o => String(o.estadoDeposito || '').toUpperCase() !== 'ENTREGADO');
+  const deliveredRoute = routeOrders.filter(o => String(o.estadoDeposito || '').toUpperCase() === 'ENTREGADO');
+  const pendingCollectSum = pendingRoute.reduce((acc, o) => {
+    const net = Math.max(0, Math.round(((Number(o.total) || 0) + Math.max(0, Number(o.saldoAnterior) || 0) - (Number(o.pagado) || 0)) * 100) / 100);
+    return acc + net;
+  }, 0);
+
+  const kpiP = document.getElementById('rutaKpiPending');
+  const kpiD = document.getElementById('rutaKpiDelivered');
+  const kpiC = document.getElementById('rutaKpiToCollect');
+  if(kpiP) kpiP.textContent = String(pendingRoute.length);
+  if(kpiD) kpiD.textContent = String(deliveredRoute.length);
+  if(kpiC) kpiC.textContent = formatPrice(pendingCollectSum);
+
+  const cntP = document.getElementById('rutaCountPending');
+  const cntD = document.getElementById('rutaCountDelivered');
+  if(cntP) cntP.textContent = String(pendingRoute.length);
+  if(cntD) cntD.textContent = String(deliveredRoute.length);
+
+  document.querySelectorAll('[data-ruta-tab]').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.rutaTab === activeRutaTab);
+  });
+
+  if(!ordersLoaded && ordersLoading){
+    listEl.innerHTML = `<div class="admin-empty">Cargando pedidos de ruta...</div>`;
+    return;
+  }
+
+  const q = (document.getElementById('rutaSearchInput')?.value || '').trim().toLowerCase();
+  const drvFilter = (driverFilterEl ? driverFilterEl.value : '').trim().toLowerCase();
+  const pool = activeRutaTab === 'delivered' ? deliveredRoute : pendingRoute;
+  const filtered = pool.filter(o => {
+    if(drvFilter && String(o.repartidor || '').trim().toLowerCase() !== drvFilter) return false;
+    if(!q) return true;
+    return String(o.cliente || '').toLowerCase().includes(q)
+      || String(o.saleId || '').toLowerCase().includes(q)
+      || String(o.localidad || '').toLowerCase().includes(q)
+      || String(o.direccion || '').toLowerCase().includes(q)
+      || String(o.rutaNombre || '').toLowerCase().includes(q)
+      || String(o.repartidor || '').toLowerCase().includes(q);
+  }).sort((a, b) => (Number(a.rutaOrden) || 9999) - (Number(b.rutaOrden) || 9999));
+
+  if(!filtered.length){
+    const msg = activeRutaTab === 'delivered'
+      ? 'Todavía no hay pedidos entregados en ruta.'
+      : (canManageRoutes()
+        ? 'No hay pedidos pendientes en ruta. Tocá "➕ Agregar pedidos a ruta" o asigná desde Depósito → Pedidos listos.'
+        : 'No hay pedidos pendientes asignados a la ruta.');
+    listEl.innerHTML = `<div class="admin-empty">${q || drvFilter ? 'No hay pedidos que coincidan con el filtro.' : msg}</div>`;
+    return;
+  }
+
+  listEl.innerHTML = filtered.map((o, idx) => {
+    const isDelivered = String(o.estadoDeposito || '').toUpperCase() === 'ENTREGADO';
+    const safeId = escapeHtml(o.saleId);
+    const meta = resolveOrderClientMeta(o);
+    const inv = getClientInvoiceInfo(meta.remitoFactura, meta.cuit);
+    const saldoAnt = Math.max(0, Number(o.saldoAnterior) || 0);
+    const totalConSaldo = Math.round(((Number(o.total) || 0) + saldoAnt) * 100) / 100;
+    const pendienteCobrar = Math.max(0, Math.round((totalConSaldo - (Number(o.pagado) || 0)) * 100) / 100);
+    const loc = [meta.localidad || o.localidad, meta.direccion || o.direccion].filter(Boolean).join(', ');
+    const tel = String(meta.telefono || o.telefono || '').trim();
+    const waDigits = tel.replace(/\D/g, '');
+    const mapsQuery = encodeURIComponent(loc || o.cliente || '');
+    const activeItems = (o.items || []).filter(it => (Number(it.cantArmada ?? it.cantidad) || 0) > 0);
+    const previewLines = activeItems.slice(0, 4).map(it => {
+      const qty = Number(it.cantArmada ?? it.cantidad) || 0;
+      return `<div>• <b>${qty}×</b> ${escapeHtml(getSystemDescription(it.ean, it.descripcion))} <span style="color:var(--text-dim);">(${formatPrice(it.precioUnitario || 0)})</span></div>`;
+    }).join('');
+    const moreTxt = activeItems.length > 4
+      ? `<div style="font-size:.73rem;color:var(--accent);font-weight:700;">... y ${activeItems.length - 4} producto(s) más en el remito</div>`
+      : '';
+    const stopNum = o.rutaOrden > 0 ? o.rutaOrden : (idx + 1);
+    const manageRouteBtn = canManageRoutes()
+      ? `<button type="button" class="btn btn-gray btn-auto" data-ruta-edit="${safeId}" style="min-height:42px;">⚙ Ruta</button>`
+      : '';
+
+    return `
+    <div class="ruta-card ${isDelivered ? 'is-delivered' : ''}">
+      <div class="ruta-card-head">
+        <div style="display:flex;flex-direction:column;gap:4px;">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span class="ruta-stop-badge">#${stopNum}</span>
+            <strong style="font-size:1.02rem;">${escapeHtml(o.cliente)}</strong>
+            <span class="client-code-pill">${safeId}</span>
+            <span class="dep-info-pill route-on">🚚 ${escapeHtml(o.rutaNombre || 'Ruta')}${o.repartidor ? ' · ' + escapeHtml(o.repartidor) : ''}</span>
+          </div>
+          <div style="font-size:.8rem;color:var(--text-dim);">
+            📍 ${escapeHtml(loc || 'Sin dirección cargada')}${o.zona ? ' · Zona ' + escapeHtml(o.zona) : ''}
+          </div>
+          ${inv.llevaFactura ? `<div class="dep-order-flags"><span class="dep-info-pill invoice">🧾 LLEVA FACTURA (${escapeHtml(inv.tipoFactura.toUpperCase())}) · CUIT: ${escapeHtml(inv.cuit || 'Sin cargar')}</span></div>` : ''}
+        </div>
+        <div class="ruta-amount-box">
+          <small>${isDelivered ? 'Saldo pendiente' : 'A cobrar al entregar'}</small>
+          <b>${formatPrice(pendienteCobrar)}</b>
+          ${saldoAnt > 0 ? `<div style="font-size:.69rem;color:var(--text-dim);">Inc. ${formatPrice(saldoAnt)} saldo ant.</div>` : ''}
+          ${Number(o.totalDevoluciones) > 0 ? `<div style="font-size:.69rem;color:var(--danger);">Desc. dev: −${formatPrice(o.totalDevoluciones)}</div>` : ''}
+        </div>
+      </div>
+
+      <div class="ruta-quick-links">
+        ${loc ? `<a href="https://www.google.com/maps/search/?api=1&query=${mapsQuery}" target="_blank" rel="noopener">🗺️ Abrir Mapa</a>` : ''}
+        ${waDigits ? `<a href="https://wa.me/${waDigits}" target="_blank" rel="noopener">💬 WhatsApp</a>` : ''}
+        ${tel ? `<a href="tel:${escapeHtml(tel)}">📞 Llamar</a>` : ''}
+        ${!isDelivered ? `<button type="button" data-ruta-toggle-items="${safeId}">📦 Ver remito (${activeItems.length})</button>` : ''}
+      </div>
+
+      <div class="ruta-items-preview" id="rutaItemsBox_${safeId}" style="display:${isDelivered ? 'none' : 'flex'};">
+        ${previewLines || '<div style="color:var(--text-dim);">Sin ítems detallados</div>'}
+        ${moreTxt}
+      </div>
+
+      ${o.nota ? `<div style="font-size:.77rem;color:var(--text-dim);">📝 ${escapeHtml(o.nota)}</div>` : ''}
+
+      <div class="ruta-cta-row">
+        ${!isDelivered
+          ? `<button type="button" class="btn btn-whatsapp btn-auto ruta-cta-main" data-ruta-deliver="${safeId}">✅ Entregar · Cobrar · Devoluciones</button>`
+          : (pendienteCobrar > 0
+            ? `<button type="button" class="btn btn-gold btn-auto ruta-cta-main" data-ruta-deliver="${safeId}">💵 Cobrar saldo (${formatPrice(pendienteCobrar)})</button>`
+            : `<span class="dep-status-pill entregado">✅ Entregado y cobrado (${escapeHtml(o.fechaEntrega || '')})</span>`)}
+        ${manageRouteBtn}
+      </div>
+    </div>`;
+  }).join('');
+
+  listEl.querySelectorAll('[data-ruta-deliver]').forEach(b => b.addEventListener('click', () => {
+    const o = findOrderInCache(b.dataset.rutaDeliver);
+    if(o) openDeliveryModal(o);
+  }));
+  listEl.querySelectorAll('[data-ruta-edit]').forEach(b => b.addEventListener('click', () => {
+    openRouteAssignModal(b.dataset.rutaEdit);
+  }));
+  listEl.querySelectorAll('[data-ruta-toggle-items]').forEach(b => b.addEventListener('click', () => {
+    const box = document.getElementById('rutaItemsBox_' + b.dataset.rutaToggleItems);
+    if(box) box.style.display = box.style.display === 'none' ? 'flex' : 'none';
+  }));
+}
+
 /* ---------- REMITO A4 / 1/2 A4 PERSONALIZABLE ---------- */
 const REMITO_HALF_MAX_ITEMS = 25;
 const REMITO_FULL_MAX_ITEMS = 54;
@@ -10123,33 +10952,212 @@ function openRemitoConfigModal(){
   openOverlayEl(remitoConfigOverlay);
 }
 
-/* ---------- CONFIRMAR ENTREGA Y PAGO ---------- */
+/* ---------- CONFIRMAR ENTREGA, RECHAZOS Y DEVOLUCIONES ---------- */
 function getDeliveryOrderPendingTotal(order){
   if(!order) return 0;
-  const totalConSaldo = Math.round(((Number(order.total) || 0) + Math.max(0, Number(order.saldoAnterior) || 0)) * 100) / 100;
-  return Math.max(0, Math.round((totalConSaldo - (Number(order.pagado) || 0)) * 100) / 100);
+  const sum = computeDeliveryDraftSummary(order);
+  return sum.netPending;
 }
+
+function computeDeliveryDraftSummary(order){
+  if(!order){
+    return { itemsBase: 0, rejectedDiscount: 0, existingDevs: 0, extraRetDiscount: 0, netOrderTotal: 0, saldoAnt: 0, pagado: 0, netPending: 0 };
+  }
+  const items = Array.isArray(order.items) ? order.items : [];
+  let rejectedDiscount = 0;
+  items.forEach((it, idx) => {
+    const maxQty = Math.max(0, Math.round(Number(it.cantArmada ?? it.cantidad) || 0));
+    const rej = Math.max(0, Math.min(maxQty, Math.round(Number(delRejectMap[idx]) || 0)));
+    if(rej > 0){
+      const unitP = Number(it.precioUnitario) || 0;
+      rejectedDiscount = Math.round((rejectedDiscount + rej * unitP) * 100) / 100;
+    }
+  });
+  const extraRetDiscount = Math.round((delExtraReturns || []).reduce((acc, r) => acc + Math.max(0, Number(r.monto) || 0), 0) * 100) / 100;
+  const origTotal = Math.max(0, Number(order.total) || 0);
+  const existingDevs = Math.max(0, Number(order.totalDevoluciones) || 0);
+  const netOrderTotal = Math.max(0, Math.round((origTotal - rejectedDiscount - extraRetDiscount) * 100) / 100);
+  const saldoAnt = Math.max(0, Number(order.saldoAnterior) || 0);
+  const pagado = Math.max(0, Number(order.pagado) || 0);
+  const netPending = Math.max(0, Math.round((netOrderTotal + saldoAnt - pagado) * 100) / 100);
+  return {
+    origTotal,
+    rejectedDiscount,
+    existingDevs,
+    extraRetDiscount,
+    netOrderTotal,
+    saldoAnt,
+    pagado,
+    netPending
+  };
+}
+
+function renderDelLiveTotals(){
+  const box = document.getElementById('delLiveTotalsBox');
+  const order = deliveryTargetOrder;
+  if(!box || !order) return;
+  const s = computeDeliveryDraftSummary(order);
+  const rejUnits = Object.values(delRejectMap || {}).reduce((a, v) => a + (Number(v) || 0), 0);
+  const rejBadge = document.getElementById('delRejectBadge');
+  if(rejBadge) rejBadge.textContent = `${rejUnits} u.`;
+  const extBadge = document.getElementById('delExtraRetBadge');
+  if(extBadge) extBadge.textContent = String((delExtraReturns || []).length);
+
+  box.innerHTML = `
+    <div style="display:flex;justify-content:space-between;"><span>Total original del remito:</span><b>${formatPrice(s.origTotal)}</b></div>
+    ${s.rejectedDiscount > 0 ? `<div style="display:flex;justify-content:space-between;color:var(--danger);"><span>📦 Rechazado del remito (${rejUnits} u.):</span><b>− ${formatPrice(s.rejectedDiscount)}</b></div>` : ''}
+    ${s.extraRetDiscount > 0 ? `<div style="display:flex;justify-content:space-between;color:var(--danger);"><span>↩️ Devoluciones cliente (${delExtraReturns.length}):</span><b>− ${formatPrice(s.extraRetDiscount)}</b></div>` : ''}
+    ${s.saldoAnt > 0 ? `<div style="display:flex;justify-content:space-between;"><span>${escapeHtml(order.saldoAnteriorDesc || 'Saldo anterior')}:</span><b>+ ${formatPrice(s.saldoAnt)}</b></div>` : ''}
+    ${s.pagado > 0 ? `<div style="display:flex;justify-content:space-between;color:#186732;"><span>Ya abonado:</span><b>− ${formatPrice(s.pagado)}</b></div>` : ''}
+    <div class="del-totals-net"><span>NETO A COBRAR:</span><span>${formatPrice(s.netPending)}</span></div>`;
+
+  const mode = document.getElementById('delPayMode')?.value || 'paid';
+  if(mode === 'paid'){
+    const amtEl = document.getElementById('delAmount');
+    if(amtEl) amtEl.value = String(s.netPending);
+  }
+}
+
+function renderDelRejectList(){
+  const listEl = document.getElementById('delRejectList');
+  const sec = document.getElementById('delRejectSection');
+  const order = deliveryTargetOrder;
+  if(!listEl || !order) return;
+  const items = Array.isArray(order.items) ? order.items : [];
+  const activeRows = items.map((it, idx) => ({
+    idx,
+    it,
+    qty: Math.max(0, Math.round(Number(it.cantArmada ?? it.cantidad) || 0))
+  })).filter(x => x.qty > 0);
+  if(sec) sec.style.display = activeRows.length ? '' : 'none';
+  if(!activeRows.length){
+    listEl.innerHTML = '';
+    return;
+  }
+  listEl.innerHTML = activeRows.map(({ idx, it, qty }) => {
+    const rej = Math.max(0, Math.min(qty, Math.round(Number(delRejectMap[idx]) || 0)));
+    const unitP = Number(it.precioUnitario) || 0;
+    return `
+      <div class="del-reject-row">
+        <div style="flex:1;min-width:160px;">
+          <div style="font-weight:700;line-height:1.25;">${escapeHtml(getSystemDescription(it.ean, it.descripcion))}</div>
+          <div style="font-size:.71rem;color:var(--text-dim);">En remito: <b>${qty} u.</b> · ${formatPrice(unitP)} c/u${rej > 0 ? ` · <span style="color:var(--danger);font-weight:800;">Descuenta ${formatPrice(rej * unitP)}</span>` : ''}</div>
+        </div>
+        <div class="del-stepper">
+          <button type="button" data-rej-dec="${idx}" title="Menos rechazo">−</button>
+          <span>${rej}</span>
+          <button type="button" data-rej-inc="${idx}" title="Rechazar 1 unidad">+</button>
+        </div>
+      </div>`;
+  }).join('');
+
+  listEl.querySelectorAll('[data-rej-dec]').forEach(b => b.addEventListener('click', () => {
+    const i = Number(b.dataset.rejDec);
+    delRejectMap[i] = Math.max(0, (Number(delRejectMap[i]) || 0) - 1);
+    renderDelRejectList();
+    renderDelLiveTotals();
+  }));
+  listEl.querySelectorAll('[data-rej-inc]').forEach(b => b.addEventListener('click', () => {
+    const i = Number(b.dataset.rejInc);
+    const it = (deliveryTargetOrder.items || [])[i];
+    const maxQ = Math.max(0, Math.round(Number((it && (it.cantArmada ?? it.cantidad))) || 0));
+    delRejectMap[i] = Math.min(maxQ, (Number(delRejectMap[i]) || 0) + 1);
+    renderDelRejectList();
+    renderDelLiveTotals();
+  }));
+}
+
+function getAllCatalogProductsForReturns(){
+  const seen = new Set();
+  const all = [];
+  ['stock', 'completo'].forEach(cid => {
+    getAllTabs().forEach(t => {
+      getTabProducts(t.id, cid).forEach(p => {
+        const eff = getEffective(p, cid);
+        if(eff.deleted || seen.has(eff.ean)) return;
+        seen.add(eff.ean);
+        all.push({
+          ...eff,
+          sysName: getSystemDescription(eff.ean, eff.name)
+        });
+      });
+    });
+  });
+  return all;
+}
+
+function populateDelReturnSelect(){
+  const sel = document.getElementById('delRetSelect');
+  const priceEl = document.getElementById('delRetPrice');
+  if(!sel) return;
+  const q = (document.getElementById('delRetSearch')?.value || '').trim().toLowerCase();
+  const all = getAllCatalogProductsForReturns();
+  const exact = q ? all.find(p => String(p.ean || '').toLowerCase() === q || String(p.codigoInterno || '').toLowerCase() === q) : null;
+  const filtered = all.filter(p => !q || String(p.sysName || '').toLowerCase().includes(q) || String(p.ean || '').toLowerCase().includes(q) || String(p.brand || '').toLowerCase().includes(q)).slice(0, 120);
+  if(!filtered.length){
+    sel.innerHTML = `<option value="">— Sin productos que coincidan —</option>`;
+    return;
+  }
+  sel.innerHTML = filtered.map(p => {
+    const pTxt = typeof p.price === 'number' ? ` · ${formatPrice(p.price)}` : '';
+    return `<option value="${escapeHtml(p.ean)}" data-price="${Number(p.price) || 0}">${escapeHtml(p.sysName)} (${escapeHtml(p.ean)}${pTxt})</option>`;
+  }).join('');
+  if(exact) sel.value = exact.ean;
+  const chosenOpt = sel.options[sel.selectedIndex];
+  if(chosenOpt && priceEl){
+    priceEl.value = chosenOpt.dataset.price || '0';
+  }
+}
+
+function renderDelExtraReturnsList(){
+  const listEl = document.getElementById('delExtraRetList');
+  if(!listEl) return;
+  if(!delExtraReturns.length){
+    listEl.innerHTML = '';
+    return;
+  }
+  listEl.innerHTML = delExtraReturns.map((r, idx) => `
+    <div class="del-ret-item">
+      <div>
+        <div style="font-weight:700;">${escapeHtml(r.descripcion)}</div>
+        <div style="font-size:.71rem;color:var(--text-dim);">EAN ${escapeHtml(r.ean || '-')} · ${r.cantidad} × ${formatPrice(r.precioUnit)} = <b style="color:var(--danger);">− ${formatPrice(r.monto)}</b>${r.motivo ? ' · ' + escapeHtml(r.motivo) : ''}</div>
+      </div>
+      <button type="button" class="cart-remove" data-del-extret="${idx}" title="Quitar devolución">✕</button>
+    </div>`).join('');
+  listEl.querySelectorAll('[data-del-extret]').forEach(b => b.addEventListener('click', () => {
+    delExtraReturns.splice(Number(b.dataset.delExtret), 1);
+    renderDelExtraReturnsList();
+    renderDelLiveTotals();
+  }));
+}
+
 function syncDeliveryModeFields(){
   const mode = document.getElementById('delPayMode')?.value || 'paid';
   document.getElementById('delAmountWrap').style.display = (mode === 'paid' || mode === 'partial') ? '' : 'none';
   document.getElementById('delMethodWrap').style.display = (mode === 'paid' || mode === 'partial') ? '' : 'none';
   document.getElementById('delDateWrap').style.display = (mode === 'partial' || mode === 'promise') ? '' : 'none';
+  document.querySelectorAll('[data-del-mode]').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.delMode === mode);
+  });
   if(mode === 'paid' && deliveryTargetOrder){
     document.getElementById('delAmount').value = String(getDeliveryOrderPendingTotal(deliveryTargetOrder));
   } else if(mode === 'promise' || mode === 'already_paid'){
     document.getElementById('delAmount').value = '0';
   }
 }
+
 function openDeliveryModal(order){
-  if(!canAccessDeposito() || !order) return;
+  if(!(canAccessDeposito() || canAccessRutas()) || !order) return;
   deliveryTargetOrder = order;
+  delRejectMap = {};
+  delExtraReturns = [];
   const saldoAnt = Math.max(0, Number(order.saldoAnterior) || 0);
   const totalConSaldo = Math.round(((Number(order.total) || 0) + saldoAnt) * 100) / 100;
-  const pendiente = getDeliveryOrderPendingTotal(order);
+  const pendiente = Math.max(0, Math.round((totalConSaldo - (Number(order.pagado) || 0)) * 100) / 100);
   document.getElementById('delTitle').textContent = `${order.cliente} · ${order.saleId}`;
   document.getElementById('delSummary').textContent = saldoAnt > 0
-    ? `Pedido: ${formatPrice(order.total)} + ${order.saldoAnteriorDesc || 'SALDO ANTERIOR'}: ${formatPrice(saldoAnt)} = ${formatPrice(totalConSaldo)} · Ya abonado: ${formatPrice(order.pagado)} · Pendiente: ${formatPrice(pendiente)}`
-    : `Total: ${formatPrice(order.total)} · Ya abonado: ${formatPrice(order.pagado)} · Saldo pendiente: ${formatPrice(pendiente)}`;
+    ? `Pedido: ${formatPrice(order.total)} + ${order.saldoAnteriorDesc || 'SALDO ANTERIOR'}: ${formatPrice(saldoAnt)} = ${formatPrice(totalConSaldo)} · Ya abonado: ${formatPrice(order.pagado)}`
+    : `Total: ${formatPrice(order.total)} · Ya abonado: ${formatPrice(order.pagado)}`;
   const meta = resolveOrderClientMeta(order);
   const inv = getClientInvoiceInfo(meta.remitoFactura, meta.cuit);
   const alertEl = document.getElementById('delFiscalAlert');
@@ -10166,12 +11174,28 @@ function openDeliveryModal(order){
   }
   const faChk = document.getElementById('delFacturaACheck');
   if(faChk) faChk.checked = !!order.facturaAHecha;
+  const rejPanel = document.getElementById('delRejectPanel');
+  if(rejPanel) rejPanel.style.display = 'none';
+  const extPanel = document.getElementById('delExtraRetPanel');
+  if(extPanel) extPanel.style.display = 'none';
+  const rSrch = document.getElementById('delRetSearch');
+  if(rSrch) rSrch.value = '';
+  const rQty = document.getElementById('delRetQty');
+  if(rQty) rQty.value = '1';
+  const rReason = document.getElementById('delRetReason');
+  if(rReason) rReason.value = '';
+
+  populateDelReturnSelect();
+  renderDelRejectList();
+  renderDelExtraReturnsList();
+
   const modeEl = document.getElementById('delPayMode');
   modeEl.value = pendiente <= 0 ? 'already_paid' : 'paid';
   document.getElementById('delPromiseDate').value = order.fechaCobroAcordada || '';
   document.getElementById('delNote').value = '';
   document.getElementById('delStatus').textContent = '';
   syncDeliveryModeFields();
+  renderDelLiveTotals();
   openOverlayEl(deliveryOverlay);
 }
 
@@ -10317,7 +11341,8 @@ document.getElementById('depRefreshBtn')?.addEventListener('click', async () => 
   await Promise.all([
     loadOrdersFromSheets(true),
     typeof loadPortalOrdersFromSheets === 'function' ? loadPortalOrdersFromSheets(true) : Promise.resolve([]),
-    typeof loadMissingItemsFromSheets === 'function' ? loadMissingItemsFromSheets(true) : Promise.resolve([])
+    typeof loadMissingItemsFromSheets === 'function' ? loadMissingItemsFromSheets(true) : Promise.resolve([]),
+    typeof loadReturnsFromSheets === 'function' ? loadReturnsFromSheets(true) : Promise.resolve([])
   ]);
   if(isSheetsConfigured() && typeof loadClientsFromSheets === 'function'){
     await loadClientsFromSheets(true);
@@ -10354,6 +11379,139 @@ document.querySelectorAll('[data-dep-missing-filter]').forEach(btn => {
   });
 });
 document.getElementById('depExportMissingBtn')?.addEventListener('click', exportMissingItemsExcel);
+document.querySelectorAll('[data-dep-ret-filter]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    activeDepReturnsFilter = btn.dataset.depRetFilter || 'PENDIENTE_DEPOSITO';
+    renderDepositoSection();
+  });
+});
+document.getElementById('depExportReturnsBtn')?.addEventListener('click', exportReturnsExcel);
+
+/* Listeners de Rutas */
+document.getElementById('rutaRefreshBtn')?.addEventListener('click', async () => {
+  await Promise.all([
+    loadOrdersFromSheets(true),
+    typeof loadReturnsFromSheets === 'function' ? loadReturnsFromSheets(true) : Promise.resolve([]),
+    isSheetsConfigured() && typeof loadClientsFromSheets === 'function' ? loadClientsFromSheets(true) : Promise.resolve([])
+  ]);
+  renderRutasSection();
+});
+document.getElementById('rutaToggleAssignBtn')?.addEventListener('click', () => {
+  const p = document.getElementById('rutaAssignPanel');
+  if(!p) return;
+  p.style.display = p.style.display === 'none' ? '' : 'none';
+  if(p.style.display !== 'none') renderRutaAssignPanel();
+});
+document.getElementById('rutaCloseAssignBtn')?.addEventListener('click', () => {
+  const p = document.getElementById('rutaAssignPanel');
+  if(p) p.style.display = 'none';
+});
+document.getElementById('rutaBatchSaveBtn')?.addEventListener('click', async () => {
+  if(!canManageRoutes()) return;
+  const ids = [...document.querySelectorAll('.ruta-cand-chk:checked')].map(c => c.value).filter(Boolean);
+  const st = document.getElementById('rutaBatchStatus');
+  const btn = document.getElementById('rutaBatchSaveBtn');
+  if(!ids.length){
+    if(st) st.textContent = '❌ Seleccioná al menos un pedido.';
+    return;
+  }
+  const rutaNombre = document.getElementById('rutaBatchName')?.value.trim() || 'Ruta del día';
+  const repartidor = document.getElementById('rutaBatchDriver')?.value || '';
+  if(btn) btn.disabled = true;
+  if(st) st.textContent = 'Cargando pedidos a la ruta...';
+  try{
+    const res = await sheetsApi('assignOrderRoute', { saleIds: ids, enRuta: true, rutaNombre, repartidor });
+    const updMap = new Map((res.updated || []).map(u => [u.saleId, u]));
+    ordersCache.forEach(o => {
+      const u = updMap.get(o.saleId);
+      if(u){
+        o.enRuta = !!u.enRuta;
+        o.rutaNombre = u.rutaNombre || '';
+        o.repartidor = u.repartidor || '';
+        o.rutaOrden = Number(u.rutaOrden) || 0;
+      }
+    });
+    const p = document.getElementById('rutaAssignPanel');
+    if(p) p.style.display = 'none';
+    renderDepositoSection();
+    renderRutasSection();
+    showToast(`🚚 ${ids.length} pedido(s) agregados a la ruta`);
+  }catch(e){
+    if(st) st.textContent = '❌ ' + e.message;
+  }finally{
+    if(btn) btn.disabled = false;
+  }
+});
+document.querySelectorAll('[data-ruta-tab]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    activeRutaTab = btn.dataset.rutaTab || 'pending';
+    renderRutasSection();
+  });
+});
+document.getElementById('rutaSearchInput')?.addEventListener('input', renderRutasSection);
+document.getElementById('rutaDriverFilter')?.addEventListener('change', renderRutasSection);
+
+/* Modal Asignar Ruta (Depósito / Rutas) */
+document.getElementById('raClose')?.addEventListener('click', () => closeOverlayEl(routeAssignOverlay));
+document.getElementById('raCancelBtn')?.addEventListener('click', () => closeOverlayEl(routeAssignOverlay));
+document.getElementById('raSaveBtn')?.addEventListener('click', async () => {
+  if(!canManageRoutes() || !routeAssignTargetId) return;
+  const o = findOrderInCache(routeAssignTargetId);
+  if(!o) return;
+  const btn = document.getElementById('raSaveBtn');
+  const st = document.getElementById('raStatus');
+  const rutaNombre = document.getElementById('raRouteName')?.value.trim() || 'Ruta del día';
+  const repartidor = document.getElementById('raDriver')?.value || '';
+  const ordRaw = document.getElementById('raOrderNum')?.value.trim() || '';
+  btn.disabled = true;
+  if(st) st.textContent = 'Guardando asignación en Sheets...';
+  try{
+    const res = await sheetsApi('assignOrderRoute', {
+      saleIds: [o.saleId],
+      enRuta: true,
+      rutaNombre,
+      repartidor,
+      rutaOrden: ordRaw ? Number(ordRaw) : undefined
+    });
+    const u = (res.updated || [])[0] || { enRuta: true, rutaNombre, repartidor, rutaOrden: Number(ordRaw) || o.rutaOrden || 1 };
+    upsertOrderInCache({
+      saleId: o.saleId,
+      enRuta: !!u.enRuta,
+      rutaNombre: u.rutaNombre || '',
+      repartidor: u.repartidor || '',
+      rutaOrden: Number(u.rutaOrden) || 0
+    });
+    closeOverlayEl(routeAssignOverlay);
+    renderDepositoSection();
+    renderRutasSection();
+    showToast(`🚚 ${o.saleId} asignado a ruta (${rutaNombre})`);
+  }catch(e){
+    if(st) st.textContent = '❌ ' + e.message;
+  }finally{
+    btn.disabled = false;
+  }
+});
+document.getElementById('raRemoveBtn')?.addEventListener('click', async () => {
+  if(!canManageRoutes() || !routeAssignTargetId) return;
+  const o = findOrderInCache(routeAssignTargetId);
+  if(!o) return;
+  const btn = document.getElementById('raRemoveBtn');
+  const st = document.getElementById('raStatus');
+  btn.disabled = true;
+  if(st) st.textContent = 'Quitando pedido de ruta...';
+  try{
+    await sheetsApi('assignOrderRoute', { saleIds: [o.saleId], enRuta: false });
+    upsertOrderInCache({ saleId: o.saleId, enRuta: false, rutaNombre: '', repartidor: '', rutaOrden: 0 });
+    closeOverlayEl(routeAssignOverlay);
+    renderDepositoSection();
+    renderRutasSection();
+    showToast(`Pedido ${o.saleId} quitado de la ruta`);
+  }catch(e){
+    if(st) st.textContent = '❌ ' + e.message;
+  }finally{
+    btn.disabled = false;
+  }
+});
 
 document.getElementById('poClose')?.addEventListener('click', () => closeOverlayEl(portalOrdersOverlay));
 document.getElementById('poRefreshBtn')?.addEventListener('click', async () => {
@@ -10783,6 +11941,67 @@ document.getElementById('rcSaveBtn')?.addEventListener('click', async () => {
 document.getElementById('delClose')?.addEventListener('click', () => closeOverlayEl(deliveryOverlay));
 document.getElementById('delCancelBtn')?.addEventListener('click', () => closeOverlayEl(deliveryOverlay));
 document.getElementById('delPayMode')?.addEventListener('change', syncDeliveryModeFields);
+document.querySelectorAll('[data-del-mode]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const sel = document.getElementById('delPayMode');
+    if(sel){
+      sel.value = btn.dataset.delMode;
+      syncDeliveryModeFields();
+    }
+  });
+});
+document.getElementById('delRejectToggleBtn')?.addEventListener('click', () => {
+  const p = document.getElementById('delRejectPanel');
+  if(p) p.style.display = p.style.display === 'none' ? '' : 'none';
+});
+document.getElementById('delExtraRetToggleBtn')?.addEventListener('click', () => {
+  const p = document.getElementById('delExtraRetPanel');
+  if(p){
+    p.style.display = p.style.display === 'none' ? '' : 'none';
+    if(p.style.display !== 'none') document.getElementById('delRetSearch')?.focus();
+  }
+});
+document.getElementById('delRetSearch')?.addEventListener('input', populateDelReturnSelect);
+document.getElementById('delRetSearch')?.addEventListener('keydown', e => {
+  if(e.key === 'Enter'){
+    e.preventDefault();
+    populateDelReturnSelect();
+  }
+});
+document.getElementById('delRetSelect')?.addEventListener('change', () => {
+  const sel = document.getElementById('delRetSelect');
+  const opt = sel && sel.options[sel.selectedIndex];
+  const pEl = document.getElementById('delRetPrice');
+  if(opt && pEl) pEl.value = opt.dataset.price || '0';
+});
+document.getElementById('delRetQtyDec')?.addEventListener('click', () => {
+  const inp = document.getElementById('delRetQty');
+  if(inp) inp.value = String(Math.max(1, (parseInt(inp.value, 10) || 1) - 1));
+});
+document.getElementById('delRetQtyInc')?.addEventListener('click', () => {
+  const inp = document.getElementById('delRetQty');
+  if(inp) inp.value = String(Math.max(1, (parseInt(inp.value, 10) || 1) + 1));
+});
+document.getElementById('delRetAddBtn')?.addEventListener('click', () => {
+  const sel = document.getElementById('delRetSelect');
+  const ean = sel ? sel.value : '';
+  if(!ean){
+    showToast('❌ Seleccioná un producto del catálogo para devolver');
+    return;
+  }
+  const qty = Math.max(1, Math.round(Number(document.getElementById('delRetQty')?.value) || 1));
+  const unitP = Math.max(0, Math.round((Number(document.getElementById('delRetPrice')?.value) || 0) * 100) / 100);
+  const motivo = document.getElementById('delRetReason')?.value.trim() || 'Devolución de cliente';
+  const base = getCatalogLookupInfo(ean);
+  const desc = getSystemDescription(ean, (base && base.name) || (sel.options[sel.selectedIndex]?.textContent || ean));
+  const monto = Math.round((qty * unitP) * 100) / 100;
+  delExtraReturns.push({ ean, descripcion: desc, cantidad: qty, precioUnit: unitP, monto, motivo });
+  if(document.getElementById('delRetQty')) document.getElementById('delRetQty').value = '1';
+  if(document.getElementById('delRetReason')) document.getElementById('delRetReason').value = '';
+  renderDelExtraReturnsList();
+  renderDelLiveTotals();
+  showToast(`↩️ Devolución agregada (− ${formatPrice(monto)} del remito)`);
+});
 document.getElementById('delConfirmBtn')?.addEventListener('click', async () => {
   if(!deliveryTargetOrder) return;
   const o = deliveryTargetOrder;
@@ -10792,8 +12011,10 @@ document.getElementById('delConfirmBtn')?.addEventListener('click', async () => 
   let monto = 0;
   if(mode === 'paid' || mode === 'partial'){
     monto = parseFloat(document.getElementById('delAmount').value);
-    if(!Number.isFinite(monto) || monto <= 0){
-      statusEl.textContent = '❌ Ingresá un monto cobrado mayor a 0.';
+    if(!Number.isFinite(monto) || (mode === 'partial' ? monto <= 0 : monto < 0)){
+      statusEl.textContent = mode === 'partial'
+        ? '❌ Ingresá un monto cobrado mayor a 0.'
+        : '❌ Ingresá un monto cobrado válido.';
       return;
     }
   }
@@ -10802,6 +12023,24 @@ document.getElementById('delConfirmBtn')?.addEventListener('click', async () => 
     : '';
 
   const facturaAHecha = !!document.getElementById('delFacturaACheck')?.checked;
+  const rejectedItems = [];
+  (o.items || []).forEach((it, idx) => {
+    const maxQ = Math.max(0, Math.round(Number(it.cantArmada ?? it.cantidad) || 0));
+    const rejQ = Math.max(0, Math.min(maxQ, Math.round(Number(delRejectMap[idx]) || 0)));
+    if(rejQ > 0){
+      const unitP = Number(it.precioUnitario) || 0;
+      rejectedItems.push({
+        ean: it.ean || '',
+        descripcion: getSystemDescription(it.ean, it.descripcion),
+        cantRechazada: rejQ,
+        precioUnit: unitP,
+        montoDescuento: Math.round((rejQ * unitP) * 100) / 100,
+        motivo: 'Rechazado del remito en entrega'
+      });
+    }
+  });
+  const extraReturns = (delExtraReturns || []).map(r => ({ ...r }));
+  const entregadoPor = (currentUser && (currentUser.displayName || currentUser.username)) || '';
 
   statusEl.textContent = 'Confirmando entrega en Google Sheets...';
   btn.disabled = true;
@@ -10813,25 +12052,43 @@ document.getElementById('delConfirmBtn')?.addEventListener('click', async () => 
       medioPago: document.getElementById('delMethod').value,
       fechaCobroAcordada,
       nota: document.getElementById('delNote').value.trim(),
-      facturaAHecha
+      facturaAHecha,
+      rejectedItems,
+      extraReturns,
+      entregadoPor
     });
-    upsertOrderInCache({
+    const orderPatch = {
       saleId: o.saleId,
       estadoDeposito: 'ENTREGADO',
       fechaEntrega: res.fechaEntrega,
+      subtotal: res.subtotal !== undefined ? res.subtotal : o.subtotal,
+      total: res.total !== undefined ? res.total : o.total,
+      totalDevoluciones: res.totalDevoluciones !== undefined ? res.totalDevoluciones : o.totalDevoluciones,
+      devoluciones: res.devoluciones !== undefined ? res.devoluciones : o.devoluciones,
       pagado: res.pagado,
       saldoVenta: res.saldoVenta,
       estado: res.estado,
       fechaCobroAcordada: res.fechaCobroAcordada || '',
       nota: res.nota !== undefined ? res.nota : o.nota,
       facturaAHecha: res.facturaAHecha !== undefined ? !!res.facturaAHecha : facturaAHecha
-    });
+    };
+    if(Array.isArray(res.items)) orderPatch.items = res.items;
+    upsertOrderInCache(orderPatch);
+    if(Array.isArray(res.createdReturns) && res.createdReturns.length){
+      returnsCache = [...res.createdReturns.slice().reverse(), ...(returnsCache || [])];
+      returnsLoaded = true;
+      syncReturnsBadge();
+    }
     if(res.clientBalance) upsertClientInCache(res.clientBalance);
     closeOverlayEl(deliveryOverlay);
     activeDepTab = 'delivered';
-    renderDepositoSection();
-    renderClientsSection();
-    showToast(`🚚 Entrega confirmada (${o.saleId})`);
+    if(typeof renderDepositoSection === 'function') renderDepositoSection();
+    if(typeof renderRutasSection === 'function') renderRutasSection();
+    if(typeof renderClientsSection === 'function') renderClientsSection();
+    const retNote = (res.createdReturns && res.createdReturns.length)
+      ? ` · ↩️ ${res.createdReturns.length} devolución(es) enviadas a Depósito`
+      : '';
+    showToast(`🚚 Entrega confirmada (${o.saleId})${retNote}`);
   }catch(e){
     statusEl.textContent = '❌ ' + e.message;
   }finally{
@@ -14714,12 +15971,12 @@ function renderCartModal(){
 /* ======================================================
    CIERRE GENÉRICO DE MODALES (click afuera / ESC)
    ====================================================== */
-[overlay, loginOverlay, cartOverlay, editOverlay, clientFormOverlay, clientDetailOverlay, remitoPreviewOverlay, remitoConfigOverlay, deliveryOverlay, cancelOrderOverlay, reportsExportOverlay, myAccountOverlay, portalOrdersOverlay, confirmPortalOrderOverlay, depChangeClientOverlay, depMissingConfirmOverlay].filter(Boolean).forEach(ov => {
+[overlay, loginOverlay, cartOverlay, editOverlay, clientFormOverlay, clientDetailOverlay, remitoPreviewOverlay, remitoConfigOverlay, deliveryOverlay, cancelOrderOverlay, reportsExportOverlay, myAccountOverlay, portalOrdersOverlay, confirmPortalOrderOverlay, depChangeClientOverlay, depMissingConfirmOverlay, routeAssignOverlay].filter(Boolean).forEach(ov => {
   ov.addEventListener('click', (e) => { if(e.target === ov) closeOverlayEl(ov); });
 });
 document.addEventListener('keydown', (e) => {
   if(e.key === 'Escape'){
-    [overlay, loginOverlay, cartOverlay, editOverlay, clientFormOverlay, clientDetailOverlay, remitoPreviewOverlay, remitoConfigOverlay, deliveryOverlay, cancelOrderOverlay, reportsExportOverlay, myAccountOverlay, portalOrdersOverlay, confirmPortalOrderOverlay, depChangeClientOverlay, depMissingConfirmOverlay].filter(Boolean).forEach(ov => {
+    [overlay, loginOverlay, cartOverlay, editOverlay, clientFormOverlay, clientDetailOverlay, remitoPreviewOverlay, remitoConfigOverlay, deliveryOverlay, cancelOrderOverlay, reportsExportOverlay, myAccountOverlay, portalOrdersOverlay, confirmPortalOrderOverlay, depChangeClientOverlay, depMissingConfirmOverlay, routeAssignOverlay].filter(Boolean).forEach(ov => {
       if(ov.classList.contains('open')) closeOverlayEl(ov);
     });
   }
