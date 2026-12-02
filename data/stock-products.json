@@ -140,7 +140,7 @@
       "subcat": "",
       "img": "https://aromatessen-saphirus.com.ar/wp-content/uploads/2023/11/textil-saphirus-cony-fi-feed.jpg.webp",
       "brand": "SAPHIRUS",
-      "stock": 3,
+      "stock": 1,
       "catalogName": "CONY",
       "bulto": 12,
       "descuentoBulto": 3
@@ -181,7 +181,7 @@
       "subcat": "",
       "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQdsn2kBOeXl8ozG1iMs7wY3ZvfIkqQS6kF601v6VIbYw&s=10",
       "brand": "SAPHIRUS",
-      "stock": 1,
+      "stock": 0,
       "catalogName": "COCO - VAI",
       "bulto": 12,
       "descuentoBulto": 3
@@ -274,7 +274,7 @@
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/04/saphirus-textil-rocio.jpg",
       "brand": "SAPHIRUS",
-      "stock": 1,
+      "stock": 0,
       "catalogName": "ROCIO",
       "bulto": 12,
       "descuentoBulto": 3
@@ -1088,7 +1088,7 @@
       "subcat": "",
       "img": "https://borcas.com.ar/wp-content/uploads/2025/10/AROMATIZANTE-TEXTIL-FRUTOS-PATAGONICOS-250ML.jpg",
       "brand": "SAPHIRUS",
-      "stock": 1,
+      "stock": 0,
       "catalogName": "FRUTOS PATAGONICOS",
       "bulto": 12,
       "descuentoBulto": 3
@@ -4527,7 +4527,7 @@
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2025/12/20251125-textil-disney-lotso-430x430.webp",
       "brand": "SAPHIRUS",
-      "stock": 1,
+      "stock": 0,
       "catalogName": "LOTSO",
       "bulto": 12,
       "descuentoBulto": 3
@@ -4542,7 +4542,7 @@
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2025/12/20251125-textil-disney-princesa.webp",
       "brand": "SAPHIRUS",
-      "stock": 4,
+      "stock": 2,
       "catalogName": "PRINCESA",
       "bulto": 12,
       "descuentoBulto": 3
@@ -4609,7 +4609,7 @@
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2025/12/20251125-textil-disney-minnie.webp",
       "brand": "SAPHIRUS",
-      "stock": 3,
+      "stock": 1,
       "catalogName": "MINNIE",
       "bulto": 12,
       "descuentoBulto": 3
@@ -11686,7 +11686,7 @@
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/002/063/283/products/aromatizadores_500-suavidad-floral-83489c0230fc78f25617930395224333-1024-1024.webp",
       "brand": "SANDRA MARZZAN",
-      "stock": 8,
+      "stock": 7,
       "catalogName": "SUAVIDAD FLORAL",
       "bulto": 12,
       "descuentoBulto": 3
