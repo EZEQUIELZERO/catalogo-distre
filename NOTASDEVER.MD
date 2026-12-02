@@ -738,3 +738,15 @@ Fecha: 2026-12-01
 - **Confirmación de reingreso de stock en Depósito (`↩️ Devoluciones`, `getReturns`, `handleConfirmReturnRestock_`)**:
   - Nueva subpestaña **`↩️ Devoluciones`** en **🏭 Depósito** (`#depCountReturns`) donde Administrador o personal de Depósito confirman **✅ Confirmar reingreso al stock** (suma unidades en `EN STOCK`, registra `REINGRESO_DEVOLUCION` en `MOVIMIENTOS_STOCK` y ajusta `CANT_DESCONTADA` para rechazos) o **🗑 Descartar** (sin sumar stock), más exportación a Excel (`exportReturnsExcel`).
 Archivos: apps-script/Code.gs, apps-script/INSTRUCCIONES.md, index.html, NOTASDEVER.MD
+
+### #058 - Pedidos de Faltantes agrupados por cliente/origen y flujo de PRE-VENTA dividido en Depósito
+Fecha: 2026-12-02
+- **Faltantes agrupados como pedidos por cliente (`index.html`, `apps-script/Code.gs`)**:
+  - Reemplazada la lista de ítems individuales en **🏭 Depósito → ⚠ Faltantes** por tarjetas agrupadas de **Pedido de Faltantes** (`groupMissingItemsAsOrders`), agrupando todos los productos faltantes de un mismo pedido origen/cliente con su listado interno, totales estimados, fecha limpia (`formatCleanDate`, `formatSheetDateVal_` en `Code.gs`) y un único botón **🛒 Armar pedido (N prod.)** / **✓ Marcar pedido resuelto**.
+  - `syncMissingBadge()` ahora muestra la cantidad de pedidos de faltantes pendientes en lugar del conteo suelto de líneas.
+- **Carrito unificado con Pre-venta y separación automática en Depósito (`index.html`, `apps-script/Code.gs`)**:
+  - Al agregar productos en **`EN STOCK`** y luego cambiar a **`COMPLETO`**, ambos se mantienen en el mismo carrito (`getUnifiedCartEntries`) identificando cada ítem de `COMPLETO` como **`📌 PRE-VENTA`**.
+  - En el carrito, el bloque `#salePreventaWrap` (`#salePreventaToggle`) se activa automáticamente al detectar ítems `COMPLETO` (y permite usarse también de forma manual):
+    - Si hay mezcla de `EN STOCK` + `COMPLETO` (`PRE-VENTA`), al cerrar la venta se crean **2 pedidos separados en Depósito**: Pedido 1 en **📦 Para armar** (con los productos de stock, cobro y descuento en stock) y Pedido 2 en la nueva solapa **📌 Pre-venta** (`ESTADO_DEPOSITO = 'PREVENTA'`).
+    - Los pedidos en `PREVENTA` no descuentan stock, quedan excluidos de la deuda inmediata en `CLIENTES` (`SUMIFS` en `buildClientRowFormulas_` y `getClientsPayload_`) y de Reportes hasta que en **Depósito → 📌 Pre-venta** se pulsa **📦 Pasar a Para armar** (`activatePreventaOrder`) o **🔧 Armar ahora**.
+Archivos: apps-script/Code.gs, apps-script/INSTRUCCIONES.md, index.html, NOTASDEVER.MD
