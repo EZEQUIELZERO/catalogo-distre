@@ -6716,12 +6716,14 @@
     {
       "ean": "7791274201912",
       "name": "GO TO BE BODY CREAM ILUMINADORA GLOW  240",
+      "desc": "",
       "price": 10230,
       "tab": "algabo",
       "cat": "GO TO BE",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/gotobe_crema_pump_glowinprogress_ok-5a7eeb6582eb82fb8817799821934198-480-0.webp",
       "brand": "ALGABO",
+      "stock": 0,
       "catalogName": "CREMA CORPORAL ILUMINADORA 240 ML",
       "bulto": 9,
       "descuentoBulto": 3
