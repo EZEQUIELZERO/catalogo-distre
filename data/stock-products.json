@@ -15511,6 +15511,20 @@
       "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQSqpAC2lRBZMftIhnK975mFmzOKEvIq-OmTKRnKLURXg&s=10",
       "brand": "SAPHIRUS",
       "stock": 0
+    },
+    {
+      "ean": "7798184689007",
+      "name": "AEROSOL SAPHIRUS - WANTED",
+      "desc": "",
+      "price": 5600,
+      "tab": "saphirus",
+      "cat": "AEROSOL",
+      "subcat": "",
+      "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ0Q0O1FsWVi9iRr2OcV-DZrG2mUROE5RQaIEWVLYLVdw&s=10",
+      "brand": "SAPHIRUS",
+      "catalogName": "WANTED",
+      "stock": 1,
+      "bulto": 12
     }
   ]
 }
