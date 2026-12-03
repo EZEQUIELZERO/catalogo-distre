@@ -1606,7 +1606,7 @@
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/06/saphirus-difusores-vainilla.jpg",
       "brand": "SAPHIRUS",
-      "stock": 0,
+      "stock": 1,
       "catalogName": "VAINILLA",
       "bulto": 12,
       "descuentoBulto": 3
@@ -1647,7 +1647,7 @@
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/06/saphirus-difusores-lavanda.jpg",
       "brand": "SAPHIRUS",
-      "stock": 1,
+      "stock": 2,
       "catalogName": "LAVANDA",
       "bulto": 12,
       "descuentoBulto": 3
@@ -2086,7 +2086,7 @@
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/06/saphirus-difusores-naranja-pimienta.jpg",
       "brand": "SAPHIRUS",
-      "stock": 2,
+      "stock": 1,
       "catalogName": "NARANJA PIMIENTA",
       "bulto": 12,
       "descuentoBulto": 3
@@ -2322,7 +2322,7 @@
       "subcat": "",
       "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTQ5aFmEgXiCyKOmrVOiTftkJHEI5OyptR5eVJABlqlQA&s=10",
       "brand": "SAPHIRUS",
-      "stock": 2,
+      "stock": 1,
       "catalogName": "FRUTOS PATAGONICOS",
       "bulto": 12,
       "descuentoBulto": 3
@@ -6516,7 +6516,7 @@
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/08/2026_01_02-Sahumerios-Sandalo-Ambar-fb.webp",
       "brand": "AMBAR",
-      "stock": 0,
+      "stock": 2,
       "catalogName": "SANDALO",
       "bulto": 12,
       "descuentoBulto": 3
@@ -6583,7 +6583,7 @@
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/213/938/products/2026_01_02-sahumerios-dragons-blood-ambar-fb-01kpnvq9kanxg7k55gvs4r6v87-e8beb1d07ef9bdb76817769647544229-1024-1024.webp",
       "brand": "AMBAR",
-      "stock": 0,
+      "stock": 4,
       "catalogName": "DRAGON´S BLOOD",
       "bulto": 12,
       "descuentoBulto": 3
