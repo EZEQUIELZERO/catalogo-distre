@@ -15563,6 +15563,18 @@
       "catalogName": "WANTED",
       "stock": 1,
       "bulto": 12
+    },
+    {
+      "ean": "9999",
+      "name": "CON AROMA ES MEJOR SPRAY 250",
+      "desc": "",
+      "price": 10032,
+      "tab": "algabo",
+      "cat": "ASANA",
+      "subcat": "",
+      "img": "",
+      "brand": "AP",
+      "stock": 4
     }
   ]
 }
