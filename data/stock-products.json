@@ -1405,7 +1405,7 @@
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/04/2026_01_02-Sahumerios-Masala-Sandalo-Saphirus-fb.webp",
       "brand": "SAPHIRUS",
-      "stock": 1,
+      "stock": 3,
       "catalogName": "SANDALWOOD",
       "bulto": 12,
       "descuentoBulto": 3
@@ -1434,7 +1434,7 @@
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/04/2026_01_02-Sahumerios-Masala-Vainilla-Saphirus-fb.webp",
       "brand": "SAPHIRUS",
-      "stock": 3,
+      "stock": 1,
       "catalogName": "VAINILLA",
       "bulto": 12,
       "descuentoBulto": 3
@@ -1536,7 +1536,7 @@
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/06/saphirus-difusores-limon.jpg",
       "brand": "SAPHIRUS",
-      "stock": 1,
+      "stock": 2,
       "catalogName": "LIMON",
       "bulto": 12,
       "descuentoBulto": 3
@@ -1551,7 +1551,7 @@
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/06/saphirus-difusores-linah.jpg",
       "brand": "SAPHIRUS",
-      "stock": 1,
+      "stock": 0,
       "catalogName": "LINAH",
       "bulto": 12,
       "descuentoBulto": 3
@@ -1606,7 +1606,7 @@
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/06/saphirus-difusores-vainilla.jpg",
       "brand": "SAPHIRUS",
-      "stock": 1,
+      "stock": 2,
       "catalogName": "VAINILLA",
       "bulto": 12,
       "descuentoBulto": 3
@@ -1647,7 +1647,7 @@
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/06/saphirus-difusores-lavanda.jpg",
       "brand": "SAPHIRUS",
-      "stock": 2,
+      "stock": 3,
       "catalogName": "LAVANDA",
       "bulto": 12,
       "descuentoBulto": 3
@@ -2045,7 +2045,7 @@
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/06/saphirus-difusores-paula.jpg",
       "brand": "SAPHIRUS",
-      "stock": 3,
+      "stock": 2,
       "catalogName": "PAULA",
       "bulto": 12,
       "descuentoBulto": 3
@@ -3381,7 +3381,7 @@
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/06/saphirus-aerosoles-limon.jpg",
       "brand": "SAPHIRUS",
-      "stock": 2,
+      "stock": 4,
       "catalogName": "LIMÓN",
       "bulto": 12,
       "descuentoBulto": 3
@@ -3461,7 +3461,7 @@
       "subcat": "",
       "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRvI3L9TRwHVHCdREkc1Z2NoamIEehzh4S5FSVdCSA3ARCvNsTk-CbIuHE&s=10",
       "brand": "SAPHIRUS",
-      "stock": 2,
+      "stock": 3,
       "catalogName": "VAINILLA",
       "bulto": 12,
       "descuentoBulto": 3
