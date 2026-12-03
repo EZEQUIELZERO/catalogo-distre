@@ -8838,7 +8838,7 @@
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-jabon-cremoso-x80-g-cream-7791274202155-a116e697623648ffda17661547789428-480-0.webp",
       "brand": "ALGABO",
-      "stock": 31,
+      "stock": 21,
       "catalogName": "JABON DE TOCADOR CREMOSO X1 UD 80 GR",
       "bulto": 80,
       "descuentoBulto": 3
@@ -8846,12 +8846,14 @@
     {
       "ean": "7791274202124",
       "name": "ALGABO JAB TOCADOR CREAM PACK 3X80",
+      "desc": "",
       "price": 2220,
       "tab": "algabo",
       "cat": "MANOS",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-jabon-cremoso-3-x80-g-cream-7791274202124-dcd66e0347c44443bd17664377516980-480-0.png",
       "brand": "ALGABO",
+      "stock": 0,
       "catalogName": "JABON DE TOCADOR CREMOSO X3 UD 80 GR",
       "bulto": 60,
       "descuentoBulto": 3
@@ -9300,7 +9302,7 @@
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-toallitas-desmaquillantes-x25-u-7791274197710-5d26356738f8d37ad217231301344126-480-0.webp",
       "brand": "ALGABO",
-      "stock": 3,
+      "stock": 0,
       "catalogName": "TOALLITAS DESMAQUILLANTES 25 UD",
       "bulto": 24,
       "descuentoBulto": 3
@@ -9328,7 +9330,7 @@
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-algodon-premium-x75-g-7791274201332-c009e1a0fc65080e9a17303937155431-480-0.png",
       "brand": "ALGABO",
-      "stock": 94,
+      "stock": 88,
       "catalogName": "ALGODON PREMIUM 75 GR",
       "bulto": 120,
       "descuentoBulto": 3
@@ -9700,7 +9702,7 @@
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-control-bano-de-crema-pomo-x200-barro-natural-77912741978712-6740f9acb044b7c36516564395121158-480-0.webp",
       "brand": "ALGABO",
-      "stock": 12,
+      "stock": 9,
       "catalogName": "TRATAMIENTO BAÑO NATURAL EN POMO 200 ML",
       "bulto": 12,
       "descuentoBulto": 3
@@ -9715,7 +9717,7 @@
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-control-bano-de-crema-pote-x350-bano-natural-77912740093651-d56148175354fb861616564394354078-480-0.webp",
       "brand": "ALGABO",
-      "stock": 7,
+      "stock": 4,
       "catalogName": "TRATAMIENTO BAÑO NATURAL EN POTE 350 ML",
       "bulto": 6,
       "descuentoBulto": 3
@@ -9895,7 +9897,7 @@
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/tienda_algabo-sin-sal-x750-ml-shampoo-acai-romero-antioxidante-7791274200571-2d320467efd8a1839017764305992325-480-0.webp",
       "brand": "ALGABO",
-      "stock": 22,
+      "stock": 21,
       "catalogName": "ACOND. 0% OLIVA Y ARGAN 750 ML",
       "bulto": 15,
       "descuentoBulto": 3
@@ -9910,7 +9912,7 @@
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/tienda_algabo-sin-sal-x750-ml-shampoo-oliva-argan-fortalecedor-7791274200588-a1269c3f7f080524dc17764308016555-640-0.webp?_gl=1*7u1c59*_gcl_au*MjEyMTU2NzEwMS4xNzkzMTE1ODAxLjE1ODgzNzAzNjAuMTc5NTA0NTM3MC4xNzk1MDQ4MjEyLjE1NjExNTA5NDQuMTc5NDk2NTMzMy4xNzk1MDQ4MjEy*_ga*MTk3NTU4ODkwMy4xNzkzMTE1ODAx*_ga_2NFZDBKLY4*czE3OTUwNDUzNjkkbzkkZzEkdDE3OTUwNDgyMjckajYwJGwwJGgw",
       "brand": "ALGABO",
-      "stock": 20,
+      "stock": 19,
       "catalogName": "ACOND. 0% ACAI Y ROMERO 750 ML",
       "bulto": 15,
       "descuentoBulto": 3
@@ -9925,7 +9927,7 @@
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/tienda_algabo-sin-sal-x750-ml-shampoo-avocado-y-aceite-de-argan-ondas-y-rizos-7791274201356-6ac31beb6c27e5df4617764306730436-480-0.webp",
       "brand": "ALGABO",
-      "stock": 59,
+      "stock": 56,
       "catalogName": "ACOND. 0% AVOCADO Y ARGAN 750 ML",
       "bulto": 15,
       "descuentoBulto": 3
@@ -9940,7 +9942,7 @@
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-sin-sal-x750-ml-acondicionador-acai-romero-7791274200595-c4ca1586a4375aa71d17232161944845-480-0.webp",
       "brand": "ALGABO",
-      "stock": 23,
+      "stock": 22,
       "catalogName": "SHAMPOO 0% OLIVA Y ARGAN 750 Ml",
       "bulto": 15,
       "descuentoBulto": 3
@@ -9955,7 +9957,7 @@
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/tienda_algabo-sin-sal-x750-ml-acondicionador-oliva-argan-fortalecedor-7791274200601-a264414b9b1084ad2617764310223970-480-0.webp",
       "brand": "ALGABO",
-      "stock": 31,
+      "stock": 30,
       "catalogName": "SHAMPOO 0% ACAI Y ROMERO 750 ML",
       "bulto": 15,
       "descuentoBulto": 3
@@ -9970,7 +9972,7 @@
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/tienda_algabo-sin-sal-x750-ml-acondicionador-acai-romero-antioxidante-7791274200595-70d1a54ea8be17ac1317764308638587-480-0.webp",
       "brand": "ALGABO",
-      "stock": 40,
+      "stock": 38,
       "catalogName": "SHAMPOO 0% AVOCADO Y ARGAN 750 ML",
       "bulto": 15,
       "descuentoBulto": 3
@@ -15574,7 +15576,7 @@
       "subcat": "",
       "img": "",
       "brand": "AP",
-      "stock": 4
+      "stock": 0
     },
     {
       "ean": "133153515",
@@ -15586,7 +15588,7 @@
       "subcat": "",
       "img": "",
       "brand": "ALGABO",
-      "stock": 3
+      "stock": 0
     },
     {
       "ean": "124124124",
@@ -15598,7 +15600,7 @@
       "subcat": "",
       "img": "",
       "brand": "ALGABO",
-      "stock": 1
+      "stock": 0
     },
     {
       "ean": "2141241241",
@@ -15610,7 +15612,7 @@
       "subcat": "",
       "img": "",
       "brand": "ALGABO",
-      "stock": 1
+      "stock": 0
     },
     {
       "ean": "124124125125",
@@ -15622,7 +15624,7 @@
       "subcat": "",
       "img": "",
       "brand": "ALGABO",
-      "stock": 1
+      "stock": 0
     }
   ]
 }
