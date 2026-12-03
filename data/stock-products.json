@@ -1286,7 +1286,7 @@
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/04/2026_01_02-Sahumerios-Masala-Cinnamon-Saphirus-fb.webp",
       "brand": "SAPHIRUS",
-      "stock": 2,
+      "stock": 0,
       "catalogName": "CINNAMON",
       "bulto": 12,
       "descuentoBulto": 3
@@ -1330,7 +1330,7 @@
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/04/2026_01_02-Sahumerios-Masala-Musk-Saphirus-fb-700x700.webp",
       "brand": "SAPHIRUS",
-      "stock": 3,
+      "stock": 1,
       "catalogName": "MUSK",
       "bulto": 12,
       "descuentoBulto": 3
@@ -1345,7 +1345,7 @@
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/04/2026_01_02-Sahumerios-Masala-Nag-Champa-Saphirus-fb.webp",
       "brand": "SAPHIRUS",
-      "stock": 4,
+      "stock": 2,
       "catalogName": "NAG CHAMPA",
       "bulto": 12,
       "descuentoBulto": 3
@@ -1360,7 +1360,7 @@
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/04/2026_01_02-Sahumerios-Masala-Palo-Santo-Saphirus-fb.webp",
       "brand": "SAPHIRUS",
-      "stock": 2,
+      "stock": 0,
       "catalogName": "PALO SANTO",
       "bulto": 12,
       "descuentoBulto": 3
@@ -1375,7 +1375,7 @@
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/04/2026_01_02-Sahumerios-Masala-Patchouli-Saphirus-fb.webp",
       "brand": "SAPHIRUS",
-      "stock": 2,
+      "stock": 0,
       "catalogName": "PATCHOULI",
       "bulto": 12,
       "descuentoBulto": 3
@@ -1390,7 +1390,7 @@
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2026/09/20260908-sahumerios-masala-incienso-saphirus-fb.webp",
       "brand": "SAPHIRUS",
-      "stock": 4,
+      "stock": 2,
       "catalogName": "INCIENSO",
       "bulto": 12,
       "descuentoBulto": 3
@@ -6313,7 +6313,7 @@
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/04/Sahumerios-Ambar-Plata-Coco-HQ-v1.webp",
       "brand": "AMBAR",
-      "stock": 7,
+      "stock": 3,
       "catalogName": "COCO",
       "bulto": 12,
       "descuentoBulto": 3
@@ -6328,7 +6328,7 @@
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/08/2026_01_02-Sahumerios-Copal-Ambar-fb.webp",
       "brand": "AMBAR",
-      "stock": 3,
+      "stock": 0,
       "catalogName": "COPAL",
       "bulto": 12,
       "descuentoBulto": 3
@@ -6434,7 +6434,7 @@
       "subcat": "",
       "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRkC5OBkQUCh3zKuR-KXI2zzqXB14yI1EmZfddpJHLQXXQyfVwK8Y6zY-Y&s=10",
       "brand": "AMBAR",
-      "stock": 1,
+      "stock": 0,
       "catalogName": "MUSK",
       "bulto": 12,
       "descuentoBulto": 3
@@ -6449,7 +6449,7 @@
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/08/2026_01_02-Sahumerios-Nagchampa-Ambar-fb.webp",
       "brand": "AMBAR",
-      "stock": 1,
+      "stock": 0,
       "catalogName": "NAGCHAMPA",
       "bulto": 12,
       "descuentoBulto": 3
@@ -6516,7 +6516,7 @@
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/08/2026_01_02-Sahumerios-Sandalo-Ambar-fb.webp",
       "brand": "AMBAR",
-      "stock": 1,
+      "stock": 0,
       "catalogName": "SANDALO",
       "bulto": 12,
       "descuentoBulto": 3
@@ -6583,7 +6583,7 @@
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/213/938/products/2026_01_02-sahumerios-dragons-blood-ambar-fb-01kpnvq9kanxg7k55gvs4r6v87-e8beb1d07ef9bdb76817769647544229-1024-1024.webp",
       "brand": "AMBAR",
-      "stock": 4,
+      "stock": 0,
       "catalogName": "DRAGON´S BLOOD",
       "bulto": 12,
       "descuentoBulto": 3
@@ -11481,7 +11481,7 @@
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/002/063/283/products/aromatizadores_500-azahares-b1dcd6198ea7f017c517930393590973-1024-1024.webp",
       "brand": "SANDRA MARZZAN",
-      "stock": 6,
+      "stock": 4,
       "catalogName": "AZAHARES",
       "bulto": 12,
       "descuentoBulto": 3
@@ -11496,7 +11496,7 @@
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/002/063/283/products/aromatizadores_500-burbuja-de-jabon-e77df7ebe0140d6adc17930395745134-1024-1024.webp",
       "brand": "SANDRA MARZZAN",
-      "stock": 3,
+      "stock": 1,
       "catalogName": "BURBUJAS DE JABÓN",
       "bulto": 12,
       "descuentoBulto": 3
@@ -11539,7 +11539,7 @@
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/002/063/283/products/aromatizadores_500-flores-citricas-a5eed0d4fb3f7e8ebc17930395526236-1024-1024.webp",
       "brand": "SANDRA MARZZAN",
-      "stock": 1,
+      "stock": 0,
       "catalogName": "FLORES CÍTRICAS",
       "bulto": 12,
       "descuentoBulto": 3
@@ -14038,14 +14038,15 @@
     {
       "ean": "7.798.184.680.769,00",
       "name": "DIFUSOR AROMATICO SAPHIRUS 125 ML - Flores Blancas",
+      "desc": "",
       "price": 5400,
       "tab": "saphirus",
       "cat": "DIFUSOR VARILLAS 125 ML",
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/06/saphirus-difusores-flores-blancas.jpg",
       "brand": "SAPHIRUS",
+      "stock": 11,
       "catalogName": "FLORES BLANCAS",
-      "stock": 12,
       "bulto": 12,
       "descuentoBulto": 3
     },
@@ -14059,7 +14060,7 @@
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/06/saphirus-difusores-limon.jpg",
       "brand": "SAPHIRUS",
-      "stock": 11,
+      "stock": 10,
       "catalogName": "LIMON",
       "bulto": 12,
       "descuentoBulto": 3
@@ -14067,28 +14068,30 @@
     {
       "ean": "7.798.184.680.783,00",
       "name": "DIFUSOR AROMATICO SAPHIRUS 125 ML - Linah",
+      "desc": "",
       "price": 5400,
       "tab": "saphirus",
       "cat": "DIFUSOR VARILLAS 125 ML",
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/06/saphirus-difusores-linah.jpg",
       "brand": "SAPHIRUS",
+      "stock": 11,
       "catalogName": "LINAH",
-      "stock": 12,
       "bulto": 12,
       "descuentoBulto": 3
     },
     {
       "ean": "7.798.184.680.806,00",
       "name": "DIFUSOR AROMATICO SAPHIRUS 125 ML - Vainilla",
+      "desc": "",
       "price": 5400,
       "tab": "saphirus",
       "cat": "DIFUSOR VARILLAS 125 ML",
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/06/saphirus-difusores-vainilla.jpg",
       "brand": "SAPHIRUS",
+      "stock": 11,
       "catalogName": "VAINILLA",
-      "stock": 12,
       "bulto": 12,
       "descuentoBulto": 3
     },
@@ -14102,7 +14105,7 @@
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/06/saphirus-difusores-lavanda.jpg",
       "brand": "SAPHIRUS",
-      "stock": 11,
+      "stock": 10,
       "catalogName": "LAVANDA",
       "bulto": 12,
       "descuentoBulto": 3
@@ -14524,7 +14527,7 @@
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2026/10/20261020-difusor-colgante-gossip-princess-saphirus-fb-700x700.webp",
       "brand": "SAPHIRUS",
-      "stock": 12,
+      "stock": 10,
       "catalogName": "GOSSIP PRINCESS",
       "bulto": 24,
       "descuentoBulto": 3
@@ -14539,7 +14542,7 @@
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2026/10/20261020-difusor-colgante-paraiso-rose-saphirus-fb-700x700.webp",
       "brand": "SAPHIRUS",
-      "stock": 11,
+      "stock": 9,
       "catalogName": "PARAISO ROSE",
       "bulto": 24,
       "descuentoBulto": 3
@@ -14584,7 +14587,7 @@
       "subcat": "",
       "img": "https://aromatessen-saphirus.com.ar/wp-content/uploads/2026/10/20261020-difusor-colgante-elixir-oriental-saphirus-fb.webp",
       "brand": "SAPHIRUS",
-      "stock": 11,
+      "stock": 9,
       "catalogName": "ELIXIR ORIENTAL",
       "bulto": 24,
       "descuentoBulto": 3
@@ -14599,7 +14602,7 @@
       "subcat": "",
       "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQB2nAHqyRCaMvFSAAn8LOVZfLJYMsM4SDb9BpL0m_Vs9NY4KNAjbDovyA&s=10",
       "brand": "SAPHIRUS",
-      "stock": 13,
+      "stock": 11,
       "catalogName": "BLEND FLORAL",
       "bulto": 24,
       "descuentoBulto": 3
