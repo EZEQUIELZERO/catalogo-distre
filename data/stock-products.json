@@ -15678,6 +15678,20 @@
       "catalogName": "AQUIA",
       "stock": 10,
       "bulto": 12
+    },
+    {
+      "ean": "7798356304578",
+      "name": "TEXTIL SANDRA 250 - COCO Y HABA TONKA",
+      "desc": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT8cI1J55Bucizu0sx62o3rs3eW7L2s23TqRJSGmzLX6w&s",
+      "price": 3950,
+      "tab": "sandra-marzzan",
+      "cat": "TEXTIL 250 ML",
+      "subcat": "",
+      "img": "",
+      "brand": "SANDRA MARZZAN",
+      "catalogName": "COCO Y HABA TONKA",
+      "stock": 10,
+      "bulto": 12
     }
   ]
 }
