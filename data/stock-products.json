@@ -140,7 +140,7 @@
       "subcat": "",
       "img": "https://aromatessen-saphirus.com.ar/wp-content/uploads/2023/11/textil-saphirus-cony-fi-feed.jpg.webp",
       "brand": "SAPHIRUS",
-      "stock": 1,
+      "stock": 2,
       "catalogName": "CONY",
       "bulto": 12,
       "descuentoBulto": 3
@@ -181,7 +181,7 @@
       "subcat": "",
       "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQdsn2kBOeXl8ozG1iMs7wY3ZvfIkqQS6kF601v6VIbYw&s=10",
       "brand": "SAPHIRUS",
-      "stock": 0,
+      "stock": 1,
       "catalogName": "COCO - VAI",
       "bulto": 12,
       "descuentoBulto": 3
@@ -274,7 +274,7 @@
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/04/saphirus-textil-rocio.jpg",
       "brand": "SAPHIRUS",
-      "stock": 0,
+      "stock": 1,
       "catalogName": "ROCIO",
       "bulto": 12,
       "descuentoBulto": 3
@@ -1088,7 +1088,7 @@
       "subcat": "",
       "img": "https://borcas.com.ar/wp-content/uploads/2025/10/AROMATIZANTE-TEXTIL-FRUTOS-PATAGONICOS-250ML.jpg",
       "brand": "SAPHIRUS",
-      "stock": 0,
+      "stock": 1,
       "catalogName": "FRUTOS PATAGONICOS",
       "bulto": 12,
       "descuentoBulto": 3
@@ -1286,7 +1286,7 @@
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/04/2026_01_02-Sahumerios-Masala-Cinnamon-Saphirus-fb.webp",
       "brand": "SAPHIRUS",
-      "stock": 0,
+      "stock": 1,
       "catalogName": "CINNAMON",
       "bulto": 12,
       "descuentoBulto": 3
@@ -1315,7 +1315,7 @@
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/04/2026_01_02-Sahumerios-Masala-Frankincense-Saphirus-fb.webp",
       "brand": "SAPHIRUS",
-      "stock": 0,
+      "stock": 1,
       "catalogName": "FRANKINCENSE",
       "bulto": 12,
       "descuentoBulto": 3
@@ -1330,7 +1330,7 @@
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/04/2026_01_02-Sahumerios-Masala-Musk-Saphirus-fb-700x700.webp",
       "brand": "SAPHIRUS",
-      "stock": 1,
+      "stock": 2,
       "catalogName": "MUSK",
       "bulto": 12,
       "descuentoBulto": 3
@@ -1345,7 +1345,7 @@
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/04/2026_01_02-Sahumerios-Masala-Nag-Champa-Saphirus-fb.webp",
       "brand": "SAPHIRUS",
-      "stock": 2,
+      "stock": 1,
       "catalogName": "NAG CHAMPA",
       "bulto": 12,
       "descuentoBulto": 3
@@ -1375,7 +1375,7 @@
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/04/2026_01_02-Sahumerios-Masala-Patchouli-Saphirus-fb.webp",
       "brand": "SAPHIRUS",
-      "stock": 0,
+      "stock": 1,
       "catalogName": "PATCHOULI",
       "bulto": 12,
       "descuentoBulto": 3
@@ -1390,7 +1390,7 @@
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2026/09/20260908-sahumerios-masala-incienso-saphirus-fb.webp",
       "brand": "SAPHIRUS",
-      "stock": 2,
+      "stock": 1,
       "catalogName": "INCIENSO",
       "bulto": 12,
       "descuentoBulto": 3
@@ -1434,7 +1434,7 @@
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/04/2026_01_02-Sahumerios-Masala-Vainilla-Saphirus-fb.webp",
       "brand": "SAPHIRUS",
-      "stock": 1,
+      "stock": 2,
       "catalogName": "VAINILLA",
       "bulto": 12,
       "descuentoBulto": 3
@@ -1449,7 +1449,7 @@
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/04/2026_01_02-Sahumerios-Masala-Vrindavan-Flower-Saphirus-fb.webp",
       "brand": "SAPHIRUS",
-      "stock": 12,
+      "stock": 9,
       "catalogName": "VRINDAVAN FLOWER",
       "bulto": 12,
       "descuentoBulto": 3
@@ -1492,7 +1492,7 @@
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/06/saphirus-difusores-cony.jpg",
       "brand": "SAPHIRUS",
-      "stock": 2,
+      "stock": 3,
       "catalogName": "CONY",
       "bulto": 12,
       "descuentoBulto": 3
@@ -1507,7 +1507,7 @@
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/06/saphirus-difusores-flores-blancas.jpg",
       "brand": "SAPHIRUS",
-      "stock": 2,
+      "stock": 1,
       "catalogName": "FLORES BLANCAS",
       "bulto": 12,
       "descuentoBulto": 3
@@ -2755,7 +2755,7 @@
       "subcat": "",
       "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS1_YpJWuq4MvPdPN-AcAZW4mIwTSxtYJWNTHDfTowgzw&s",
       "brand": "SAPHIRUS",
-      "stock": 0,
+      "stock": 2,
       "catalogName": "BAMBOO",
       "bulto": 12,
       "descuentoBulto": 3
@@ -2770,7 +2770,7 @@
       "subcat": "",
       "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcToFQQnIqX1uOzoO-uThGLZh4jH1dN9vwjuqP9WfSK7ww&s",
       "brand": "SAPHIRUS",
-      "stock": 3,
+      "stock": 4,
       "catalogName": "COCOVAI",
       "bulto": 12,
       "descuentoBulto": 3
@@ -2826,7 +2826,7 @@
       "subcat": "",
       "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRKFyfKRLgWbZvKwjq86HvXVZHtsNvlwYWz5GOUcBS6jw&s=10",
       "brand": "SAPHIRUS",
-      "stock": 4,
+      "stock": 6,
       "catalogName": "LAVANDA",
       "bulto": 12,
       "descuentoBulto": 3
@@ -2841,7 +2841,7 @@
       "subcat": "",
       "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRPTyBWukdDAWB2w9JN8PdGjNkcgoS-E8YtMxD8PjIAsg&s=10",
       "brand": "SAPHIRUS",
-      "stock": 1,
+      "stock": 2,
       "catalogName": "LIMON",
       "bulto": 12,
       "descuentoBulto": 3
@@ -2856,7 +2856,7 @@
       "subcat": "",
       "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQbrWJNI02Nxei_iTwH6ih7slojy3CMKNovYBt0sIMTWg&s",
       "brand": "SAPHIRUS",
-      "stock": 3,
+      "stock": 2,
       "catalogName": "LINAH",
       "bulto": 12,
       "descuentoBulto": 3
@@ -2938,7 +2938,7 @@
       "subcat": "",
       "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS22tPp10RnOjhkohaR9ZsiNG_Wwe7basg6yB8pTOSHHQ&s=10",
       "brand": "SAPHIRUS",
-      "stock": 5,
+      "stock": 4,
       "catalogName": "VAINILLA",
       "bulto": 12,
       "descuentoBulto": 3
@@ -2953,7 +2953,7 @@
       "subcat": "",
       "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRcWaYht85KzCE2MwKwHXt0RxyDV0uAX_TSvKkkmEiyCw&s",
       "brand": "SAPHIRUS",
-      "stock": 3,
+      "stock": 2,
       "catalogName": "PALOSANTO",
       "bulto": 12,
       "descuentoBulto": 3
@@ -3299,7 +3299,7 @@
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/06/saphirus-aerosoles-cony.jpg",
       "brand": "SAPHIRUS",
-      "stock": 2,
+      "stock": 1,
       "catalogName": "CONY",
       "bulto": 12,
       "descuentoBulto": 3
@@ -3353,7 +3353,7 @@
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/06/saphirus-aerosoles-flores-blancas.jpg",
       "brand": "SAPHIRUS",
-      "stock": 5,
+      "stock": 2,
       "catalogName": "FLORES BLANCAS",
       "bulto": 12,
       "descuentoBulto": 3
@@ -3636,7 +3636,7 @@
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/06/saphirus-aerosoles-bubblegum.jpg",
       "brand": "SAPHIRUS",
-      "stock": 3,
+      "stock": 2,
       "catalogName": "BUBBLEGUM",
       "bulto": 12,
       "descuentoBulto": 3
@@ -4224,7 +4224,7 @@
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/06/saphirus-aerosoles-breeze.jpg",
       "brand": "SAPHIRUS",
-      "stock": 4,
+      "stock": 1,
       "catalogName": "BREEZE",
       "bulto": 12,
       "descuentoBulto": 3
@@ -4542,7 +4542,7 @@
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2025/12/20251125-textil-disney-lotso-430x430.webp",
       "brand": "SAPHIRUS",
-      "stock": 0,
+      "stock": 1,
       "catalogName": "LOTSO",
       "bulto": 12,
       "descuentoBulto": 3
@@ -4557,7 +4557,7 @@
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2025/12/20251125-textil-disney-princesa.webp",
       "brand": "SAPHIRUS",
-      "stock": 2,
+      "stock": 4,
       "catalogName": "PRINCESA",
       "bulto": 12,
       "descuentoBulto": 3
@@ -4624,7 +4624,7 @@
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2025/12/20251125-textil-disney-minnie.webp",
       "brand": "SAPHIRUS",
-      "stock": 1,
+      "stock": 3,
       "catalogName": "MINNIE",
       "bulto": 12,
       "descuentoBulto": 3
@@ -7144,7 +7144,7 @@
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-baby-jabon-de-glicerina-7791274202070-4609c627920a56535a17787833399913-480-0.webp",
       "brand": "ALGABO",
-      "stock": 0,
+      "stock": 3,
       "catalogName": "JABON PARA BEBE DE GLICERINA 80 GR",
       "bulto": 24,
       "descuentoBulto": 3
@@ -7327,7 +7327,7 @@
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-baby-toallitas-humedas-x20-u-77912741970171-693ec200f6a9e4479e16897066158459-480-0.webp",
       "brand": "ALGABO",
-      "stock": 0,
+      "stock": 76,
       "catalogName": "TOALLITAS HUMEDAS 20 UD",
       "bulto": 48,
       "descuentoBulto": 3
@@ -7588,7 +7588,7 @@
       "subcat": "",
       "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ9lFYdln_mDUqNoXPZeWI_SupqgmMqWU2oXBPXfuXI_g&s=10",
       "brand": "ALGABO",
-      "stock": 0,
+      "stock": 4,
       "catalogName": "SHAMPOO KIDS CHICLE 350 ML",
       "bulto": 12,
       "descuentoBulto": 3
@@ -7618,7 +7618,7 @@
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-kids-shampoo-x350-sandia-dulce-77912740876151-a4a99c31b016df04f216565293025691-480-0.webp",
       "brand": "ALGABO",
-      "stock": 9,
+      "stock": 8,
       "catalogName": "SHAMPOO KIDS SANDIA DULCE 350 ML",
       "bulto": 12,
       "descuentoBulto": 3
@@ -8396,7 +8396,7 @@
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-enjuage-bucal-x250-ml-cool-mint-7791274200847-268508d8bf2a22f2a417084557692532-480-0.webp",
       "brand": "ALGABO",
-      "stock": 11,
+      "stock": 12,
       "catalogName": "ENJUAGUE BUCAL SIN ALCOHOL 250 ML",
       "bulto": 12,
       "descuentoBulto": 3
@@ -8767,7 +8767,7 @@
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-ultra-x250-ml-alcohol-en-gel-77912742002431-3fe19bb1061aa7eda916487618099237-480-0.webp",
       "brand": "ALGABO",
-      "stock": 7,
+      "stock": 2,
       "catalogName": "ALCOHOL EN GEL CON DISPENSER 250 ML",
       "bulto": 15,
       "descuentoBulto": 3
@@ -8808,7 +8808,7 @@
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-jabon-cremoso-x80-g-flower-mix-7791274202148-2c2165c4528f4c6fae17661549029921-480-0.webp",
       "brand": "ALGABO",
-      "stock": 26,
+      "stock": 101,
       "catalogName": "JABON DE TOCADOR FLOWER MIX X1 UD 80 GR",
       "bulto": 80,
       "descuentoBulto": 3
@@ -8823,7 +8823,7 @@
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-jabon-cremoso-3-x80-g-flower-mix-7791274202131-eb007192c4e26e50a617661549926417-480-0.webp",
       "brand": "ALGABO",
-      "stock": 0,
+      "stock": 22,
       "catalogName": "JABON DE TOCADOR FLOWER MIX X3 UD 80 GR",
       "bulto": 60,
       "descuentoBulto": 3
@@ -8838,7 +8838,7 @@
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-jabon-cremoso-x80-g-cream-7791274202155-a116e697623648ffda17661547789428-480-0.webp",
       "brand": "ALGABO",
-      "stock": 21,
+      "stock": 98,
       "catalogName": "JABON DE TOCADOR CREMOSO X1 UD 80 GR",
       "bulto": 80,
       "descuentoBulto": 3
@@ -8922,7 +8922,7 @@
       "subcat": "",
       "img": "https://cdn.batitienda.com/baticloud/images/product_picture_2237d82d37f3418c8577551f5a55ef94_638772912274007303_0_m.webp",
       "brand": "ALGABO",
-      "stock": 0,
+      "stock": 5,
       "catalogName": "QUITAESMALTE CON KERATINA 50 ML",
       "bulto": 24,
       "descuentoBulto": 3
@@ -8967,7 +8967,7 @@
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-quitaesmalte-x100-keratina-77912740053291-743a482dd0ad8f8a3316564400445787-480-0.webp",
       "brand": "ALGABO",
-      "stock": 0,
+      "stock": 16,
       "catalogName": "QUITAESMALTE CON KERATINA 100 ML",
       "bulto": 24,
       "descuentoBulto": 3
@@ -8982,7 +8982,7 @@
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-quitaesmalte-x100-fortalecedor-77912740053051-0cab90bf16d459796716564407468857-480-0.webp",
       "brand": "ALGABO",
-      "stock": 0,
+      "stock": 15,
       "catalogName": "QUITAESMALTE FORTLECEDOR 100 ML",
       "bulto": 24,
       "descuentoBulto": 3
@@ -8997,7 +8997,7 @@
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-quitaesmalte-x100-humectante-77912740053122-73ed97b9916cb6a33616564407117486-480-0.webp",
       "brand": "ALGABO",
-      "stock": 0,
+      "stock": 17,
       "catalogName": "QUITAESMALTE HUMECTANTE 100 ML",
       "bulto": 24,
       "descuentoBulto": 3
@@ -9259,7 +9259,7 @@
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-micelar-toallitas-micelares-desmaquillantes-x25-u-7791274198564-b9e0c413a67003703117231300354888-480-0.webp",
       "brand": "ALGABO",
-      "stock": 31,
+      "stock": 27,
       "catalogName": "TOALLITAS HUMEDAS CON AGUA MICELAR 25 UD",
       "bulto": 24,
       "descuentoBulto": 3
@@ -9358,7 +9358,7 @@
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-hisopos-x100-u-7791274005237-c4d19070cd6e2940bc17605437281566-480-0.webp",
       "brand": "ALGABO",
-      "stock": 44,
+      "stock": 48,
       "catalogName": "HISOPOS 100 UD",
       "bulto": 48,
       "descuentoBulto": 3
@@ -9459,7 +9459,7 @@
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-natural-crema-corporal-pomo-x200-ml-avena-y-karite-779127400440711-e9b8a22714dc1938da16681736943499-480-0.webp",
       "brand": "ALGABO",
-      "stock": 0,
+      "stock": 6,
       "catalogName": "CREMA CORPORAL EN POMO AVENA 200 ML",
       "bulto": 12,
       "descuentoBulto": 3
@@ -9474,7 +9474,7 @@
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-natural-crema-corporal-pomo-x200-ml-miel-y-almendras-77912740044141-4adc3b5db5e93b216016504849693698-480-0.webp",
       "brand": "ALGABO",
-      "stock": 0,
+      "stock": 9,
       "catalogName": "CREMA CORPORAL EN POMO MIEL 200 ML",
       "bulto": 12,
       "descuentoBulto": 3
@@ -9489,7 +9489,7 @@
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-natural-crema-corporal-pomo-x200-ml-aloe-y-manzanilla-779127400442111-9a46bef514ca76218b16681747661134-480-0.webp",
       "brand": "ALGABO",
-      "stock": 0,
+      "stock": 6,
       "catalogName": "CREMA CORPORAL EN POMO ALOE 200 ML",
       "bulto": 12,
       "descuentoBulto": 3
@@ -9504,7 +9504,7 @@
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-natural-crema-corporal-pomo-x400-ml-avena-y-karite-779127400471111-856672b9d1d5a4ca3316681736810184-480-0.webp",
       "brand": "ALGABO",
-      "stock": 0,
+      "stock": 10,
       "catalogName": "CREMA CORPORAL C/DISP. AVENA 400 ML",
       "bulto": 12,
       "descuentoBulto": 3
@@ -9519,7 +9519,7 @@
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-natural-crema-corporal-pomo-x400-ml-miel-y-almendras-779127400472811-a5a3bd50b8a659fd9916681721975656-480-0.webp",
       "brand": "ALGABO",
-      "stock": 0,
+      "stock": 6,
       "catalogName": "CREMA CORPORAL C/DISP. MIEL 400 ML",
       "bulto": 12,
       "descuentoBulto": 3
@@ -9534,7 +9534,7 @@
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-natural-crema-corporal-pomo-x400-ml-aloe-y-manzanilla-779127400470411-f8a3779839c186f11b16681748018300-480-0.webp",
       "brand": "ALGABO",
-      "stock": 0,
+      "stock": 11,
       "catalogName": "CREMA CORPORAL C/DISP. ALOE 400 ML",
       "bulto": 12,
       "descuentoBulto": 3
@@ -9549,7 +9549,7 @@
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-crema-facial-x100-ml-antiarrugas-7791274201509-7df9cca11c2a4e4fd417424749753953-480-0.webp",
       "brand": "ALGABO",
-      "stock": 6,
+      "stock": 8,
       "catalogName": "CREMA FACIAL ANTIAGE 100 ML",
       "bulto": 12,
       "descuentoBulto": 3
@@ -9564,7 +9564,7 @@
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-crema-facial-x100-ml-humectante-7791274201516-ad95b726216724588117424753002996-480-0.webp",
       "brand": "ALGABO",
-      "stock": 7,
+      "stock": 9,
       "catalogName": "CREMA FACIAL HUMECTANTE 100 ML",
       "bulto": 12,
       "descuentoBulto": 3
@@ -9702,7 +9702,7 @@
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-control-bano-de-crema-pomo-x200-barro-natural-77912741978712-6740f9acb044b7c36516564395121158-480-0.webp",
       "brand": "ALGABO",
-      "stock": 9,
+      "stock": 8,
       "catalogName": "TRATAMIENTO BAÑO NATURAL EN POMO 200 ML",
       "bulto": 12,
       "descuentoBulto": 3
@@ -9717,7 +9717,7 @@
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-control-bano-de-crema-pote-x350-bano-natural-77912740093651-d56148175354fb861616564394354078-480-0.webp",
       "brand": "ALGABO",
-      "stock": 4,
+      "stock": 8,
       "catalogName": "TRATAMIENTO BAÑO NATURAL EN POTE 350 ML",
       "bulto": 6,
       "descuentoBulto": 3
@@ -9732,7 +9732,7 @@
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-control-bano-de-crema-pomo-x200-barro-vegetal-77912741978641-7b87597e6bad9a3ef316564396803083-480-0.webp",
       "brand": "ALGABO",
-      "stock": 0,
+      "stock": 2,
       "catalogName": "TRATAMIENTO BARRO VEGETAL EN POMO 200 ML",
       "bulto": 12,
       "descuentoBulto": 3
@@ -9777,7 +9777,7 @@
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-crema-para-peinar-x300-ml-rizados-7791274190131-3dc3399e6ada7f67a517605439854419-480-0.webp",
       "brand": "ALGABO",
-      "stock": 0,
+      "stock": 1,
       "catalogName": "CREMA PARA PEINAR RIZADO 300 ML",
       "bulto": 12,
       "descuentoBulto": 3
@@ -9807,7 +9807,7 @@
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/tienda_algabo-sin-sal-x300-ml-acondicionador-oliva-argan-fortalecedor-7791274201783-5651bf96519fc4d33a17787726747952-480-0.webp",
       "brand": "ALGABO",
-      "stock": 0,
+      "stock": 3,
       "catalogName": "REPUESTO ACOND. 0% OLIVA Y ARGAN 300 ML",
       "bulto": 12,
       "descuentoBulto": 3
@@ -9822,7 +9822,7 @@
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/tienda_algabo-sin-sal-x300-ml-acondicionador-acai-romero-antioxidante-7791274201776-09508fcda2ae528e1f17792055858462-480-0.webp",
       "brand": "ALGABO",
-      "stock": 0,
+      "stock": 3,
       "catalogName": "REPUESTO ACOND. 0% ACAI Y ROMERO 300 ML",
       "bulto": 12,
       "descuentoBulto": 3
@@ -9837,7 +9837,7 @@
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/tienda_algabo-sin-sal-x300-ml-acondicionador-avocado-y-aceite-de-argan-ondas-y-rizos-7791274201769-1a872dbead89252ace17792066126997-480-0.png",
       "brand": "ALGABO",
-      "stock": 0,
+      "stock": 9,
       "catalogName": "REPUESTO ACOND. 0% AVOCADO Y ARGAN 300 ML",
       "bulto": 12,
       "descuentoBulto": 3
@@ -9852,7 +9852,7 @@
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/tienda_algabo-sin-sal-x300-ml-shampoo-acai-romero-antioxidante-7791274201738-b217a62d88690b705117764338218356-480-0.png",
       "brand": "ALGABO",
-      "stock": 0,
+      "stock": 3,
       "catalogName": "REPUESTO SHAMPOO 0% OLIVA Y ARGAN 300 ML",
       "bulto": 12,
       "descuentoBulto": 3
@@ -9867,7 +9867,7 @@
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/tienda_algabo-sin-sal-x300-ml-shampoo-avocado-y-aceite-de-argan-ondas-y-rizos-7791274201752-c1f476464709d929e817764340424268-480-0.webp",
       "brand": "ALGABO",
-      "stock": 0,
+      "stock": 3,
       "catalogName": "REPUESTO SHAMPOO 0% ACAI Y ROMERO 300 ML",
       "bulto": 12,
       "descuentoBulto": 3
@@ -9897,7 +9897,7 @@
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/tienda_algabo-sin-sal-x750-ml-shampoo-acai-romero-antioxidante-7791274200571-2d320467efd8a1839017764305992325-480-0.webp",
       "brand": "ALGABO",
-      "stock": 21,
+      "stock": 28,
       "catalogName": "ACOND. 0% OLIVA Y ARGAN 750 ML",
       "bulto": 15,
       "descuentoBulto": 3
@@ -9912,7 +9912,7 @@
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/tienda_algabo-sin-sal-x750-ml-shampoo-oliva-argan-fortalecedor-7791274200588-a1269c3f7f080524dc17764308016555-640-0.webp?_gl=1*7u1c59*_gcl_au*MjEyMTU2NzEwMS4xNzkzMTE1ODAxLjE1ODgzNzAzNjAuMTc5NTA0NTM3MC4xNzk1MDQ4MjEyLjE1NjExNTA5NDQuMTc5NDk2NTMzMy4xNzk1MDQ4MjEy*_ga*MTk3NTU4ODkwMy4xNzkzMTE1ODAx*_ga_2NFZDBKLY4*czE3OTUwNDUzNjkkbzkkZzEkdDE3OTUwNDgyMjckajYwJGwwJGgw",
       "brand": "ALGABO",
-      "stock": 19,
+      "stock": 56,
       "catalogName": "ACOND. 0% ACAI Y ROMERO 750 ML",
       "bulto": 15,
       "descuentoBulto": 3
@@ -9927,7 +9927,7 @@
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/tienda_algabo-sin-sal-x750-ml-shampoo-avocado-y-aceite-de-argan-ondas-y-rizos-7791274201356-6ac31beb6c27e5df4617764306730436-480-0.webp",
       "brand": "ALGABO",
-      "stock": 56,
+      "stock": 47,
       "catalogName": "ACOND. 0% AVOCADO Y ARGAN 750 ML",
       "bulto": 15,
       "descuentoBulto": 3
@@ -9942,7 +9942,7 @@
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-sin-sal-x750-ml-acondicionador-acai-romero-7791274200595-c4ca1586a4375aa71d17232161944845-480-0.webp",
       "brand": "ALGABO",
-      "stock": 22,
+      "stock": 26,
       "catalogName": "SHAMPOO 0% OLIVA Y ARGAN 750 Ml",
       "bulto": 15,
       "descuentoBulto": 3
@@ -9957,7 +9957,7 @@
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/tienda_algabo-sin-sal-x750-ml-acondicionador-oliva-argan-fortalecedor-7791274200601-a264414b9b1084ad2617764310223970-480-0.webp",
       "brand": "ALGABO",
-      "stock": 30,
+      "stock": 34,
       "catalogName": "SHAMPOO 0% ACAI Y ROMERO 750 ML",
       "bulto": 15,
       "descuentoBulto": 3
@@ -9972,7 +9972,7 @@
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/tienda_algabo-sin-sal-x750-ml-acondicionador-acai-romero-antioxidante-7791274200595-70d1a54ea8be17ac1317764308638587-480-0.webp",
       "brand": "ALGABO",
-      "stock": 38,
+      "stock": 40,
       "catalogName": "SHAMPOO 0% AVOCADO Y ARGAN 750 ML",
       "bulto": 15,
       "descuentoBulto": 3
@@ -9987,7 +9987,7 @@
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-natural-shampoo-x300-ml-ecopack-hidratacion-77912741969591-ce6e5d1baf349e5cdc16566222599462-480-0.webp",
       "brand": "ALGABO",
-      "stock": 0,
+      "stock": 6,
       "catalogName": "REPUESTO SHAMPOO AGUACATE 300 ML",
       "bulto": 12,
       "descuentoBulto": 3
@@ -10002,7 +10002,7 @@
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-natural-acondicionador-x300-ml-ecopack-hidratacion-779127419698011-7fbdb1338bc82cb71516813985656571-480-0.webp",
       "brand": "ALGABO",
-      "stock": 0,
+      "stock": 3,
       "catalogName": "REPUESTO ACOND. AGUACATE 300 ML",
       "bulto": 12,
       "descuentoBulto": 3
@@ -10017,7 +10017,7 @@
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-natural-shampoo-x930-ml-hidratacion-779127419815111-ed841841c020777eaa16564536586369-480-0.webp",
       "brand": "ALGABO",
-      "stock": 14,
+      "stock": 26,
       "catalogName": "SHAMPOO AGUACATE 930 ML",
       "bulto": 12,
       "descuentoBulto": 3
@@ -10193,7 +10193,7 @@
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-natural-shampoo-x930-ml-suavidad-77912741981681-e804d070c5bd44e1ed16566231509939-480-0.webp",
       "brand": "ALGABO",
-      "stock": 17,
+      "stock": 29,
       "catalogName": "SHAMPOO COCO Y LECHE 930 ML",
       "bulto": 12,
       "descuentoBulto": 3
@@ -10208,7 +10208,7 @@
       "subcat": "",
       "img": "https://www.lacoopeencasa.coop/media/lcec/publico/articulos/8/1/6/8167011e14d47e69ef87476eaacda699",
       "brand": "ALGABO",
-      "stock": 0,
+      "stock": 9,
       "catalogName": "ACONDICIONADOR COCO Y LECHE 930 ML",
       "bulto": 12,
       "descuentoBulto": 3
@@ -10521,7 +10521,7 @@
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/vais-doypack-x500-ml-limpiador-liquido-antigrasa-7791274200922-7ae13639f868530dde16963427766369-480-0.webp",
       "brand": "VAIS",
-      "stock": 9,
+      "stock": 13,
       "catalogName": "REPUESTO ANTIGRASA 500 ML",
       "bulto": 20,
       "descuentoBulto": 3
@@ -10549,7 +10549,7 @@
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/vais-gatillo-x500-ml-limpiador-liquido-bano-7791274200311-8fab7456464b7b192c17144949110098-480-0.webp",
       "brand": "VAIS",
-      "stock": 0,
+      "stock": 4,
       "catalogName": "LIMPIADOR DE BAÑO CON GATILLO 500 ML",
       "bulto": 12,
       "descuentoBulto": 3
@@ -10786,7 +10786,7 @@
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/avengers-body-splash-x125-ironman-77912740026321-7c1b2d6cc67ab7ecff16365599183250-480-0.webp",
       "brand": "ALGABO",
-      "stock": 0,
+      "stock": 1,
       "catalogName": "COLONIA EN SPRAY CAPITAN AMERICA 125 ML",
       "bulto": 12,
       "descuentoBulto": 3
@@ -11309,7 +11309,7 @@
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/002/063/283/products/aromatizadores_250-azahares-b2e03cc11d94bd49e417930400992327-1024-1024.webp",
       "brand": "SANDRA MARZZAN",
-      "stock": 0,
+      "stock": 10,
       "catalogName": "AZAHARES",
       "bulto": 12,
       "descuentoBulto": 3
@@ -11324,7 +11324,7 @@
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/002/063/283/products/aromatizadores_250-burbuja-de-jabon-77612cbb561e6fbe9817930402299157-1024-1024.webp",
       "brand": "SANDRA MARZZAN",
-      "stock": 0,
+      "stock": 10,
       "catalogName": "BURBUJAS DE JABÓN",
       "bulto": 12,
       "descuentoBulto": 3
@@ -11339,7 +11339,7 @@
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/002/063/283/products/aromatizadores_250-durazno-mendocino-2c20d06765725a0f6817930401632006-1024-1024.webp",
       "brand": "SANDRA MARZZAN",
-      "stock": 0,
+      "stock": 10,
       "catalogName": "DURAZNO MENDOCINO",
       "bulto": 12,
       "descuentoBulto": 3
@@ -11354,7 +11354,7 @@
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/002/063/283/products/aromatizadores_250-lavanda-y-sandalo-12d2c699a264d04c8717930401926227-1024-1024.webp",
       "brand": "SANDRA MARZZAN",
-      "stock": 0,
+      "stock": 10,
       "catalogName": "LAVANDA SÁNDALO",
       "bulto": 12,
       "descuentoBulto": 3
@@ -11362,12 +11362,14 @@
     {
       "ean": "7798356304226",
       "name": "AROMATIZADOR LIMÓN MANZANILLA 250 ML",
+      "desc": "",
       "price": 3950,
       "tab": "sandra-marzzan",
       "cat": "TEXTIL 250 ML",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/002/063/283/products/aromatizadores_250-limon-y-manzanilla-48541bc13755a9204117930402095286-1024-1024.webp",
       "brand": "SANDRA MARZZAN",
+      "stock": 10,
       "catalogName": "LIMÓN MANZANILLA",
       "bulto": 12,
       "descuentoBulto": 3
@@ -11382,7 +11384,7 @@
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/002/063/283/products/aromatizadores_250-marina-1ef78f4570b68c23b417930400559945-1024-1024.webp",
       "brand": "SANDRA MARZZAN",
-      "stock": 0,
+      "stock": 10,
       "catalogName": "MARINA",
       "bulto": 12,
       "descuentoBulto": 3
@@ -11397,7 +11399,7 @@
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/002/063/283/products/aromatizadores_250-suavechito-899f29745706bfd70b17930401187454-1024-1024.webp",
       "brand": "SANDRA MARZZAN",
-      "stock": 0,
+      "stock": 10,
       "catalogName": "SUAVECHITO",
       "bulto": 12,
       "descuentoBulto": 3
@@ -11412,7 +11414,7 @@
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/002/063/283/products/aromatizadores_250-suavidad-floral-0cc9bd49a53a40b16917930401431528-1024-1024.webp",
       "brand": "SANDRA MARZZAN",
-      "stock": 0,
+      "stock": 10,
       "catalogName": "SUAVIDAD FLORAL",
       "bulto": 12,
       "descuentoBulto": 3
@@ -11442,7 +11444,7 @@
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/002/063/283/products/aromatizadores_250-verbena-ff0390fc16b095fbe817930400763236-1024-1024.webp",
       "brand": "SANDRA MARZZAN",
-      "stock": 0,
+      "stock": 10,
       "catalogName": "VERBENA",
       "bulto": 12,
       "descuentoBulto": 3
@@ -11608,7 +11610,7 @@
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/002/063/283/products/aromatizadores_500-limon-y-manzanilla-1390ddf5a9a52b4f1617930395389598-1024-1024.webp",
       "brand": "SANDRA MARZZAN",
-      "stock": 0,
+      "stock": 1,
       "catalogName": "LIMÓN MANZANILLA",
       "bulto": 12,
       "descuentoBulto": 3
@@ -11623,7 +11625,7 @@
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/002/063/283/products/aromatizadores_500-maderas-de-oriente-6b118384b3e8865a6517930398708550-1024-1024.webp",
       "brand": "SANDRA MARZZAN",
-      "stock": 0,
+      "stock": 2,
       "catalogName": "MADERAS DE ORIENTE",
       "bulto": 12,
       "descuentoBulto": 3
@@ -11690,7 +11692,7 @@
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/002/063/283/products/aromatizadores_500-suavechito-eb25f7213dd0bd783c17930392879436-1024-1024.webp",
       "brand": "SANDRA MARZZAN",
-      "stock": 32,
+      "stock": 24,
       "catalogName": "SUAVECHITO",
       "bulto": 12,
       "descuentoBulto": 3
@@ -11975,12 +11977,14 @@
     {
       "ean": "7798356303625",
       "name": "AROMATIZADOR PISTACHO 120 ML",
+      "desc": "",
       "price": 2500,
       "tab": "sandra-marzzan",
       "cat": "TEXTIL HOGAR 120 ML",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/002/063/283/products/aromatizadores_120-pistacho-119d7072b85b31d6e117930403411769-1024-1024.webp",
       "brand": "SANDRA MARZZAN",
+      "stock": 14,
       "catalogName": "PISTACHO",
       "bulto": 12,
       "descuentoBulto": 3
@@ -14409,7 +14413,7 @@
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/005/305/341/products/7798332023141-946277bf27035200bc17552608881227-1024-1024.webp",
       "brand": "ACTIVE",
-      "stock": 28,
+      "stock": 30,
       "catalogName": "CLASSIC DEO 127 ML",
       "bulto": 12,
       "descuentoBulto": 3
@@ -14424,7 +14428,7 @@
       "subcat": "",
       "img": "https://www.farmaciasrp.com.ar/9179-large_default/stone-desodorante-black-150-ml.jpg",
       "brand": "ACTIVE",
-      "stock": 17,
+      "stock": 20,
       "catalogName": "BLACK DEO 150 ML",
       "bulto": 12,
       "descuentoBulto": 5
@@ -14474,7 +14478,7 @@
       "subcat": "",
       "img": "https://www.maxidescuento.com.ar/5760-large_default/boss-men-intense-blue-desodorante-x-150m-7798175719829.jpg",
       "brand": "ACTIVE",
-      "stock": 2,
+      "stock": 4,
       "catalogName": "INTENSE BLUE DEO 150 ML",
       "bulto": 12,
       "descuentoBulto": 3
@@ -14499,7 +14503,7 @@
       "subcat": "",
       "img": "https://farmalife.vtexassets.com/arquivos/ids/168624/7798175718037.jpg?v=637346893499630000",
       "brand": "ACTIVE",
-      "stock": 5,
+      "stock": 6,
       "catalogName": "INTENSE DEO 150 ML",
       "bulto": 12,
       "descuentoBulto": 3
@@ -14514,7 +14518,7 @@
       "subcat": "",
       "img": "https://farmalife.vtexassets.com/arquivos/ids/206571/7798332024131.jpg?v=638984730917100000",
       "brand": "ACTIVE",
-      "stock": 3,
+      "stock": 6,
       "catalogName": "INTENSE ATTRACTION MAN DEO 150 ML",
       "bulto": 12,
       "descuentoBulto": 3
@@ -14619,7 +14623,7 @@
       "subcat": "",
       "img": "",
       "brand": "SAPHIRUS",
-      "stock": 6,
+      "stock": 2,
       "catalogName": "SOFT LOVE",
       "bulto": 12
     },
@@ -14633,7 +14637,7 @@
       "subcat": "",
       "img": "",
       "brand": "SAPHIRUS",
-      "stock": 3,
+      "stock": 1,
       "bulto": 12
     },
     {
@@ -14646,7 +14650,7 @@
       "subcat": "",
       "img": "",
       "brand": "SAPHIRUS",
-      "stock": 6,
+      "stock": 2,
       "bulto": 12
     },
     {
@@ -15161,7 +15165,7 @@
       "subcat": "",
       "img": "https://www.maxidescuento.com.ar/15097-large_default/wellington-desodorante-aerosol-x-150m-red-7798175719140.jpg",
       "brand": "ACTIVE",
-      "stock": 0,
+      "stock": 1,
       "catalogName": "DEO RED 150 ML",
       "bulto": 12,
       "descuentoBulto": 3
@@ -15176,7 +15180,7 @@
       "subcat": "",
       "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSuur-RpHKTWDlTWTjwGkUKzybTX0RA5pe-6sRZE5q94haxBDxGgBWGgoCR&s=10",
       "brand": "ACTIVE",
-      "stock": 2,
+      "stock": 4,
       "catalogName": "DEO BLACK 150 ML",
       "bulto": 12,
       "descuentoBulto": 5
@@ -15191,7 +15195,7 @@
       "subcat": "",
       "img": "https://media03.farmaciaslider.com.ar/18972-thickbox_default/wellington-desodorante-polo-club-azul-150-ml.jpg",
       "brand": "ACTIVE",
-      "stock": 0,
+      "stock": 2,
       "catalogName": "DEO BLUE 150 ML",
       "bulto": 12,
       "descuentoBulto": 5
@@ -15206,7 +15210,7 @@
       "subcat": "",
       "img": "https://www.maxidescuento.com.ar/21210-large_default/wellington-legend-desodorante-aerox-150m-7798332021642.jpg",
       "brand": "ACTIVE",
-      "stock": 4,
+      "stock": 8,
       "catalogName": "DEO LEGEND 150 ML",
       "bulto": 12,
       "descuentoBulto": 5
@@ -15221,7 +15225,7 @@
       "subcat": "",
       "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSuVMKpomZOVdz7EjovVHddwga38B5TRZRI7aGQtRT5rmKF49DuhzIGHXAZ&s=10",
       "brand": "ACTIVE",
-      "stock": 9,
+      "stock": 11,
       "catalogName": "DEO LEGEND SPIRIT 150 ML",
       "bulto": 12,
       "descuentoBulto": 5
