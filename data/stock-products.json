@@ -15637,6 +15637,20 @@
       "img": "",
       "brand": "SANDRA MARZZAN",
       "stock": 10
+    },
+    {
+      "ean": "7798356304066",
+      "name": "AROMATIZANTE TEXTIL SANDRA - VAINILLA ALMENDRA 250",
+      "desc": "",
+      "price": 3950,
+      "tab": "sandra-marzzan",
+      "cat": "TEXTIL 250 ML",
+      "subcat": "",
+      "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSw3d_As-a-mbfKFNOkrLoTl8-tEalhiXMCCRZY0wOKFA&s",
+      "brand": "SANDRA MARZZAN",
+      "catalogName": "VAINILLA ALMENDRA",
+      "stock": 10,
+      "bulto": 12
     }
   ]
 }
