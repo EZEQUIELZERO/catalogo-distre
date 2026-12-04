@@ -15692,6 +15692,20 @@
       "catalogName": "COCO Y HABA TONKA",
       "stock": 10,
       "bulto": 12
+    },
+    {
+      "ean": "7798356304042",
+      "name": "AROMATIZADOR PITANGA 250 ML",
+      "desc": "",
+      "price": 3950,
+      "tab": "sandra-marzzan",
+      "cat": "TEXTIL 250 ML",
+      "subcat": "",
+      "img": "",
+      "brand": "SANDRA MARZZAN",
+      "catalogName": "PITANGA",
+      "stock": 10,
+      "bulto": 12
     }
   ]
 }
