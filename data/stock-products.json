@@ -15651,6 +15651,19 @@
       "catalogName": "VAINILLA ALMENDRA",
       "stock": 10,
       "bulto": 12
+    },
+    {
+      "ean": "7798356304219",
+      "name": "TEXTIL SANDRA 250 MADER DE ORIENTE",
+      "desc": "",
+      "price": 3950,
+      "tab": "sandra-marzzan",
+      "cat": "TEXTIL 250 ML",
+      "subcat": "",
+      "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTAlasmDYPQlQeSv1g_0cMmlBmFmdZfGgAdENmLerm34A&s=10",
+      "brand": "SANDRA MARZZAN",
+      "catalogName": "MADERA DE ORIENTE",
+      "stock": 10
     }
   ]
 }
