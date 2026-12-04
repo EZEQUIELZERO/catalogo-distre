@@ -15706,6 +15706,19 @@
       "catalogName": "PITANGA",
       "stock": 10,
       "bulto": 12
+    },
+    {
+      "ean": "7798356304158",
+      "name": "AROMATIZADOR ANAAN Y COCO 250 ML",
+      "desc": "",
+      "price": 3950,
+      "tab": "sandra-marzzan",
+      "cat": "TEXTIL 250 ML",
+      "subcat": "",
+      "img": "",
+      "brand": "SANDRA MARZZAN",
+      "catalogName": "ANANA Y COCO",
+      "stock": 10
     }
   ]
 }
