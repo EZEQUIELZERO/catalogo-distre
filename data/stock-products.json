@@ -17304,6 +17304,18 @@
       "brand": "SANDRA MARZZAN",
       "stock": 10,
       "catalogName": "SUAVECHIO"
+    },
+    {
+      "ean": "779844455554700",
+      "name": "DIFUSOR PARA AUTO SAPHIRUS - SALTED CARAMEL",
+      "desc": "",
+      "price": 3400,
+      "tab": "saphirus",
+      "cat": "DIFUSOR AUTO",
+      "subcat": "",
+      "img": "",
+      "brand": "SAPHIRUS",
+      "stock": 1
     }
   ]
 }
