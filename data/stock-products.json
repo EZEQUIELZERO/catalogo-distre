@@ -17328,6 +17328,18 @@
       "img": "",
       "brand": "SAPHIRUS",
       "stock": 5
+    },
+    {
+      "ean": "999299292923",
+      "name": "HORNILLO CERAMICO SAPHIRUS",
+      "desc": "",
+      "price": 8100,
+      "tab": "saphirus",
+      "cat": "ACEITE",
+      "subcat": "",
+      "img": "",
+      "brand": "SAPHIRUS",
+      "stock": 1
     }
   ]
 }
