@@ -93,15 +93,21 @@
     "footerNote": "",
     "pageMode": "auto",
     "fontSize": "normal",
+    "fontFamily": "Arial, Helvetica, sans-serif",
+    "borderWeight": "medium",
+    "highContrast": true,
     "headerBg": "#7f7f7f",
-    "subHeaderBg": "#b7b7b7",
     "headerText": "#111111",
+    "subHeaderBg": "#b7b7b7",
+    "zebraBg": "#f3f4f6",
     "showMeta": true,
-    "showClientAddr": true,
+    "showClientAddr": false,
+    "showClientCuit": false,
     "showUnitPrice": true,
     "showEan": false,
+    "zebraRows": false,
     "showEmptyReturns": false,
     "showSignature": false,
-    "showCutLine": true
+    "showCutLine": false
   }
 }
