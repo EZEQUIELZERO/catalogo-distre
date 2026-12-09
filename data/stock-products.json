@@ -17291,6 +17291,19 @@
       "img": "",
       "brand": "SANDRA MARZZAN",
       "stock": 4
+    },
+    {
+      "ean": "779835630194200",
+      "name": "SANDRA TEXTIL 500 REPUESTO - SUAVECHITO",
+      "desc": "",
+      "price": 6650,
+      "tab": "sandra-marzzan",
+      "cat": "TEXTIL HOGAR 500 ML",
+      "subcat": "",
+      "img": "",
+      "brand": "SANDRA MARZZAN",
+      "catalogName": "SUAVECHIO",
+      "stock": 14
     }
   ]
 }
