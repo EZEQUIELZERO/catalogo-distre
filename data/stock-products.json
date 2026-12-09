@@ -17251,6 +17251,18 @@
       "brand": "ALGABO",
       "catalogName": "ACOND. 0% OLIVA Y ARGAN 750 ML",
       "stock": 1
+    },
+    {
+      "ean": "7798356304097",
+      "name": "SANDRA TEXTIL 250 - COCO VAINILA",
+      "desc": "",
+      "price": 3950,
+      "tab": "sandra-marzzan",
+      "cat": "TEXTIL 250 ML",
+      "subcat": "",
+      "img": "",
+      "brand": "SANDRA MARZZAN",
+      "stock": 7
     }
   ]
 }
