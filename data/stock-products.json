@@ -14230,7 +14230,7 @@
       "subcat": "",
       "img": "https://cdn.batitienda.com/baticloud/images/product_picture_338f08cae6bf47a7a2d3cf3320251e40_638793635777337561_0_m.jpg",
       "brand": "ACTIVE",
-      "stock": 11,
+      "stock": 9,
       "catalogName": "ACTITUD DEO 150 ML",
       "bulto": 12,
       "descuentoBulto": 5
@@ -14252,14 +14252,15 @@
     {
       "ean": "7798175719928",
       "name": "DEO TASCANI UNICO 150 ML",
+      "desc": "",
       "price": 5600,
       "tab": "active",
       "cat": "TASCANI",
       "subcat": "",
       "img": "https://simplicityar.vtexassets.com/arquivos/ids/159228/204413_desodorante-en-aerosol-tascani-unico-x-150-ml_imagen-1.jpg?v=638205498636130000",
       "brand": "ACTIVE",
+      "stock": 16,
       "catalogName": "UNICO DEO 150 ML",
-      "stock": 18,
       "bulto": 12,
       "descuentoBulto": 5
     },
@@ -14273,7 +14274,7 @@
       "subcat": "",
       "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQa4eExvQSbNGNEhpRqgzkWyBd9dwA7vH5DIPSV7prffIabecVTPuGBatvw&s=10",
       "brand": "ACTIVE",
-      "stock": 11,
+      "stock": 8,
       "catalogName": "DISTINTO DEO 150 ML",
       "bulto": 12,
       "descuentoBulto": 5
@@ -14435,7 +14436,7 @@
       "subcat": "",
       "img": "https://www.farmaciasrp.com.ar/9179-large_default/stone-desodorante-black-150-ml.jpg",
       "brand": "ACTIVE",
-      "stock": 20,
+      "stock": 18,
       "catalogName": "BLACK DEO 150 ML",
       "bulto": 12,
       "descuentoBulto": 5
@@ -14450,7 +14451,7 @@
       "subcat": "",
       "img": "https://www.farmaciasrp.com.ar/9178-thickbox_default/stone-desodorante-blue-150-ml.jpg",
       "brand": "ACTIVE",
-      "stock": 10,
+      "stock": 7,
       "catalogName": "BLUE DEO 150 ML",
       "bulto": 12,
       "descuentoBulto": 5
@@ -14485,7 +14486,7 @@
       "subcat": "",
       "img": "https://www.maxidescuento.com.ar/5760-large_default/boss-men-intense-blue-desodorante-x-150m-7798175719829.jpg",
       "brand": "ACTIVE",
-      "stock": 4,
+      "stock": 1,
       "catalogName": "INTENSE BLUE DEO 150 ML",
       "bulto": 12,
       "descuentoBulto": 3
@@ -14510,7 +14511,7 @@
       "subcat": "",
       "img": "https://farmalife.vtexassets.com/arquivos/ids/168624/7798175718037.jpg?v=637346893499630000",
       "brand": "ACTIVE",
-      "stock": 1,
+      "stock": 0,
       "catalogName": "INTENSE DEO 150 ML",
       "bulto": 12,
       "descuentoBulto": 3
@@ -14525,7 +14526,7 @@
       "subcat": "",
       "img": "https://farmalife.vtexassets.com/arquivos/ids/206571/7798332024131.jpg?v=638984730917100000",
       "brand": "ACTIVE",
-      "stock": 6,
+      "stock": 3,
       "catalogName": "INTENSE ATTRACTION MAN DEO 150 ML",
       "bulto": 12,
       "descuentoBulto": 3
@@ -14540,7 +14541,7 @@
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2026/10/20261020-difusor-colgante-gossip-princess-saphirus-fb-700x700.webp",
       "brand": "SAPHIRUS",
-      "stock": 10,
+      "stock": 7,
       "catalogName": "GOSSIP PRINCESS",
       "bulto": 24,
       "descuentoBulto": 3
@@ -14555,7 +14556,7 @@
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2026/10/20261020-difusor-colgante-paraiso-rose-saphirus-fb-700x700.webp",
       "brand": "SAPHIRUS",
-      "stock": 9,
+      "stock": 6,
       "catalogName": "PARAISO ROSE",
       "bulto": 24,
       "descuentoBulto": 3
@@ -14600,7 +14601,7 @@
       "subcat": "",
       "img": "https://aromatessen-saphirus.com.ar/wp-content/uploads/2026/10/20261020-difusor-colgante-elixir-oriental-saphirus-fb.webp",
       "brand": "SAPHIRUS",
-      "stock": 9,
+      "stock": 6,
       "catalogName": "ELIXIR ORIENTAL",
       "bulto": 24,
       "descuentoBulto": 3
@@ -14615,7 +14616,7 @@
       "subcat": "",
       "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQB2nAHqyRCaMvFSAAn8LOVZfLJYMsM4SDb9BpL0m_Vs9NY4KNAjbDovyA&s=10",
       "brand": "SAPHIRUS",
-      "stock": 11,
+      "stock": 8,
       "catalogName": "BLEND FLORAL",
       "bulto": 24,
       "descuentoBulto": 3
@@ -14927,7 +14928,7 @@
       "subcat": "",
       "img": "https://www.maxidescuento.com.ar/2241-large_default/boss-men-intense-night-desodorante-x-150m-7798175718471.jpg",
       "brand": "ACTIVE",
-      "stock": 2,
+      "stock": 0,
       "catalogName": "INTENSE NIGHT DEO 150 ML",
       "bulto": 12,
       "descuentoBulto": 3
@@ -15217,7 +15218,7 @@
       "subcat": "",
       "img": "https://www.maxidescuento.com.ar/21210-large_default/wellington-legend-desodorante-aerox-150m-7798332021642.jpg",
       "brand": "ACTIVE",
-      "stock": 5,
+      "stock": 3,
       "catalogName": "DEO LEGEND 150 ML",
       "bulto": 12,
       "descuentoBulto": 5
@@ -15232,7 +15233,7 @@
       "subcat": "",
       "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSuVMKpomZOVdz7EjovVHddwga38B5TRZRI7aGQtRT5rmKF49DuhzIGHXAZ&s=10",
       "brand": "ACTIVE",
-      "stock": 3,
+      "stock": 1,
       "catalogName": "DEO LEGEND SPIRIT 150 ML",
       "bulto": 12,
       "descuentoBulto": 5
