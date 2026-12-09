@@ -7327,7 +7327,7 @@
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-baby-toallitas-humedas-x20-u-77912741970171-693ec200f6a9e4479e16897066158459-480-0.webp",
       "brand": "ALGABO",
-      "stock": 43,
+      "stock": 35,
       "catalogName": "TOALLITAS HUMEDAS 20 UD",
       "bulto": 48,
       "descuentoBulto": 3
@@ -9153,7 +9153,7 @@
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-care-esponja-exfoliante-7791274201721-fa920f28088cefb08117629580790202-480-0.webp",
       "brand": "ALGABO",
-      "stock": 29,
+      "stock": 27,
       "catalogName": "ESPONJA EXFOLIANTE 1 UD",
       "bulto": 60,
       "descuentoBulto": 3
@@ -9330,7 +9330,7 @@
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-algodon-premium-x75-g-7791274201332-c009e1a0fc65080e9a17303937155431-480-0.png",
       "brand": "ALGABO",
-      "stock": 68,
+      "stock": 62,
       "catalogName": "ALGODON PREMIUM 75 GR",
       "bulto": 120,
       "descuentoBulto": 3
@@ -10461,7 +10461,7 @@
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/vais-gatillo-x500-ml-limpiador-liquido-vidrios-y-multiuso-7791274088780-bb4fdd590736b9886b17144949487443-480-0.webp",
       "brand": "VAIS",
-      "stock": 17,
+      "stock": 12,
       "catalogName": "LIMPIAVIDRIOS CON GATILLO 500 ML",
       "bulto": 12,
       "descuentoBulto": 3
@@ -10491,7 +10491,7 @@
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/vais-ecopack-x800-ml-limpiador-liquido-vidrios-y-multiuso-77912742002811-e012a6fb99e36e87a916759756490760-480-0.webp",
       "brand": "VAIS",
-      "stock": 19,
+      "stock": 15,
       "catalogName": "REPUESTO LIMPIAVIDRIOS 900 ML",
       "bulto": 12,
       "descuentoBulto": 3
@@ -10506,7 +10506,7 @@
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/vais-gatillo-x500-ml-limpiador-liquido-antigrasa-7791274190360-20349bef5bb441f60d17144949826252-480-0.webp",
       "brand": "VAIS",
-      "stock": 12,
+      "stock": 7,
       "catalogName": "ANTIGRASA CON GATILLO 500 ML",
       "bulto": 12,
       "descuentoBulto": 3
@@ -14541,7 +14541,7 @@
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2026/10/20261020-difusor-colgante-gossip-princess-saphirus-fb-700x700.webp",
       "brand": "SAPHIRUS",
-      "stock": 5,
+      "stock": 4,
       "catalogName": "GOSSIP PRINCESS",
       "bulto": 24,
       "descuentoBulto": 3
@@ -14556,7 +14556,7 @@
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2026/10/20261020-difusor-colgante-paraiso-rose-saphirus-fb-700x700.webp",
       "brand": "SAPHIRUS",
-      "stock": 3,
+      "stock": 2,
       "catalogName": "PARAISO ROSE",
       "bulto": 24,
       "descuentoBulto": 3
@@ -14616,7 +14616,7 @@
       "subcat": "",
       "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQB2nAHqyRCaMvFSAAn8LOVZfLJYMsM4SDb9BpL0m_Vs9NY4KNAjbDovyA&s=10",
       "brand": "SAPHIRUS",
-      "stock": 6,
+      "stock": 4,
       "catalogName": "BLEND FLORAL",
       "bulto": 24,
       "descuentoBulto": 3
@@ -17315,7 +17315,7 @@
       "subcat": "",
       "img": "",
       "brand": "SAPHIRUS",
-      "stock": 1
+      "stock": 0
     },
     {
       "ean": "779844455555400",
@@ -17327,7 +17327,7 @@
       "subcat": "",
       "img": "",
       "brand": "SAPHIRUS",
-      "stock": 5
+      "stock": 3
     },
     {
       "ean": "999299292923",
@@ -17339,7 +17339,7 @@
       "subcat": "",
       "img": "",
       "brand": "SAPHIRUS",
-      "stock": 1
+      "stock": 0
     }
   ]
 }
