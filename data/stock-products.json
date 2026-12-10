@@ -7862,7 +7862,7 @@
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/001/130/470/products/algabo-gel-azul-x150-pomo-fijacion-extra-fuerte-779127419645411-00af2465786d5188d216759567256862-480-0.webp",
       "brand": "ALGABO",
-      "stock": 35,
+      "stock": 29,
       "catalogName": "POMO EXTRA FUERTE 150 ML",
       "bulto": 24,
       "descuentoBulto": 3
@@ -15735,14 +15735,15 @@
     {
       "ean": "1",
       "name": "AROMATIZANTE TEXTIL SAPHIRUS 250 ML - Bebe",
+      "desc": "",
       "price": 3820,
       "tab": "lo-nuevo",
       "cat": "PV SOBRA",
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/04/saphirus-textil-bebe.jpg",
       "brand": "NUEVO_TEMP",
-      "catalogName": "BEBE",
-      "stock": 10
+      "stock": 5,
+      "catalogName": "BEBE"
     },
     {
       "ean": "2",
@@ -15759,26 +15760,28 @@
     {
       "ean": "3",
       "name": "AROMATIZANTE TEXTIL SAPHIRUS 250 ML - Bubblegum",
+      "desc": "",
       "price": 3820,
       "tab": "lo-nuevo",
       "cat": "PV SOBRA",
       "subcat": "",
       "img": "https://aromatessen-saphirus.com.ar/wp-content/uploads/2023/11/textil-saphirus-bubblegum-fi-feed.jpg",
       "brand": "NUEVO_TEMP",
-      "catalogName": "BUBBLEGUM",
-      "stock": 10
+      "stock": 5,
+      "catalogName": "BUBBLEGUM"
     },
     {
       "ean": "4",
       "name": "AROMATIZANTE TEXTIL SAPHIRUS 250 ML - Cony",
+      "desc": "",
       "price": 3820,
       "tab": "lo-nuevo",
       "cat": "PV SOBRA",
       "subcat": "",
       "img": "https://aromatessen-saphirus.com.ar/wp-content/uploads/2023/11/textil-saphirus-cony-fi-feed.jpg.webp",
       "brand": "NUEVO_TEMP",
-      "catalogName": "CONY",
-      "stock": 10
+      "stock": 5,
+      "catalogName": "CONY"
     },
     {
       "ean": "5",
@@ -15807,14 +15810,15 @@
     {
       "ean": "7",
       "name": "AROMATIZANTE TEXTIL SAPHIRUS 250 ML - Limon",
+      "desc": "",
       "price": 3820,
       "tab": "lo-nuevo",
       "cat": "PV SOBRA",
       "subcat": "",
       "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR6jeNpT6OArwQx-E5rYC9kYzu_UpshMvySCXoqy6NoKg&s=10",
       "brand": "NUEVO_TEMP",
-      "catalogName": "LIMON",
-      "stock": 10
+      "stock": 5,
+      "catalogName": "LIMON"
     },
     {
       "ean": "8",
