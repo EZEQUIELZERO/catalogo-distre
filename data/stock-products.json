@@ -15748,14 +15748,15 @@
     {
       "ean": "2",
       "name": "AROMATIZANTE TEXTIL SAPHIRUS 250 ML - Breeze",
+      "desc": "",
       "price": 3820,
       "tab": "lo-nuevo",
       "cat": "PV SOBRA",
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2025/02/20250220-textil-breeze-sf-saphirus.jpg",
       "brand": "NUEVO_TEMP",
-      "catalogName": "BREEZE",
-      "stock": 10
+      "stock": 7,
+      "catalogName": "BREEZE"
     },
     {
       "ean": "3",
@@ -15767,7 +15768,7 @@
       "subcat": "",
       "img": "https://aromatessen-saphirus.com.ar/wp-content/uploads/2023/11/textil-saphirus-bubblegum-fi-feed.jpg",
       "brand": "NUEVO_TEMP",
-      "stock": 5,
+      "stock": 3,
       "catalogName": "BUBBLEGUM"
     },
     {
@@ -15786,14 +15787,15 @@
     {
       "ean": "5",
       "name": "AROMATIZANTE TEXTIL SAPHIRUS 250 ML -  ERBA",
+      "desc": "",
       "price": 3820,
       "tab": "lo-nuevo",
       "cat": "PV SOBRA",
       "subcat": "",
       "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT7hTMKp-tLjSjvryFqXxnoQRF6-8DjRbzALBlXmGaK9A&s=10",
       "brand": "NUEVO_TEMP",
-      "catalogName": "ERBA",
-      "stock": 10
+      "stock": 8,
+      "catalogName": "ERBA"
     },
     {
       "ean": "6",
@@ -15817,20 +15819,21 @@
       "subcat": "",
       "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR6jeNpT6OArwQx-E5rYC9kYzu_UpshMvySCXoqy6NoKg&s=10",
       "brand": "NUEVO_TEMP",
-      "stock": 5,
+      "stock": 3,
       "catalogName": "LIMON"
     },
     {
       "ean": "8",
       "name": "AROMATIZANTE TEXTIL SAPHIRUS 250 ML - Linah",
+      "desc": "",
       "price": 3820,
       "tab": "lo-nuevo",
       "cat": "PV SOBRA",
       "subcat": "",
       "img": "https://aromatessen-saphirus.com.ar/wp-content/uploads/2023/11/textil-saphirus-linah-fi-feed-1.jpg.webp",
       "brand": "NUEVO_TEMP",
-      "catalogName": "LINAH",
-      "stock": 10
+      "stock": 8,
+      "catalogName": "LINAH"
     },
     {
       "ean": "9",
@@ -15883,14 +15886,15 @@
     {
       "ean": "13",
       "name": "AROMATIZANTE TEXTIL SAPHIRUS 250 ML - Uva",
+      "desc": "",
       "price": 3820,
       "tab": "lo-nuevo",
       "cat": "PV SOBRA",
       "subcat": "",
       "img": "https://aromatessen-saphirus.com.ar/wp-content/uploads/2023/11/textil-saphirus-uva-fi-feed.jpg",
       "brand": "NUEVO_TEMP",
-      "catalogName": "UVA",
-      "stock": 10
+      "stock": 8,
+      "catalogName": "UVA"
     },
     {
       "ean": "14",
@@ -15919,14 +15923,15 @@
     {
       "ean": "16",
       "name": "AROMATIZANTE TEXTIL SAPHIRUS 250 ML - Antitabaco",
+      "desc": "",
       "price": 3820,
       "tab": "lo-nuevo",
       "cat": "PV SOBRA",
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/04/saphirus-textil-antitabaco.jpg",
       "brand": "NUEVO_TEMP",
-      "catalogName": "ANTITABACO",
-      "stock": 10
+      "stock": 8,
+      "catalogName": "ANTITABACO"
     },
     {
       "ean": "17",
@@ -15991,38 +15996,41 @@
     {
       "ean": "22",
       "name": "AROMATIZANTE TEXTIL SAPHIRUS 250 ML - Lavanda",
+      "desc": "",
       "price": 3820,
       "tab": "lo-nuevo",
       "cat": "PV SOBRA",
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/04/saphirus-textil-lavanda.jpg",
       "brand": "NUEVO_TEMP",
-      "catalogName": "LAVANDA",
-      "stock": 10
+      "stock": 9,
+      "catalogName": "LAVANDA"
     },
     {
       "ean": "23",
       "name": "AROMATIZANTE TEXTIL SAPHIRUS 250 ML - Lola",
+      "desc": "",
       "price": 3820,
       "tab": "lo-nuevo",
       "cat": "PV SOBRA",
       "subcat": "",
       "img": "https://cdn.batitienda.com/baticloud/images/product_picture_d7a8031854c745d7847c29088c3732e3_638826653288907942_0_m.webp",
       "brand": "NUEVO_TEMP",
-      "catalogName": "LOLA",
-      "stock": 10
+      "stock": 9,
+      "catalogName": "LOLA"
     },
     {
       "ean": "24",
       "name": "AROMATIZANTE TEXTIL SAPHIRUS 250 ML - Magnolia Y Fresias",
+      "desc": "",
       "price": 3820,
       "tab": "lo-nuevo",
       "cat": "PV SOBRA",
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/04/saphirus-textil-magnolia-y-fresias.jpg",
       "brand": "NUEVO_TEMP",
-      "catalogName": "MAGNOLIA Y FRESIAS",
-      "stock": 10
+      "stock": 9,
+      "catalogName": "MAGNOLIA Y FRESIAS"
     },
     {
       "ean": "25",
@@ -16039,14 +16047,15 @@
     {
       "ean": "26",
       "name": "AROMATIZANTE TEXTIL SAPHIRUS 250 ML - Violetas",
+      "desc": "",
       "price": 3820,
       "tab": "lo-nuevo",
       "cat": "PV SOBRA",
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/04/saphirus-textil-violetas.jpg",
       "brand": "NUEVO_TEMP",
-      "catalogName": "VIOLETAS",
-      "stock": 10
+      "stock": 9,
+      "catalogName": "VIOLETAS"
     },
     {
       "ean": "27",
@@ -16123,38 +16132,41 @@
     {
       "ean": "33",
       "name": "AROMATIZANTE TEXTIL - DISNEY LOTSO",
+      "desc": "",
       "price": 3820,
       "tab": "lo-nuevo",
       "cat": "PV SOBRA",
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2025/12/20251125-textil-disney-lotso-430x430.webp",
       "brand": "NUEVO_TEMP",
-      "catalogName": "LOTSO",
-      "stock": 10
+      "stock": 8,
+      "catalogName": "LOTSO"
     },
     {
       "ean": "34",
       "name": "AROMATIZANTE TEXTIL - DISNEY MICKEY",
+      "desc": "",
       "price": 3820,
       "tab": "lo-nuevo",
       "cat": "PV SOBRA",
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2025/12/20251125-textil-disney-mickey.webp",
       "brand": "NUEVO_TEMP",
-      "catalogName": "MICKEY",
-      "stock": 10
+      "stock": 8,
+      "catalogName": "MICKEY"
     },
     {
       "ean": "35",
       "name": "AROMATIZANTE TEXTIL SAPHIRUS 250 ML - Grossip Princess",
+      "desc": "",
       "price": 3820,
       "tab": "lo-nuevo",
       "cat": "PV SOBRA",
       "subcat": "",
       "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRhPBuzx9YZX-vDeIwXQVINCmlvVXCGB2oMGCmiBj1m8w&s=10",
       "brand": "NUEVO_TEMP",
-      "catalogName": "GROSSIP PRINCESS",
-      "stock": 10
+      "stock": 8,
+      "catalogName": "GROSSIP PRINCESS"
     },
     {
       "ean": "36",
@@ -16171,14 +16183,15 @@
     {
       "ean": "37",
       "name": "AROMATIZANTE TEXTIL - DISNEY STICH",
+      "desc": "",
       "price": 3820,
       "tab": "lo-nuevo",
       "cat": "PV SOBRA",
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2025/12/20251125-textil-disney-stitch.webp",
       "brand": "NUEVO_TEMP",
-      "catalogName": "STICH",
-      "stock": 10
+      "stock": 8,
+      "catalogName": "STICH"
     },
     {
       "ean": "38",
@@ -16898,14 +16911,15 @@
     {
       "ean": "98",
       "name": "SAHUMERIO SAPHIRUS CAJA - Incienso",
+      "desc": "",
       "price": 1600,
       "tab": "lo-nuevo",
       "cat": "PV SOBRA",
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2026/09/20260908-sahumerios-masala-incienso-saphirus-fb.webp",
       "brand": "NUEVO_TEMP",
-      "catalogName": "INCIENSO",
-      "stock": 24
+      "stock": 19,
+      "catalogName": "INCIENSO"
     },
     {
       "ean": "99",
@@ -16934,26 +16948,28 @@
     {
       "ean": "101",
       "name": "SAHUMERIO SAPHIRUS CAJA - Palo Santo",
+      "desc": "",
       "price": 1600,
       "tab": "lo-nuevo",
       "cat": "PV SOBRA",
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/04/2026_01_02-Sahumerios-Masala-Palo-Santo-Saphirus-fb.webp",
       "brand": "NUEVO_TEMP",
-      "catalogName": "PALO SANTO",
-      "stock": 24
+      "stock": 19,
+      "catalogName": "PALO SANTO"
     },
     {
       "ean": "102",
       "name": "SAHUMERIO SAPHIRUS CAJA - Patchouli",
+      "desc": "",
       "price": 1600,
       "tab": "lo-nuevo",
       "cat": "PV SOBRA",
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/04/2026_01_02-Sahumerios-Masala-Patchouli-Saphirus-fb.webp",
       "brand": "NUEVO_TEMP",
-      "catalogName": "PATCHOULI",
-      "stock": 24
+      "stock": 19,
+      "catalogName": "PATCHOULI"
     },
     {
       "ean": "103",
@@ -17421,38 +17437,41 @@
     {
       "ean": "134",
       "name": "AROMATIZADOR DEDITOS 500 ML",
+      "desc": "",
       "price": 8350,
       "tab": "lo-nuevo",
       "cat": "PV SOBRA",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/002/063/283/products/aromatizador-deditos-e0149e32ed69ba49e817231318647680-480-0.webp",
       "brand": "NUEVO_TEMP",
-      "catalogName": "DEDITOS",
-      "stock": 12
+      "stock": 10,
+      "catalogName": "DEDITOS"
     },
     {
       "ean": "135",
       "name": "AROMATIZADOR LEFRANCE 500 ML",
+      "desc": "",
       "price": 8350,
       "tab": "lo-nuevo",
       "cat": "PV SOBRA",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/002/063/283/products/aromatizador-lefrance-e82b0de7f0058ebaab17231318865943-480-0.webp",
       "brand": "NUEVO_TEMP",
-      "catalogName": "LEFRANCE",
-      "stock": 12
+      "stock": 10,
+      "catalogName": "LEFRANCE"
     },
     {
       "ean": "136",
       "name": "AROMATIZADOR ARRORRÓ 500 ML",
+      "desc": "",
       "price": 8350,
       "tab": "lo-nuevo",
       "cat": "PV SOBRA",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/002/063/283/products/aromatizador-arrorro-6e2f7383bfdc68be8017231316909913-480-0.webp",
       "brand": "NUEVO_TEMP",
-      "catalogName": "ARRORRÓ",
-      "stock": 12
+      "stock": 10,
+      "catalogName": "ARRORRÓ"
     },
     {
       "ean": "137",
@@ -17685,14 +17704,15 @@
     {
       "ean": "156",
       "name": "AROMATIZADOR MIMITOS 500 ML",
+      "desc": "",
       "price": 8350,
       "tab": "lo-nuevo",
       "cat": "PV SOBRA",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/002/063/283/products/aromatizador-500-mimitos-f933f17cc1072ea79117231307521964-480-0.webp",
       "brand": "NUEVO_TEMP",
-      "catalogName": "MIMITOS",
-      "stock": 6
+      "stock": 4,
+      "catalogName": "MIMITOS"
     },
     {
       "ean": "157",
