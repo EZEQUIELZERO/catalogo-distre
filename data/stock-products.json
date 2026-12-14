@@ -42,12 +42,14 @@
     {
       "ean": "7798184680011",
       "name": "AROMATIZANTE TEXTIL SAPHIRUS 250 ML - Limon",
+      "desc": "",
       "price": 3820,
       "tab": "saphirus",
       "cat": "TEXTIL 250 ML",
       "subcat": "",
       "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR6jeNpT6OArwQx-E5rYC9kYzu_UpshMvySCXoqy6NoKg&s=10",
       "brand": "SAPHIRUS",
+      "stock": 0,
       "catalogName": "LIMON",
       "bulto": 12,
       "descuentoBulto": 3
@@ -274,7 +276,7 @@
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/04/saphirus-textil-rocio.jpg",
       "brand": "SAPHIRUS",
-      "stock": 1,
+      "stock": 0,
       "catalogName": "ROCIO",
       "bulto": 12,
       "descuentoBulto": 3
@@ -1088,7 +1090,7 @@
       "subcat": "",
       "img": "https://borcas.com.ar/wp-content/uploads/2025/10/AROMATIZANTE-TEXTIL-FRUTOS-PATAGONICOS-250ML.jpg",
       "brand": "SAPHIRUS",
-      "stock": 1,
+      "stock": 0,
       "catalogName": "FRUTOS PATAGONICOS",
       "bulto": 12,
       "descuentoBulto": 3
@@ -1174,12 +1176,14 @@
     {
       "ean": "7798184686334",
       "name": "AROMATIZANTE TEXTIL SAPHIRUS 250 ML - Breeze",
+      "desc": "",
       "price": 3820,
       "tab": "saphirus",
       "cat": "TEXTIL 250 ML",
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2025/02/20250220-textil-breeze-sf-saphirus.jpg",
       "brand": "SAPHIRUS",
+      "stock": 0,
       "catalogName": "BREEZE",
       "bulto": 12,
       "descuentoBulto": 3
@@ -1507,7 +1511,7 @@
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/06/saphirus-difusores-flores-blancas.jpg",
       "brand": "SAPHIRUS",
-      "stock": 1,
+      "stock": 0,
       "catalogName": "FLORES BLANCAS",
       "bulto": 12,
       "descuentoBulto": 3
@@ -1586,12 +1590,14 @@
     {
       "ean": "7798184680745",
       "name": "DIFUSOR AROMATICO SAPHIRUS 125 ML - Uva",
+      "desc": "",
       "price": 5400,
       "tab": "saphirus",
       "cat": "DIFUSOR 125 ML",
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/06/saphirus-difusores-uva.jpg",
       "brand": "SAPHIRUS",
+      "stock": 0,
       "catalogName": "UVA",
       "bulto": 12,
       "descuentoBulto": 3
@@ -1746,12 +1752,14 @@
     {
       "ean": "7798184681032",
       "name": "DIFUSOR AROMATICO SAPHIRUS 125 ML - Bebe",
+      "desc": "",
       "price": 5400,
       "tab": "saphirus",
       "cat": "DIFUSOR 125 ML",
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/06/saphirus-difusores-bebe.jpg",
       "brand": "SAPHIRUS",
+      "stock": 0,
       "catalogName": "BEBE",
       "bulto": 12,
       "descuentoBulto": 3
@@ -2017,7 +2025,7 @@
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/06/saphirus-difusores-rocio.jpg",
       "brand": "SAPHIRUS",
-      "stock": 2,
+      "stock": 0,
       "catalogName": "ROCIO",
       "bulto": 12,
       "descuentoBulto": 3
@@ -2322,7 +2330,7 @@
       "subcat": "",
       "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTQ5aFmEgXiCyKOmrVOiTftkJHEI5OyptR5eVJABlqlQA&s=10",
       "brand": "SAPHIRUS",
-      "stock": 1,
+      "stock": 0,
       "catalogName": "FRUTOS PATAGONICOS",
       "bulto": 12,
       "descuentoBulto": 3
@@ -4224,7 +4232,7 @@
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/06/saphirus-aerosoles-breeze.jpg",
       "brand": "SAPHIRUS",
-      "stock": 1,
+      "stock": 0,
       "catalogName": "BREEZE",
       "bulto": 12,
       "descuentoBulto": 3
@@ -4542,7 +4550,7 @@
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2025/12/20251125-textil-disney-lotso-430x430.webp",
       "brand": "SAPHIRUS",
-      "stock": 1,
+      "stock": 0,
       "catalogName": "LOTSO",
       "bulto": 12,
       "descuentoBulto": 3
@@ -4624,7 +4632,7 @@
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2025/12/20251125-textil-disney-minnie.webp",
       "brand": "SAPHIRUS",
-      "stock": 3,
+      "stock": 2,
       "catalogName": "MINNIE",
       "bulto": 12,
       "descuentoBulto": 3
