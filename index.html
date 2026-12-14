@@ -721,9 +721,18 @@
     border-right:1px solid var(--border);
     display:flex;flex-direction:column;
     padding:24px 16px;overflow-y:auto;
+    transition:width .22s ease,padding .22s ease,opacity .18s ease,transform .22s ease;
   }
+  .admin-sidebar-head-row{display:flex;align-items:center;justify-content:space-between;gap:8px;}
   .admin-sidebar-head h2{margin:0;font-size:1.1rem;letter-spacing:.4px;}
   .admin-sidebar-head p{margin:6px 0 0;color:var(--text-dim);font-size:.74rem;line-height:1.4;}
+  .admin-sidebar-collapse-btn{
+    width:32px;height:32px;border-radius:8px;border:1px solid var(--border);
+    background:var(--card);color:var(--text);font-size:.86rem;font-weight:800;
+    cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;
+    transition:border-color .15s,background .15s;
+  }
+  .admin-sidebar-collapse-btn:hover{border-color:var(--accent);}
   .admin-sidebar-nav{
     display:flex;flex-direction:column;gap:6px;margin-top:26px;
   }
@@ -732,9 +741,29 @@
     border-radius:10px;
   }
   .admin-sidebar-foot{margin-top:auto;display:flex;flex-direction:column;gap:8px;padding-top:20px;border-top:1px solid var(--border);}
-  .admin-main{flex:1;overflow-y:auto;padding:30px 34px 70px;}
-  .admin-main-inner{max-width:1240px;margin:0 auto;width:100%;}
+  .admin-sidebar-backdrop{display:none;}
+  .admin-main{flex:1;min-width:0;overflow-y:auto;padding:24px 34px 70px;}
+  .admin-main-inner{max-width:1240px;margin:0 auto;width:100%;transition:max-width .22s ease;}
   .admin-main-inner h2{margin:0 0 4px;font-size:1.35rem;}
+  .admin-topbar{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+    margin-bottom:14px;padding:8px 12px;border-radius:12px;
+    background:var(--bg-soft);border:1px solid var(--border);
+  }
+  .admin-topbar-left{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+  .admin-topbar-toggle{margin:0;padding:7px 12px;font-size:.82rem;}
+  .admin-topbar-section{
+    display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;
+    background:var(--accent-soft);border:1px solid var(--accent);color:var(--text);
+    font-size:.78rem;font-weight:800;
+  }
+  @media(min-width:961px){
+    .admin-page.sidebar-collapsed .admin-sidebar{
+      width:0;min-width:0;padding-left:0;padding-right:0;border-right:none;
+      overflow:hidden;opacity:0;pointer-events:none;
+    }
+    .admin-page.sidebar-collapsed .admin-main-inner{max-width:1460px;}
+  }
   .admin-section-title{font-size:.95rem;}
   .toggle-all-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px;}
 
@@ -783,14 +812,16 @@
   .range-val{min-width:52px;text-align:right;font-family:monospace;font-size:.82rem;color:var(--accent);font-weight:700;}
 
   @media(max-width:960px){
-    .admin-page{flex-direction:column;}
-    .admin-sidebar{width:100%;flex-direction:row;flex-wrap:wrap;align-items:center;gap:10px 14px;border-right:none;border-bottom:1px solid var(--border);padding:12px 16px;}
-    .admin-sidebar-head{flex-shrink:0;}
-    .admin-sidebar-head p{display:none;}
-    .admin-sidebar-nav{flex-direction:row;flex-wrap:wrap;margin:0;gap:6px;}
-    .admin-sidebar-nav .admin-subnav-btn{padding:8px 12px;width:auto;font-size:.78rem;}
-    .admin-sidebar-foot{margin:0;padding:0;border:none;flex-direction:row;}
-    .admin-main{padding:20px 16px 60px;}
+    .admin-sidebar{
+      position:fixed;left:0;top:0;bottom:0;width:270px;max-width:84vw;z-index:120;
+      transform:translateX(-105%);box-shadow:4px 0 24px rgba(0,0,0,.38);
+      padding:20px 16px;border-right:1px solid var(--border);
+    }
+    .admin-page.sidebar-mobile-open .admin-sidebar{transform:translateX(0);}
+    .admin-page.sidebar-mobile-open .admin-sidebar-backdrop{
+      display:block;position:fixed;inset:0;z-index:115;background:rgba(0,0,0,.5);
+    }
+    .admin-main{padding:16px 14px 60px;}
   }
 
   /* ---------- CARGAR STOCK (ESCANER) ---------- */
@@ -1146,23 +1177,40 @@
 
   .dep-items-wrap{
     overflow-x:auto;border:1px solid var(--border);border-radius:12px;background:var(--card);
+    max-height:58vh;overflow-y:auto;
   }
   .dep-items-table{width:100%;border-collapse:collapse;font-size:.8rem;min-width:740px;}
   .dep-items-table th,.dep-items-table td{padding:9px 10px;border-bottom:1px solid var(--border);text-align:left;vertical-align:middle;}
-  .dep-items-table th{background:var(--bg-soft);font-size:.7rem;text-transform:uppercase;letter-spacing:.4px;color:var(--text-dim);}
+  .dep-items-table th{background:var(--bg-soft);font-size:.7rem;text-transform:uppercase;letter-spacing:.4px;color:var(--text-dim);position:sticky;top:0;z-index:2;}
   .dep-items-table tr:last-child td{border-bottom:none;}
   .dep-items-table tr.row-ok{background:rgba(37,211,102,.06);}
   .dep-items-table tr.row-short{background:rgba(212,138,24,.07);}
   .dep-items-table tr.row-added{background:rgba(59,130,246,.07);}
+  .dep-items-table tr.row-last-added{
+    background:rgba(212,175,55,.16);
+    box-shadow:inset 4px 0 0 var(--accent);
+  }
+  .dep-last-added-badge{
+    display:inline-flex;align-items:center;gap:3px;padding:1px 7px;margin-left:6px;
+    border-radius:999px;font-size:.66rem;font-weight:800;
+    background:var(--accent-soft);border:1px solid var(--accent);color:var(--text);
+    vertical-align:middle;
+  }
+  .dep-ws-filter-bar{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+    padding:10px 12px;border-radius:12px;background:var(--bg-soft);border:1px solid var(--border);
+  }
+  .dep-ws-filter-bar .price-input{flex:1;min-width:210px;}
   .dep-etiq-cell{text-align:right;white-space:nowrap;}
   .dep-etiq-price{font-family:monospace;font-weight:800;color:#1d4ed8;display:block;line-height:1.15;}
   .dep-etiq-pct{font-size:.68rem;font-weight:700;color:var(--text-dim);display:block;}
   [data-tab-theme=""] .dep-etiq-price,[data-tab-theme="oscuro"] .dep-etiq-price{color:#93c5fd;}
-  .dep-qty-ctrl{display:inline-flex;align-items:center;gap:4px;}
-  .dep-qty-ctrl input{width:58px;text-align:center;padding:5px 6px;font-weight:700;}
+  .dep-qty-ctrl{display:inline-flex;align-items:center;gap:5px;}
+  .dep-qty-ctrl input{width:58px;text-align:center;padding:6px 6px;font-weight:700;min-height:34px;}
   .dep-mini-btn{
-    padding:5px 8px;border-radius:6px;border:1px solid var(--border);background:var(--bg-soft);
-    color:var(--text);font-weight:700;cursor:pointer;font-size:.76rem;line-height:1;
+    min-width:34px;min-height:34px;padding:6px 10px;border-radius:8px;border:1px solid var(--border);background:var(--bg-soft);
+    color:var(--text);font-weight:800;cursor:pointer;font-size:.82rem;line-height:1;
+    display:inline-flex;align-items:center;justify-content:center;
   }
   .dep-mini-btn:hover{border-color:var(--accent);}
   .dep-diff-pill{display:inline-block;padding:2px 7px;border-radius:999px;font-size:.7rem;font-weight:800;white-space:nowrap;}
@@ -1183,10 +1231,31 @@
     padding:6px 8px;border-radius:8px;background:var(--bg-soft);font-size:.78rem;
   }
   .dep-ws-actions{
+    position:sticky;bottom:0;z-index:15;
     display:flex;gap:10px;flex-wrap:wrap;align-items:center;
     padding:12px 14px;border-radius:12px;background:var(--card);border:1px solid var(--border);
+    box-shadow:0 -6px 20px rgba(0,0,0,.22);
   }
   .dep-ws-actions .btn{margin:0;padding:10px 15px;font-size:.84rem;}
+  .dep-merge-suggestions-bar{
+    background:rgba(212,175,55,.11);border:1.5px solid rgba(212,175,55,.55);border-radius:12px;
+    padding:10px 14px;margin-bottom:12px;display:flex;flex-direction:column;gap:8px;
+  }
+  .dep-merge-chips{display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
+  .merge-entry-list{display:flex;flex-direction:column;gap:8px;max-height:36vh;overflow-y:auto;margin:10px 0;}
+  .merge-entry-row{
+    display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border-radius:10px;
+    border:1px solid var(--border);background:var(--bg-soft);cursor:pointer;
+  }
+  .merge-entry-row input[type="checkbox"]{width:16px;height:16px;margin-top:2px;accent-color:var(--accent);flex-shrink:0;}
+  .merge-preview-box{
+    background:var(--bg-soft);border:1px solid var(--border);border-radius:10px;padding:10px 12px;
+    font-size:.8rem;line-height:1.45;max-height:26vh;overflow-y:auto;
+  }
+  .admin-danger-warn{
+    background:rgba(224,85,95,.12);border:1px solid rgba(224,85,95,.45);border-radius:10px;
+    padding:9px 12px;font-size:.78rem;color:var(--danger);font-weight:700;margin-top:8px;
+  }
 
   .remito-preview-frame{
     background:#cbd5e1;color:#111111;border:1px solid #94a3b8;border-radius:10px;
@@ -1822,9 +1891,13 @@
 
 <!-- ================= PANEL ADMIN (PÁGINA COMPLETA) ================= -->
 <div class="admin-page" id="adminPage">
+  <div class="admin-sidebar-backdrop" id="adminSidebarBackdrop"></div>
   <aside class="admin-sidebar">
     <div class="admin-sidebar-head">
-      <h2>Panel de administración</h2>
+      <div class="admin-sidebar-head-row">
+        <h2>Panel de administración</h2>
+        <button type="button" class="admin-sidebar-collapse-btn" id="adminSidebarCollapseBtn" title="Ocultar menú lateral" aria-label="Ocultar menú lateral">◀</button>
+      </div>
       <p>Gestioná el catálogo, los productos y la configuración de la web.</p>
     </div>
 
@@ -1851,6 +1924,12 @@
 
   <main class="admin-main">
     <div class="admin-main-inner">
+      <div class="admin-topbar">
+        <div class="admin-topbar-left">
+          <button type="button" class="btn btn-gray btn-auto admin-topbar-toggle" id="adminSidebarToggleBtn">☰ Menú</button>
+          <span class="admin-topbar-section" id="adminActiveSectionLabel">General</span>
+        </div>
+      </div>
       <h2>Panel de administración</h2>
       <p class="admin-note">Todos los cambios (precios, visibilidad, productos, pestañas, personalización y WhatsApp) se guardan en GitHub para que se vean en cualquier navegador.</p>
 
@@ -1960,6 +2039,8 @@
             <button type="button" class="btn btn-whatsapp btn-auto" id="depNewOrderBtn">➕ Nuevo pedido</button>
             <button type="button" class="btn btn-gray btn-auto" id="depRefreshBtn">🔄 Actualizar pedidos</button>
             <button type="button" class="btn btn-gold btn-auto" id="depOpenRemitoCfgBtn">🎨 Personalizar remito</button>
+            <button type="button" class="btn btn-gold btn-auto" id="depAdminBulkExportBtn" style="display:none;">📥 Exportar pedidos (Excel)</button>
+            <button type="button" class="btn btn-danger btn-auto" id="depAdminHistoryBtn" style="display:none;">🧹 Limpiar historial</button>
           </div>
         </div>
 
@@ -2016,6 +2097,7 @@
           <div class="admin-toolbar">
             <input type="text" id="depSearchInput" class="price-input" placeholder="🔍 Buscar pedido por cliente, N° venta, localidad o estado...">
           </div>
+          <div id="depMergeSuggestionsBar" class="dep-merge-suggestions-bar" style="display:none;"></div>
           <div id="depOrdersList"></div>
         </div>
 
@@ -2032,6 +2114,7 @@
               </div>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+              <button type="button" class="btn btn-gold btn-auto" id="depWsMergeClientBtn" style="display:none;margin:0;padding:8px 12px;font-size:.78rem;">🔗 Unificar pedidos</button>
               <button type="button" class="btn btn-gold btn-auto" id="depChangeClientBtn" style="display:none;margin:0;padding:8px 12px;font-size:.78rem;">👤 Cambiar cliente</button>
               <button type="button" class="btn btn-gray btn-auto" id="depMatchAllBtn" style="margin:0;padding:8px 12px;font-size:.78rem;">✓ Armar todo igual a lo pedido</button>
             </div>
@@ -2213,6 +2296,15 @@
             <p class="admin-note" id="dqStatus" style="margin:2px 0 0;"></p>
           </div>
 
+          <div class="dep-ws-filter-bar" id="depWsFilterBar">
+            <input type="text" id="depWsItemSearch" class="price-input" placeholder="🔍 Filtrar tabla de productos (nombre o EAN)...">
+            <div class="dep-ready-filters" id="depWsItemPills">
+              <button type="button" class="dep-ready-filter-btn active" data-dep-ws-filter="all">Todos</button>
+              <button type="button" class="dep-ready-filter-btn" data-dep-ws-filter="pending">⏳ Pendientes</button>
+              <button type="button" class="dep-ready-filter-btn" data-dep-ws-filter="done">✓ Completos</button>
+            </div>
+          </div>
+
           <div class="dep-items-wrap">
             <table class="dep-items-table">
               <thead>
@@ -2275,7 +2367,9 @@
             <button type="button" class="btn btn-gray btn-auto" id="depSavePartialBtn">⏳ Guardar parcial (en espera)</button>
             <button type="button" class="btn btn-close btn-auto" id="depPrintRemitoBtn">🖨️ Vista previa / Imprimir Remito</button>
             <button type="button" class="btn btn-gold btn-auto" id="depExportOrderBtn">📊 Exportar pedido (Excel)</button>
+            <button type="button" class="btn btn-gold btn-auto" id="depExportFacturadoBtn" style="display:none;">🧾 Exportar Facturado</button>
             <button type="button" class="btn btn-danger btn-auto" id="depCancelOrderBtn">❌ Cancelar pedido</button>
+            <button type="button" class="btn btn-danger btn-auto" id="depDeleteOrderBtn" style="display:none;">🗑 Eliminar pedido</button>
             <button type="button" class="btn btn-whatsapp btn-auto" id="depFinishOrderBtn">✅ Finalizar armado (Pedido listo)</button>
           </div>
           <p class="admin-note" id="depWsStatus" style="margin:0;"></p>
@@ -3260,6 +3354,7 @@
           </select>
           <button type="button" class="btn btn-gold btn-auto" id="remitoOpenCfgFromPrevBtn" style="margin:0;padding:8px 12px;font-size:.8rem;">🎨 Personalizar</button>
           <button type="button" class="btn btn-gold btn-auto" id="remitoExportExcelBtn" style="margin:0;padding:8px 12px;font-size:.8rem;">📊 Exportar Excel</button>
+          <button type="button" class="btn btn-gold btn-auto" id="remitoExportFacturadoBtn" style="display:none;margin:0;padding:8px 12px;font-size:.8rem;">🧾 Exportar Facturado</button>
           <button type="button" class="btn btn-whatsapp btn-auto" id="remitoDoPrintBtn" style="margin:0;padding:8px 14px;font-size:.82rem;">🖨️ Imprimir / PDF</button>
         </div>
       </div>
@@ -3579,6 +3674,164 @@
         <button type="button" class="btn btn-close btn-auto" id="coCancelBtn">Volver</button>
       </div>
       <p class="admin-note" id="coStatus"></p>
+    </div>
+  </div>
+</div>
+
+<!-- ================= MODAL UNIFICAR PEDIDOS DE CLIENTE ================= -->
+<div class="overlay" id="mergeOrdersOverlay">
+  <div class="modal" style="max-width:680px;">
+    <button class="modal-close" id="moClose" aria-label="Cerrar">✕</button>
+    <div class="admin-body">
+      <h2 style="margin-bottom:4px;">🔗 Unificar pedidos del cliente</h2>
+      <p class="admin-note" id="moSubtitle" style="margin:0 0 8px;"></p>
+
+      <div style="font-size:.82rem;font-weight:700;">Seleccioná los pedidos / eventos a unificar (mínimo 2):</div>
+      <div class="merge-entry-list" id="moEntriesList"></div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="moVendedor">Vendedor</label>
+          <input type="text" id="moVendedor" class="price-input" list="vendedoresDatalist" placeholder="Opcional">
+        </div>
+        <div class="field">
+          <label for="moNote">Nota del pedido unificado</label>
+          <input type="text" id="moNote" class="price-input" placeholder="Se combinan notas automáticamente">
+        </div>
+      </div>
+
+      <div style="font-size:.82rem;font-weight:700;margin-top:10px;margin-bottom:4px;">Vista previa del pedido unificado:</div>
+      <div class="merge-preview-box" id="moPreviewBox"></div>
+      <p class="admin-note" style="margin:6px 0 0;">La unificación suma cantidades por EAN sin modificar el stock actual de <b>EN STOCK</b> en GitHub (los pedidos de Pre-venta, Portal y Faltantes aportan 0 descontado hasta armarse).</p>
+
+      <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-gold btn-auto" id="moMergeOnlyBtn">🔗 Unificar pedidos</button>
+        <button type="button" class="btn btn-whatsapp btn-auto" id="moMergeAndPackBtn">🔧 Unificar y armar ahora</button>
+        <button type="button" class="btn btn-close btn-auto" id="moCancelBtn">Cancelar</button>
+      </div>
+      <p class="admin-note" id="moStatus" style="margin-top:8px;"></p>
+    </div>
+  </div>
+</div>
+
+<!-- ================= MODAL ELIMINAR PEDIDO DEFINITIVAMENTE (SOLO ADMIN) ================= -->
+<div class="overlay" id="deleteOrderOverlay">
+  <div class="modal" style="max-width:560px;">
+    <button class="modal-close" id="delOrderClose" aria-label="Cerrar">✕</button>
+    <div class="admin-body">
+      <h2>🗑 Eliminar pedido definitivamente</h2>
+      <p class="admin-note" id="delOrderTitle" style="font-weight:700;color:var(--text);margin-bottom:4px;"></p>
+      <p class="admin-note" id="delOrderSummary" style="margin-bottom:10px;"></p>
+
+      <div style="font-size:.82rem;font-weight:700;margin-bottom:6px;">Stock descontado en EN STOCK:</div>
+      <div id="delOrderStockPreview" class="sale-stock-preview" style="max-height:150px;margin-bottom:10px;"></div>
+
+      <label class="sale-stock-check"><input type="checkbox" id="delOrderRestoreStock"> Devolver unidades descontadas a <b>EN STOCK</b> (GitHub + Sheets)</label>
+      <label class="sale-stock-check" style="margin-top:8px;"><input type="checkbox" id="delOrderDeleteCobros" checked> Eliminar también los cobros vinculados en <b>COBROS</b> (recalcula Cta. Cte.)</label>
+      <div class="admin-danger-warn">⚠ Esta acción elimina el pedido de VENTAS, VENTAS_DETALLE, FALTANTES y DEVOLUCIONES vinculados. No se puede deshacer.</div>
+
+      <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-danger btn-auto" id="delOrderConfirmBtn">🗑 Eliminar definitivamente</button>
+        <button type="button" class="btn btn-close btn-auto" id="delOrderCancelBtn">Cancelar</button>
+      </div>
+      <p class="admin-note" id="delOrderStatus" style="margin-top:8px;"></p>
+    </div>
+  </div>
+</div>
+
+<!-- ================= MODAL LIMPIAR HISTORIAL DE DEPÓSITO (SOLO ADMIN) ================= -->
+<div class="overlay" id="adminPurgeHistoryOverlay">
+  <div class="modal" style="max-width:640px;">
+    <button class="modal-close" id="purgeClose" aria-label="Cerrar">✕</button>
+    <div class="admin-body">
+      <h2>🧹 Limpiar historial de Depósito (Solo Admin)</h2>
+      <p class="admin-note" style="margin:0 0 10px;">Eliminá registros históricos filtrados por fecha. No modifica el stock en GitHub.</p>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="purgeDateFrom">Desde fecha</label>
+          <input type="date" id="purgeDateFrom" class="price-input">
+        </div>
+        <div class="field">
+          <label for="purgeDateTo">Hasta fecha</label>
+          <input type="date" id="purgeDateTo" class="price-input">
+        </div>
+      </div>
+      <div class="dep-ready-filters" style="margin:8px 0 12px;">
+        <button type="button" class="dep-ready-filter-btn" data-purge-preset="7d">Últimos 7 días</button>
+        <button type="button" class="dep-ready-filter-btn" data-purge-preset="30d">Últimos 30 días</button>
+        <button type="button" class="dep-ready-filter-btn" data-purge-preset="prevmonth">Mes pasado</button>
+        <button type="button" class="dep-ready-filter-btn" data-purge-preset="older30">Más antiguos que 30 días</button>
+        <button type="button" class="dep-ready-filter-btn" data-purge-preset="all">Todo el historial</button>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <label class="sale-stock-check"><input type="checkbox" id="purgeChkCancelled" checked> Pedidos <b>Cancelados</b></label>
+        <label class="sale-stock-check"><input type="checkbox" id="purgeChkPortal" checked> Pedidos de <b>Portal clientes</b> (Confirmados / Rechazados)</label>
+        <label class="sale-stock-check"><input type="checkbox" id="purgeChkMissing" checked> <b>Faltantes</b> resueltos</label>
+        <label class="sale-stock-check"><input type="checkbox" id="purgeChkReturns" checked> <b>Devoluciones</b> procesadas (Reingresadas / Descartadas)</label>
+        <label class="sale-stock-check"><input type="checkbox" id="purgeChkDelivered"> Pedidos <b>Entregados</b> <span style="color:var(--danger);font-size:.76rem;">(⚠ borra ventas entregadas de VENTAS)</span></label>
+        <label class="sale-stock-check" style="margin-top:4px;padding-top:8px;border-top:1px dashed var(--border);"><input type="checkbox" id="purgeChkCobros" checked> Eliminar también cobros vinculados a las ventas purgadas</label>
+      </div>
+
+      <div id="purgeDeliveredWarning" class="admin-danger-warn" style="display:none;">
+        ⚠ Atención: marcaste <b>Entregados</b>. Esto borrará ventas históricas entregadas de Sheets y recalculará los saldos de clientes.
+      </div>
+      <div id="purgePreviewBox" class="sale-stock-preview" style="margin-top:10px;max-height:140px;"></div>
+
+      <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-danger btn-auto" id="purgeConfirmBtn">🧹 Limpiar registros seleccionados</button>
+        <button type="button" class="btn btn-close btn-auto" id="purgeCancelBtn">Cancelar</button>
+      </div>
+      <p class="admin-note" id="purgeStatus" style="margin-top:8px;"></p>
+    </div>
+  </div>
+</div>
+
+<!-- ================= MODAL EXPORTAR PEDIDOS POR FECHAS (SOLO ADMIN) ================= -->
+<div class="overlay" id="adminExportOrdersOverlay">
+  <div class="modal" style="max-width:620px;">
+    <button class="modal-close" id="bulkExpClose" aria-label="Cerrar">✕</button>
+    <div class="admin-body">
+      <h2>📥 Exportar pedidos a Excel (Solo Admin)</h2>
+      <p class="admin-note" style="margin:0 0 10px;">Genera un Excel con 3 hojas: <b>Resumen Pedidos</b>, <b>Detalle Productos</b> y <b>Consolidado Productos</b>.</p>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="bulkExpDateFrom">Desde fecha</label>
+          <input type="date" id="bulkExpDateFrom" class="price-input">
+        </div>
+        <div class="field">
+          <label for="bulkExpDateTo">Hasta fecha</label>
+          <input type="date" id="bulkExpDateTo" class="price-input">
+        </div>
+      </div>
+      <div class="dep-ready-filters" style="margin:8px 0 12px;">
+        <button type="button" class="dep-ready-filter-btn" data-bulkexp-preset="today">Hoy</button>
+        <button type="button" class="dep-ready-filter-btn" data-bulkexp-preset="7d">Últimos 7 días</button>
+        <button type="button" class="dep-ready-filter-btn" data-bulkexp-preset="30d">Últimos 30 días</button>
+        <button type="button" class="dep-ready-filter-btn" data-bulkexp-preset="month">Mes actual</button>
+        <button type="button" class="dep-ready-filter-btn" data-bulkexp-preset="prevmonth">Mes pasado</button>
+        <button type="button" class="dep-ready-filter-btn" data-bulkexp-preset="all">Todos</button>
+      </div>
+
+      <div style="font-size:.82rem;font-weight:700;margin-bottom:6px;">Estados de Depósito a incluir:</div>
+      <div class="dep-ready-filters" style="margin-bottom:10px;">
+        <label class="sale-stock-check"><input type="checkbox" class="bulk-exp-status" value="PARA_ARMAR" checked> Para armar</label>
+        <label class="sale-stock-check"><input type="checkbox" class="bulk-exp-status" value="EN_ESPERA" checked> En espera</label>
+        <label class="sale-stock-check"><input type="checkbox" class="bulk-exp-status" value="PREVENTA" checked> Pre-venta</label>
+        <label class="sale-stock-check"><input type="checkbox" class="bulk-exp-status" value="LISTO" checked> Listos</label>
+        <label class="sale-stock-check"><input type="checkbox" class="bulk-exp-status" value="ENTREGADO" checked> Entregados</label>
+        <label class="sale-stock-check"><input type="checkbox" class="bulk-exp-status" value="CANCELADO"> Cancelados</label>
+      </div>
+      <label class="sale-stock-check"><input type="checkbox" id="bulkExpOnlyFacturaA"> Solo pedidos con <b>Factura A hecha</b></label>
+
+      <div id="bulkExpPreview" class="sale-stock-preview" style="margin-top:10px;"></div>
+
+      <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-gold btn-auto" id="bulkExpDownloadBtn">📊 Descargar Excel (.xlsx)</button>
+        <button type="button" class="btn btn-close btn-auto" id="bulkExpCancelBtn">Cancelar</button>
+      </div>
     </div>
   </div>
 </div>
@@ -4453,7 +4706,7 @@ function isPortalConfigured(){
 const ROLE_SHEETS_ACTIONS = {
   vendedor: new Set(['getClients', 'getOrders', 'getReturns', 'confirmDelivery', 'createClient', 'updateClientFiscal', 'registerSale', 'getClientLedger', 'getClientPortalOrders', 'confirmClientPortalOrder', 'rejectClientPortalOrder']),
   cliente: new Set([]),
-  deposito: new Set(['getOrders', 'getClients', 'createClient', 'updateClientFiscal', 'registerSale', 'saveOrderPacking', 'confirmDelivery', 'reopenOrderToPacking', 'setOrderFacturaA', 'getMissingItems', 'updateMissingStatus', 'assignOrderRoute', 'getReturns', 'confirmReturnRestock', 'activatePreventaOrder', 'cancelOrder', 'registerPayment', 'getClientLedger', 'getClientPortalOrders', 'confirmClientPortalOrder', 'rejectClientPortalOrder']),
+  deposito: new Set(['getOrders', 'getClients', 'createClient', 'updateClientFiscal', 'registerSale', 'saveOrderPacking', 'mergeOrders', 'confirmDelivery', 'reopenOrderToPacking', 'setOrderFacturaA', 'getMissingItems', 'updateMissingStatus', 'assignOrderRoute', 'getReturns', 'confirmReturnRestock', 'activatePreventaOrder', 'cancelOrder', 'registerPayment', 'getClientLedger', 'getClientPortalOrders', 'confirmClientPortalOrder', 'rejectClientPortalOrder']),
   repartidor: new Set(['getOrders', 'getClients', 'confirmDelivery', 'getReturns'])
 };
 async function sheetsApi(action, payload = {}){
@@ -5544,6 +5797,10 @@ const confirmPortalOrderOverlay = document.getElementById('confirmPortalOrderOve
 const depChangeClientOverlay = document.getElementById('depChangeClientOverlay');
 const depMissingConfirmOverlay = document.getElementById('depMissingConfirmOverlay');
 const routeAssignOverlay = document.getElementById('routeAssignOverlay');
+const mergeOrdersOverlay = document.getElementById('mergeOrdersOverlay');
+const deleteOrderOverlay = document.getElementById('deleteOrderOverlay');
+const adminPurgeHistoryOverlay = document.getElementById('adminPurgeHistoryOverlay');
+const adminExportOrdersOverlay = document.getElementById('adminExportOrdersOverlay');
 
 document.getElementById('adminIconBtn').addEventListener('click', () => {
   const role = getCurrentRole();
@@ -5625,6 +5882,39 @@ document.getElementById('loginUser').addEventListener('keydown', (e) => { if(e.k
    PANEL ADMIN / DEPÓSITO (página completa)
    ====================================================== */
 const adminPage = document.getElementById('adminPage');
+const ADMIN_SIDEBAR_COLLAPSED_KEY = 'distre_admin_sidebar_collapsed';
+
+function isAdminMobileViewport(){
+  return typeof window !== 'undefined' && window.innerWidth <= 960;
+}
+function applyAdminSidebarCollapsedState(){
+  if(!adminPage) return;
+  const collapsed = storageGet(ADMIN_SIDEBAR_COLLAPSED_KEY) === '1';
+  adminPage.classList.toggle('sidebar-collapsed', collapsed);
+  const collapseBtn = document.getElementById('adminSidebarCollapseBtn');
+  if(collapseBtn){
+    collapseBtn.title = collapsed ? 'Expandir menú lateral' : 'Ocultar menú lateral';
+  }
+}
+function closeMobileAdminSidebar(){
+  if(adminPage) adminPage.classList.remove('sidebar-mobile-open');
+}
+function toggleAdminSidebar(){
+  if(!adminPage) return;
+  if(isAdminMobileViewport()){
+    adminPage.classList.toggle('sidebar-mobile-open');
+  } else {
+    const next = !adminPage.classList.contains('sidebar-collapsed');
+    adminPage.classList.toggle('sidebar-collapsed', next);
+    storageSet(ADMIN_SIDEBAR_COLLAPSED_KEY, next ? '1' : '0');
+  }
+}
+function syncAdminTopbarLabel(section){
+  const lbl = document.getElementById('adminActiveSectionLabel');
+  if(!lbl) return;
+  const activeBtn = document.querySelector(`.admin-subnav-btn[data-section="${section}"]`);
+  lbl.textContent = (activeBtn && activeBtn.textContent.trim()) || section || 'General';
+}
 
 function openAdminPanel(initialSection = null){
   const role = getCurrentRole();
@@ -5668,6 +5958,8 @@ function openAdminPanel(initialSection = null){
   const defaultSec = initialSection && canAccessAdminSection(initialSection)
     ? initialSection
     : (role === 'deposito' ? 'deposito' : ((role === 'repartidor' || role === 'vendedor') ? 'rutas' : 'general'));
+  applyAdminSidebarCollapsedState();
+  closeMobileAdminSidebar();
   switchAdminSection(defaultSec);
   adminPage.classList.add('open');
   document.body.style.overflow = 'hidden';
@@ -5680,6 +5972,7 @@ function closeAdminPage(){
   scanSessionLog = [];
   if(typeof hideScanNotFound === 'function') hideScanNotFound();
   updateAdminSaveBar();
+  closeMobileAdminSidebar();
   adminPage.classList.remove('open');
   document.body.style.overflow = '';
   return true;
@@ -5706,6 +5999,9 @@ function performLogout(){
   if(typeof routeAssignOverlay !== 'undefined' && routeAssignOverlay?.classList.contains('open')){
     closeOverlayEl(routeAssignOverlay);
   }
+  [mergeOrdersOverlay, deleteOrderOverlay, adminPurgeHistoryOverlay, adminExportOrdersOverlay].forEach(ov => {
+    if(ov?.classList.contains('open')) closeOverlayEl(ov);
+  });
   currentUser = null;
   isAdmin = false;
   saveSessionUser(null);
@@ -5719,6 +6015,9 @@ function performLogout(){
   if(typeof depDraftFromMissingIds !== 'undefined') depDraftFromMissingIds = [];
   if(typeof depChangeClientTargetId !== 'undefined') depChangeClientTargetId = null;
   if(typeof depMissingConfirmState !== 'undefined') depMissingConfirmState = null;
+  if(typeof activeDepOrder !== 'undefined') activeDepOrder = null;
+  if(typeof mergeModalState !== 'undefined') mergeModalState = null;
+  if(typeof deleteOrderTarget !== 'undefined') deleteOrderTarget = null;
   syncAdminAuthUI();
   setActiveCatalog('stock', { force: true, silent: true });
   showToast('Sesión cerrada');
@@ -5745,6 +6044,8 @@ const ADMIN_SECTION_IDS = {
 function switchAdminSection(section){
   if(!canAccessAdminSection(section)) return;
   document.querySelectorAll('.admin-subnav-btn').forEach(b => b.classList.toggle('active', b.dataset.section === section));
+  syncAdminTopbarLabel(section);
+  closeMobileAdminSidebar();
   Object.values(ADMIN_SECTION_IDS).forEach(id => {
     const el = document.getElementById(id);
     if(el) el.style.display = 'none';
@@ -5798,6 +6099,12 @@ function switchAdminSection(section){
 document.querySelectorAll('.admin-subnav-btn').forEach(btn => {
   btn.addEventListener('click', () => switchAdminSection(btn.dataset.section));
 });
+document.getElementById('adminSidebarToggleBtn')?.addEventListener('click', toggleAdminSidebar);
+document.getElementById('adminSidebarCollapseBtn')?.addEventListener('click', () => {
+  if(isAdminMobileViewport()) closeMobileAdminSidebar();
+  else toggleAdminSidebar();
+});
+document.getElementById('adminSidebarBackdrop')?.addEventListener('click', closeMobileAdminSidebar);
 
 let adminSelected = new Set();
 let adminSearchQuery = '';
@@ -7956,6 +8263,7 @@ let ordersLoadPromise = null;
 let activeDepTab = 'pending';
 let activeDepReadyFaFilter = 'all';
 let activeDepOrder = null;
+let depWsItemFilter = 'all';
 let depFiscalEditOpen = false;
 let depScannedItem = null;
 let depQuickAddCode = '';
@@ -7963,6 +8271,8 @@ let depQuickAddQty = 1;
 let remitoTargetOrder = null;
 let deliveryTargetOrder = null;
 let cancelTargetOrder = null;
+let mergeModalState = null;
+let deleteOrderTarget = null;
 let missingItemsCache = [];
 let missingItemsLoaded = false;
 let missingItemsLoading = false;
@@ -8370,14 +8680,24 @@ function renderPortalOrdersCards(containerEl, filterStatus = 'PENDIENTE', search
     ).join('') + (items.length > 6 ? `<div style="color:var(--text-dim);">... y ${items.length - 6} ítem(s) más.</div>` : '');
 
     const locTxt = [o.localidad, o.direccion].filter(Boolean).join(' · ');
-    let actionsHtml = '';
+    const mergeClientKey = (st === 'PENDIENTE' && canAccessDeposito()) ? getCanonicalClientGroupKey(o) : '';
+    const mergeBucket = mergeClientKey ? getClientUnifiableBucketByKey(mergeClientKey) : null;
+    const mergeBtnHtml = (mergeBucket && mergeBucket.entries.length >= 2)
+      ? `<button type="button" class="btn btn-gold btn-auto" data-dep-merge-client="${escapeHtml(mergeClientKey)}">🔗 Unificar (${mergeBucket.entries.length})</button>`
+      : '';
+    const adminDelHtml = isAdmin
+      ? `<button type="button" class="btn btn-danger btn-auto" data-po-delete="${safePid}" title="Eliminar definitivamente (solo Admin)">🗑 Eliminar</button>`
+      : '';
+    let actionsHtml = `<button type="button" class="btn btn-gray btn-auto" data-po-remito="${safePid}">👁️ Ver Remito</button>`;
     if(st === 'PENDIENTE' || st === 'RECHAZADO'){
-      actionsHtml = `
+      actionsHtml += `
+        ${mergeBtnHtml}
         <button type="button" class="btn btn-whatsapp btn-auto" data-po-confirm="${safePid}">${st === 'RECHAZADO' ? '✅ Reabrir y confirmar venta' : '✅ Confirmar y registrar venta'}</button>
         ${st === 'PENDIENTE' ? `<button type="button" class="btn btn-danger btn-auto" data-po-reject="${safePid}">❌ Rechazar</button>` : ''}`;
     } else if(st === 'CONFIRMADO' && o.saleId && canAccessDeposito()){
-      actionsHtml = `<button type="button" class="btn btn-gray btn-auto" data-po-gotodep="${escapeHtml(o.saleId)}">🏭 Ver en Depósito (${escapeHtml(o.saleId)})</button>`;
+      actionsHtml += `<button type="button" class="btn btn-gray btn-auto" data-po-gotodep="${escapeHtml(o.saleId)}">🏭 Ver en Depósito (${escapeHtml(o.saleId)})</button>`;
     }
+    actionsHtml += adminDelHtml;
 
     return `
     <div class="portal-order-card">
@@ -8402,6 +8722,16 @@ function renderPortalOrdersCards(containerEl, filterStatus = 'PENDIENTE', search
     </div>`;
   }).join('');
 
+  containerEl.querySelectorAll('[data-po-remito]').forEach(b => b.addEventListener('click', () => {
+    const po = (portalOrdersCache || []).find(x => x.portalOrderId === b.dataset.poRemito);
+    if(po) openRemitoPreviewModal(buildPortalOrderRemitoAdapter(po));
+  }));
+  containerEl.querySelectorAll('[data-dep-merge-client]').forEach(b => b.addEventListener('click', () => {
+    openMergeOrdersModal(b.dataset.depMergeClient);
+  }));
+  containerEl.querySelectorAll('[data-po-delete]').forEach(b => b.addEventListener('click', () => {
+    deleteSinglePortalOrderAdmin(b.dataset.poDelete, b);
+  }));
   containerEl.querySelectorAll('[data-po-confirm]').forEach(b => b.addEventListener('click', () => openConfirmPortalOrderModal(b.dataset.poConfirm)));
   containerEl.querySelectorAll('[data-po-reject]').forEach(b => b.addEventListener('click', () => rejectPortalOrder(b.dataset.poReject)));
   containerEl.querySelectorAll('[data-po-gotodep]').forEach(b => b.addEventListener('click', async () => {
@@ -8562,6 +8892,11 @@ function renderDepositoSection(){
   wsView.style.display = 'none';
   listView.style.display = '';
 
+  const bulkExpBtn = document.getElementById('depAdminBulkExportBtn');
+  if(bulkExpBtn) bulkExpBtn.style.display = isAdmin ? '' : 'none';
+  const histBtn = document.getElementById('depAdminHistoryBtn');
+  if(histBtn) histBtn.style.display = isAdmin ? '' : 'none';
+
   const counts = { pending: 0, preventa: 0, ready: 0, delivered: 0, cancelled: 0 };
   ordersCache.forEach(o => {
     if(isManualDebtOrder(o)) return;
@@ -8577,6 +8912,7 @@ function renderDepositoSection(){
   syncPortalBadges();
   syncMissingBadge();
   syncReturnsBadge();
+  renderDepMergeSuggestionsBar();
 
   document.querySelectorAll('[data-dep-tab]').forEach(btn => {
     btn.classList.toggle('active', btn.dataset.depTab === activeDepTab);
@@ -8715,19 +9051,37 @@ function renderDepositoSection(){
     const adminChClientBtn = isAdmin
       ? `<button type="button" class="btn btn-gray btn-auto" data-dep-chclient="${safeId}" title="Cambiar cliente del pedido (solo Admin)">👤 Cliente</button>`
       : '';
+    const adminDelOrderBtn = isAdmin
+      ? `<button type="button" class="btn btn-danger btn-auto" data-dep-delete="${safeId}" title="Eliminar pedido definitivamente (solo Admin)">🗑 Eliminar</button>`
+      : '';
+    const adminExportFaBtn = (isAdmin && !!o.facturaAHecha)
+      ? `<button type="button" class="btn btn-gold btn-auto" data-dep-export-fa="${safeId}" title="Exportar detalle Factura A (solo Admin)">🧾 Exportar Facturado</button>`
+      : '';
+    const mergeKey = (st === 'PARA_ARMAR' || st === 'EN_ESPERA' || st === 'PREVENTA' || st === 'LISTO') ? getCanonicalClientGroupKey(o) : '';
+    const mergeBucket = mergeKey ? getClientUnifiableBucketByKey(mergeKey) : null;
+    const mergeBtnHtml = (mergeBucket && mergeBucket.entries.length >= 2)
+      ? `<button type="button" class="btn btn-gold btn-auto" data-dep-merge-client="${escapeHtml(mergeKey)}">🔗 Unificar (${mergeBucket.entries.length})</button>`
+      : '';
+
     if(st === 'PREVENTA'){
       actionsHtml = `
         <button type="button" class="btn btn-whatsapp btn-auto" data-dep-activate-pv="${safeId}">📦 Pasar a Para armar</button>
         <button type="button" class="btn btn-gold btn-auto" data-dep-open="${safeId}">🔧 Armar ahora</button>
+        ${mergeBtnHtml}
         ${adminChClientBtn}
-        <button type="button" class="btn btn-gray btn-auto" data-dep-remito="${safeId}">🖨️ Remito</button>
-        <button type="button" class="btn btn-danger btn-auto" data-dep-cancel="${safeId}">❌ Cancelar</button>`;
+        <button type="button" class="btn btn-gray btn-auto" data-dep-remito="${safeId}">👁️ Ver Remito</button>
+        ${adminExportFaBtn}
+        <button type="button" class="btn btn-danger btn-auto" data-dep-cancel="${safeId}">❌ Cancelar</button>
+        ${adminDelOrderBtn}`;
     } else if(st === 'PARA_ARMAR' || st === 'EN_ESPERA'){
       actionsHtml = `
         <button type="button" class="btn btn-gold btn-auto" data-dep-open="${safeId}">🔧 ${st === 'EN_ESPERA' ? 'Continuar armado' : 'Armar pedido'}</button>
+        ${mergeBtnHtml}
         ${adminChClientBtn}
-        <button type="button" class="btn btn-gray btn-auto" data-dep-remito="${safeId}">🖨️ Remito</button>
-        <button type="button" class="btn btn-danger btn-auto" data-dep-cancel="${safeId}">❌ Cancelar</button>`;
+        <button type="button" class="btn btn-gray btn-auto" data-dep-remito="${safeId}">👁️ Ver Remito</button>
+        ${adminExportFaBtn}
+        <button type="button" class="btn btn-danger btn-auto" data-dep-cancel="${safeId}">❌ Cancelar</button>
+        ${adminDelOrderBtn}`;
     } else if(st === 'LISTO'){
       const faDone = !!o.facturaAHecha;
       actionsHtml = `
@@ -8737,20 +9091,30 @@ function renderDepositoSection(){
         </label>
         <button type="button" class="btn btn-whatsapp btn-auto" data-dep-deliver="${safeId}">🚚 Confirmar entrega y pago</button>
         <button type="button" class="btn btn-gold btn-auto" data-dep-route="${safeId}">${o.enRuta ? '🚚 Editar ruta' : '🚚 Enviar a Ruta'}</button>
+        ${mergeBtnHtml}
         ${adminChClientBtn}
         <button type="button" class="btn btn-gray btn-auto" data-dep-remito="${safeId}">🖨️ Remito</button>
+        ${adminExportFaBtn}
         <button type="button" class="btn btn-close btn-auto" data-dep-reopen="${safeId}">✏ Modificar</button>
-        <button type="button" class="btn btn-danger btn-auto" data-dep-cancel="${safeId}">❌ Cancelar</button>`;
+        <button type="button" class="btn btn-danger btn-auto" data-dep-cancel="${safeId}">❌ Cancelar</button>
+        ${adminDelOrderBtn}`;
     } else if(st === 'CANCELADO'){
-      actionsHtml = `<span class="admin-note" style="margin:0;">Stock y venta anulados</span>`;
+      actionsHtml = `<span class="admin-note" style="margin:0;">Stock y venta anulados</span>${adminDelOrderBtn}`;
     } else {
+      const faDone = !!o.facturaAHecha;
       const collectBtn = o.saldoVenta > 0
         ? `<button type="button" class="btn btn-gold btn-auto" data-dep-collect="${safeId}">💵 Cobrar saldo (${formatPrice(o.saldoVenta)})</button>`
         : '';
       actionsHtml = `
+        <label class="dep-fa-toggle ${faDone ? 'done' : ''}" title="Marcar si ya tiene Factura A confeccionada">
+          <input type="checkbox" data-dep-fa="${safeId}" ${faDone ? 'checked' : ''}>
+          <span>${faDone ? '✅ Factura A hecha' : '☐ Factura A hecha'}</span>
+        </label>
         ${collectBtn}
         ${adminChClientBtn}
-        <button type="button" class="btn btn-gray btn-auto" data-dep-remito="${safeId}">🖨️ Remito</button>`;
+        <button type="button" class="btn btn-gray btn-auto" data-dep-remito="${safeId}">🖨️ Remito</button>
+        ${adminExportFaBtn}
+        ${adminDelOrderBtn}`;
     }
 
     return `
@@ -8792,6 +9156,12 @@ function renderDepositoSection(){
   }));
   listEl.querySelectorAll('[data-dep-reopen]').forEach(b => b.addEventListener('click', () => reopenOrderFromList(b.dataset.depReopen)));
   listEl.querySelectorAll('[data-dep-cancel]').forEach(b => b.addEventListener('click', () => openCancelOrderModal(b.dataset.depCancel)));
+  listEl.querySelectorAll('[data-dep-merge-client]').forEach(b => b.addEventListener('click', () => openMergeOrdersModal(b.dataset.depMergeClient)));
+  listEl.querySelectorAll('[data-dep-delete]').forEach(b => b.addEventListener('click', () => openDeleteOrderModal(b.dataset.depDelete)));
+  listEl.querySelectorAll('[data-dep-export-fa]').forEach(b => b.addEventListener('click', () => {
+    const o = findOrderInCache(b.dataset.depExportFa);
+    if(o) exportFacturadoOrderExcel(o);
+  }));
 }
 
 async function toggleOrderFacturaA(saleId, checked, inputEl = null){
@@ -8806,6 +9176,11 @@ async function toggleOrderFacturaA(saleId, checked, inputEl = null){
       activeDepOrder.facturaAHecha = order.facturaAHecha;
       const wsChk = document.getElementById('depOrderFacturaA');
       if(wsChk) wsChk.checked = order.facturaAHecha;
+    }
+    if(remitoTargetOrder && remitoTargetOrder.saleId === saleId){
+      remitoTargetOrder.facturaAHecha = order.facturaAHecha;
+      const rFaBtn = document.getElementById('remitoExportFacturadoBtn');
+      if(rFaBtn) rFaBtn.style.display = (isAdmin && !!remitoTargetOrder.facturaAHecha) ? '' : 'none';
     }
     renderDepositoSection();
     showToast(order.facturaAHecha ? `✅ Pedido ${saleId}: marcado con Factura A hecha` : `Factura A desmarcada en ${saleId}`);
@@ -9221,6 +9596,9 @@ async function openNewDepOrderWorkspace(opts = {}){
   };
   depScannedItem = null;
   depFiscalEditOpen = false;
+  depWsItemFilter = 'all';
+  const wsSrchReset = document.getElementById('depWsItemSearch');
+  if(wsSrchReset) wsSrchReset.value = '';
   document.getElementById('depOrderNote').value = '';
   if(document.getElementById('depOrderVendedor')) document.getElementById('depOrderVendedor').value = '';
   if(document.getElementById('depNewVendedor')) document.getElementById('depNewVendedor').value = '';
@@ -9258,6 +9636,9 @@ function openDepWorkspace(saleId){
   activeDepOrder = buildDraftOrderClone(order);
   depScannedItem = null;
   depFiscalEditOpen = false;
+  depWsItemFilter = 'all';
+  const wsSrchReset = document.getElementById('depWsItemSearch');
+  if(wsSrchReset) wsSrchReset.value = '';
   document.getElementById('depOrderNote').value = activeDepOrder.nota || '';
   if(document.getElementById('depOrderVendedor')) document.getElementById('depOrderVendedor').value = activeDepOrder.vendedor || '';
   if(document.getElementById('depOrderFacturaA')) document.getElementById('depOrderFacturaA').checked = !!activeDepOrder.facturaAHecha;
@@ -9305,13 +9686,27 @@ function populateDepCatalogDropdown(){
   }).join('');
 }
 
+function itemMatchesDepWsFilter(it, filterMode, searchNeedle){
+  const ped = Number(it.cantPedida) || 0;
+  const arm = Number(it.cantArmada) || 0;
+  if(filterMode === 'pending' && !(arm < ped)) return false;
+  if(filterMode === 'done' && !(arm >= ped && arm > 0)) return false;
+  if(searchNeedle){
+    const desc = String(getSystemDescription(it.ean, it.descripcion) || '').toLowerCase();
+    const eanStr = String(it.ean || '').toLowerCase();
+    if(!desc.includes(searchNeedle) && !eanStr.includes(searchNeedle)) return false;
+  }
+  return true;
+}
+
 function addOrUpdateOrderItem(productObj, qtyVal, mode = 'add'){
   if(!activeDepOrder || !productObj) return;
   const ean = String(productObj.ean || '').trim();
   const q = Math.max(0, Math.round(Number(qtyVal) || 0));
   const isNewDraft = !!activeDepOrder._isNew;
-  let item = activeDepOrder.items.find(it => it.ean === ean);
-  if(!item){
+  const existingIdx = activeDepOrder.items.findIndex(it => it.ean === ean);
+  let item;
+  if(existingIdx < 0){
     const base = getCatalogLookupInfo(ean) || productObj;
     item = {
       ean,
@@ -9327,15 +9722,39 @@ function addOrUpdateOrderItem(productObj, qtyVal, mode = 'add'){
       descuentoBulto: base.descuentoBulto || null,
       total: 0
     };
-    activeDepOrder.items.push(item);
+    activeDepOrder.items.unshift(item);
   } else {
+    item = activeDepOrder.items[existingIdx];
     item.descripcion = getSystemDescription(ean, item.descripcion || productObj.name || productObj.descripcion || ean);
     item.cantArmada = mode === 'set' ? q : Math.max(0, (Number(item.cantArmada) || 0) + q);
     if(isNewDraft) item.cantPedida = item.cantArmada;
+    if(existingIdx > 0){
+      activeDepOrder.items.splice(existingIdx, 1);
+      activeDepOrder.items.unshift(item);
+    }
+  }
+  activeDepOrder._lastAddedEan = ean;
+  const srchEl = document.getElementById('depWsItemSearch');
+  const curSearch = (srchEl?.value || '').trim().toLowerCase();
+  if(depWsItemFilter !== 'all' && !itemMatchesDepWsFilter(item, depWsItemFilter, '')){
+    depWsItemFilter = 'all';
+  }
+  if(curSearch && !itemMatchesDepWsFilter(item, 'all', curSearch) && srchEl){
+    srchEl.value = '';
   }
   recomputeDraftOrderTotals(activeDepOrder);
   renderDepWorkspace();
+  const wrapEl = document.querySelector('#depWorkspaceView .dep-items-wrap');
+  if(wrapEl) wrapEl.scrollTop = 0;
   return item;
+}
+
+function syncDepWorkspaceFacturadoBtn(){
+  const btn = document.getElementById('depExportFacturadoBtn');
+  if(!btn) return;
+  const o = activeDepOrder;
+  const faChecked = !!(document.getElementById('depOrderFacturaA')?.checked ?? (o && o.facturaAHecha));
+  btn.style.display = (isAdmin && o && !o._isNew && faChecked) ? '' : 'none';
 }
 
 function renderDepWorkspace(){
@@ -9353,6 +9772,8 @@ function renderDepWorkspace(){
   if(matchBtn) matchBtn.style.display = isNewDraft ? 'none' : '';
   const cancelBtn = document.getElementById('depCancelOrderBtn');
   if(cancelBtn) cancelBtn.style.display = isNewDraft ? 'none' : '';
+  const delBtn = document.getElementById('depDeleteOrderBtn');
+  if(delBtn) delBtn.style.display = (isAdmin && !isNewDraft) ? '' : 'none';
   const progWrap = document.querySelector('#depWorkspaceView .dep-progress-wrap');
   if(progWrap) progWrap.style.display = isNewDraft ? 'none' : '';
   const partialSaveBtn = document.getElementById('depSavePartialBtn');
@@ -9370,6 +9791,20 @@ function renderDepWorkspace(){
   const st = String(o.estadoDeposito || 'PARA_ARMAR').toUpperCase();
   const chClientBtn = document.getElementById('depChangeClientBtn');
   if(chClientBtn) chClientBtn.style.display = (isAdmin && !isNewDraft && st !== 'CANCELADO') ? '' : 'none';
+  const mergeBtn = document.getElementById('depWsMergeClientBtn');
+  if(mergeBtn){
+    const mKey = (!isNewDraft && st !== 'CANCELADO' && st !== 'ENTREGADO') ? getCanonicalClientGroupKey(o) : '';
+    const mBucket = mKey ? getClientUnifiableBucketByKey(mKey) : null;
+    if(mBucket && mBucket.entries.length >= 2){
+      mergeBtn.style.display = '';
+      mergeBtn.textContent = `🔗 Unificar pedidos (${mBucket.entries.length})`;
+      mergeBtn.dataset.mergeKey = mKey;
+    } else {
+      mergeBtn.style.display = 'none';
+      mergeBtn.dataset.mergeKey = '';
+    }
+  }
+  syncDepWorkspaceFacturadoBtn();
   const fromMissingBanner = document.getElementById('depFromMissingBanner');
   if(fromMissingBanner){
     if(isNewDraft && depDraftFromMissingIds.length > 0){
@@ -9409,11 +9844,21 @@ function renderDepWorkspace(){
     }
   }
 
+  document.querySelectorAll('[data-dep-ws-filter]').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.depWsFilter === depWsItemFilter);
+  });
+  const wsSearchNeedle = (document.getElementById('depWsItemSearch')?.value || '').trim().toLowerCase();
+  const visibleRows = o.items
+    .map((it, origIdx) => ({ it, origIdx }))
+    .filter(({ it }) => itemMatchesDepWsFilter(it, depWsItemFilter, wsSearchNeedle));
+
   const tbody = document.getElementById('depItemsList');
   if(o.items.length === 0){
     tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;color:var(--text-dim);padding:18px;">Sin productos en el pedido.</td></tr>`;
+  } else if(visibleRows.length === 0){
+    tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;color:var(--text-dim);padding:18px;">Sin ítems que coincidan con el filtro actual.</td></tr>`;
   } else {
-    tbody.innerHTML = o.items.map((it, idx) => {
+    tbody.innerHTML = visibleRows.map(({ it, origIdx }) => {
       const ped = it.cantPedida || 0;
       const arm = it.cantArmada || 0;
       const diff = arm - ped;
@@ -9435,41 +9880,44 @@ function renderDepWorkspace(){
         rowCls = 'row-added';
         diffBadge = `<span class="dep-diff-pill extra">+${diff} extra</span>`;
       }
+      const isLastAdded = !!(o._lastAddedEan && String(it.ean || '').trim() === o._lastAddedEan);
+      if(isLastAdded) rowCls = (rowCls ? rowCls + ' ' : '') + 'row-last-added';
+      const lastAddedBadge = isLastAdded ? `<span class="dep-last-added-badge">🆕 Último</span>` : '';
       const stockInfo = findBaseProduct(it.ean, 'stock');
       const curStockTag = stockInfo && typeof stockInfo.stock === 'number'
         ? ` · Stk actual EN STOCK: ${stockInfo.stock}`
         : ' · (Solo catálogo / sin stock vinculado)';
-      let etiqCellHtml = `<td class="dep-etiq-cell" data-dep-etiq-cell="${idx}" style="color:var(--text-dim);">—</td>`;
+      let etiqCellHtml = `<td class="dep-etiq-cell" data-dep-etiq-cell="${origIdx}" style="color:var(--text-dim);">—</td>`;
       if(etiqInfo.enabled && typeof etiqInfo.pct === 'number' && etiqInfo.pct > 0){
         const etiqUnitVal = calcEtiquetadoUnitPrice(it.precioUnitario, etiqInfo.pct);
         etiqCellHtml = `
-          <td class="dep-etiq-cell" data-dep-etiq-cell="${idx}">
+          <td class="dep-etiq-cell" data-dep-etiq-cell="${origIdx}">
             <span class="dep-etiq-price">${formatPrice(etiqUnitVal)}</span>
             <span class="dep-etiq-pct">+${etiqInfo.pct}%</span>
           </td>`;
       } else if(etiqInfo.enabled){
-        etiqCellHtml = `<td class="dep-etiq-cell" data-dep-etiq-cell="${idx}"><span class="dep-etiq-pct">Sin %</span></td>`;
+        etiqCellHtml = `<td class="dep-etiq-cell" data-dep-etiq-cell="${origIdx}"><span class="dep-etiq-pct">Sin %</span></td>`;
       }
       return `
       <tr class="${rowCls}">
         <td>
-          <div style="font-weight:700;line-height:1.25;">${escapeHtml(getSystemDescription(it.ean, it.descripcion))}</div>
+          <div style="font-weight:700;line-height:1.25;">${escapeHtml(getSystemDescription(it.ean, it.descripcion))}${lastAddedBadge}</div>
           <div style="font-size:.7rem;color:var(--text-dim);">EAN ${escapeHtml(it.ean)}${curStockTag}</div>
         </td>
         <td style="text-align:center;font-weight:700;">${ped}</td>
         <td style="text-align:center;">
           <div class="dep-qty-ctrl">
-            <button type="button" class="dep-mini-btn" data-dep-dec="${idx}" title="Restar 1">−</button>
-            <input type="number" class="price-input" min="0" step="1" data-dep-qty="${idx}" value="${arm}">
-            <button type="button" class="dep-mini-btn" data-dep-inc="${idx}" title="Sumar 1">+</button>
-            <button type="button" class="dep-mini-btn" data-dep-eq="${idx}" title="Igualar a lo pedido (${ped})">=</button>
+            <button type="button" class="dep-mini-btn" data-dep-dec="${origIdx}" title="Restar 1">−</button>
+            <input type="number" class="price-input" min="0" step="1" data-dep-qty="${origIdx}" value="${arm}">
+            <button type="button" class="dep-mini-btn" data-dep-inc="${origIdx}" title="Sumar 1">+</button>
+            <button type="button" class="dep-mini-btn" data-dep-eq="${origIdx}" title="Igualar a lo pedido (${ped})">=</button>
           </div>
         </td>
         <td style="text-align:center;">${diffBadge}</td>
         <td style="text-align:right;font-family:monospace;">${formatPrice(it.precioUnitario)}</td>
         ${etiqCellHtml}
         <td style="text-align:right;font-weight:800;">${formatPrice(it.total)}</td>
-        <td style="text-align:center;"><button type="button" class="cart-remove" data-dep-del="${idx}" title="Quitar / poner en 0">🗑</button></td>
+        <td style="text-align:center;"><button type="button" class="cart-remove" data-dep-del="${origIdx}" title="Quitar / poner en 0">🗑</button></td>
       </tr>`;
     }).join('');
 
@@ -10282,14 +10730,23 @@ function renderMissingItemsView(listEl, q){
     const stLbl = st === 'PENDIENTE' ? '⏳ Pendiente' : (st === 'EN_PEDIDO' ? '🛒 En pedido' : '✅ Resuelto');
     const idsCsv = encodeURIComponent(JSON.stringify(g.ids));
 
-    let actionsHtml = '';
+    let actionsHtml = `<button type="button" class="btn btn-gray btn-auto" data-mis-remito="${gIdx}" style="margin:0;padding:6px 11px;font-size:.76rem;">👁️ Ver Remito</button>`;
     if(st === 'PENDIENTE'){
-      actionsHtml = `
+      const mKey = getCanonicalClientGroupKey({ codCliente: g.codCliente, cliente: g.cliente });
+      const mBucket = mKey ? getClientUnifiableBucketByKey(mKey) : null;
+      const mergeBtnHtml = (mBucket && mBucket.entries.length >= 2)
+        ? `<button type="button" class="btn btn-gold btn-auto" data-dep-merge-client="${escapeHtml(mKey)}" style="margin:0;padding:6px 11px;font-size:.76rem;">🔗 Unificar (${mBucket.entries.length})</button>`
+        : '';
+      actionsHtml += `
+        ${mergeBtnHtml}
         <button type="button" class="btn btn-gold btn-auto" data-miss-group-order="${gIdx}" data-miss-ids="${idsCsv}" style="margin:0;padding:6px 11px;font-size:.76rem;">🛒 Armar pedido (${g.items.length} prod.)</button>
         <button type="button" class="btn btn-whatsapp btn-auto" data-miss-group-resolve="${idsCsv}" style="margin:0;padding:6px 11px;font-size:.76rem;">✓ Marcar pedido resuelto</button>`;
     } else {
-      actionsHtml = `
+      actionsHtml += `
         <button type="button" class="btn btn-gray btn-auto" data-miss-group-reopen="${idsCsv}" style="margin:0;padding:6px 11px;font-size:.76rem;">↩ Reabrir pendiente</button>`;
+    }
+    if(isAdmin){
+      actionsHtml += `<button type="button" class="btn btn-danger btn-auto" data-mis-delete="${idsCsv}" title="Eliminar faltantes (solo Admin)" style="margin:0;padding:6px 11px;font-size:.76rem;">🗑 Eliminar</button>`;
     }
 
     const linesHtml = g.items.map(m => {
@@ -10345,6 +10802,19 @@ function renderMissingItemsView(listEl, q){
     </div>`;
   }).join('');
 
+  listEl.querySelectorAll('[data-mis-remito]').forEach(btn => btn.addEventListener('click', () => {
+    const grp = filteredGroups[Number(btn.dataset.misRemito)];
+    if(grp) openRemitoPreviewModal(buildMissingGroupRemitoAdapter(grp));
+  }));
+  listEl.querySelectorAll('[data-dep-merge-client]').forEach(btn => btn.addEventListener('click', () => {
+    openMergeOrdersModal(btn.dataset.depMergeClient);
+  }));
+  listEl.querySelectorAll('[data-mis-delete]').forEach(btn => btn.addEventListener('click', () => {
+    try{
+      const ids = JSON.parse(decodeURIComponent(btn.dataset.misDelete || '[]'));
+      deleteMissingGroupAdmin(ids, btn);
+    }catch(_){}
+  }));
   listEl.querySelectorAll('[data-miss-group-resolve]').forEach(btn => btn.addEventListener('click', () => {
     try{
       const ids = JSON.parse(decodeURIComponent(btn.dataset.missGroupResolve || '[]'));
@@ -10508,6 +10978,9 @@ function renderReturnsDepView(listEl, q){
     } else {
       actionsHtml = `<span class="admin-note" style="margin:0;">${r.confirmadoPor ? 'Por ' + escapeHtml(r.confirmadoPor) + ' · ' : ''}${escapeHtml(r.fechaConfirmacion || '')}</span>`;
     }
+    if(isAdmin){
+      actionsHtml += `<button type="button" class="btn btn-danger btn-auto" data-ret-delete="${safeId}" title="Eliminar devolución (solo Admin)" style="margin:0;padding:6px 11px;font-size:.76rem;">🗑 Eliminar</button>`;
+    }
 
     return `
     <div class="dep-return-card ${st === 'PENDIENTE_DEPOSITO' ? 'is-pending' : ''}">
@@ -10544,6 +11017,9 @@ function renderReturnsDepView(listEl, q){
   }));
   listEl.querySelectorAll('[data-ret-discard]').forEach(btn => btn.addEventListener('click', () => {
     confirmReturnRestockAction(btn.dataset.retDiscard, 'DESCARTADO', btn);
+  }));
+  listEl.querySelectorAll('[data-ret-delete]').forEach(btn => btn.addEventListener('click', () => {
+    deleteSingleReturnAdmin(btn.dataset.retDelete, btn);
   }));
 }
 
@@ -10887,15 +11363,103 @@ function renderRutasSection(){
 const REMITO_HALF_MAX_ITEMS = 25;
 const REMITO_FULL_MAX_ITEMS = 54;
 
+function getRemitoEffectiveItems(order){
+  const rawItems = (order && Array.isArray(order.items)) ? order.items : [];
+  const hasPacked = rawItems.some(it => (Number(it.cantArmada) || 0) > 0);
+  if(hasPacked){
+    return {
+      isPrePacking: false,
+      items: rawItems.filter(it => (Number(it.cantArmada) || 0) > 0)
+    };
+  }
+  const preItems = rawItems
+    .filter(it => (Number(it.cantPedida ?? it.cantidad) || 0) > 0)
+    .map(it => {
+      const qty = Math.max(0, Math.round(Number(it.cantPedida ?? it.cantidad) || 0));
+      const base = getCatalogLookupInfo(it.ean);
+      const listPrice = (typeof it.precioLista === 'number' && Number.isFinite(it.precioLista) && it.precioLista > 0)
+        ? it.precioLista
+        : ((typeof it.precioUnitario === 'number' && Number.isFinite(it.precioUnitario) && it.precioUnitario > 0)
+          ? it.precioUnitario
+          : ((base && typeof base.price === 'number' && Number.isFinite(base.price)) ? base.price : 0));
+      const bulto = it.bulto ?? (base && base.bulto) ?? 0;
+      const descuentoBulto = it.descuentoBulto ?? (base && base.descuentoBulto) ?? 0;
+      const line = calcCartLine({ price: listPrice, bulto, descuentoBulto }, qty);
+      const effUnit = (line.savings > 0 && qty > 0)
+        ? Math.round((line.total / qty) * 100) / 100
+        : listPrice;
+      return {
+        ...it,
+        cantArmada: qty,
+        precioUnitario: effUnit,
+        total: line.total
+      };
+    });
+  return { isPrePacking: true, items: preItems };
+}
+
+function buildPortalOrderRemitoAdapter(po){
+  const meta = resolveOrderClientMeta(po);
+  return {
+    saleId: po.saleId || po.portalOrderId || 'PORTAL',
+    fecha: formatCleanDate(po.fecha),
+    codigo: po.codigo || meta.codigo || '',
+    cliente: po.cliente || meta.cliente || 'Cliente',
+    localidad: po.localidad || '',
+    direccion: po.direccion || '',
+    telefono: po.telefono || '',
+    cuit: meta.cuit || po.cuit || '',
+    remitoFactura: meta.remitoFactura || '',
+    nota: po.nota || '',
+    devoluciones: [],
+    saldoAnterior: 0,
+    facturaAHecha: false,
+    items: (po.items || []).map(it => ({
+      ean: String(it.ean || '').trim(),
+      descripcion: getSystemDescription(it.ean, it.descripcion || it.ean),
+      cantPedida: Math.max(0, Math.round(Number(it.cantidad) || 0)),
+      cantArmada: 0,
+      precioUnitario: Number(it.precioUnitario) || 0,
+      total: Number(it.total) || 0
+    }))
+  };
+}
+
+function buildMissingGroupRemitoAdapter(g){
+  const meta = resolveOrderClientMeta({ codigo: g.codCliente, cliente: g.cliente });
+  return {
+    saleId: g.saleIdOrigen ? `FALT-${g.saleIdOrigen}` : 'FALTANTES',
+    fecha: g.fecha || '',
+    codigo: g.codCliente || meta.codigo || '',
+    cliente: g.cliente || meta.cliente || 'Cliente',
+    localidad: '',
+    direccion: '',
+    cuit: meta.cuit || '',
+    remitoFactura: meta.remitoFactura || '',
+    nota: g.observaciones || 'Faltantes pendientes de entrega',
+    devoluciones: [],
+    saldoAnterior: 0,
+    facturaAHecha: false,
+    items: (g.items || []).map(m => ({
+      ean: String(m.ean || m.codigo || '').trim(),
+      descripcion: getSystemDescription(m.ean, m.producto || m.ean),
+      cantPedida: Math.max(0, Math.round(Number(m.cantFaltante) || 0)),
+      cantArmada: 0,
+      precioUnitario: Number(m.precioUnit) || 0,
+      total: 0
+    }))
+  };
+}
+
 function resolveRemitoMode(order, cfg, modeOverride = null){
   const reqMode = (modeOverride && modeOverride !== 'auto') ? modeOverride : cfg.pageMode;
   if(reqMode && reqMode !== 'auto') return reqMode;
-  const activeCount = (order.items || []).filter(it => (Number(it.cantArmada) || 0) > 0).length;
+  const activeCount = getRemitoEffectiveItems(order).items.length;
   return activeCount <= REMITO_HALF_MAX_ITEMS ? 'half' : 'full';
 }
 
 function buildRemitoSingleCardHtml(order, cfg, copyLabel = '', isHalfBox = false){
-  const activeItems = (order.items || []).filter(it => (Number(it.cantArmada) || 0) > 0);
+  const { items: activeItems } = getRemitoEffectiveItems(order);
   const totalUnidades = activeItems.reduce((a, it) => a + (Number(it.cantArmada) || 0), 0);
   const itemsSub = activeItems.reduce((a, it) => a + (Number(it.total) || 0), 0);
   const devs = Array.isArray(order.devoluciones) ? order.devoluciones : [];
@@ -11076,7 +11640,8 @@ function buildRemitoSingleCardHtml(order, cfg, copyLabel = '', isHalfBox = false
 function buildRemitoDocumentHtml(order, cfg, modeOverride = null){
   const reqMode = (modeOverride && modeOverride !== 'auto') ? modeOverride : cfg.pageMode;
   const isAuto = !reqMode || reqMode === 'auto';
-  const activeCount = (order.items || []).filter(it => (Number(it.cantArmada) || 0) > 0).length;
+  const { items: effectiveItems, isPrePacking } = getRemitoEffectiveItems(order);
+  const activeCount = effectiveItems.length;
   const effectiveMode = resolveRemitoMode(order, cfg, modeOverride);
   const cutColor = cfg.highContrast !== false ? '#222' : '#888';
   const cutLineHtml = cfg.showCutLine
@@ -11101,6 +11666,9 @@ function buildRemitoDocumentHtml(order, cfg, modeOverride = null){
     } else {
       layoutLabel = `${isAuto ? 'Formato automático' : 'Formato'}: Hoja A4 completa (${activeCount} ${activeCount === 1 ? 'producto' : 'productos'} · 26 a ${REMITO_FULL_MAX_ITEMS} en 1 hoja)`;
     }
+  }
+  if(isPrePacking){
+    layoutLabel = `📋 Vista previa pre-armado (según cantidades pedidas) · ${layoutLabel}`;
   }
 
   const inkColor = cfg.highContrast !== false ? '#000000' : '#111111';
@@ -11127,7 +11695,7 @@ function buildRemitoDocumentHtml(order, cfg, modeOverride = null){
 }
 
 function openRemitoPreviewModal(order){
-  if(!canAccessDeposito() || !order) return;
+  if(!(canAccessDeposito() || canAccessPortalInbox()) || !order) return;
   remitoTargetOrder = order;
   const cfg = getRemitoConfig();
   const quickSel = document.getElementById('remitoQuickMode');
@@ -11142,6 +11710,10 @@ function renderRemitoPreview(){
   const built = buildRemitoDocumentHtml(remitoTargetOrder, cfg, modeOverride);
   document.getElementById('remitoLayoutBadge').textContent = built.layoutLabel;
   document.getElementById('remitoPreviewContainer').innerHTML = `<div class="remito-preview-sheet">${built.bodyInner}</div>`;
+  const cfgBtn = document.getElementById('remitoOpenCfgFromPrevBtn');
+  if(cfgBtn) cfgBtn.style.display = canAccessDeposito() ? '' : 'none';
+  const faBtn = document.getElementById('remitoExportFacturadoBtn');
+  if(faBtn) faBtn.style.display = (isAdmin && !!remitoTargetOrder.facturaAHecha) ? '' : 'none';
 }
 function printRemitoOrder(){
   if(!remitoTargetOrder) return;
@@ -11989,6 +12561,1117 @@ document.getElementById('cpoConfirmBtn')?.addEventListener('click', async () => 
   }
 });
 document.getElementById('depSearchInput')?.addEventListener('input', renderDepositoSection);
+document.getElementById('depWsItemSearch')?.addEventListener('input', renderDepWorkspace);
+document.querySelectorAll('[data-dep-ws-filter]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    depWsItemFilter = btn.dataset.depWsFilter || 'all';
+    renderDepWorkspace();
+  });
+});
+document.getElementById('depOrderFacturaA')?.addEventListener('change', e => {
+  if(activeDepOrder) activeDepOrder.facturaAHecha = !!e.target.checked;
+  syncDepWorkspaceFacturadoBtn();
+});
+document.getElementById('depExportFacturadoBtn')?.addEventListener('click', () => {
+  if(activeDepOrder) exportFacturadoOrderExcel(activeDepOrder);
+});
+document.getElementById('depDeleteOrderBtn')?.addEventListener('click', () => {
+  if(activeDepOrder && !activeDepOrder._isNew) openDeleteOrderModal(activeDepOrder.saleId);
+});
+document.getElementById('depWsMergeClientBtn')?.addEventListener('click', () => {
+  const mKey = document.getElementById('depWsMergeClientBtn')?.dataset.mergeKey;
+  if(mKey) openMergeOrdersModal(mKey);
+});
+document.getElementById('depAdminHistoryBtn')?.addEventListener('click', openAdminPurgeHistoryModal);
+document.getElementById('depAdminBulkExportBtn')?.addEventListener('click', openAdminExportOrdersModal);
+
+/* ---------- UNIFICACIÓN DE PEDIDOS DEL MISMO CLIENTE ---------- */
+function normalizeClientNameKey(name){
+  return String(name || '')
+    .trim()
+    .toUpperCase()
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/\s+/g, ' ');
+}
+
+function getCanonicalClientGroupKey(rec){
+  if(!rec) return '';
+  const rawCod = String(rec.codigo || rec.codCliente || '').trim();
+  const rawName = String(rec.cliente || '').trim();
+  const meta = resolveOrderClientMeta({ codigo: rawCod, cliente: rawName });
+  const cod = String(meta.codigo || rawCod || '').trim().toUpperCase();
+  if(cod) return 'C:' + cod;
+  const nom = normalizeClientNameKey(meta.cliente || rawName);
+  return nom ? ('N:' + nom) : '';
+}
+
+const UNIFIABLE_ORDER_STATUSES = new Set(['PARA_ARMAR', 'EN_ESPERA', 'PREVENTA', 'LISTO']);
+
+function collectClientUnifiableBuckets(){
+  const map = new Map();
+  const ensureBucket = (rec) => {
+    const key = getCanonicalClientGroupKey(rec);
+    if(!key) return null;
+    if(!map.has(key)){
+      const meta = resolveOrderClientMeta({ codigo: rec.codigo || rec.codCliente || '', cliente: rec.cliente || '' });
+      map.set(key, {
+        key,
+        codigo: meta.codigo || String(rec.codigo || rec.codCliente || '').trim(),
+        cliente: meta.cliente || String(rec.cliente || '').trim() || 'Cliente',
+        entries: []
+      });
+    }
+    const b = map.get(key);
+    if(!b.codigo && (rec.codigo || rec.codCliente)) b.codigo = String(rec.codigo || rec.codCliente).trim();
+    if((!b.cliente || b.cliente === 'Cliente') && rec.cliente) b.cliente = String(rec.cliente).trim();
+    return b;
+  };
+
+  (ordersCache || []).forEach(o => {
+    if(!o || isManualDebtOrder(o)) return;
+    const st = String(o.estadoDeposito || 'PARA_ARMAR').toUpperCase();
+    if(!UNIFIABLE_ORDER_STATUSES.has(st)) return;
+    const b = ensureBucket(o);
+    if(!b) return;
+    b.entries.push({
+      uid: 'order:' + o.saleId,
+      type: 'order',
+      id: o.saleId,
+      status: st,
+      label: `${o.saleId} (${st === 'PARA_ARMAR' ? 'Para armar' : (st === 'EN_ESPERA' ? 'En espera' : (st === 'PREVENTA' ? 'Pre-venta' : 'Listo'))})`,
+      fecha: formatCleanDate(o.fecha),
+      itemCount: (o.items || []).length,
+      total: Number(o.total) || 0,
+      defaultChecked: st !== 'LISTO',
+      record: o
+    });
+  });
+
+  (portalOrdersCache || []).forEach(po => {
+    if(!po || String(po.status || 'PENDIENTE').toUpperCase() !== 'PENDIENTE') return;
+    const b = ensureBucket(po);
+    if(!b) return;
+    b.entries.push({
+      uid: 'portal:' + po.portalOrderId,
+      type: 'portal',
+      id: po.portalOrderId,
+      status: 'PORTAL',
+      label: `${po.portalOrderId} (Portal cliente)`,
+      fecha: formatCleanDate(po.fecha),
+      itemCount: (po.items || []).length,
+      total: Number(po.total) || 0,
+      defaultChecked: true,
+      record: po
+    });
+  });
+
+  groupMissingItemsAsOrders(missingItemsCache || []).forEach(g => {
+    if(!g || g.estado !== 'PENDIENTE') return;
+    const b = ensureBucket({ codCliente: g.codCliente, cliente: g.cliente });
+    if(!b) return;
+    b.entries.push({
+      uid: 'missing:' + g.groupKey,
+      type: 'missing',
+      id: g.groupKey,
+      missingIds: [...g.ids],
+      status: 'FALTANTES',
+      label: `Faltantes${g.saleIdOrigen ? ' de ' + g.saleIdOrigen : ''}`,
+      fecha: g.fecha || '',
+      itemCount: g.items.length,
+      total: Number(g.totalEstimado) || 0,
+      defaultChecked: true,
+      record: g
+    });
+  });
+
+  return [...map.values()]
+    .filter(b => b.entries.length >= 2)
+    .sort((a, b) => b.entries.length - a.entries.length || a.cliente.localeCompare(b.cliente, 'es'));
+}
+
+function getClientUnifiableBucketByKey(clientKey){
+  if(!clientKey) return null;
+  return collectClientUnifiableBuckets().find(b => b.key === clientKey) || null;
+}
+
+function renderDepMergeSuggestionsBar(){
+  const bar = document.getElementById('depMergeSuggestionsBar');
+  if(!bar) return;
+  const buckets = collectClientUnifiableBuckets();
+  if(!buckets.length){
+    bar.style.display = 'none';
+    bar.innerHTML = '';
+    return;
+  }
+  bar.style.display = 'flex';
+  bar.innerHTML = `
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+      <strong style="font-size:.84rem;">🔗 Clientes con pedidos/eventos pendientes para unificar (${buckets.length})</strong>
+      <span style="font-size:.74rem;color:var(--text-dim);">Unificá pedidos normales, pre-venta, portal y faltantes en 1 solo pedido sin tocar EN STOCK.</span>
+    </div>
+    <div class="dep-merge-chips">
+      ${buckets.map(b => `
+        <button type="button" class="btn btn-gold btn-auto" data-dep-merge-suggest="${escapeHtml(b.key)}" style="margin:0;padding:5px 11px;font-size:.76rem;">
+          🔗 Unificar (${b.entries.length}) · ${escapeHtml(b.cliente)}${b.codigo ? ' #' + escapeHtml(b.codigo) : ''}
+        </button>`).join('')}
+    </div>`;
+  bar.querySelectorAll('[data-dep-merge-suggest]').forEach(btn => {
+    btn.addEventListener('click', () => openMergeOrdersModal(btn.dataset.depMergeSuggest));
+  });
+}
+
+function computeUnifiedMergeDraft(selectedEntries, clientInfo){
+  const byEan = new Map();
+  const devoluciones = [];
+  let pagadoSum = 0;
+  let maxSaldoAnt = 0;
+  let saldoAntDesc = '';
+  let anyFacturaA = false;
+  const notes = [];
+  let defaultVendedor = '';
+
+  const addItemLine = (eanRaw, descRaw, catalogoRaw, cantPed, cantArm, cantDesc, unitPriceHint, bultoHint, descBultoHint) => {
+    const cleanEan = String(eanRaw || '').trim();
+    const key = cleanEan || ('NOEAN:' + normalizeClientNameKey(descRaw));
+    if(!key) return;
+    if(!byEan.has(key)){
+      const base = cleanEan ? getCatalogLookupInfo(cleanEan) : null;
+      const listPrice = (typeof unitPriceHint === 'number' && Number.isFinite(unitPriceHint) && unitPriceHint > 0)
+        ? unitPriceHint
+        : ((base && typeof base.price === 'number' && Number.isFinite(base.price)) ? base.price : 0);
+      byEan.set(key, {
+        ean: cleanEan,
+        descripcion: getSystemDescription(cleanEan, descRaw || (base && base.name) || cleanEan),
+        catalogo: catalogoRaw || 'EN STOCK',
+        cantPedida: 0,
+        cantArmada: 0,
+        cantDescontada: 0,
+        precioLista: listPrice,
+        bulto: bultoHint ?? (base && base.bulto) ?? 0,
+        descuentoBulto: descBultoHint ?? (base && base.descuentoBulto) ?? 0
+      });
+    }
+    const acc = byEan.get(key);
+    acc.cantPedida += Math.max(0, Math.round(Number(cantPed) || 0));
+    acc.cantArmada += Math.max(0, Math.round(Number(cantArm) || 0));
+    acc.cantDescontada += Math.max(0, Math.round(Number(cantDesc) || 0));
+  };
+
+  const selectedOrders = [];
+  const portalOrderIds = [];
+  const missingIds = [];
+
+  selectedEntries.forEach(entry => {
+    if(entry.type === 'order'){
+      const o = entry.record;
+      selectedOrders.push(o);
+      const isPv = String(o.estadoDeposito || '').toUpperCase() === 'PREVENTA';
+      pagadoSum = Math.round((pagadoSum + Math.max(0, Number(o.pagado) || 0)) * 100) / 100;
+      const sa = Math.max(0, Number(o.saldoAnterior) || 0);
+      if(sa > maxSaldoAnt){
+        maxSaldoAnt = sa;
+        saldoAntDesc = String(o.saldoAnteriorDesc || '').trim() || 'SALDO ANTERIOR';
+      }
+      if(o.facturaAHecha) anyFacturaA = true;
+      if(!defaultVendedor && o.vendedor) defaultVendedor = String(o.vendedor).trim();
+      if(o.nota && !notes.includes(String(o.nota).trim())) notes.push(String(o.nota).trim());
+      if(Array.isArray(o.devoluciones)){
+        o.devoluciones.forEach(d => {
+          if(d && (Number(d.monto) || 0) > 0){
+            devoluciones.push({ descripcion: String(d.descripcion || 'Devolución').trim(), monto: Math.round((Number(d.monto) || 0) * 100) / 100 });
+          }
+        });
+      }
+      (o.items || []).forEach(it => {
+        const ped = Math.max(0, Math.round(Number(it.cantPedida ?? it.cantidad) || 0));
+        const arm = Math.max(0, Math.round(Number(it.cantArmada) || 0));
+        const desc = isPv ? 0 : Math.max(0, Math.round(Number(it.cantDescontada) || 0));
+        const base = getCatalogLookupInfo(it.ean);
+        const priceHint = (typeof it.precioLista === 'number' && it.precioLista > 0)
+          ? it.precioLista
+          : ((base && typeof base.price === 'number') ? base.price : (Number(it.precioUnitario) || 0));
+        addItemLine(it.ean, it.descripcion, it.catalogo || o.catalogo, ped, arm, desc, priceHint, it.bulto, it.descuentoBulto);
+      });
+    } else if(entry.type === 'portal'){
+      const po = entry.record;
+      portalOrderIds.push(po.portalOrderId);
+      if(po.nota && !notes.includes(String(po.nota).trim())) notes.push(String(po.nota).trim());
+      (po.items || []).forEach(it => {
+        const ped = Math.max(0, Math.round(Number(it.cantidad) || 0));
+        addItemLine(it.ean, it.descripcion, po.catalogo || 'EN STOCK', ped, 0, 0, Number(it.precioUnitario) || 0, null, null);
+      });
+    } else if(entry.type === 'missing'){
+      const g = entry.record;
+      (g.ids || []).forEach(id => { if(id) missingIds.push(id); });
+      if(g.observaciones && !notes.includes(String(g.observaciones).trim())) notes.push(String(g.observaciones).trim());
+      (g.items || []).forEach(m => {
+        const ped = Math.max(0, Math.round(Number(m.cantFaltante) || 0));
+        addItemLine(m.ean || m.codigo, m.producto || m.ean, 'EN STOCK', ped, 0, 0, Number(m.precioUnit) || 0, null, null);
+      });
+    }
+  });
+
+  let subtotal = 0;
+  let descBulto = 0;
+  let itemsNet = 0;
+  const items = [...byEan.values()].map(it => {
+    const effQty = it.cantArmada > 0 ? it.cantArmada : it.cantPedida;
+    const line = calcCartLine({ price: it.precioLista, bulto: it.bulto, descuentoBulto: it.descuentoBulto }, effQty);
+    const unitPrice = (line.savings > 0 && effQty > 0)
+      ? Math.round((line.total / effQty) * 100) / 100
+      : it.precioLista;
+    subtotal += line.rawTotal;
+    descBulto += line.savings;
+    itemsNet += line.total;
+    return {
+      ean: it.ean,
+      descripcion: it.descripcion,
+      catalogo: it.catalogo,
+      cantidad: effQty,
+      cantPedida: it.cantPedida,
+      cantArmada: it.cantArmada,
+      cantDescontada: it.cantDescontada,
+      precioUnitario: unitPrice,
+      total: line.total
+    };
+  });
+
+  subtotal = Math.round(subtotal * 100) / 100;
+  descBulto = Math.round(descBulto * 100) / 100;
+  const totalDevoluciones = Math.round(devoluciones.reduce((a, d) => a + d.monto, 0) * 100) / 100;
+  const total = Math.max(0, Math.round((itemsNet - totalDevoluciones) * 100) / 100);
+  const saldoVenta = Math.max(0, Math.round((total + maxSaldoAnt - pagadoSum) * 100) / 100);
+
+  let targetOrder = null;
+  if(activeDepOrder && !activeDepOrder._isNew){
+    targetOrder = selectedOrders.find(o => o.saleId === activeDepOrder.saleId) || null;
+  }
+  if(!targetOrder){
+    targetOrder = selectedOrders.find(o => ['EN_ESPERA', 'PARA_ARMAR'].includes(String(o.estadoDeposito || '').toUpperCase()))
+      || selectedOrders.find(o => String(o.estadoDeposito || '').toUpperCase() === 'PREVENTA')
+      || selectedOrders[0]
+      || null;
+  }
+  const targetSaleId = targetOrder ? targetOrder.saleId : '';
+  const absorbSaleIds = selectedOrders.map(o => o.saleId).filter(id => id && id !== targetSaleId);
+
+  return {
+    targetSaleId,
+    absorbSaleIds,
+    portalOrderIds,
+    missingIds,
+    client: { codigo: clientInfo.codigo || '', cliente: clientInfo.cliente || '' },
+    items,
+    subtotal,
+    descBulto,
+    devoluciones,
+    totalDevoluciones,
+    total,
+    pagado: pagadoSum,
+    saldoAnterior: maxSaldoAnt,
+    saldoAnteriorDesc: maxSaldoAnt > 0 ? (saldoAntDesc || 'SALDO ANTERIOR') : '',
+    saldoVenta,
+    facturaAHecha: anyFacturaA,
+    vendedor: defaultVendedor,
+    nota: notes.join(' · ')
+  };
+}
+
+function renderMergeOrdersPreview(){
+  if(!mergeModalState) return;
+  const checks = [...document.querySelectorAll('#moEntriesList input[type="checkbox"]:checked')];
+  const uidSet = new Set(checks.map(c => c.value));
+  const selectedEntries = mergeModalState.bucket.entries.filter(e => uidSet.has(e.uid));
+  const previewBox = document.getElementById('moPreviewBox');
+  const btnMergeOnly = document.getElementById('moMergeOnlyBtn');
+  const btnMergePack = document.getElementById('moMergeAndPackBtn');
+  if(selectedEntries.length < 2){
+    if(previewBox) previewBox.innerHTML = `<span style="color:var(--danger);font-weight:700;">Seleccioná al menos 2 pedidos o eventos para unificar.</span>`;
+    if(btnMergeOnly) btnMergeOnly.disabled = true;
+    if(btnMergePack) btnMergePack.disabled = true;
+    mergeModalState.draft = null;
+    return;
+  }
+  const draft = computeUnifiedMergeDraft(selectedEntries, mergeModalState.bucket);
+  mergeModalState.draft = draft;
+  if(btnMergeOnly) btnMergeOnly.disabled = draft.items.length === 0;
+  if(btnMergePack) btnMergePack.disabled = draft.items.length === 0;
+
+  const totalPed = draft.items.reduce((a, it) => a + it.cantPedida, 0);
+  const totalArm = draft.items.reduce((a, it) => a + it.cantArmada, 0);
+  const totalDesc = draft.items.reduce((a, it) => a + it.cantDescontada, 0);
+  const targetLbl = draft.targetSaleId ? `<b>${escapeHtml(draft.targetSaleId)}</b>` : '<b>Nuevo ID automático</b>';
+  const absorbLbl = draft.absorbSaleIds.length ? ` · Absorbe: ${draft.absorbSaleIds.map(id => escapeHtml(id)).join(', ')}` : '';
+  const portalLbl = draft.portalOrderIds.length ? ` · Confirma portal: ${draft.portalOrderIds.length}` : '';
+  const missLbl = draft.missingIds.length ? ` · Pasa a pedido ${draft.missingIds.length} faltante(s)` : '';
+  const lines = draft.items.slice(0, 12).map(it =>
+    `<div>• <b>${escapeHtml(it.descripcion)}</b> — Ped: <b>${it.cantPedida}</b> · Arm: <b>${it.cantArmada}</b> · Desc. stock: <b>${it.cantDescontada}</b> → <b>${formatPrice(it.total)}</b></div>`
+  ).join('') + (draft.items.length > 12 ? `<div style="color:var(--text-dim);">... y ${draft.items.length - 12} ítem(s) más.</div>` : '');
+
+  if(previewBox){
+    previewBox.innerHTML = `
+      <div style="margin-bottom:6px;">
+        Destino: ${targetLbl}${absorbLbl}${portalLbl}${missLbl}<br>
+        <b>${draft.items.length}</b> producto(s) únicos · Pedidos: <b>${totalPed} u.</b> · Armados: <b>${totalArm} u.</b> · Ya descontados: <b>${totalDesc} u.</b><br>
+        Total unificado: <b style="color:var(--accent);">${formatPrice(draft.total)}</b>
+        ${draft.pagado > 0 ? ` · Pagado acumulado: <b>${formatPrice(draft.pagado)}</b>` : ''}
+        ${draft.saldoAnterior > 0 ? ` · + Saldo ant.: <b>${formatPrice(draft.saldoAnterior)}</b>` : ''}
+        ${draft.facturaAHecha ? ` · ✅ Conserva <b>Factura A hecha</b>` : ''}
+      </div>
+      <div style="border-top:1px dashed var(--border);padding-top:6px;">${lines || 'Sin ítems'}</div>`;
+  }
+}
+
+function openMergeOrdersModal(clientKey){
+  if(!canAccessDeposito()) return;
+  const bucket = getClientUnifiableBucketByKey(clientKey);
+  if(!bucket || bucket.entries.length < 2){
+    showToast('Este cliente no tiene suficientes pedidos/eventos pendientes para unificar');
+    return;
+  }
+  mergeModalState = { clientKey, bucket, draft: null };
+  const sub = document.getElementById('moSubtitle');
+  if(sub) sub.textContent = `Cliente: ${bucket.cliente}${bucket.codigo ? ' (#' + bucket.codigo + ')' : ''} · ${bucket.entries.length} pedidos/eventos unificables`;
+  const listEl = document.getElementById('moEntriesList');
+  if(listEl){
+    listEl.innerHTML = bucket.entries.map(e => `
+      <label class="merge-entry-row">
+        <input type="checkbox" value="${escapeHtml(e.uid)}" ${e.defaultChecked ? 'checked' : ''}>
+        <div style="flex:1;">
+          <div style="font-weight:800;font-size:.86rem;">${escapeHtml(e.label)}</div>
+          <div style="font-size:.74rem;color:var(--text-dim);">${escapeHtml(e.fecha || 'Sin fecha')} · ${e.itemCount} ítem(s) · ${formatPrice(e.total)}</div>
+        </div>
+      </label>`).join('');
+    listEl.querySelectorAll('input[type="checkbox"]').forEach(chk => chk.addEventListener('change', renderMergeOrdersPreview));
+  }
+  const initialDraft = computeUnifiedMergeDraft(bucket.entries.filter(e => e.defaultChecked), bucket);
+  const vendEl = document.getElementById('moVendedor');
+  if(vendEl) vendEl.value = initialDraft.vendedor || (currentUser && (currentUser.displayName || currentUser.username)) || '';
+  const noteEl = document.getElementById('moNote');
+  if(noteEl) noteEl.value = initialDraft.nota || '';
+  const stEl = document.getElementById('moStatus');
+  if(stEl) stEl.textContent = '';
+  renderMergeOrdersPreview();
+  if(!adminPage.classList.contains('open')) openAdminPanel('deposito');
+  if(portalOrdersOverlay?.classList.contains('open')) closeOverlayEl(portalOrdersOverlay);
+  openOverlayEl(mergeOrdersOverlay);
+}
+
+async function executeMergeOrders(openWorkspaceAfter = false){
+  if(!canAccessDeposito() || !mergeModalState || !mergeModalState.draft) return;
+  const draft = mergeModalState.draft;
+  const btnOnly = document.getElementById('moMergeOnlyBtn');
+  const btnPack = document.getElementById('moMergeAndPackBtn');
+  const stEl = document.getElementById('moStatus');
+  const vendedor = document.getElementById('moVendedor')?.value.trim() || draft.vendedor || '';
+  const nota = document.getElementById('moNote')?.value.trim() || '';
+  if(typeof rememberVendedor === 'function') rememberVendedor(vendedor);
+
+  if(btnOnly) btnOnly.disabled = true;
+  if(btnPack) btnPack.disabled = true;
+  if(stEl) stEl.textContent = 'Unificando pedidos en Google Sheets...';
+  try{
+    const estadoDeposito = openWorkspaceAfter ? 'EN_ESPERA' : 'PARA_ARMAR';
+    const res = await sheetsApi('mergeOrders', {
+      actorRole: getCurrentRole(),
+      targetSaleId: draft.targetSaleId,
+      absorbSaleIds: draft.absorbSaleIds,
+      portalOrderIds: draft.portalOrderIds,
+      missingIds: draft.missingIds,
+      client: draft.client,
+      items: draft.items,
+      subtotal: draft.subtotal,
+      descBulto: draft.descBulto,
+      devoluciones: draft.devoluciones,
+      totalDevoluciones: draft.totalDevoluciones,
+      total: draft.total,
+      saldoAnterior: draft.saldoAnterior,
+      saldoAnteriorDesc: draft.saldoAnteriorDesc,
+      estadoDeposito,
+      vendedor,
+      nota,
+      facturaAHecha: draft.facturaAHecha,
+      confirmedBy: (currentUser && (currentUser.displayName || currentUser.username)) || vendedor || 'Depósito',
+      confirmedRole: ROLE_LABELS[getCurrentRole()] || getCurrentRole()
+    });
+    const finalSaleId = res.targetSaleId || draft.targetSaleId;
+    if(res.clientBalance) upsertClientInCache(res.clientBalance);
+    activeDepOrder = null;
+    await Promise.all([
+      loadOrdersFromSheets(true),
+      typeof loadPortalOrdersFromSheets === 'function' ? loadPortalOrdersFromSheets(true) : Promise.resolve(),
+      typeof loadMissingItemsFromSheets === 'function' ? loadMissingItemsFromSheets(true) : Promise.resolve()
+    ]);
+    closeOverlayEl(mergeOrdersOverlay);
+    mergeModalState = null;
+    renderClientsSection();
+    if(openWorkspaceAfter && finalSaleId && findOrderInCache(finalSaleId)){
+      activeDepTab = 'pending';
+      openDepWorkspace(finalSaleId);
+      showToast(`🔗 Pedidos unificados en ${finalSaleId} — listo para armar`);
+    } else {
+      activeDepTab = 'pending';
+      renderDepositoSection();
+      showToast(`🔗 Pedidos unificados en ${finalSaleId}`);
+    }
+  }catch(e){
+    if(stEl) stEl.textContent = '❌ ' + e.message;
+  }finally{
+    if(btnOnly) btnOnly.disabled = false;
+    if(btnPack) btnPack.disabled = false;
+  }
+}
+
+document.getElementById('moClose')?.addEventListener('click', () => closeOverlayEl(mergeOrdersOverlay));
+document.getElementById('moCancelBtn')?.addEventListener('click', () => closeOverlayEl(mergeOrdersOverlay));
+document.getElementById('moMergeOnlyBtn')?.addEventListener('click', () => executeMergeOrders(false));
+document.getElementById('moMergeAndPackBtn')?.addEventListener('click', () => executeMergeOrders(true));
+
+/* ---------- SOLO ADMIN: ELIMINAR PEDIDO, LIMPIAR HISTORIAL, EXPORTAR POR FECHAS Y FACTURADO ---------- */
+function openDeleteOrderModal(saleId){
+  if(!isAdmin || !saleId) return;
+  const order = findOrderInCache(saleId) || (activeDepOrder && activeDepOrder.saleId === saleId ? activeDepOrder : null);
+  if(!order) return;
+  deleteOrderTarget = order;
+  const stDep = String(order.estadoDeposito || 'PARA_ARMAR').toUpperCase();
+  document.getElementById('delOrderTitle').textContent = `${order.cliente} · ${order.saleId} (${stDep})`;
+  document.getElementById('delOrderSummary').innerHTML = `Total: <b>${formatPrice(order.total || 0)}</b> · Pagado: <b>${formatPrice(order.pagado || 0)}</b> · Saldo: <b>${formatPrice(order.saldoVenta || 0)}</b>`;
+
+  const { adjustments } = computeCancelStockReturns(order);
+  const gh = getGithubConfig();
+  const canUpdateGithub = !!(gh.repo && gh.token);
+  const prevEl = document.getElementById('delOrderStockPreview');
+  const chkRestore = document.getElementById('delOrderRestoreStock');
+  const chkCobros = document.getElementById('delOrderDeleteCobros');
+  if(adjustments.length > 0){
+    const lines = adjustments.map(d =>
+      `<div>↩ <b>${escapeHtml(d.name)}</b>: devolvería <b style="color:#186732;">+${Math.abs(d.delta)} u.</b> (${d.prevStock} → <b>${d.newStock}</b>)</div>`
+    );
+    if(!canUpdateGithub){
+      lines.push(`<div style="color:var(--danger);margin-top:4px;">⚠ Falta token de GitHub en General para restaurar stock en EN STOCK.</div>`);
+    }
+    prevEl.innerHTML = lines.join('');
+    if(chkRestore){
+      chkRestore.disabled = false;
+      chkRestore.checked = (stDep === 'PARA_ARMAR' || stDep === 'EN_ESPERA' || stDep === 'LISTO');
+    }
+  } else {
+    prevEl.innerHTML = `<div style="color:var(--text-dim);">Este pedido no tiene unidades descontadas en EN STOCK.</div>`;
+    if(chkRestore){
+      chkRestore.checked = false;
+      chkRestore.disabled = true;
+    }
+  }
+  if(chkCobros) chkCobros.checked = true;
+  document.getElementById('delOrderStatus').textContent = '';
+  document.getElementById('delOrderConfirmBtn').disabled = false;
+  document.getElementById('delOrderCancelBtn').disabled = false;
+  openOverlayEl(deleteOrderOverlay);
+}
+
+async function executeDeleteOrder(){
+  if(!isAdmin || !deleteOrderTarget) return;
+  const order = deleteOrderTarget;
+  const btn = document.getElementById('delOrderConfirmBtn');
+  const cancelBtn = document.getElementById('delOrderCancelBtn');
+  const statusEl = document.getElementById('delOrderStatus');
+  const restoreStock = !!document.getElementById('delOrderRestoreStock')?.checked;
+  const deleteLinkedCobros = !!document.getElementById('delOrderDeleteCobros')?.checked;
+
+  btn.disabled = true;
+  if(cancelBtn) cancelBtn.disabled = true;
+  try{
+    let sentAdjustments = [];
+    if(restoreStock){
+      const { adjustments } = computeCancelStockReturns(order);
+      if(adjustments.length > 0){
+        const gh = getGithubConfig();
+        if(gh.repo && gh.token){
+          statusEl.textContent = 'Devolviendo stock a EN STOCK (GitHub)...';
+          await applyEnStockAdjustments(adjustments, order.saleId, 'eliminar pedido');
+          sentAdjustments = adjustments;
+        }
+      }
+    }
+    statusEl.textContent = 'Eliminando pedido en Google Sheets...';
+    const res = await sheetsApi('deleteOrders', {
+      actorRole: getCurrentRole(),
+      saleIds: [order.saleId],
+      deleteLinkedCobros,
+      deleteLinkedRecords: true,
+      stockAdjustments: sentAdjustments
+    });
+    ordersCache = (ordersCache || []).filter(o => o.saleId !== order.saleId);
+    if(Array.isArray(missingItemsCache)){
+      missingItemsCache = missingItemsCache.filter(m => m.saleIdOrigen !== order.saleId);
+      syncMissingBadge();
+    }
+    if(Array.isArray(returnsCache)){
+      returnsCache = returnsCache.filter(r => r.saleId !== order.saleId);
+      syncReturnsBadge();
+    }
+    if(Array.isArray(res.clients)){
+      clientsCache = res.clients;
+      if(res.summary) clientsSummary = res.summary;
+      else recomputeClientsSummary();
+    }
+    if(activeDepOrder && activeDepOrder.saleId === order.saleId) activeDepOrder = null;
+    reportsLoaded = false;
+    closeOverlayEl(deleteOrderOverlay);
+    deleteOrderTarget = null;
+    renderDepositoSection();
+    renderClientsSection();
+    showToast(`🗑 Pedido ${order.saleId} eliminado definitivamente`);
+  }catch(e){
+    statusEl.textContent = '❌ ' + e.message;
+  }finally{
+    btn.disabled = false;
+    if(cancelBtn) cancelBtn.disabled = false;
+  }
+}
+
+document.getElementById('delOrderClose')?.addEventListener('click', () => closeOverlayEl(deleteOrderOverlay));
+document.getElementById('delOrderCancelBtn')?.addEventListener('click', () => closeOverlayEl(deleteOrderOverlay));
+document.getElementById('delOrderConfirmBtn')?.addEventListener('click', executeDeleteOrder);
+
+async function deleteSinglePortalOrderAdmin(portalOrderId, btnEl = null){
+  if(!isAdmin || !portalOrderId) return;
+  if(!confirm(`¿Eliminar definitivamente el pedido de portal ${portalOrderId}?`)) return;
+  if(btnEl) btnEl.disabled = true;
+  try{
+    await sheetsApi('purgeDepositoHistory', {
+      actorRole: getCurrentRole(),
+      portalOrderIds: [portalOrderId]
+    });
+    portalOrdersCache = (portalOrdersCache || []).filter(o => o.portalOrderId !== portalOrderId);
+    syncPortalBadges();
+    if(portalOrdersOverlay?.classList.contains('open')) renderPortalOrdersModal();
+    renderDepositoSection();
+    showToast(`🗑 Pedido de portal ${portalOrderId} eliminado`);
+  }catch(e){
+    if(btnEl) btnEl.disabled = false;
+    showToast('❌ ' + e.message);
+  }
+}
+
+async function deleteMissingGroupAdmin(ids, btnEl = null){
+  if(!isAdmin || !Array.isArray(ids) || !ids.length) return;
+  if(!confirm(`¿Eliminar definitivamente ${ids.length} registro(s) de faltantes?`)) return;
+  if(btnEl) btnEl.disabled = true;
+  try{
+    await sheetsApi('purgeDepositoHistory', {
+      actorRole: getCurrentRole(),
+      missingIds: ids
+    });
+    const idSet = new Set(ids);
+    missingItemsCache = (missingItemsCache || []).filter(m => !idSet.has(m.id));
+    syncMissingBadge();
+    renderDepositoSection();
+    showToast(`🗑 ${ids.length} faltante(s) eliminado(s)`);
+  }catch(e){
+    if(btnEl) btnEl.disabled = false;
+    showToast('❌ ' + e.message);
+  }
+}
+
+async function deleteSingleReturnAdmin(retId, btnEl = null){
+  if(!isAdmin || !retId) return;
+  if(!confirm(`¿Eliminar definitivamente el registro de devolución ${retId}?`)) return;
+  if(btnEl) btnEl.disabled = true;
+  try{
+    await sheetsApi('purgeDepositoHistory', {
+      actorRole: getCurrentRole(),
+      returnIds: [retId]
+    });
+    returnsCache = (returnsCache || []).filter(r => r.id !== retId);
+    syncReturnsBadge();
+    renderDepositoSection();
+    showToast(`🗑 Devolución ${retId} eliminada`);
+  }catch(e){
+    if(btnEl) btnEl.disabled = false;
+    showToast('❌ ' + e.message);
+  }
+}
+
+function applyDatePresetToInputs(preset, fromEl, toEl){
+  const now = new Date();
+  let from = '';
+  let to = '';
+  if(preset === 'today'){
+    from = to = toYmdLocal(now);
+  } else if(preset === '7d'){
+    from = toYmdLocal(new Date(now.getFullYear(), now.getMonth(), now.getDate() - 6));
+    to = toYmdLocal(now);
+  } else if(preset === '30d'){
+    from = toYmdLocal(new Date(now.getFullYear(), now.getMonth(), now.getDate() - 29));
+    to = toYmdLocal(now);
+  } else if(preset === 'month'){
+    const mr = getMonthRange(toYmLocal(now), true, now);
+    from = mr.from;
+    to = mr.to;
+  } else if(preset === 'prevmonth'){
+    const mr = getMonthRange(shiftYearMonth(toYmLocal(now), -1), false, now);
+    from = mr.from;
+    to = mr.to;
+  } else if(preset === 'older30'){
+    from = '';
+    to = toYmdLocal(new Date(now.getFullYear(), now.getMonth(), now.getDate() - 30));
+  }
+  if(fromEl) fromEl.value = from;
+  if(toEl) toEl.value = to;
+}
+
+function collectPurgeHistoryTargets(){
+  const fromYmd = document.getElementById('purgeDateFrom')?.value || '';
+  const toYmd = document.getElementById('purgeDateTo')?.value || '';
+  const incCancelled = !!document.getElementById('purgeChkCancelled')?.checked;
+  const incDelivered = !!document.getElementById('purgeChkDelivered')?.checked;
+  const incPortal = !!document.getElementById('purgeChkPortal')?.checked;
+  const incMissing = !!document.getElementById('purgeChkMissing')?.checked;
+  const incReturns = !!document.getElementById('purgeChkReturns')?.checked;
+
+  const saleIds = [];
+  let cancelledCount = 0;
+  let deliveredCount = 0;
+  (ordersCache || []).forEach(o => {
+    if(!o || isManualDebtOrder(o)) return;
+    const st = String(o.estadoDeposito || '').toUpperCase();
+    if(!isDateWithinRange(parseReportDate(o.fecha), fromYmd, toYmd)) return;
+    if(st === 'CANCELADO' && incCancelled){
+      saleIds.push(o.saleId);
+      cancelledCount += 1;
+    } else if(st === 'ENTREGADO' && incDelivered){
+      saleIds.push(o.saleId);
+      deliveredCount += 1;
+    }
+  });
+
+  const portalOrderIds = [];
+  if(incPortal){
+    (portalOrdersCache || []).forEach(po => {
+      const st = String(po.status || '').toUpperCase();
+      if(st !== 'CONFIRMADO' && st !== 'RECHAZADO') return;
+      if(!isDateWithinRange(parseReportDate(po.fecha), fromYmd, toYmd)) return;
+      portalOrderIds.push(po.portalOrderId);
+    });
+  }
+
+  const missingIds = [];
+  if(incMissing){
+    (missingItemsCache || []).forEach(m => {
+      if(String(m.estado || '').toUpperCase() !== 'RESUELTO') return;
+      if(!isDateWithinRange(parseReportDate(m.fechaResolucion || m.fecha), fromYmd, toYmd)) return;
+      missingIds.push(m.id);
+    });
+  }
+
+  const returnIds = [];
+  if(incReturns){
+    (returnsCache || []).forEach(r => {
+      const st = String(r.estadoStock || '').toUpperCase();
+      if(st !== 'REINGRESADO' && st !== 'DESCARTADO') return;
+      if(!isDateWithinRange(parseReportDate(r.fechaConfirmacion || r.fecha), fromYmd, toYmd)) return;
+      returnIds.push(r.id);
+    });
+  }
+
+  return {
+    saleIds,
+    cancelledCount,
+    deliveredCount,
+    portalOrderIds,
+    missingIds,
+    returnIds,
+    total: saleIds.length + portalOrderIds.length + missingIds.length + returnIds.length
+  };
+}
+
+function renderPurgeHistoryPreview(){
+  const warnEl = document.getElementById('purgeDeliveredWarning');
+  if(warnEl) warnEl.style.display = document.getElementById('purgeChkDelivered')?.checked ? '' : 'none';
+  const box = document.getElementById('purgePreviewBox');
+  const btn = document.getElementById('purgeConfirmBtn');
+  const t = collectPurgeHistoryTargets();
+  if(box){
+    box.innerHTML = t.total === 0
+      ? `<div style="color:var(--text-dim);">No hay registros históricos que coincidan con el rango y opciones seleccionadas.</div>`
+      : `<div>Se eliminarán definitivamente <b>${t.total}</b> registro(s):</div>`
+        + (t.cancelledCount ? `<div>• Pedidos cancelados: <b>${t.cancelledCount}</b></div>` : '')
+        + (t.deliveredCount ? `<div style="color:var(--danger);">• Pedidos entregados: <b>${t.deliveredCount}</b></div>` : '')
+        + (t.portalOrderIds.length ? `<div>• Portal confirmados/rechazados: <b>${t.portalOrderIds.length}</b></div>` : '')
+        + (t.missingIds.length ? `<div>• Faltantes resueltos: <b>${t.missingIds.length}</b></div>` : '')
+        + (t.returnIds.length ? `<div>• Devoluciones procesadas: <b>${t.returnIds.length}</b></div>` : '');
+  }
+  if(btn) btn.disabled = t.total === 0;
+}
+
+async function openAdminPurgeHistoryModal(){
+  if(!isAdmin) return;
+  document.getElementById('purgeDateFrom').value = '';
+  document.getElementById('purgeDateTo').value = '';
+  document.getElementById('purgeChkCancelled').checked = true;
+  document.getElementById('purgeChkPortal').checked = true;
+  document.getElementById('purgeChkMissing').checked = true;
+  document.getElementById('purgeChkReturns').checked = true;
+  document.getElementById('purgeChkDelivered').checked = false;
+  document.getElementById('purgeChkCobros').checked = true;
+  document.getElementById('purgeStatus').textContent = '';
+  renderPurgeHistoryPreview();
+  openOverlayEl(adminPurgeHistoryOverlay);
+  await Promise.all([
+    !ordersLoaded ? loadOrdersFromSheets(false) : Promise.resolve(),
+    !portalOrdersLoaded && typeof loadPortalOrdersFromSheets === 'function' ? loadPortalOrdersFromSheets(false) : Promise.resolve(),
+    !missingItemsLoaded && typeof loadMissingItemsFromSheets === 'function' ? loadMissingItemsFromSheets(false) : Promise.resolve(),
+    !returnsLoaded && typeof loadReturnsFromSheets === 'function' ? loadReturnsFromSheets(false) : Promise.resolve()
+  ]);
+  renderPurgeHistoryPreview();
+}
+
+async function executePurgeDepositoHistory(){
+  if(!isAdmin) return;
+  const targets = collectPurgeHistoryTargets();
+  if(targets.total === 0) return;
+  if(targets.deliveredCount > 0){
+    if(!confirm(`⚠ Vas a eliminar ${targets.deliveredCount} pedido(s) ENTREGADO(S) del historial de VENTAS. Esta acción recalculará los saldos de clientes y no se puede deshacer.\n\n¿Continuar?`)){
+      return;
+    }
+  }
+  const btn = document.getElementById('purgeConfirmBtn');
+  const cancelBtn = document.getElementById('purgeCancelBtn');
+  const statusEl = document.getElementById('purgeStatus');
+  btn.disabled = true;
+  if(cancelBtn) cancelBtn.disabled = true;
+  statusEl.textContent = 'Limpiando historial en Google Sheets / Drive...';
+  try{
+    const res = await sheetsApi('purgeDepositoHistory', {
+      actorRole: getCurrentRole(),
+      saleIds: targets.saleIds,
+      deleteLinkedCobros: !!document.getElementById('purgeChkCobros')?.checked,
+      portalOrderIds: targets.portalOrderIds,
+      missingIds: targets.missingIds,
+      returnIds: targets.returnIds
+    });
+    if(targets.saleIds.length){
+      const sSet = new Set(targets.saleIds);
+      ordersCache = (ordersCache || []).filter(o => !sSet.has(o.saleId));
+    }
+    if(targets.portalOrderIds.length){
+      const pSet = new Set(targets.portalOrderIds);
+      portalOrdersCache = (portalOrdersCache || []).filter(po => !pSet.has(po.portalOrderId));
+      syncPortalBadges();
+    }
+    if(targets.missingIds.length){
+      const mSet = new Set(targets.missingIds);
+      missingItemsCache = (missingItemsCache || []).filter(m => !mSet.has(m.id));
+      syncMissingBadge();
+    }
+    if(targets.returnIds.length){
+      const rSet = new Set(targets.returnIds);
+      returnsCache = (returnsCache || []).filter(r => !rSet.has(r.id));
+      syncReturnsBadge();
+    }
+    if(Array.isArray(res.clients)){
+      clientsCache = res.clients;
+      if(res.summary) clientsSummary = res.summary;
+      else recomputeClientsSummary();
+    }
+    reportsLoaded = false;
+    closeOverlayEl(adminPurgeHistoryOverlay);
+    renderDepositoSection();
+    renderClientsSection();
+    showToast(`🧹 Historial limpiado (${targets.total} registro/s eliminado/s)`);
+  }catch(e){
+    statusEl.textContent = '❌ ' + e.message;
+  }finally{
+    btn.disabled = false;
+    if(cancelBtn) cancelBtn.disabled = false;
+  }
+}
+
+document.getElementById('purgeClose')?.addEventListener('click', () => closeOverlayEl(adminPurgeHistoryOverlay));
+document.getElementById('purgeCancelBtn')?.addEventListener('click', () => closeOverlayEl(adminPurgeHistoryOverlay));
+document.getElementById('purgeConfirmBtn')?.addEventListener('click', executePurgeDepositoHistory);
+['purgeDateFrom','purgeDateTo','purgeChkCancelled','purgeChkDelivered','purgeChkPortal','purgeChkMissing','purgeChkReturns'].forEach(id => {
+  const el = document.getElementById(id);
+  if(el) el.addEventListener('change', renderPurgeHistoryPreview);
+});
+document.querySelectorAll('[data-purge-preset]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    applyDatePresetToInputs(btn.dataset.purgePreset, document.getElementById('purgeDateFrom'), document.getElementById('purgeDateTo'));
+    renderPurgeHistoryPreview();
+  });
+});
+
+function collectBulkExportOrders(){
+  const fromYmd = document.getElementById('bulkExpDateFrom')?.value || '';
+  const toYmd = document.getElementById('bulkExpDateTo')?.value || '';
+  const onlyFa = !!document.getElementById('bulkExpOnlyFacturaA')?.checked;
+  const allowedStatuses = new Set(
+    [...document.querySelectorAll('.bulk-exp-status:checked')].map(c => String(c.value || '').toUpperCase())
+  );
+  return (ordersCache || []).filter(o => {
+    if(!o || isManualDebtOrder(o)) return false;
+    const st = String(o.estadoDeposito || 'PARA_ARMAR').toUpperCase();
+    if(!allowedStatuses.has(st)) return false;
+    if(onlyFa && !o.facturaAHecha) return false;
+    return isDateWithinRange(parseReportDate(o.fecha), fromYmd, toYmd);
+  });
+}
+
+function renderBulkExportPreview(){
+  const list = collectBulkExportOrders();
+  const box = document.getElementById('bulkExpPreview');
+  const btn = document.getElementById('bulkExpDownloadBtn');
+  if(box){
+    if(!list.length){
+      box.innerHTML = `<span style="color:var(--text-dim);">No hay pedidos que coincidan con los filtros seleccionados.</span>`;
+    } else {
+      const totalAmt = list.reduce((a, o) => a + (Number(o.total) || 0), 0);
+      const totalItems = list.reduce((a, o) => a + (o.items || []).length, 0);
+      box.innerHTML = `Se exportarán <b>${list.length}</b> pedido(s) (${totalItems} líneas de productos) · Importe total: <b>${formatPrice(totalAmt)}</b>.`;
+    }
+  }
+  if(btn) btn.disabled = list.length === 0;
+}
+
+async function openAdminExportOrdersModal(){
+  if(!isAdmin) return;
+  const mr = getMonthRange(toYmLocal(new Date()), true, new Date());
+  document.getElementById('bulkExpDateFrom').value = mr.from;
+  document.getElementById('bulkExpDateTo').value = mr.to;
+  document.getElementById('bulkExpOnlyFacturaA').checked = false;
+  document.querySelectorAll('.bulk-exp-status').forEach(chk => {
+    chk.checked = chk.value !== 'CANCELADO';
+  });
+  renderBulkExportPreview();
+  openOverlayEl(adminExportOrdersOverlay);
+  if(!ordersLoaded){
+    await loadOrdersFromSheets(false);
+    renderBulkExportPreview();
+  }
+}
+
+function executeBulkExportOrdersExcel(){
+  if(!isAdmin) return;
+  const orders = collectBulkExportOrders();
+  if(!orders.length){
+    showToast('No hay pedidos para exportar en ese rango');
+    return;
+  }
+  const summaryRows = [];
+  const detailRows = [];
+  const consolidatedMap = new Map();
+
+  orders.forEach(o => {
+    const { items: effItems } = getRemitoEffectiveItems(o);
+    const totalUnits = effItems.reduce((a, it) => a + (Number(it.cantArmada) || 0), 0);
+    summaryRows.push([
+      o.saleId || '',
+      formatCleanDate(o.fecha),
+      o.codigo || '',
+      o.cliente || '',
+      o.localidad || '',
+      String(o.estadoDeposito || ''),
+      String(o.estado || ''),
+      o.facturaAHecha ? 'SI' : 'NO',
+      o.vendedor || '',
+      totalUnits,
+      Number(o.subtotal) || 0,
+      Number(o.descBulto) || 0,
+      Number(o.totalDevoluciones) || 0,
+      Number(o.total) || 0,
+      Number(o.saldoAnterior) || 0,
+      Number(o.pagado) || 0,
+      Number(o.saldoVenta) || 0,
+      o.nota || ''
+    ]);
+
+    (o.items || []).forEach(it => {
+      const ean = String(it.ean || '').trim();
+      const desc = getSystemDescription(ean, it.descripcion || ean);
+      const ped = Math.max(0, Math.round(Number(it.cantPedida ?? it.cantidad) || 0));
+      const arm = Math.max(0, Math.round(Number(it.cantArmada) || 0));
+      const effQty = arm > 0 ? arm : ped;
+      const unitP = Number(it.precioUnitario) || 0;
+      const lineTotal = Number(it.total) || Math.round(unitP * effQty * 100) / 100;
+      detailRows.push([
+        o.saleId || '',
+        formatCleanDate(o.fecha),
+        o.codigo || '',
+        o.cliente || '',
+        String(o.estadoDeposito || ''),
+        o.facturaAHecha ? 'SI' : 'NO',
+        ean,
+        desc,
+        ped,
+        arm,
+        unitP,
+        lineTotal
+      ]);
+      const cKey = ean || ('NOEAN:' + normalizeClientNameKey(desc));
+      if(!consolidatedMap.has(cKey)){
+        consolidatedMap.set(cKey, { ean, desc, cantPed: 0, cantArm: 0, ordersSet: new Set(), total: 0 });
+      }
+      const c = consolidatedMap.get(cKey);
+      c.cantPed += ped;
+      c.cantArm += arm;
+      c.ordersSet.add(o.saleId);
+      c.total = Math.round((c.total + lineTotal) * 100) / 100;
+    });
+  });
+
+  const consolidatedRows = [...consolidatedMap.values()]
+    .sort((a, b) => b.total - a.total || b.cantArm - a.cantArm)
+    .map(c => [c.ean, c.desc, c.cantPed, c.cantArm, c.ordersSet.size, c.total]);
+
+  const bytes = buildMultiSheetXlsxBytes([
+    {
+      name: 'Resumen Pedidos',
+      headers: ['ID_VENTA','FECHA','COD_CLIENTE','CLIENTE','LOCALIDAD','ESTADO_DEPOSITO','ESTADO_PAGO','FACTURA_A','VENDEDOR','UNIDADES','SUBTOTAL','DESC_BULTO','DEVOLUCIONES','TOTAL','SALDO_ANTERIOR','PAGADO','SALDO_VENTA','NOTA'],
+      colTypes: ['text','text','text','text','text','text','text','text','text','int','currency','currency','currency','currency','currency','currency','currency','text'],
+      colWidths: [14,16,12,26,18,16,14,11,16,10,14,13,14,14,15,14,14,28],
+      rows: summaryRows
+    },
+    {
+      name: 'Detalle Productos',
+      headers: ['ID_VENTA','FECHA','COD_CLIENTE','CLIENTE','ESTADO_DEPOSITO','FACTURA_A','EAN','PRODUCTO','CANT_PEDIDA','CANT_ARMADA','PRECIO_UNIT','TOTAL_LINEA'],
+      colTypes: ['text','text','text','text','text','text','text','text','int','int','currency','currency'],
+      colWidths: [14,16,12,26,16,11,16,38,12,12,14,14],
+      rows: detailRows
+    },
+    {
+      name: 'Consolidado Productos',
+      headers: ['EAN','PRODUCTO','CANT_PEDIDA_TOTAL','CANT_ARMADA_TOTAL','PEDIDOS','IMPORTE_TOTAL'],
+      colTypes: ['text','text','int','int','int','currency'],
+      colWidths: [16,40,18,18,12,16],
+      rows: consolidatedRows
+    }
+  ]);
+
+  const fromYmd = document.getElementById('bulkExpDateFrom')?.value || '';
+  const toYmd = document.getElementById('bulkExpDateTo')?.value || '';
+  const rangeSlug = (fromYmd || toYmd) ? `${fromYmd || 'inicio'}-a-${toYmd || 'hoy'}` : `todos-${new Date().toISOString().slice(0, 10)}`;
+  const filename = `pedidos-deposito-${rangeSlug}.xlsx`;
+  triggerBlobDownload(bytes, filename, 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+  closeOverlayEl(adminExportOrdersOverlay);
+  showToast(`📊 ${orders.length} pedido(s) exportados → ${filename}`);
+}
+
+document.getElementById('bulkExpClose')?.addEventListener('click', () => closeOverlayEl(adminExportOrdersOverlay));
+document.getElementById('bulkExpCancelBtn')?.addEventListener('click', () => closeOverlayEl(adminExportOrdersOverlay));
+document.getElementById('bulkExpDownloadBtn')?.addEventListener('click', executeBulkExportOrdersExcel);
+['bulkExpDateFrom','bulkExpDateTo','bulkExpOnlyFacturaA'].forEach(id => {
+  document.getElementById(id)?.addEventListener('change', renderBulkExportPreview);
+});
+document.querySelectorAll('.bulk-exp-status').forEach(chk => {
+  chk.addEventListener('change', renderBulkExportPreview);
+});
+document.querySelectorAll('[data-bulkexp-preset]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    applyDatePresetToInputs(btn.dataset.bulkexpPreset, document.getElementById('bulkExpDateFrom'), document.getElementById('bulkExpDateTo'));
+    renderBulkExportPreview();
+  });
+});
+
+function exportFacturadoOrderExcel(order){
+  if(!isAdmin){
+    showToast('❌ Acción exclusiva de Administrador.');
+    return { count: 0, filename: '' };
+  }
+  if(!order || !order.facturaAHecha){
+    showToast('Este pedido no tiene Factura A marcada como hecha.');
+    return { count: 0, filename: '' };
+  }
+  if(order === activeDepOrder && typeof recomputeDraftOrderTotals === 'function'){
+    recomputeDraftOrderTotals(order);
+  }
+  const { items: effItems } = getRemitoEffectiveItems(order);
+  if(!effItems.length){
+    showToast('No hay productos con cantidad para exportar Factura A');
+    return { count: 0, filename: '' };
+  }
+  const r2 = n => Math.round((Number(n) || 0) * 100) / 100;
+  const meta = resolveOrderClientMeta(order);
+  let sumUnits = 0;
+  let sumNeto = 0;
+  let sumIva = 0;
+  let sumTotal = 0;
+
+  const detailRows = effItems.map(it => {
+    const qty = Math.max(0, Math.round(Number(it.cantArmada) || 0));
+    const totalLine = r2(it.total || ((Number(it.precioUnitario) || 0) * qty));
+    const unitFinal = qty > 0 ? r2(totalLine / qty) : r2(it.precioUnitario || 0);
+    const neto = r2(totalLine / 1.21);
+    const iva = r2(totalLine - neto);
+    const unitNeto = qty > 0 ? r2(neto / qty) : 0;
+    sumUnits += qty;
+    sumNeto = r2(sumNeto + neto);
+    sumIva = r2(sumIva + iva);
+    sumTotal = r2(sumTotal + totalLine);
+    return [
+      String(it.ean || '').trim(),
+      getSystemDescription(it.ean, it.descripcion || it.name || ''),
+      qty,
+      unitFinal,
+      unitNeto,
+      neto,
+      iva,
+      totalLine
+    ];
+  });
+
+  const devTotal = r2(order.totalDevoluciones || 0);
+  const netFinal = Math.max(0, r2(sumTotal - devTotal));
+  const netFinalGravado = r2(netFinal / 1.21);
+  const netFinalIva = r2(netFinal - netFinalGravado);
+
+  const summaryRows = [
+    ['ID Pedido', order.saleId || '', 0],
+    ['Fecha', formatCleanDate(order.fecha), 0],
+    ['Código Cliente', meta.codigo || '', 0],
+    ['Cliente', meta.cliente || order.cliente || '', 0],
+    ['CUIT', meta.cuit || 'Sin cargar', 0],
+    ['Condición Fiscal', meta.remitoFactura || 'FACTURA A', 0],
+    ['Factura A Hecha', 'SI', 0],
+    ['Vendedor', order.vendedor || '', 0],
+    ['Unidades Facturadas', String(sumUnits), 0],
+    ['Neto Gravado 21% (Artículos)', '', sumNeto],
+    ['IVA 21% (Artículos)', '', sumIva],
+    ['Subtotal Artículos (Final)', '', sumTotal],
+    ['Devoluciones / Notas de crédito', '', devTotal],
+    ['Neto Gravado 21% (Final)', '', netFinalGravado],
+    ['IVA 21% (Final)', '', netFinalIva],
+    ['Total Facturado Final', '', netFinal]
+  ];
+
+  const bytes = buildMultiSheetXlsxBytes([
+    {
+      name: 'Detalle Facturado FA',
+      headers: ['CODIGO_EAN','DESCRIPCION','CANTIDAD','PRECIO_UNIT_FINAL','PRECIO_UNIT_NETO','NETO_GRAVADO_21','IVA_21','TOTAL_FACTURADO'],
+      colTypes: ['text','text','int','currency2','currency2','currency2','currency2','currency2'],
+      colWidths: [16,42,11,18,18,18,16,18],
+      rows: detailRows
+    },
+    {
+      name: 'Resumen Factura A',
+      headers: ['CONCEPTO','DETALLE','IMPORTE'],
+      colTypes: ['text','text','currency2'],
+      colWidths: [30,30,18],
+      rows: summaryRows
+    }
+  ]);
+
+  const clientSlug = String(order.cliente || 'cliente')
+    .toLowerCase()
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 28) || 'cliente';
+  const idSlug = String(order.saleId || 'pedido').replace(/[^a-z0-9_-]/gi, '-');
+  const today = new Date().toISOString().slice(0, 10);
+  const filename = `facturado-FA-${clientSlug}-${idSlug}-${today}.xlsx`;
+  triggerBlobDownload(bytes, filename, 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+  showToast(`🧾 Facturado exportado (${detailRows.length} ítem/s) → ${filename}`);
+  return { count: detailRows.length, filename };
+}
 document.getElementById('depBackToListBtn')?.addEventListener('click', () => {
   if(activeDepOrder && activeDepOrder._isNew && (activeDepOrder.items || []).length > 0){
     if(!confirm('¿Salir sin guardar el nuevo pedido?')) return;
@@ -12243,6 +13926,9 @@ document.getElementById('remitoQuickMode')?.addEventListener('change', renderRem
 document.getElementById('remitoDoPrintBtn')?.addEventListener('click', printRemitoOrder);
 document.getElementById('remitoExportExcelBtn')?.addEventListener('click', () => {
   exportDepOrderToExcel(remitoTargetOrder);
+});
+document.getElementById('remitoExportFacturadoBtn')?.addEventListener('click', () => {
+  exportFacturadoOrderExcel(remitoTargetOrder);
 });
 document.getElementById('remitoOpenCfgFromPrevBtn')?.addEventListener('click', openRemitoConfigModal);
 
@@ -15912,6 +17598,7 @@ function buildMultiSheetXlsxBytes(sheets){
         if(typ === 'int') return numCell(ref, Math.round(Number(val) || 0), 2);
         if(typ === 'currency') return numCell(ref, Number(val) || 0, 3);
         if(typ === 'pct') return numCell(ref, Number(val) || 0, 4);
+        if(typ === 'currency2') return numCell(ref, Number(val) || 0, 5);
         return strCell(ref, val === null || val === undefined ? '' : String(val), 0);
       }).join('');
       sheetRows.push(`<row r="${rNum}">${cells}</row>`);
@@ -15941,7 +17628,7 @@ function buildMultiSheetXlsxBytes(sheets){
 
   const stylesXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
     + '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'
-    + '<numFmts count="2"><numFmt numFmtId="164" formatCode="&quot;$ &quot;#,##0"/><numFmt numFmtId="165" formatCode="0.0%"/></numFmts>'
+    + '<numFmts count="3"><numFmt numFmtId="164" formatCode="&quot;$ &quot;#,##0"/><numFmt numFmtId="165" formatCode="0.0%"/><numFmt numFmtId="166" formatCode="&quot;$ &quot;#,##0.00"/></numFmts>'
     + '<fonts count="2">'
     + '<font><sz val="11"/><color rgb="FF111827"/><name val="Calibri"/></font>'
     + '<font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font>'
@@ -15956,12 +17643,13 @@ function buildMultiSheetXlsxBytes(sheets){
     + '<border><left style="thin"><color rgb="FFD0D7DE"/></left><right style="thin"><color rgb="FFD0D7DE"/></right><top style="thin"><color rgb="FFD0D7DE"/></top><bottom style="thin"><color rgb="FFD0D7DE"/></bottom><diagonal/></border>'
     + '</borders>'
     + '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>'
-    + '<cellXfs count="5">'
+    + '<cellXfs count="6">'
     + '<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1"/>'
     + '<xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment vertical="center"/></xf>'
     + '<xf numFmtId="1" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right"/></xf>'
     + '<xf numFmtId="164" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right"/></xf>'
     + '<xf numFmtId="165" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right"/></xf>'
+    + '<xf numFmtId="166" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right"/></xf>'
     + '</cellXfs>'
     + '<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles>'
     + '</styleSheet>';
@@ -16391,12 +18079,12 @@ function renderCartModal(){
 /* ======================================================
    CIERRE GENÉRICO DE MODALES (click afuera / ESC)
    ====================================================== */
-[overlay, loginOverlay, cartOverlay, editOverlay, clientFormOverlay, clientDetailOverlay, remitoPreviewOverlay, remitoConfigOverlay, deliveryOverlay, cancelOrderOverlay, reportsExportOverlay, myAccountOverlay, portalOrdersOverlay, confirmPortalOrderOverlay, depChangeClientOverlay, depMissingConfirmOverlay, routeAssignOverlay].filter(Boolean).forEach(ov => {
+[overlay, loginOverlay, cartOverlay, editOverlay, clientFormOverlay, clientDetailOverlay, remitoPreviewOverlay, remitoConfigOverlay, deliveryOverlay, cancelOrderOverlay, reportsExportOverlay, myAccountOverlay, portalOrdersOverlay, confirmPortalOrderOverlay, depChangeClientOverlay, depMissingConfirmOverlay, routeAssignOverlay, mergeOrdersOverlay, deleteOrderOverlay, adminPurgeHistoryOverlay, adminExportOrdersOverlay].filter(Boolean).forEach(ov => {
   ov.addEventListener('click', (e) => { if(e.target === ov) closeOverlayEl(ov); });
 });
 document.addEventListener('keydown', (e) => {
   if(e.key === 'Escape'){
-    [overlay, loginOverlay, cartOverlay, editOverlay, clientFormOverlay, clientDetailOverlay, remitoPreviewOverlay, remitoConfigOverlay, deliveryOverlay, cancelOrderOverlay, reportsExportOverlay, myAccountOverlay, portalOrdersOverlay, confirmPortalOrderOverlay, depChangeClientOverlay, depMissingConfirmOverlay, routeAssignOverlay].filter(Boolean).forEach(ov => {
+    [overlay, loginOverlay, cartOverlay, editOverlay, clientFormOverlay, clientDetailOverlay, remitoPreviewOverlay, remitoConfigOverlay, deliveryOverlay, cancelOrderOverlay, reportsExportOverlay, myAccountOverlay, portalOrdersOverlay, confirmPortalOrderOverlay, depChangeClientOverlay, depMissingConfirmOverlay, routeAssignOverlay, mergeOrdersOverlay, deleteOrderOverlay, adminPurgeHistoryOverlay, adminExportOrdersOverlay].filter(Boolean).forEach(ov => {
       if(ov.classList.contains('open')) closeOverlayEl(ov);
     });
   }

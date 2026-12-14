@@ -1087,6 +1087,74 @@ function findVentaRowIndex_(ventasSh, saleId) {
   return -1;
 }
 
+function rewriteSheetRows_(sheet, headerCount, keepRowsArray) {
+  if (!sheet) return;
+  const cols = Math.max(1, Number(headerCount) || sheet.getLastColumn() || 1);
+  const lastRow = sheet.getLastRow();
+  if (lastRow > 1) {
+    const clearCols = Math.max(cols, sheet.getLastColumn() || cols);
+    sheet.getRange(2, 1, lastRow - 1, clearCols).clearContent();
+  }
+  const rows = Array.isArray(keepRowsArray) ? keepRowsArray : [];
+  if (rows.length) {
+    const padded = rows.map(function (r) {
+      const out = [];
+      for (let c = 0; c < cols; c++) {
+        out.push(r && r[c] !== undefined ? r[c] : '');
+      }
+      return out;
+    });
+    sheet.getRange(2, 1, padded.length, cols).setValues(padded);
+  }
+}
+
+function normalizeUniqueIdList_(rawList, fallbackSingle) {
+  const arr = Array.isArray(rawList)
+    ? rawList
+    : (fallbackSingle !== undefined && fallbackSingle !== null ? [fallbackSingle] : []);
+  const seen = {};
+  const out = [];
+  arr.forEach(function (x) {
+    const id = String(x === null || x === undefined ? '' : x).trim();
+    if (id && !seen[id]) {
+      seen[id] = true;
+      out.push(id);
+    }
+  });
+  return out;
+}
+
+function readNonEmptySheetRows_(sheet, minCols) {
+  if (!sheet || sheet.getLastRow() <= 1) return [];
+  const lastRow = sheet.getLastRow();
+  const readCols = Math.max(minCols, sheet.getLastColumn());
+  const data = sheet.getRange(2, 1, lastRow - 1, readCols).getValues();
+  return data.filter(function (r) {
+    return r.some(function (c) {
+      return String(c === null || c === undefined ? '' : c).trim() !== '';
+    });
+  });
+}
+
+function removeSheetRowsByIdSet_(sheet, headerCount, colIndex, idSet) {
+  if (!sheet || sheet.getLastRow() <= 1) return [];
+  const rows = readNonEmptySheetRows_(sheet, headerCount);
+  const kept = [];
+  const removedIds = [];
+  rows.forEach(function (r) {
+    const id = String(r[colIndex] || '').trim();
+    if (id && idSet[id]) {
+      removedIds.push(id);
+      return;
+    }
+    kept.push(r);
+  });
+  if (removedIds.length) {
+    rewriteSheetRows_(sheet, headerCount, kept);
+  }
+  return removedIds;
+}
+
 function handleGetOrders_(ss) {
   const ventasRows = readSheetObjects_(ss, SHEET_NAMES.VENTAS);
   const detalleRows = readSheetObjects_(ss, SHEET_NAMES.VENTAS_DETALLE);
@@ -2739,6 +2807,454 @@ function handleActivatePreventaOrder_(body) {
   }
 }
 
+function handleMergeOrders_(body) {
+  const rawActorRole = String(body.actorRole || '').trim().toLowerCase();
+  if (rawActorRole && rawActorRole !== 'admin' && rawActorRole !== 'deposito' && rawActorRole !== 'depósito') {
+    throw new Error('Acción permitida solo para Administrador o Depósito.');
+  }
+
+  const rawTargetSaleId = String(body.targetSaleId || '').trim();
+  const absorbSaleIds = normalizeUniqueIdList_(body.absorbSaleIds);
+  const portalOrderIds = normalizeUniqueIdList_(body.portalOrderIds);
+  const missingIds = normalizeUniqueIdList_(body.missingIds);
+  const absorbSet = {};
+  absorbSaleIds.forEach(function (id) { absorbSet[id] = true; });
+
+  if (rawTargetSaleId && absorbSet[rawTargetSaleId]) {
+    throw new Error('El pedido destino no puede estar incluido en los pedidos a absorber.');
+  }
+  if (rawTargetSaleId && rawTargetSaleId.toUpperCase().indexOf('D-') === 0) {
+    throw new Error('No se pueden unificar ajustes de deuda manual (' + rawTargetSaleId + ').');
+  }
+  absorbSaleIds.forEach(function (id) {
+    if (id.toUpperCase().indexOf('D-') === 0) {
+      throw new Error('No se pueden unificar ajustes de deuda manual (' + id + ').');
+    }
+  });
+
+  const clientInput = body.client || {};
+  const clienteName = String(clientInput.cliente || '').trim();
+  if (!clienteName) throw new Error('Falta seleccionar el cliente.');
+
+  const items = Array.isArray(body.items) ? body.items : [];
+  if (!items.length) throw new Error('El pedido unificado no tiene productos.');
+
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    const info = ensureSheets_(false);
+    const ss = info.ss;
+    const now = new Date();
+    const fecha = formatDate_(ss, now);
+    const codigo = ensureClientCodigoOnSheet_(info.clientsSh, info.headerRow, clientInput);
+    const finalTargetSaleId = rawTargetSaleId || makeId_(ss, 'V', now);
+
+    const ventasSh = ss.getSheetByName(SHEET_NAMES.VENTAS);
+    const existingVentas = readNonEmptySheetRows_(ventasSh, HEADERS.VENTAS.length);
+    const keptVentasRows = [];
+    let targetExistingRow = null;
+    let targetKeepIdx = -1;
+    const foundAbsorb = {};
+    let combinedPagado = 0;
+    let anyFacturaA = isTruthyFlag_(body.facturaAHecha);
+
+    existingVentas.forEach(function (r) {
+      const id = String(r[0] || '').trim();
+      const isTarget = Boolean(rawTargetSaleId && id === rawTargetSaleId);
+      const isAbsorb = Boolean(id && absorbSet[id]);
+      if (isTarget || isAbsorb) {
+        if (isManualDebtRow_({ ID_VENTA: r[0], CATALOGO: r[2], ESTADO_DEPOSITO: r[14] })) {
+          throw new Error('No se pueden unificar ajustes de deuda manual (' + id + ').');
+        }
+        const stVenta = String(r[12] || '').trim().toUpperCase();
+        const stDep = String(r[14] || '').trim().toUpperCase();
+        if (stVenta === 'CANCELADO' || stDep === 'CANCELADO') {
+          throw new Error('No se puede unificar un pedido cancelado (' + id + ').');
+        }
+        combinedPagado = round2_(combinedPagado + Math.max(0, round2_(r[8])));
+        if (isTruthyFlag_(r[23])) anyFacturaA = true;
+        if (isTarget) {
+          targetExistingRow = r;
+          targetKeepIdx = keptVentasRows.length;
+          keptVentasRows.push(r);
+        } else {
+          foundAbsorb[id] = true;
+        }
+        return;
+      }
+      keptVentasRows.push(r);
+    });
+
+    if (rawTargetSaleId && !targetExistingRow) {
+      throw new Error('No se encontró el pedido destino ' + rawTargetSaleId + '.');
+    }
+    absorbSaleIds.forEach(function (id) {
+      if (!foundAbsorb[id]) {
+        throw new Error('No se encontró el pedido a unificar ' + id + '.');
+      }
+    });
+
+    const subtotal = round2_(body.subtotal);
+    const descBulto = round2_(body.descBulto !== undefined ? body.descBulto : body.totalSavings);
+    const devs = Array.isArray(body.devoluciones) ? body.devoluciones : [];
+    const totalDevoluciones = round2_(body.totalDevoluciones);
+    const total = round2_(body.total);
+    const saldoAnterior = Math.max(0, round2_(body.saldoAnterior));
+    const saldoAnteriorDesc = saldoAnterior > 0
+      ? (String(body.saldoAnteriorDesc || '').trim() || 'SALDO ANTERIOR')
+      : '';
+    const saldoVenta = Math.max(0, round2_(total + saldoAnterior - combinedPagado));
+    const estado = saldoVenta <= 0 ? 'PAGADO' : (combinedPagado > 0 ? 'PARCIAL' : 'PENDIENTE');
+
+    const rawDep = String(body.estadoDeposito || 'PARA_ARMAR').trim().toUpperCase();
+    const estadoDeposito = (rawDep === 'EN_ESPERA' || rawDep === 'LISTO') ? rawDep : 'PARA_ARMAR';
+    const targetFecha = targetExistingRow ? (formatSheetDateVal_(ss, targetExistingRow[1]) || fecha) : fecha;
+    const catalogo = String(body.catalogName || body.catalogo || (targetExistingRow ? targetExistingRow[2] : '') || 'COMPLETO').trim();
+    const condicion = String(body.condicion || (saldoVenta <= 0 ? 'CONTADO' : (combinedPagado > 0 ? 'PARCIAL' : 'CUENTA CORRIENTE'))).trim();
+    const medioPago = String(body.medioPago || (targetExistingRow ? targetExistingRow[11] : '') || (combinedPagado > 0 ? 'Mixto' : 'Cuenta Corriente')).trim();
+    const nota = body.nota !== undefined
+      ? String(body.nota || '').trim()
+      : (targetExistingRow ? String(targetExistingRow[13] || '').trim() : '');
+    const fechaArmado = estadoDeposito === 'LISTO'
+      ? ((targetExistingRow && formatSheetDateVal_(ss, targetExistingRow[15])) || fecha)
+      : '';
+    const fechaEntrega = targetExistingRow ? (formatSheetDateVal_(ss, targetExistingRow[16]) || '') : '';
+    const fechaCobroAcordada = targetExistingRow ? (formatSheetDateVal_(ss, targetExistingRow[17]) || '') : '';
+    const vendedor = body.vendedor !== undefined
+      ? String(body.vendedor || '').trim()
+      : (targetExistingRow ? String(targetExistingRow[22] || '').trim() : '');
+    const codCell = /^\d+$/.test(codigo) ? Number(codigo) : codigo;
+
+    const mergedVentaRow = [
+      finalTargetSaleId,
+      targetFecha,
+      catalogo,
+      codCell,
+      clienteName,
+      subtotal,
+      descBulto,
+      total,
+      combinedPagado,
+      saldoVenta,
+      condicion,
+      medioPago,
+      estado,
+      nota,
+      estadoDeposito,
+      fechaArmado,
+      fechaEntrega,
+      fechaCobroAcordada,
+      JSON.stringify(devs),
+      totalDevoluciones,
+      saldoAnterior,
+      saldoAnteriorDesc,
+      vendedor,
+      anyFacturaA ? 'SI' : '',
+      targetExistingRow ? (targetExistingRow[24] || '') : '',
+      targetExistingRow ? (targetExistingRow[25] || '') : '',
+      targetExistingRow ? (targetExistingRow[26] || '') : '',
+      targetExistingRow ? (targetExistingRow[27] || '') : ''
+    ];
+
+    if (targetKeepIdx >= 0) {
+      keptVentasRows[targetKeepIdx] = mergedVentaRow;
+    } else {
+      keptVentasRows.push(mergedVentaRow);
+    }
+    rewriteSheetRows_(ventasSh, HEADERS.VENTAS.length, keptVentasRows);
+
+    const detSh = ss.getSheetByName(SHEET_NAMES.VENTAS_DETALLE);
+    const existingDet = readNonEmptySheetRows_(detSh, HEADERS.VENTAS_DETALLE.length);
+    const keptDetRows = existingDet.filter(function (r) {
+      const id = String(r[0] || '').trim();
+      return id !== finalTargetSaleId && !absorbSet[id];
+    });
+    const newDetRows = items.map(function (it) {
+      const cantPed = (it.cantPedida !== undefined && it.cantPedida !== null && String(it.cantPedida).trim() !== '')
+        ? toNum_(it.cantPedida)
+        : toNum_(it.cantidad);
+      const cantArm = (it.cantArmada !== undefined && it.cantArmada !== null && String(it.cantArmada).trim() !== '')
+        ? toNum_(it.cantArmada)
+        : 0;
+      const cantDesc = (it.cantDescontada !== undefined && it.cantDescontada !== null && String(it.cantDescontada).trim() !== '')
+        ? toNum_(it.cantDescontada)
+        : 0;
+      const colCantidad = cantArm > 0
+        ? cantArm
+        : (cantPed > 0 ? cantPed : toNum_(it.cantidad));
+      return [
+        finalTargetSaleId,
+        targetFecha,
+        String(it.catalogo || catalogo),
+        String(it.ean || '').trim(),
+        String(it.descripcion || it.name || '').trim(),
+        colCantidad,
+        round2_(it.precioUnitario),
+        round2_(it.total),
+        cantPed,
+        cantArm,
+        cantDesc
+      ];
+    });
+    rewriteSheetRows_(detSh, HEADERS.VENTAS_DETALLE.length, keptDetRows.concat(newDetRows));
+
+    if (absorbSaleIds.length) {
+      const cobSh = ss.getSheetByName(SHEET_NAMES.COBROS);
+      const cobRows = readNonEmptySheetRows_(cobSh, HEADERS.COBROS.length);
+      let cobChanged = false;
+      cobRows.forEach(function (r) {
+        const idVenta = String(r[4] || '').trim();
+        if (!absorbSet[idVenta]) return;
+        r[2] = codCell;
+        r[3] = clienteName;
+        r[4] = finalTargetSaleId;
+        const prevNota = String(r[7] || '').trim();
+        r[7] = (prevNota + ' (unificado en ' + finalTargetSaleId + ')').trim();
+        cobChanged = true;
+      });
+      if (cobChanged) {
+        rewriteSheetRows_(cobSh, HEADERS.COBROS.length, cobRows);
+      }
+    }
+
+    const resolvedMissingIds = [];
+    if (absorbSaleIds.length || missingIds.length) {
+      const faltSh = ss.getSheetByName(SHEET_NAMES.FALTANTES);
+      const faltRows = readNonEmptySheetRows_(faltSh, HEADERS.FALTANTES.length);
+      const missingSet = {};
+      missingIds.forEach(function (id) { missingSet[id] = true; });
+      let faltChanged = false;
+      faltRows.forEach(function (r) {
+        const fid = String(r[0] || '').trim();
+        const origId = String(r[2] || '').trim();
+        const destId = String(r[15] || '').trim();
+        if (origId && absorbSet[origId]) {
+          r[2] = finalTargetSaleId;
+          faltChanged = true;
+        }
+        if (destId && absorbSet[destId]) {
+          r[15] = finalTargetSaleId;
+          faltChanged = true;
+        }
+        if (fid && missingSet[fid]) {
+          r[13] = 'EN_PEDIDO';
+          r[14] = fecha;
+          r[15] = finalTargetSaleId;
+          resolvedMissingIds.push(fid);
+          faltChanged = true;
+        }
+      });
+      if (faltChanged) {
+        rewriteSheetRows_(faltSh, HEADERS.FALTANTES.length, faltRows);
+      }
+    }
+
+    if (absorbSaleIds.length) {
+      const devSh = ss.getSheetByName(SHEET_NAMES.DEVOLUCIONES);
+      const devRows = readNonEmptySheetRows_(devSh, HEADERS.DEVOLUCIONES.length);
+      let devChanged = false;
+      devRows.forEach(function (r) {
+        const idVenta = String(r[2] || '').trim();
+        if (idVenta && absorbSet[idVenta]) {
+          r[2] = finalTargetSaleId;
+          devChanged = true;
+        }
+      });
+      if (devChanged) {
+        rewriteSheetRows_(devSh, HEADERS.DEVOLUCIONES.length, devRows);
+      }
+    }
+
+    const resolvedPortalIds = [];
+    if (portalOrderIds.length) {
+      const portalSet = {};
+      portalOrderIds.forEach(function (id) { portalSet[id] = true; });
+      const store = readClientOrdersStore_(ss);
+      let storeDirty = false;
+      (store.orders || []).forEach(function (ord) {
+        const pid = String(ord && ord.portalOrderId || '').trim();
+        if (!pid || !portalSet[pid]) return;
+        ord.status = 'CONFIRMADO';
+        ord.saleId = finalTargetSaleId;
+        ord.confirmedAt = fecha;
+        ord.confirmedBy = String(body.confirmedBy || 'Depósito').trim() || 'Depósito';
+        ord.confirmedRole = String(body.confirmedRole || '').trim();
+        ord.confirmNote = 'Unificado en pedido ' + finalTargetSaleId;
+        ord.rejectReason = '';
+        resolvedPortalIds.push(pid);
+        storeDirty = true;
+      });
+      if (storeDirty) {
+        writeClientOrdersStore_(ss, store);
+      }
+    }
+
+    return {
+      ok: true,
+      targetSaleId: finalTargetSaleId,
+      absorbedSaleIds: absorbSaleIds,
+      resolvedPortalIds: resolvedPortalIds,
+      resolvedMissingIds: resolvedMissingIds,
+      clientBalance: findClientBalance_(ss, codigo, clienteName)
+    };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function handleDeleteOrders_(body) {
+  if (String(body.actorRole || '').trim().toLowerCase() !== 'admin') {
+    throw new Error('Acción exclusiva de Administrador.');
+  }
+
+  const saleIds = normalizeUniqueIdList_(body.saleIds, body.saleId);
+  if (!saleIds.length) throw new Error('Faltan IDs de pedidos a eliminar.');
+  const saleIdSet = {};
+  saleIds.forEach(function (id) { saleIdSet[id] = true; });
+
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    const info = ensureSheets_(false);
+    const ss = info.ss;
+    const fecha = formatDate_(ss, new Date());
+
+    const ventasSh = ss.getSheetByName(SHEET_NAMES.VENTAS);
+    const ventasRows = readNonEmptySheetRows_(ventasSh, HEADERS.VENTAS.length);
+    const keptVentas = [];
+    const deletedSaleIds = [];
+    const saleClientMap = {};
+    ventasRows.forEach(function (r) {
+      const id = String(r[0] || '').trim();
+      if (id && saleIdSet[id]) {
+        deletedSaleIds.push(id);
+        saleClientMap[id] = String(r[4] || '').trim();
+        return;
+      }
+      keptVentas.push(r);
+    });
+    if (deletedSaleIds.length) {
+      rewriteSheetRows_(ventasSh, HEADERS.VENTAS.length, keptVentas);
+    }
+
+    removeSheetRowsByIdSet_(ss.getSheetByName(SHEET_NAMES.VENTAS_DETALLE), HEADERS.VENTAS_DETALLE.length, 0, saleIdSet);
+
+    if (body.deleteLinkedCobros !== false) {
+      removeSheetRowsByIdSet_(ss.getSheetByName(SHEET_NAMES.COBROS), HEADERS.COBROS.length, 4, saleIdSet);
+    }
+
+    if (body.deleteLinkedRecords !== false) {
+      removeSheetRowsByIdSet_(ss.getSheetByName(SHEET_NAMES.FALTANTES), HEADERS.FALTANTES.length, 2, saleIdSet);
+      removeSheetRowsByIdSet_(ss.getSheetByName(SHEET_NAMES.DEVOLUCIONES), HEADERS.DEVOLUCIONES.length, 2, saleIdSet);
+    }
+
+    const stockAdj = Array.isArray(body.stockAdjustments) ? body.stockAdjustments : [];
+    if (stockAdj.length) {
+      const movSh = ss.getSheetByName(SHEET_NAMES.MOVIMIENTOS_STOCK);
+      const fallbackRef = deletedSaleIds.length === 1 ? deletedSaleIds[0] : (deletedSaleIds.join(',') || saleIds.join(','));
+      const movRows = stockAdj.map(function (d) {
+        const refId = String(d.saleId || fallbackRef);
+        const cli = String(d.cliente || (d.saleId && saleClientMap[String(d.saleId).trim()]) || '');
+        const qtyVal = Math.abs(toNum_(d.delta !== undefined ? d.delta : d.qty));
+        return [
+          fecha, 'ELIMINACION_PEDIDO', refId, 'EN STOCK',
+          String(d.ean || ''), String(d.name || ''),
+          qtyVal, toNum_(d.prevStock), toNum_(d.newStock),
+          cli
+        ];
+      });
+      if (movSh) {
+        movSh.getRange(movSh.getLastRow() + 1, 1, movRows.length, HEADERS.MOVIMIENTOS_STOCK.length).setValues(movRows);
+      }
+      updateStockActualRows_(ss.getSheetByName(SHEET_NAMES.STOCK_ACTUAL), stockAdj, fecha);
+    }
+
+    const clientsPayload = getClientsPayload_(ss);
+    return {
+      ok: true,
+      deletedCount: deletedSaleIds.length,
+      deletedSaleIds: deletedSaleIds,
+      clients: clientsPayload.clients,
+      summary: clientsPayload.summary
+    };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function handlePurgeDepositoHistory_(body) {
+  if (String(body.actorRole || '').trim().toLowerCase() !== 'admin') {
+    throw new Error('Acción exclusiva de Administrador.');
+  }
+
+  const saleIds = normalizeUniqueIdList_(body.saleIds);
+  const portalOrderIds = normalizeUniqueIdList_(body.portalOrderIds);
+  const missingIds = normalizeUniqueIdList_(body.missingIds);
+  const returnIds = normalizeUniqueIdList_(body.returnIds);
+
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    const info = ensureSheets_(false);
+    const ss = info.ss;
+
+    let deletedSales = 0;
+    if (saleIds.length) {
+      const saleIdSet = {};
+      saleIds.forEach(function (id) { saleIdSet[id] = true; });
+      const removedSales = removeSheetRowsByIdSet_(ss.getSheetByName(SHEET_NAMES.VENTAS), HEADERS.VENTAS.length, 0, saleIdSet);
+      deletedSales = removedSales.length;
+      removeSheetRowsByIdSet_(ss.getSheetByName(SHEET_NAMES.VENTAS_DETALLE), HEADERS.VENTAS_DETALLE.length, 0, saleIdSet);
+      if (body.deleteLinkedCobros !== false) {
+        removeSheetRowsByIdSet_(ss.getSheetByName(SHEET_NAMES.COBROS), HEADERS.COBROS.length, 4, saleIdSet);
+      }
+    }
+
+    let deletedPortal = 0;
+    if (portalOrderIds.length) {
+      const portalSet = {};
+      portalOrderIds.forEach(function (id) { portalSet[id] = true; });
+      const store = readClientOrdersStore_(ss);
+      const beforeCount = (store.orders || []).length;
+      store.orders = (store.orders || []).filter(function (o) {
+        const pid = String(o && o.portalOrderId || '').trim();
+        return !pid || !portalSet[pid];
+      });
+      deletedPortal = beforeCount - store.orders.length;
+      if (deletedPortal > 0) {
+        writeClientOrdersStore_(ss, store);
+      }
+    }
+
+    let deletedMissing = 0;
+    if (missingIds.length) {
+      const missingSet = {};
+      missingIds.forEach(function (id) { missingSet[id] = true; });
+      deletedMissing = removeSheetRowsByIdSet_(ss.getSheetByName(SHEET_NAMES.FALTANTES), HEADERS.FALTANTES.length, 0, missingSet).length;
+    }
+
+    let deletedReturns = 0;
+    if (returnIds.length) {
+      const returnSet = {};
+      returnIds.forEach(function (id) { returnSet[id] = true; });
+      deletedReturns = removeSheetRowsByIdSet_(ss.getSheetByName(SHEET_NAMES.DEVOLUCIONES), HEADERS.DEVOLUCIONES.length, 0, returnSet).length;
+    }
+
+    const clientsPayload = getClientsPayload_(ss);
+    return {
+      ok: true,
+      deletedSales: deletedSales,
+      deletedPortal: deletedPortal,
+      deletedMissing: deletedMissing,
+      deletedReturns: deletedReturns,
+      clients: clientsPayload.clients,
+      summary: clientsPayload.summary
+    };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
 function doGet(e) {
   try {
     const p = (e && e.parameter) || {};
@@ -2806,6 +3322,9 @@ function doPost(e) {
     if (action === 'confirmReturnRestock') return jsonOut_(handleConfirmReturnRestock_(body));
     if (action === 'activatePreventaOrder') return jsonOut_(handleActivatePreventaOrder_(body));
     if (action === 'cancelOrder') return jsonOut_(handleCancelOrder_(body));
+    if (action === 'mergeOrders') return jsonOut_(handleMergeOrders_(body));
+    if (action === 'deleteOrders') return jsonOut_(handleDeleteOrders_(body));
+    if (action === 'purgeDepositoHistory') return jsonOut_(handlePurgeDepositoHistory_(body));
 
     throw new Error('Acción desconocida: ' + action);
   } catch (err) {
