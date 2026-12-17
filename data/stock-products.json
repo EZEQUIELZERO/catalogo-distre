@@ -48,18 +48,14 @@
     {
       "ean": "7798184680011",
       "name": "AROMATIZANTE TEXTIL SAPHIRUS 250 ML - Limon",
-      "desc": "",
       "price": 3820,
       "tab": "saphirus",
       "cat": "TEXTIL 250 ML",
       "subcat": "",
       "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR6jeNpT6OArwQx-E5rYC9kYzu_UpshMvySCXoqy6NoKg&s=10",
       "brand": "SAPHIRUS",
-      "enabled": false,
-      "stock": 0,
       "catalogName": "LIMON",
-      "bulto": 12,
-      "descuentoBulto": 3
+      "stock": 1
     },
     {
       "ean": "7798184680028",
@@ -79,77 +75,62 @@
     {
       "ean": "7798184680035",
       "name": "AROMATIZANTE TEXTIL SAPHIRUS 250 ML - Uva",
-      "desc": "",
       "price": 3820,
       "tab": "saphirus",
       "cat": "TEXTIL 250 ML",
       "subcat": "",
       "img": "https://aromatessen-saphirus.com.ar/wp-content/uploads/2023/11/textil-saphirus-uva-fi-feed.jpg",
       "brand": "SAPHIRUS",
-      "enabled": false,
       "catalogName": "UVA",
-      "bulto": 12,
-      "descuentoBulto": 3
+      "stock": 1
     },
     {
       "ean": "7798184680042",
       "name": "AROMATIZANTE TEXTIL SAPHIRUS 250 ML - Bubblegum",
-      "desc": "",
       "price": 3820,
       "tab": "saphirus",
       "cat": "TEXTIL 250 ML",
       "subcat": "",
       "img": "https://aromatessen-saphirus.com.ar/wp-content/uploads/2023/11/textil-saphirus-bubblegum-fi-feed.jpg",
       "brand": "SAPHIRUS",
-      "enabled": false,
       "catalogName": "BUBBLEGUM",
-      "bulto": 12,
-      "descuentoBulto": 3
+      "stock": 3
     },
     {
       "ean": "7798184680059",
       "name": "AROMATIZANTE TEXTIL SAPHIRUS 250 ML - Indiana",
-      "desc": "",
       "price": 3820,
       "tab": "saphirus",
       "cat": "TEXTIL 250 ML",
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/04/saphirus-textil-indiana.jpg",
       "brand": "SAPHIRUS",
-      "enabled": false,
       "catalogName": "INDIANA",
-      "bulto": 12,
-      "descuentoBulto": 3
+      "stock": 4
     },
     {
       "ean": "7798184680066",
       "name": "AROMATIZANTE TEXTIL SAPHIRUS 250 ML - Flores Blancas",
-      "desc": "",
       "price": 3820,
       "tab": "saphirus",
       "cat": "TEXTIL 250 ML",
       "subcat": "",
       "img": "https://aromatessen-saphirus.com.ar/wp-content/uploads/2023/11/textil-saphirus-flores-blancas-fi-feed.jpg",
       "brand": "SAPHIRUS",
-      "enabled": false,
       "catalogName": "FLORES BLANCAS",
-      "bulto": 12,
-      "descuentoBulto": 3
+      "stock": 1
     },
     {
       "ean": "7798184680073",
       "name": "AROMATIZANTE TEXTIL SAPHIRUS 250 ML - Vainilla",
-      "desc": "",
       "price": 3820,
       "tab": "saphirus",
       "cat": "TEXTIL 250 ML",
       "subcat": "",
       "img": "https://aromatessen-saphirus.com.ar/wp-content/uploads/2023/11/textil-saphirus-vainilla-fi-feed.jpg.webp",
       "brand": "SAPHIRUS",
-      "enabled": false,
       "catalogName": "VAINILLA",
-      "bulto": 12,
-      "descuentoBulto": 3
+      "stock": 2
     },
     {
       "ean": "7798184680080",
@@ -246,17 +227,14 @@
     {
       "ean": "7798184680141",
       "name": "AROMATIZANTE TEXTIL SAPHIRUS 250 ML - Etiqueta",
-      "desc": "",
       "price": 3820,
       "tab": "saphirus",
       "cat": "TEXTIL 250 ML",
       "subcat": "",
       "img": "https://aromatessen-saphirus.com.ar/wp-content/uploads/2023/11/textil-saphirus-etiqueta-fi-feed.jpg",
       "brand": "SAPHIRUS",
-      "enabled": false,
       "catalogName": "ETIQUETA",
-      "bulto": 12,
-      "descuentoBulto": 3
+      "stock": 3
     },
     {
       "ean": "7798184680158",
@@ -276,32 +254,26 @@
     {
       "ean": "7798184680165",
       "name": "AROMATIZANTE TEXTIL SAPHIRUS 250 ML - Patio",
-      "desc": "",
       "price": 3820,
       "tab": "saphirus",
       "cat": "TEXTIL 250 ML",
       "subcat": "",
       "img": "https://borcas.com.ar/wp-content/uploads/2025/10/AROMATIZANTE-TEXTIL-PATIO-250ML.jpg",
       "brand": "SAPHIRUS",
-      "enabled": false,
       "catalogName": "PATIO",
-      "bulto": 12,
-      "descuentoBulto": 3
+      "stock": 1
     },
     {
       "ean": "7798184680172",
       "name": "AROMATIZANTE TEXTIL SAPHIRUS 250 ML - Lola",
-      "desc": "",
       "price": 3820,
       "tab": "saphirus",
       "cat": "TEXTIL 250 ML",
       "subcat": "",
       "img": "https://cdn.batitienda.com/baticloud/images/product_picture_d7a8031854c745d7847c29088c3732e3_638826653288907942_0_m.webp",
       "brand": "SAPHIRUS",
-      "stock": 1,
       "catalogName": "LOLA",
-      "bulto": 12,
-      "descuentoBulto": 3
+      "stock": 2
     },
     {
       "ean": "7798184680189",
@@ -322,17 +294,14 @@
     {
       "ean": "7798184680196",
       "name": "AROMATIZANTE TEXTIL SAPHIRUS 250 ML - Guarana",
-      "desc": "",
       "price": 3820,
       "tab": "saphirus",
       "cat": "TEXTIL 250 ML",
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/04/saphirus-textil-guarana.jpg",
       "brand": "SAPHIRUS",
-      "enabled": false,
       "catalogName": "GUARANA",
-      "bulto": 12,
-      "descuentoBulto": 3
+      "stock": 6
     },
     {
       "ean": "7798184680202",
@@ -412,33 +381,26 @@
     {
       "ean": "7798184680905",
       "name": "AROMATIZANTE TEXTIL SAPHIRUS 250 ML - Linah",
-      "desc": "",
       "price": 3820,
       "tab": "saphirus",
       "cat": "TEXTIL 250 ML",
       "subcat": "",
       "img": "https://aromatessen-saphirus.com.ar/wp-content/uploads/2023/11/textil-saphirus-linah-fi-feed-1.jpg.webp",
       "brand": "SAPHIRUS",
-      "enabled": false,
-      "stock": 1,
       "catalogName": "LINAH",
-      "bulto": 12,
-      "descuentoBulto": 3
+      "stock": 1
     },
     {
       "ean": "7798184680912",
       "name": "AROMATIZANTE TEXTIL SAPHIRUS 250 ML - Bebe",
-      "desc": "",
       "price": 3820,
       "tab": "saphirus",
       "cat": "TEXTIL 250 ML",
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/04/saphirus-textil-bebe.jpg",
       "brand": "SAPHIRUS",
-      "enabled": false,
       "catalogName": "BEBE",
-      "bulto": 12,
-      "descuentoBulto": 3
+      "stock": 8
     },
     {
       "ean": "7798184681100",
@@ -458,17 +420,14 @@
     {
       "ean": "7798184681117",
       "name": "AROMATIZANTE TEXTIL SAPHIRUS 250 ML - Tokyo",
-      "desc": "",
       "price": 3820,
       "tab": "saphirus",
       "cat": "TEXTIL 250 ML",
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/04/saphirus-textil-tokyo-700x700.jpg",
       "brand": "SAPHIRUS",
-      "enabled": false,
       "catalogName": "TOKYO",
-      "bulto": 12,
-      "descuentoBulto": 3
+      "stock": 2
     },
     {
       "ean": "7798184681124",
@@ -548,17 +507,14 @@
     {
       "ean": "7798184681278",
       "name": "AROMATIZANTE TEXTIL SAPHIRUS 250 ML - Jazmin",
-      "desc": "",
       "price": 3820,
       "tab": "saphirus",
       "cat": "TEXTIL 250 ML",
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/04/saphirus-textil-jazmin.jpg",
       "brand": "SAPHIRUS",
-      "enabled": false,
       "catalogName": "JAZMIN",
-      "bulto": 12,
-      "descuentoBulto": 3
+      "stock": 1
     },
     {
       "ean": "7798184681285",
@@ -578,17 +534,14 @@
     {
       "ean": "7798184681292",
       "name": "AROMATIZANTE TEXTIL SAPHIRUS 250 ML - Bamboo",
-      "desc": "",
       "price": 3820,
       "tab": "saphirus",
       "cat": "TEXTIL 250 ML",
       "subcat": "",
       "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRRdcRnsTyrS4nPhgqmTaEnNxEptKHjxzLKMCCvr9T06Q&s=10",
       "brand": "SAPHIRUS",
-      "enabled": false,
       "catalogName": "BAMBOO",
-      "bulto": 12,
-      "descuentoBulto": 3
+      "stock": 3
     },
     {
       "ean": "7798184681490",
@@ -760,47 +713,38 @@
     {
       "ean": "7798184681803",
       "name": "AROMATIZANTE TEXTIL SAPHIRUS 250 ML - Apple",
-      "desc": "",
       "price": 3820,
       "tab": "saphirus",
       "cat": "TEXTIL 250 ML",
       "subcat": "",
       "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR2PkOX9LJVz1dqpWbDHlPDqY2-McuRXfsu5xdxWaONlg&s=10",
       "brand": "SAPHIRUS",
-      "enabled": false,
       "catalogName": "APPLE",
-      "bulto": 12,
-      "descuentoBulto": 3
+      "stock": 2
     },
     {
       "ean": "7798184682152",
       "name": "AROMATIZANTE TEXTIL SAPHIRUS 250 ML - Mery",
-      "desc": "",
       "price": 3820,
       "tab": "saphirus",
       "cat": "TEXTIL 250 ML",
       "subcat": "",
       "img": "https://cdn.batitienda.com/baticloud/images/product_picture_7814ab9f976940baa4e9698a32ec6a62_638826662742984017_0_m.webp",
       "brand": "SAPHIRUS",
-      "enabled": false,
       "catalogName": "MERY",
-      "bulto": 12,
-      "descuentoBulto": 3
+      "stock": 2
     },
     {
       "ean": "7798184682169",
       "name": "AROMATIZANTE TEXTIL SAPHIRUS 250 ML - Paula",
-      "desc": "",
       "price": 3820,
       "tab": "saphirus",
       "cat": "TEXTIL 250 ML",
       "subcat": "",
       "img": "https://aromatessen-saphirus.com.ar/wp-content/uploads/2023/11/textil-saphirus-paula-fi-feed.jpg.webp",
       "brand": "SAPHIRUS",
-      "enabled": false,
       "catalogName": "PAULA",
-      "bulto": 12,
-      "descuentoBulto": 3
+      "stock": 2
     },
     {
       "ean": "7798184682329",
@@ -850,32 +794,26 @@
     {
       "ean": "7798184682817",
       "name": "AROMATIZANTE TEXTIL SAPHIRUS 250 ML - Pitanga",
-      "desc": "",
       "price": 3820,
       "tab": "saphirus",
       "cat": "TEXTIL 250 ML",
       "subcat": "",
       "img": "https://acdn-us.mitiendanube.com/stores/004/350/781/products/image_1024-c27898cf01b20eb4a417302112355443-1024-1024.webp",
       "brand": "SAPHIRUS",
-      "enabled": false,
       "catalogName": "PITANGA",
-      "bulto": 12,
-      "descuentoBulto": 3
+      "stock": 2
     },
     {
       "ean": "7798184682824",
       "name": "AROMATIZANTE TEXTIL SAPHIRUS 250 ML - Cristóbal",
-      "desc": "",
       "price": 3820,
       "tab": "saphirus",
       "cat": "TEXTIL 250 ML",
       "subcat": "",
       "img": "https://aromatessen-saphirus.com.ar/wp-content/uploads/2023/11/textil-saphirus-cristobal-fi-feed.jpg.webp",
       "brand": "SAPHIRUS",
-      "enabled": false,
       "catalogName": "CRISTÓBAL",
-      "bulto": 12,
-      "descuentoBulto": 3
+      "stock": 2
     },
     {
       "ean": "7798184682916",
@@ -895,47 +833,38 @@
     {
       "ean": "7798184683784",
       "name": "AROMATIZANTE TEXTIL SAPHIRUS 250 ML - Lilas",
-      "desc": "",
       "price": 3820,
       "tab": "saphirus",
       "cat": "TEXTIL 250 ML",
       "subcat": "",
       "img": "https://aromatessen-saphirus.com.ar/wp-content/uploads/2023/11/textil-saphirus-lilas-fi-feed.jpg.webp",
       "brand": "SAPHIRUS",
-      "enabled": false,
       "catalogName": "LILAS",
-      "bulto": 12,
-      "descuentoBulto": 3
+      "stock": 2
     },
     {
       "ean": "7798184683852",
       "name": "AROMATIZANTE TEXTIL SAPHIRUS 250 ML - Naranja Pimienta",
-      "desc": "",
       "price": 3820,
       "tab": "saphirus",
       "cat": "TEXTIL 250 ML",
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/04/saphirus-textil-naranja-pimienta.jpg",
       "brand": "SAPHIRUS",
-      "enabled": false,
       "catalogName": "NARANJA PIMIENTA",
-      "bulto": 12,
-      "descuentoBulto": 3
+      "stock": 3
     },
     {
       "ean": "7798184683845",
       "name": "AROMATIZANTE TEXTIL SAPHIRUS 250 ML - Wanted",
-      "desc": "",
       "price": 3820,
       "tab": "saphirus",
       "cat": "TEXTIL 250 ML",
       "subcat": "",
       "img": "https://aromatessen-saphirus.com.ar/wp-content/uploads/2023/11/textil-saphirus-wanted-fi-feed.jpg.webp",
       "brand": "SAPHIRUS",
-      "enabled": false,
       "catalogName": "WANTED",
-      "bulto": 12,
-      "descuentoBulto": 3
+      "stock": 1
     },
     {
       "ean": "7798184683838",
@@ -1090,17 +1019,14 @@
     {
       "ean": "7798184684934",
       "name": "AROMATIZANTE TEXTIL SAPHIRUS 250 ML - Cereza Malbec",
-      "desc": "",
       "price": 3820,
       "tab": "saphirus",
       "cat": "TEXTIL 250 ML",
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/04/saphirus-textil-cereza-malbec.jpg",
       "brand": "SAPHIRUS",
-      "enabled": false,
       "catalogName": "CEREZA MALBEC",
-      "bulto": 12,
-      "descuentoBulto": 3
+      "stock": 3
     },
     {
       "ean": "7798184686198",
@@ -1225,17 +1151,14 @@
     {
       "ean": "7798184686327",
       "name": "AROMATIZANTE TEXTIL SAPHIRUS 250 ML - Teakwood",
-      "desc": "",
       "price": 3820,
       "tab": "saphirus",
       "cat": "TEXTIL 250 ML",
       "subcat": "",
       "img": "https://aromatessen-saphirus.com.ar/wp-content/uploads/2023/11/textil-saphirus-teakwood-fi-feed.jpg",
       "brand": "SAPHIRUS",
-      "enabled": false,
       "catalogName": "TEAKWOOD",
-      "bulto": 12,
-      "descuentoBulto": 3
+      "stock": 1
     },
     {
       "ean": "7798184686624",
@@ -1271,32 +1194,26 @@
     {
       "ean": "7798184686891",
       "name": "AROMATIZANTE TEXTIL SAPHIRUS 250 ML - Peonias y Cedro",
-      "desc": "",
       "price": 3820,
       "tab": "saphirus",
       "cat": "TEXTIL 250 ML",
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2024/09/20240911-textil-peonias-y-cedro-saphirus.jpg",
       "brand": "SAPHIRUS",
-      "enabled": false,
       "catalogName": "PEONIAS Y CEDRO",
-      "bulto": 12,
-      "descuentoBulto": 3
+      "stock": 2
     },
     {
       "ean": "7798184686907",
       "name": "AROMATIZANTE TEXTIL SAPHIRUS 250 ML - Hypnotic Scent",
-      "desc": "",
       "price": 3820,
       "tab": "saphirus",
       "cat": "TEXTIL 250 ML",
       "subcat": "",
       "img": "https://aromatessen-saphirus.com.ar/wp-content/uploads/2023/12/textil-saphirus-hypnotic-scent-fi-feed.jpg",
       "brand": "SAPHIRUS",
-      "enabled": false,
       "catalogName": "HYPNOTIC SCENT",
-      "bulto": 12,
-      "descuentoBulto": 3
+      "stock": 2
     },
     {
       "ean": "7798184686914",
@@ -1346,18 +1263,14 @@
     {
       "ean": "7798184686334",
       "name": "AROMATIZANTE TEXTIL SAPHIRUS 250 ML - Breeze",
-      "desc": "",
       "price": 3820,
       "tab": "saphirus",
       "cat": "TEXTIL 250 ML",
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2025/02/20250220-textil-breeze-sf-saphirus.jpg",
       "brand": "SAPHIRUS",
-      "enabled": false,
-      "stock": 0,
       "catalogName": "BREEZE",
-      "bulto": 12,
-      "descuentoBulto": 3
+      "stock": 3
     },
     {
       "ean": "7798184688925",
@@ -1377,17 +1290,14 @@
     {
       "ean": "7798184688932",
       "name": "AROMATIZANTE TEXTIL SAPHIRUS 250 ML - Black",
-      "desc": "",
       "price": 3820,
       "tab": "saphirus",
       "cat": "TEXTIL 250 ML",
       "subcat": "",
       "img": "https://aromatessen-saphirus.com.ar/wp-content/uploads/2024/06/textil-black-xs-saphirus-1.png",
       "brand": "SAPHIRUS",
-      "enabled": false,
       "catalogName": "BLACK",
-      "bulto": 12,
-      "descuentoBulto": 3
+      "stock": 2
     },
     {
       "ean": "7798184688949",
@@ -1422,17 +1332,14 @@
     {
       "ean": "7798184688963",
       "name": "AROMATIZANTE TEXTIL SAPHIRUS 250 ML - Fama",
-      "desc": "",
       "price": 3820,
       "tab": "saphirus",
       "cat": "TEXTIL 250 ML",
       "subcat": "",
       "img": "https://aromatessen-saphirus.com.ar/wp-content/uploads/2024/08/20240812-textil-fama-saphirus.jpg",
       "brand": "SAPHIRUS",
-      "enabled": false,
       "catalogName": "FAMA",
-      "bulto": 12,
-      "descuentoBulto": 3
+      "stock": 2
     },
     {
       "ean": "7798184689045",
@@ -1546,18 +1453,14 @@
     {
       "ean": "7798184683487",
       "name": "SAHUMERIO SAPHIRUS CAJA - Palo Santo",
-      "desc": "",
       "price": 1600,
       "tab": "saphirus",
       "cat": "SAHUMERIO MUSALA",
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/04/2026_01_02-Sahumerios-Masala-Palo-Santo-Saphirus-fb.webp",
       "brand": "SAPHIRUS",
-      "enabled": false,
-      "stock": 0,
       "catalogName": "PALO SANTO",
-      "bulto": 12,
-      "descuentoBulto": 3
+      "stock": 7
     },
     {
       "ean": "7798184683494",
@@ -1625,18 +1528,14 @@
     {
       "ean": "7798184683524",
       "name": "SAHUMERIO SAPHIRUS CAJA - Vainilla",
-      "desc": "",
       "price": 1600,
       "tab": "saphirus",
       "cat": "SAHUMERIO MUSALA",
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/04/2026_01_02-Sahumerios-Masala-Vainilla-Saphirus-fb.webp",
       "brand": "SAPHIRUS",
-      "enabled": false,
-      "stock": 2,
       "catalogName": "VAINILLA",
-      "bulto": 12,
-      "descuentoBulto": 3
+      "stock": 7
     },
     {
       "ean": "7798184683531",
@@ -1657,17 +1556,14 @@
     {
       "ean": "7798184680707",
       "name": "DIFUSOR AROMATICO SAPHIRUS 125 ML - Citrus",
-      "desc": "",
       "price": 5400,
       "tab": "saphirus",
       "cat": "DIFUSOR 125 ML",
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/04/saphirus-difusor-citrus-conjunto.jpg",
       "brand": "SAPHIRUS",
-      "enabled": false,
       "catalogName": "CITRUS",
-      "bulto": 12,
-      "descuentoBulto": 3
+      "stock": 1
     },
     {
       "ean": "7798184680714",
@@ -1703,49 +1599,38 @@
     {
       "ean": "7798184680769",
       "name": "DIFUSOR AROMATICO SAPHIRUS 125 ML - Flores Blancas",
-      "desc": "",
       "price": 5400,
       "tab": "saphirus",
       "cat": "DIFUSOR 125 ML",
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/06/saphirus-difusores-flores-blancas.jpg",
       "brand": "SAPHIRUS",
-      "enabled": false,
-      "stock": 0,
       "catalogName": "FLORES BLANCAS",
-      "bulto": 12,
-      "descuentoBulto": 3
+      "stock": 1
     },
     {
       "ean": "7798184680790",
       "name": "DIFUSOR AROMATICO SAPHIRUS 125 ML - Hawai",
-      "desc": "",
       "price": 5400,
       "tab": "saphirus",
       "cat": "DIFUSOR 125 ML",
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/06/saphirus-difusores-hawai.jpg",
       "brand": "SAPHIRUS",
-      "enabled": false,
       "catalogName": "HAWAI",
-      "bulto": 12,
-      "descuentoBulto": 3
+      "stock": 2
     },
     {
       "ean": "7798184680691",
       "name": "DIFUSOR AROMATICO SAPHIRUS 125 ML - Limon",
-      "desc": "",
       "price": 5400,
       "tab": "saphirus",
       "cat": "DIFUSOR 125 ML",
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/06/saphirus-difusores-limon.jpg",
       "brand": "SAPHIRUS",
-      "enabled": false,
-      "stock": 2,
       "catalogName": "LIMON",
-      "bulto": 12,
-      "descuentoBulto": 3
+      "stock": 1
     },
     {
       "ean": "7798184680783",
@@ -1796,34 +1681,26 @@
     {
       "ean": "7798184680745",
       "name": "DIFUSOR AROMATICO SAPHIRUS 125 ML - Uva",
-      "desc": "",
       "price": 5400,
       "tab": "saphirus",
       "cat": "DIFUSOR 125 ML",
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/06/saphirus-difusores-uva.jpg",
       "brand": "SAPHIRUS",
-      "enabled": false,
-      "stock": 0,
       "catalogName": "UVA",
-      "bulto": 12,
-      "descuentoBulto": 3
+      "stock": 4
     },
     {
       "ean": "7798184680806",
       "name": "DIFUSOR AROMATICO SAPHIRUS 125 ML - Vainilla",
-      "desc": "",
       "price": 5400,
       "tab": "saphirus",
       "cat": "DIFUSOR 125 ML",
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/06/saphirus-difusores-vainilla.jpg",
       "brand": "SAPHIRUS",
-      "enabled": false,
-      "stock": 2,
       "catalogName": "VAINILLA",
-      "bulto": 12,
-      "descuentoBulto": 3
+      "stock": 2
     },
     {
       "ean": "7798184680752",
@@ -1843,33 +1720,26 @@
     {
       "ean": "7798184680943",
       "name": "DIFUSOR AROMATICO SAPHIRUS 125 ML - Amour",
-      "desc": "",
       "price": 5400,
       "tab": "saphirus",
       "cat": "DIFUSOR 125 ML",
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/06/saphirus-difusores-amour.jpg",
       "brand": "SAPHIRUS",
-      "enabled": false,
       "catalogName": "AMOUR",
-      "bulto": 12,
-      "descuentoBulto": 3
+      "stock": 2
     },
     {
       "ean": "7798184680981",
       "name": "DIFUSOR AROMATICO SAPHIRUS 125 ML - Lavanda",
-      "desc": "",
       "price": 5400,
       "tab": "saphirus",
       "cat": "DIFUSOR 125 ML",
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/06/saphirus-difusores-lavanda.jpg",
       "brand": "SAPHIRUS",
-      "enabled": false,
-      "stock": 3,
       "catalogName": "LAVANDA",
-      "bulto": 12,
-      "descuentoBulto": 3
+      "stock": 2
     },
     {
       "ean": "7798184681001",
@@ -1919,17 +1789,14 @@
     {
       "ean": "7798184680950",
       "name": "DIFUSOR AROMATICO SAPHIRUS 125 ML - Bamboo",
-      "desc": "",
       "price": 5400,
       "tab": "saphirus",
       "cat": "DIFUSOR 125 ML",
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/06/saphirus-difusores-bamboo.jpg",
       "brand": "SAPHIRUS",
-      "enabled": false,
       "catalogName": "BAMBOO",
-      "bulto": 12,
-      "descuentoBulto": 3
+      "stock": 4
     },
     {
       "ean": "7798184680967",
@@ -1949,48 +1816,38 @@
     {
       "ean": "7798184680974",
       "name": "DIFUSOR AROMATICO SAPHIRUS 125 ML - Jazmin",
-      "desc": "",
       "price": 5400,
       "tab": "saphirus",
       "cat": "DIFUSOR 125 ML",
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/06/saphirus-difusores-jazmin.jpg",
       "brand": "SAPHIRUS",
-      "enabled": false,
       "catalogName": "JAZMIN",
-      "bulto": 12,
-      "descuentoBulto": 3
+      "stock": 1
     },
     {
       "ean": "7798184681025",
       "name": "DIFUSOR AROMATICO SAPHIRUS 125 ML - Papaya",
-      "desc": "",
       "price": 5400,
       "tab": "saphirus",
       "cat": "DIFUSOR 125 ML",
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/06/saphirus-difusores-papaya.jpg",
       "brand": "SAPHIRUS",
-      "enabled": false,
       "catalogName": "PAPAYA",
-      "bulto": 12,
-      "descuentoBulto": 3
+      "stock": 2
     },
     {
       "ean": "7798184681032",
       "name": "DIFUSOR AROMATICO SAPHIRUS 125 ML - Bebe",
-      "desc": "",
       "price": 5400,
       "tab": "saphirus",
       "cat": "DIFUSOR 125 ML",
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/06/saphirus-difusores-bebe.jpg",
       "brand": "SAPHIRUS",
-      "enabled": false,
-      "stock": 0,
       "catalogName": "BEBE",
-      "bulto": 12,
-      "descuentoBulto": 3
+      "stock": 2
     },
     {
       "ean": "7798184681186",
@@ -2010,17 +1867,14 @@
     {
       "ean": "7798184681193",
       "name": "DIFUSOR AROMATICO SAPHIRUS 125 ML - Bubblegum",
-      "desc": "",
       "price": 5400,
       "tab": "saphirus",
       "cat": "DIFUSOR 125 ML",
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/06/saphirus-difusores-bubblegum.jpg",
       "brand": "SAPHIRUS",
-      "enabled": false,
       "catalogName": "BUBBLEGUM",
-      "bulto": 12,
-      "descuentoBulto": 3
+      "stock": 1
     },
     {
       "ean": "7798184681230",
@@ -2055,18 +1909,14 @@
     {
       "ean": "7798184681223",
       "name": "DIFUSOR AROMATICO SAPHIRUS 125 ML - Damasco",
-      "desc": "",
       "price": 5400,
       "tab": "saphirus",
       "cat": "DIFUSOR 125 ML",
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/06/saphirus-difusores-damasco.jpg",
       "brand": "SAPHIRUS",
-      "enabled": false,
-      "stock": 3,
       "catalogName": "DAMASCO",
-      "bulto": 12,
-      "descuentoBulto": 3
+      "stock": 1
     },
     {
       "ean": "7798444553659",
@@ -2207,17 +2057,14 @@
     {
       "ean": "7798184681827",
       "name": "DIFUSOR AROMATICO SAPHIRUS 125 ML - Apple",
-      "desc": "",
       "price": 5400,
       "tab": "saphirus",
       "cat": "DIFUSOR 125 ML",
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/04/20240730-apple-sin-fondo.jpg",
       "brand": "SAPHIRUS",
-      "enabled": false,
       "catalogName": "APPLE",
-      "bulto": 12,
-      "descuentoBulto": 3
+      "stock": 1
     },
     {
       "ean": "7798184682046",
@@ -2267,33 +2114,26 @@
     {
       "ean": "7798184682312",
       "name": "DIFUSOR AROMATICO SAPHIRUS 125 ML - Magnolia Y Fresias",
-      "desc": "",
       "price": 5400,
       "tab": "saphirus",
       "cat": "DIFUSOR 125 ML",
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/06/saphirus-difusores-magnolia-fresias.jpg",
       "brand": "SAPHIRUS",
-      "enabled": false,
       "catalogName": "MAGNOLIA Y FRESIAS",
-      "bulto": 12,
-      "descuentoBulto": 3
+      "stock": 1
     },
     {
       "ean": "7798184682374",
       "name": "DIFUSOR AROMATICO SAPHIRUS 125 ML - Rocio",
-      "desc": "",
       "price": 5400,
       "tab": "saphirus",
       "cat": "DIFUSOR 125 ML",
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/06/saphirus-difusores-rocio.jpg",
       "brand": "SAPHIRUS",
-      "enabled": false,
-      "stock": 0,
       "catalogName": "ROCIO",
-      "bulto": 12,
-      "descuentoBulto": 3
+      "stock": 2
     },
     {
       "ean": "7798184682367",
@@ -2390,17 +2230,14 @@
     {
       "ean": "7798184686211",
       "name": "DIFUSOR AROMATICO SAPHIRUS 125 ML - Invicto",
-      "desc": "",
       "price": 5400,
       "tab": "saphirus",
       "cat": "DIFUSOR 125 ML",
       "subcat": "",
       "img": "https://aromania.com.ar/wp-content/uploads/2025/01/saphirus-difusores-invicto.png",
       "brand": "SAPHIRUS",
-      "enabled": false,
       "catalogName": "INVICTO",
-      "bulto": 12,
-      "descuentoBulto": 3
+      "stock": 2
     },
     {
       "ean": "7798184686228",
@@ -2465,17 +2302,14 @@
     {
       "ean": "7798184685597",
       "name": "DIFUSOR AROMATICO SAPHIRUS 125 ML - Lavanda y Te Verde",
-      "desc": "",
       "price": 5400,
       "tab": "saphirus",
       "cat": "DIFUSOR 125 ML",
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/11/difusor-saphirus-lavanda-y-te-verde-1.jpg",
       "brand": "SAPHIRUS",
-      "enabled": false,
       "catalogName": "LAVANDA Y TE VERDE",
-      "bulto": 12,
-      "descuentoBulto": 3
+      "stock": 1
     },
     {
       "ean": "7798184685603",
@@ -2615,17 +2449,14 @@
     {
       "ean": "7798184686815",
       "name": "DIFUSOR AROMATICO SAPHIRUS 125 ML - Lavanda Vainilla",
-      "desc": "",
       "price": 5400,
       "tab": "saphirus",
       "cat": "DIFUSOR 125 ML",
       "subcat": "",
       "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRUl4jCAwmeOepbwr5bgDejLAYkMbLHXguNEQuCmCBbEw&s=10",
       "brand": "SAPHIRUS",
-      "enabled": false,
       "catalogName": "LAVANDA VAINILLA",
-      "bulto": 12,
-      "descuentoBulto": 3
+      "stock": 2
     },
     {
       "ean": "7798184686822",
@@ -2709,17 +2540,14 @@
     {
       "ean": "7798184686877",
       "name": "DIFUSOR AROMATICO SAPHIRUS 125 ML - Fresias & Bergamota",
-      "desc": "",
-      "price": 3950,
+      "price": 5400,
       "tab": "saphirus",
       "cat": "DIFUSOR 125 ML",
       "subcat": "",
       "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTzD1qyJeGeLYfJ_1IGqu9IwaM7lGK8cwDVUDqm8wkFEA&s=10",
-      "brand": "SANDRA MARZZAN",
-      "enabled": false,
-      "catalogName": "VAINILLA ALMEND 250 ML",
-      "bulto": 12,
-      "descuentoBulto": 3,
+      "brand": "SAPHIRUS",
+      "catalogName": "FRESIAS & BERGAMOTA",
+      "stock": 3,
       "lists": [
         "sandra-marzzan"
       ]
@@ -2745,17 +2573,14 @@
     {
       "ean": "7798184683999",
       "name": "HOME SPRAY SAPHIRUS - Breeze",
-      "desc": "",
       "price": 7500,
       "tab": "saphirus",
       "cat": "HOME SPRAY 500 ML",
       "subcat": "",
       "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQbboPLJCqR8ZsUKwF5PRnUadvR3opErISpmkJ-_aJrSg&s=10",
-      "brand": "SANDRA MARZZAN",
-      "enabled": false,
+      "brand": "SAPHIRUS",
       "catalogName": "BREEZE",
-      "bulto": 12,
-      "descuentoBulto": 3,
+      "stock": 2,
       "lists": [
         "sandra-marzzan"
       ]
@@ -2832,17 +2657,14 @@
     {
       "ean": "7798184684040",
       "name": "HOME SPRAY SAPHIRUS - Vanilla Cream",
-      "desc": "",
       "price": 7500,
       "tab": "saphirus",
       "cat": "HOME SPRAY 500 ML",
       "subcat": "",
       "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTYpBegm3kK9dxQuB-bHFopDmHxiEi9PQZiRnRVIQtVYA&s=10",
       "brand": "SAPHIRUS",
-      "enabled": false,
       "catalogName": "VANILLA CREAM",
-      "bulto": 12,
-      "descuentoBulto": 3
+      "stock": 2
     },
     {
       "ean": "7798184684644",
@@ -2892,17 +2714,14 @@
     {
       "ean": "7798184684675",
       "name": "HOME SPRAY SAPHIRUS - Apple Champagne",
-      "desc": "",
       "price": 7500,
       "tab": "saphirus",
       "cat": "HOME SPRAY 500 ML",
       "subcat": "",
       "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQGRr46C_pvXPbqJhRzv88sx5L3sC5p06rjJqXUJMVjkA&s=10",
       "brand": "SAPHIRUS",
-      "enabled": false,
       "catalogName": "APPLE CHAMPAGNE",
-      "bulto": 12,
-      "descuentoBulto": 3
+      "stock": 1
     },
     {
       "ean": "7798184684682",
@@ -2937,17 +2756,14 @@
     {
       "ean": "7798184685467",
       "name": "HOME SPRAY SAPHIRUS - Mountain Water",
-      "desc": "",
       "price": 7500,
       "tab": "saphirus",
       "cat": "HOME SPRAY 500 ML",
       "subcat": "",
       "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRw-mARcXxfAZbRuPX4uGlHwkANZ_V5IBWNQEsRBv3h5A&s=10",
       "brand": "SAPHIRUS",
-      "enabled": false,
       "catalogName": "MOUNTAIN WATER",
-      "bulto": 12,
-      "descuentoBulto": 3
+      "stock": 1
     },
     {
       "ean": "7798184685795",
@@ -2982,32 +2798,26 @@
     {
       "ean": "7798184685498",
       "name": "HOME SPRAY SAPHIRUS - Lino & Peonias",
-      "desc": "",
       "price": 7500,
       "tab": "saphirus",
       "cat": "HOME SPRAY 500 ML",
       "subcat": "",
       "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTdVMTuAXypFcfQ_jByBTr28maCVm0ua8UOcqU5dLLWag&s=10",
       "brand": "SAPHIRUS",
-      "enabled": false,
       "catalogName": "LINO & PEONIAS",
-      "bulto": 12,
-      "descuentoBulto": 3
+      "stock": 1
     },
     {
       "ean": "7798184685504",
       "name": "HOME SPRAY SAPHIRUS - Arandanos & Canela",
-      "desc": "",
       "price": 7500,
       "tab": "saphirus",
       "cat": "HOME SPRAY 500 ML",
       "subcat": "",
       "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQPgqAOQH3BwEWZmRCCuMigXB2GbBkzZBSyOd4Xzf0fAg&s=10",
       "brand": "SAPHIRUS",
-      "enabled": false,
       "catalogName": "ARANDANOS & CANELA",
-      "bulto": 12,
-      "descuentoBulto": 3
+      "stock": 3
     },
     {
       "ean": "7798184685832",
@@ -3027,17 +2837,14 @@
     {
       "ean": "7798184685528",
       "name": "HOME SPRAY SAPHIRUS - Mango Anana",
-      "desc": "",
       "price": 7500,
       "tab": "saphirus",
       "cat": "HOME SPRAY 500 ML",
       "subcat": "",
       "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSnKGA_bKlMhohTNf9YxGJJqOKe8SqfrBy9uFkWQ6oPAg&s=10",
       "brand": "SAPHIRUS",
-      "enabled": false,
       "catalogName": "MANGO ANANA",
-      "bulto": 12,
-      "descuentoBulto": 3
+      "stock": 1
     },
     {
       "ean": "7798184685818",
@@ -3057,17 +2864,14 @@
     {
       "ean": "7798184685801",
       "name": "HOME SPRAY SAPHIRUS - Frambuesa & Rosas",
-      "desc": "",
       "price": 7500,
       "tab": "saphirus",
       "cat": "HOME SPRAY 500 ML",
       "subcat": "",
       "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRDDbeCs5qcUtudPPI25kQk8GjqZBPwwzTa956AkOCpHA&s=10",
       "brand": "SAPHIRUS",
-      "enabled": false,
       "catalogName": "FRAMBUESA & ROSAS",
-      "bulto": 12,
-      "descuentoBulto": 3
+      "stock": 1
     },
     {
       "ean": "7798184685849",
@@ -3087,17 +2891,14 @@
     {
       "ean": "7798184685566",
       "name": "HOME SPRAY SAPHIRUS - Amapola & Cerezo",
-      "desc": "",
       "price": 7500,
       "tab": "saphirus",
       "cat": "HOME SPRAY 500 ML",
       "subcat": "",
       "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQpYlb9uMPr0Xqku1RBqEvg9Aw65GYMZfGvB8ts1a0eHA&s=10",
       "brand": "SAPHIRUS",
-      "enabled": false,
       "catalogName": "AMAPOLA & CEREZO",
-      "bulto": 12,
-      "descuentoBulto": 3
+      "stock": 4
     },
     {
       "ean": "7798184685825",
@@ -3801,32 +3602,26 @@
     {
       "ean": "7798184680271",
       "name": "AEROSOL SAPHIRUS - LAVANDA",
-      "desc": "",
       "price": 5600,
       "tab": "saphirus",
       "cat": "AEROSOL",
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/06/saphirus-aerosoles-lavanda.jpg",
       "brand": "SAPHIRUS",
-      "enabled": false,
       "catalogName": "LAVANDA",
-      "bulto": 12,
-      "descuentoBulto": 3
+      "stock": 2
     },
     {
       "ean": "7798184680288",
       "name": "AEROSOL SAPHIRUS - LIMÓN",
-      "desc": "",
       "price": 5600,
       "tab": "saphirus",
       "cat": "AEROSOL",
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/06/saphirus-aerosoles-limon.jpg",
       "brand": "SAPHIRUS",
-      "stock": 1,
       "catalogName": "LIMÓN",
-      "bulto": 12,
-      "descuentoBulto": 3
+      "stock": 8
     },
     {
       "ean": "7798184680295",
@@ -3906,18 +3701,14 @@
     {
       "ean": "7798184680325",
       "name": "AEROSOL SAPHIRUS - VAINILLA",
-      "desc": "",
       "price": 5600,
       "tab": "saphirus",
       "cat": "AEROSOL",
       "subcat": "",
       "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRvI3L9TRwHVHCdREkc1Z2NoamIEehzh4S5FSVdCSA3ARCvNsTk-CbIuHE&s=10",
       "brand": "SAPHIRUS",
-      "enabled": false,
-      "stock": 3,
       "catalogName": "VAINILLA",
-      "bulto": 12,
-      "descuentoBulto": 3
+      "stock": 2
     },
     {
       "ean": "7798184680349",
@@ -3952,18 +3743,14 @@
     {
       "ean": "7798184680363",
       "name": "AEROSOL SAPHIRUS - UVA",
-      "desc": "",
       "price": 5600,
       "tab": "saphirus",
       "cat": "AEROSOL",
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/06/saphirus-aerosoles-uva.jpg",
       "brand": "SAPHIRUS",
-      "enabled": false,
-      "stock": 0,
       "catalogName": "UVA",
-      "bulto": 12,
-      "descuentoBulto": 3
+      "stock": 8
     },
     {
       "ean": "7798184680370",
@@ -3983,17 +3770,14 @@
     {
       "ean": "7798184680387",
       "name": "AEROSOL SAPHIRUS - COCO VAI",
-      "desc": "",
       "price": 5600,
       "tab": "saphirus",
       "cat": "AEROSOL",
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/06/saphirus-aerosoles-coco-vai.jpg",
       "brand": "SAPHIRUS",
-      "enabled": false,
       "catalogName": "COCO VAI",
-      "bulto": 12,
-      "descuentoBulto": 3
+      "stock": 2
     },
     {
       "ean": "7798184680394",
@@ -4104,18 +3888,14 @@
     {
       "ean": "7798184680462",
       "name": "AEROSOL SAPHIRUS - BUBBLEGUM",
-      "desc": "",
       "price": 5600,
       "tab": "saphirus",
       "cat": "AEROSOL",
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/06/saphirus-aerosoles-bubblegum.jpg",
       "brand": "SAPHIRUS",
-      "enabled": false,
-      "stock": 1,
       "catalogName": "BUBBLEGUM",
-      "bulto": 12,
-      "descuentoBulto": 3
+      "stock": 2
     },
     {
       "ean": "7798444553543",
@@ -4180,17 +3960,14 @@
     {
       "ean": "7798184680516",
       "name": "AEROSOL SAPHIRUS - LOLA",
-      "desc": "",
       "price": 5600,
       "tab": "saphirus",
       "cat": "AEROSOL",
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/06/saphirus-aerosoles-lola.jpg",
       "brand": "SAPHIRUS",
-      "enabled": false,
       "catalogName": "LOLA",
-      "bulto": 12,
-      "descuentoBulto": 3
+      "stock": 4
     },
     {
       "ean": "7798184680523",
@@ -4377,33 +4154,26 @@
     {
       "ean": "7798184680677",
       "name": "AEROSOL SAPHIRUS - PERAS Y FLORES",
-      "desc": "",
       "price": 5600,
       "tab": "saphirus",
       "cat": "AEROSOL",
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/06/saphirus-aerosoles-peras-y-flores.jpg",
       "brand": "SAPHIRUS",
-      "enabled": false,
       "catalogName": "PERAS Y FLORES",
-      "bulto": 12,
-      "descuentoBulto": 3
+      "stock": 2
     },
     {
       "ean": "7798184680684",
       "name": "AEROSOL SAPHIRUS - BEBE",
-      "desc": "",
       "price": 5600,
       "tab": "saphirus",
       "cat": "AEROSOL",
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/06/saphirus-aerosoles-bebe.jpg",
       "brand": "SAPHIRUS",
-      "enabled": false,
-      "stock": 3,
       "catalogName": "BEBE",
-      "bulto": 12,
-      "descuentoBulto": 3
+      "stock": 3
     },
     {
       "ean": "7798184680813",
@@ -4423,33 +4193,26 @@
     {
       "ean": "7798444553581",
       "name": "AEROSOL SAPHIRUS - GOLDEN LORD",
-      "desc": "",
       "price": 5600,
       "tab": "saphirus",
       "cat": "AEROSOL",
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2026/06/20260527-aerosol-golden-lord-saphirus.webp",
       "brand": "SAPHIRUS",
-      "enabled": false,
-      "stock": 2,
       "catalogName": "GOLDEN LORD",
-      "bulto": 12,
-      "descuentoBulto": 3
+      "stock": 1
     },
     {
       "ean": "7798184680844",
       "name": "AEROSOL SAPHIRUS - MARINO",
-      "desc": "",
       "price": 5600,
       "tab": "saphirus",
       "cat": "AEROSOL",
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/06/saphirus-aerosoles-marino.jpg",
       "brand": "SAPHIRUS",
-      "enabled": false,
       "catalogName": "MARINO",
-      "bulto": 12,
-      "descuentoBulto": 3
+      "stock": 1
     },
     {
       "ean": "7798184680851",
@@ -4530,17 +4293,14 @@
     {
       "ean": "7798184681254",
       "name": "AEROSOL SAPHIRUS - DAMASCO",
-      "desc": "",
       "price": 5600,
       "tab": "saphirus",
       "cat": "AEROSOL",
       "subcat": "",
       "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTicDLfJK57hTytfgQyGyTypmzgJ5wgh7nRXNruJMXerxedf8oePwU0faip&s=10",
       "brand": "SAPHIRUS",
-      "enabled": false,
       "catalogName": "DAMASCO",
-      "bulto": 12,
-      "descuentoBulto": 3
+      "stock": 9
     },
     {
       "ean": "7798184681445",
@@ -4560,17 +4320,14 @@
     {
       "ean": "7798184681469",
       "name": "AEROSOL SAPHIRUS - CITRONELLA",
-      "desc": "",
       "price": 5600,
       "tab": "saphirus",
       "cat": "AEROSOL",
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/06/saphirus-aerosoles-citronella.jpg",
       "brand": "SAPHIRUS",
-      "enabled": false,
       "catalogName": "CITRONELLA",
-      "bulto": 12,
-      "descuentoBulto": 3
+      "stock": 2
     },
     {
       "ean": "7798184681995",
@@ -4605,32 +4362,26 @@
     {
       "ean": "7798184682077",
       "name": "AEROSOL SAPHIRUS - MERY",
-      "desc": "",
       "price": 5600,
       "tab": "saphirus",
       "cat": "AEROSOL",
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/06/saphirus-aerosoles-mery.jpg",
       "brand": "SAPHIRUS",
-      "enabled": false,
       "catalogName": "MERY",
-      "bulto": 12,
-      "descuentoBulto": 3
+      "stock": 2
     },
     {
       "ean": "7798184682091",
       "name": "AEROSOL SAPHIRUS - PAULA",
-      "desc": "",
       "price": 5600,
       "tab": "saphirus",
       "cat": "AEROSOL",
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/06/saphirus-aerosoles-paula.jpg",
       "brand": "SAPHIRUS",
-      "stock": 1,
       "catalogName": "PAULA",
-      "bulto": 12,
-      "descuentoBulto": 3
+      "stock": 2
     },
     {
       "ean": "7798184682336",
@@ -4680,48 +4431,38 @@
     {
       "ean": "7798184682992",
       "name": "AEROSOL SAPHIRUS - FRUTILLA",
-      "desc": "",
       "price": 5600,
       "tab": "saphirus",
       "cat": "AEROSOL",
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/06/saphirus-aerosoles-frutilla-700x700.jpg",
       "brand": "SAPHIRUS",
-      "enabled": false,
-      "stock": 0,
       "catalogName": "FRUTILLA",
-      "bulto": 12,
-      "descuentoBulto": 3
+      "stock": 2
     },
     {
       "ean": "7798184683876",
       "name": "AEROSOL SAPHIRUS - NARANJA PIMIENTA",
-      "desc": "",
       "price": 5600,
       "tab": "saphirus",
       "cat": "AEROSOL",
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/06/saphirus-aerosoles-naranja-pimienta.jpg",
       "brand": "SAPHIRUS",
-      "enabled": false,
       "catalogName": "NARANJA PIMIENTA",
-      "bulto": 12,
-      "descuentoBulto": 3
+      "stock": 1
     },
     {
       "ean": "7798444553574",
       "name": "AEROSOL SAPHIRUS - CELESTIAL WINGS",
-      "desc": "",
       "price": 5600,
       "tab": "saphirus",
       "cat": "AEROSOL",
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2026/06/20260527-aerosol-celestial-wings-saphirus.webp",
       "brand": "SAPHIRUS",
-      "enabled": false,
       "catalogName": "CELESTIAL WINGS",
-      "bulto": 12,
-      "descuentoBulto": 3
+      "stock": 1
     },
     {
       "ean": "7798184684057",
@@ -4771,18 +4512,14 @@
     {
       "ean": "7798184684583",
       "name": "AEROSOL SAPHIRUS - BREEZE",
-      "desc": "",
       "price": 5600,
       "tab": "saphirus",
       "cat": "AEROSOL",
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/06/saphirus-aerosoles-breeze.jpg",
       "brand": "SAPHIRUS",
-      "enabled": false,
-      "stock": 0,
       "catalogName": "BREEZE",
-      "bulto": 12,
-      "descuentoBulto": 3
+      "stock": 1
     },
     {
       "ean": "7798184684590",
@@ -4802,33 +4539,26 @@
     {
       "ean": "7798184684606",
       "name": "AEROSOL SAPHIRUS - SANDIA PEPINO",
-      "desc": "",
       "price": 5600,
       "tab": "saphirus",
       "cat": "AEROSOL",
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/11/aerosol-sandia-pepino-700x700.jpg",
       "brand": "SAPHIRUS",
-      "enabled": false,
       "catalogName": "SANDIA PEPINO",
-      "bulto": 12,
-      "descuentoBulto": 3
+      "stock": 2
     },
     {
       "ean": "7798184684613",
       "name": "AEROSOL SAPHIRUS - MIX TROPICAL",
-      "desc": "",
       "price": 5600,
       "tab": "saphirus",
       "cat": "AEROSOL",
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/06/saphirus-aerosoles-mix-tropical-700x700.jpg",
       "brand": "SAPHIRUS",
-      "enabled": false,
-      "stock": 2,
       "catalogName": "MIX TROPICAL",
-      "bulto": 12,
-      "descuentoBulto": 3
+      "stock": 2
     },
     {
       "ean": "7798184684941",
@@ -4849,17 +4579,14 @@
     {
       "ean": "7798184685702",
       "name": "AEROSOL SAPHIRUS - BOUQUET FLORAL",
-      "desc": "",
       "price": 5600,
       "tab": "saphirus",
       "cat": "AEROSOL",
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2022/11/aerosol-saphirus-bouquet-floral.jpg",
       "brand": "SAPHIRUS",
-      "enabled": false,
       "catalogName": "BOUQUET FLORAL",
-      "bulto": 12,
-      "descuentoBulto": 3
+      "stock": 2
     },
     {
       "ean": "7798184685689",
@@ -4999,17 +4726,14 @@
     {
       "ean": "7798184686983",
       "name": "AEROSOL SAPHIRUS - CLEAN COTTON",
-      "desc": "",
       "price": 5600,
       "tab": "saphirus",
       "cat": "AEROSOL",
       "subcat": "",
       "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQgZeqXOff0Q9ErF9Z2yHBTtOrmg8vd2P2iB3uOyhDeRRc2bm95wLUsUs3K&s=10",
       "brand": "SAPHIRUS",
-      "enabled": false,
       "catalogName": "CLEAN COTTON",
-      "bulto": 12,
-      "descuentoBulto": 3
+      "stock": 2
     },
     {
       "ean": "7798444554489",
@@ -5345,17 +5069,14 @@
     {
       "ean": "7798444551235",
       "name": "DIFUSOR VARILLAS 125 ML - DISNEY STICH DOBLE",
-      "desc": "",
       "price": 5400,
       "tab": "saphirus",
       "cat": "DISNEY DIFUSOR",
       "subcat": "",
       "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTVzp-Q2iDJ8VL2-KiUL2r6OWRiXjtrADzquQ8QUPKsmQVdoLWiueqgZimf&s=10",
       "brand": "SAPHIRUS",
-      "enabled": false,
       "catalogName": "STICH DOBLE",
-      "bulto": 12,
-      "descuentoBulto": 3
+      "stock": 2
     },
     {
       "ean": "7798444551082",
@@ -5375,17 +5096,14 @@
     {
       "ean": "7798444551242",
       "name": "DIFUSOR VARILLAS 125 ML - DISNEY PRINCESA",
-      "desc": "",
       "price": 5400,
       "tab": "saphirus",
       "cat": "DISNEY DIFUSOR",
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2025/12/2025_11_25-Difusor-Princesa-Saphirus-FB-1_14_11zon.webp",
       "brand": "SAPHIRUS",
-      "enabled": false,
       "catalogName": "PRINCESA",
-      "bulto": 12,
-      "descuentoBulto": 3
+      "stock": 1
     },
     {
       "ean": "7798444551075",
@@ -5495,32 +5213,26 @@
     {
       "ean": "7798444551174",
       "name": "DIFUSOR VARILLAS 125 ML - DISNEY MINNIE",
-      "desc": "",
       "price": 5400,
       "tab": "saphirus",
       "cat": "DISNEY DIFUSOR",
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2025/12/2025_11_25-Difusor-Minnie-Saphirus-FB-1_12_11zon.webp",
       "brand": "SAPHIRUS",
-      "enabled": false,
       "catalogName": "MINNIE",
-      "bulto": 12,
-      "descuentoBulto": 3
+      "stock": 1
     },
     {
       "ean": "7798444551068",
       "name": "DIFUSOR VARILLAS 125 ML - DISNEY CARS",
-      "desc": "",
       "price": 5400,
       "tab": "saphirus",
       "cat": "DISNEY DIFUSOR",
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2025/12/2025_11_25-Difusor-Cars-Saphirus-FB-1_4_11zon.webp",
       "brand": "SAPHIRUS",
-      "enabled": false,
       "catalogName": "CARS",
-      "bulto": 12,
-      "descuentoBulto": 3
+      "stock": 3
     },
     {
       "ean": "7798444551228",
@@ -5600,18 +5312,14 @@
     {
       "ean": "7798184688772",
       "name": "SAPHIRUS TOUCH APARATO - AGUA MARINA",
-      "desc": "",
       "price": 4300,
       "tab": "saphirus",
       "cat": "BAÑO",
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2024/07/20250905-Touch-Agua-Marina-Saphirus-fb.webp",
       "brand": "SAPHIRUS",
-      "enabled": false,
-      "stock": 1,
       "catalogName": "AGUA MARINA",
-      "bulto": 12,
-      "descuentoBulto": 3
+      "stock": 1
     },
     {
       "ean": "7798444550627",
@@ -5663,33 +5371,26 @@
     {
       "ean": "7798184688758",
       "name": "SAPHIRUS TOUCH APARATO - FRUTOS ROJOS",
-      "desc": "",
       "price": 4300,
       "tab": "saphirus",
       "cat": "BAÑO",
       "subcat": "",
       "img": "https://aromatessen-saphirus.com.ar/wp-content/uploads/2024/07/20240719-blister-compuesto-white-y-frutos-rojos-saphirus-1024x1024-1.jpg.webp",
       "brand": "SAPHIRUS",
-      "enabled": false,
-      "stock": 5,
       "catalogName": "FRUTOS ROJOS",
-      "bulto": 12,
-      "descuentoBulto": 3
+      "stock": 1
     },
     {
       "ean": "7798444550603",
       "name": "SAPHIRUS TOUCH APARATO - DULZURA TROPICAL",
-      "desc": "",
       "price": 4300,
       "tab": "saphirus",
       "cat": "BAÑO",
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2025/09/20250905-Touch-Dulzura-Tropical-Saphirus-fb.webp",
       "brand": "SAPHIRUS",
-      "enabled": false,
       "catalogName": "DULZURA TROPICAL",
-      "bulto": 12,
-      "descuentoBulto": 3
+      "stock": 1
     },
     {
       "ean": "7798444550597",
@@ -16469,18 +16170,14 @@
     {
       "ean": "7798444554366",
       "name": "DIFUSOR 60 ML - HONEY ELIXIR",
-      "desc": "",
-      "price": 3950,
-      "tab": "sandra-marzzan",
-      "cat": "TEXTIL 250 ML",
+      "price": 2900,
+      "tab": "saphirus",
+      "cat": "DIFUSOR 60 ML",
       "subcat": "",
       "img": "https://saphirus.com.ar/wp-content/uploads/2026/05/20260429-difusor-mini-honey-elixir-fb-saphirus-700x700.webp",
-      "brand": "SANDRA MARZZAN",
-      "enabled": false,
-      "stock": 2,
-      "catalogName": "COCO Y VAINILLA 250 ML",
-      "bulto": 12,
-      "descuentoBulto": 3
+      "brand": "SAPHIRUS",
+      "catalogName": "DIFUSOR 60 ML - HONEY ELIXIR",
+      "stock": 2
     },
     {
       "ean": "7798444554434",
@@ -16501,18 +16198,14 @@
     {
       "ean": "7798444554397",
       "name": "DIFUSOR 60 ML - SPICY LEMON",
-      "desc": "",
-      "price": 3950,
-      "tab": "sandra-marzzan",
-      "cat": "TEXTIL 250 ML",
+      "price": 2900,
+      "tab": "saphirus",
+      "cat": "DIFUSOR 60 ML",
       "subcat": "",
       "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT49DSpkh_9ss7vZB6CawJhTQskVrZ-ePYsI0jl1pmqtF0m5H1YVZwEB_g&s=10",
-      "brand": "SANDRA MARZZAN",
-      "enabled": false,
-      "stock": 2,
-      "catalogName": "FRUTAS TROPICAL 250 ML",
-      "bulto": 12,
-      "descuentoBulto": 3
+      "brand": "SAPHIRUS",
+      "catalogName": "DIFUSOR 60 ML - SPICY LEMON",
+      "stock": 1
     },
     {
       "ean": "7798332020515",
