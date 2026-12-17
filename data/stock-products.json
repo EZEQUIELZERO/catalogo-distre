@@ -20162,6 +20162,19 @@
       "enabled": false,
       "stock": 12,
       "catalogName": "LIMON MANZANILL"
+    },
+    {
+      "ean": "5555",
+      "name": "SAHUMERIO SAPHIRUS MIX",
+      "desc": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSQQnOAZ0fsRQaKTRIsgmEGPIfRryZzNtfGIh1nE-kNgw&s=10",
+      "price": 1600,
+      "tab": "saphirus",
+      "cat": "SAHUMERIO MUSALA",
+      "subcat": "",
+      "img": "",
+      "brand": "SAPHIRUS",
+      "catalogName": "SAHUMERIO SAPHIRUS MIX",
+      "stock": 146
     }
   ]
 }
