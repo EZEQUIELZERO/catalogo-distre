@@ -20216,6 +20216,20 @@
       "catalogName": "250",
       "stock": 5,
       "bulto": 12
+    },
+    {
+      "ean": "7777",
+      "name": "TEXTIL AMBAR 150 MIX",
+      "desc": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQPzad0xVgcCEvspoSJMNjnxsvA9U8T2DEh4Kn9BAFnkg&s=10",
+      "price": 2000,
+      "tab": "ambar",
+      "cat": "TEXTIL 150 ML",
+      "subcat": "",
+      "img": "",
+      "brand": "AMBAR",
+      "catalogName": "MIX",
+      "stock": 153,
+      "bulto": 12
     }
   ]
 }
