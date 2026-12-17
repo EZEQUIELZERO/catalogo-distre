@@ -20230,6 +20230,19 @@
       "catalogName": "MIX",
       "stock": 153,
       "bulto": 12
+    },
+    {
+      "ean": "8888",
+      "name": "DIFUSOR PARA AUTO SANDRA MIX",
+      "desc": "",
+      "price": 4700,
+      "tab": "sandra-marzzan",
+      "cat": "AUTO",
+      "subcat": "",
+      "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQH3KJQqbn5jlJIurDBoJBt_ZW_V9EykTD9GDSZgeEA7Q&s=10",
+      "brand": "SANDRA MARZZAN",
+      "catalogName": "MIX",
+      "stock": 42
     }
   ]
 }
