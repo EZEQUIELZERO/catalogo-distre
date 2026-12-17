@@ -2749,7 +2749,7 @@
                 <span id="scanProdPrice"></span>
                 <span>Stock actual: <b id="scanProdCurStock">—</b></span>
               </div>
-              <div id="scanProdDisabledNote" style="display:none;font-size:.72rem;color:var(--danger);font-weight:700;">Producto deshabilitado en el catálogo</div>
+              <div id="scanProdDisabledNote" style="display:none;font-size:.72rem;color:var(--danger);font-weight:700;">Producto deshabilitado en el catálogo — se habilitará automáticamente al cargar stock</div>
             </div>
             <button type="button" class="btn btn-close btn-auto" id="scanCancelBtn" style="padding:7px 12px;font-size:.78rem;">✕ Cancelar (Esc)</button>
           </div>
@@ -6359,9 +6359,25 @@ function renderAdminList(){
     inp.addEventListener('input', () => {
       const ean = inp.dataset.ean;
       const newStock = parseNonNegInt(inp.value);
-      stageProductChange(ean, { stock: newStock });
       const base = findBaseProduct(ean);
-      if(base) syncRowDirtyDOM(inp.closest('.admin-row'), getAdminRowState(base));
+      const prevSt = base ? getAdminRowState(base) : null;
+      const autoEnabled = !!(prevSt && !prevSt.enabled && newStock !== null && newStock > 0);
+      const patch = { stock: newStock };
+      if(autoEnabled) patch.enabled = true;
+      stageProductChange(ean, patch);
+      if(base){
+        const rowEl = inp.closest('.admin-row');
+        if(autoEnabled && rowEl){
+          const chk = rowEl.querySelector('.admin-enabled');
+          if(chk) chk.checked = true;
+          const curRows = getActiveProducts()
+            .map(p => ({ p, st: getAdminRowState(p) }))
+            .filter(({st}) => !st.eff.deleted)
+            .filter(({p}) => matchesAdminProduct(p));
+          updateToggleAllBtnLabel(curRows);
+        }
+        syncRowDirtyDOM(rowEl, getAdminRowState(base));
+      }
     });
   });
   list.querySelectorAll('.admin-enabled').forEach(chk => {
@@ -6480,6 +6496,8 @@ function discardPendingProductChanges(){
     const curSt = getAdminRowState(currentScanned.product);
     const curEl = document.getElementById('scanProdCurStock');
     if(curEl) curEl.textContent = curSt.stock === null ? '—' : curSt.stock;
+    const disNote = document.getElementById('scanProdDisabledNote');
+    if(disNote) disNote.style.display = curSt.enabled ? 'none' : '';
   }
   showToast('Cambios descartados');
 }
@@ -6772,6 +6790,7 @@ function renderScanLog(){
   }
   list.innerHTML = scanSessionLog.map(item => {
     const prevTxt = (item.prevStock === null || item.prevStock === undefined) ? '—' : item.prevStock;
+    const enabledTag = item.autoEnabled ? ` <span class="scan-saved-pill" style="margin-left:4px;">✓ Habilitado</span>` : '';
     const rightHtml = item.saved
       ? `<span class="scan-saved-pill">✓ Guardado</span>`
       : `<button type="button" class="admin-edit-btn" data-scan-undo="${item.id}">↺ Deshacer</button>`;
@@ -6779,7 +6798,7 @@ function renderScanLog(){
     <div class="scan-log-row">
       <img src="${escapeHtml(item.img || GENERIC_IMG)}" alt="" onerror="onImgError(this)">
       <div class="scan-log-info">
-        <div class="scan-log-name">${escapeHtml(item.name)}</div>
+        <div class="scan-log-name">${escapeHtml(item.name)}${enabledTag}</div>
         <div class="scan-log-sub">EAN ${escapeHtml(item.ean)} · ${escapeHtml(item.tabName)} · ${escapeHtml(item.time)}</div>
       </div>
       <div class="scan-log-qty">${prevTxt} → ${item.newStock}</div>
@@ -6793,12 +6812,16 @@ function renderScanLog(){
       if(idx < 0) return;
       const item = scanSessionLog[idx];
       const base = findBaseProduct(item.ean);
-      const savedStock = (base && typeof base.stock === 'number' && Number.isFinite(base.stock)) ? base.stock : null;
-      stageProductChange(item.ean, { stock: savedStock });
+      const eff = base ? getEffective(base) : null;
+      const savedStock = (eff && typeof eff.stock === 'number' && Number.isFinite(eff.stock)) ? eff.stock : null;
+      const hadAutoEnable = scanSessionLog.some(x => x.ean === item.ean && !x.saved && x.autoEnabled);
+      const revertPatch = { stock: savedStock };
+      if(hadAutoEnable) revertPatch.enabled = eff ? eff.enabled : true;
+      stageProductChange(item.ean, revertPatch);
       scanSessionLog = scanSessionLog.filter(x => !(x.ean === item.ean && !x.saved));
       renderScanLog();
       renderAdminList();
-      setScanFeedback('info', `↺ Se revirtió ${item.name} al stock guardado.`);
+      setScanFeedback('info', `↺ Se revirtió ${item.name} al ${hadAutoEnable ? 'estado' : 'stock'} guardado.`);
       document.getElementById('scanCodeInput')?.focus();
     });
   });
@@ -6891,8 +6914,11 @@ function applyScannedQty(qtyOverride){
   const prevStock = st.stock;
   const mode = document.getElementById('scanModeSelect')?.value || 'set';
   const finalStock = mode === 'add' ? ((prevStock ?? 0) + qty) : qty;
+  const autoEnabled = !st.enabled && finalStock > 0 && (mode === 'set' || qty > 0);
 
-  stageProductChange(product.ean, { stock: finalStock });
+  const patch = { stock: finalStock };
+  if(autoEnabled) patch.enabled = true;
+  stageProductChange(product.ean, patch);
   scanSessionLog.unshift({
     id: Date.now() + '_' + Math.random().toString(36).slice(2, 7),
     ean: product.ean,
@@ -6901,13 +6927,15 @@ function applyScannedQty(qtyOverride){
     tabName: tab.name,
     prevStock,
     newStock: finalStock,
+    autoEnabled,
     time: new Date().toLocaleTimeString('es-AR', { hour:'2-digit', minute:'2-digit', second:'2-digit' }),
     saved: false
   });
   renderScanLog();
   playScanBeep(true);
   const prevTxt = (prevStock === null || prevStock === undefined) ? '—' : prevStock;
-  setScanFeedback('ok', `✅ ${product.name}: stock ${prevTxt} → ${finalStock}`);
+  const enabledNote = autoEnabled ? ' · Habilitado automáticamente' : '';
+  setScanFeedback('ok', `✅ ${product.name}: stock ${prevTxt} → ${finalStock}${enabledNote}`);
   resetScanInputs(true, false);
 }
 
@@ -16497,6 +16525,8 @@ async function saveEditProduct(){
   document.getElementById('editSaveBtn').disabled = true;
   try{
     const base = findBaseProduct(ean, targetCatalog) || {};
+    const prevEff = getEffective(base, targetCatalog);
+    const prevStock = (typeof prevEff.stock === 'number' && Number.isFinite(prevEff.stock)) ? prevEff.stock : null;
     let imgPath = imgUrl || base.img || GENERIC_IMG;
     if(imgFile){
       imgPath = await uploadProductImage(ean, imgFile, `Actualizar imagen [${catalogNameLabel}] producto ${ean}`, targetCatalog);
@@ -16506,12 +16536,18 @@ async function saveEditProduct(){
     await updateCustomProducts((data) => {
       const idx = data.products.findIndex(p => p.ean === ean);
       const existing = idx >= 0 ? data.products[idx] : null;
-      savedEntry = buildRepoProductEntry(ean, existing, {
+      const wasEnabled = (existing && typeof existing.enabled === 'boolean') ? existing.enabled
+        : (typeof base.enabled === 'boolean' ? base.enabled : true);
+      const editPatch = {
         name, catalogName, desc, price, stock, bulto, descuentoBulto, codigoInterno,
         tab, cat, subcat,
         img: imgPath,
         brand: brand || (getTabById(tab)?.name || tab)
-      }, targetCatalog);
+      };
+      if(!wasEnabled && stock !== null && stock > 0 && stock !== prevStock){
+        editPatch.enabled = true;
+      }
+      savedEntry = buildRepoProductEntry(ean, existing, editPatch, targetCatalog);
       if(idx >= 0) data.products[idx] = savedEntry; else data.products.push(savedEntry);
       return data;
     }, `Editar producto [${catalogNameLabel}] ${ean} - ${name}`, 3, targetCatalog);
