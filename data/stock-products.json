@@ -20175,6 +20175,19 @@
       "brand": "SAPHIRUS",
       "catalogName": "SAHUMERIO SAPHIRUS MIX",
       "stock": 146
+    },
+    {
+      "ean": "6666",
+      "name": "SAHUMERIO AMBAR MIX",
+      "desc": "",
+      "price": 1300,
+      "tab": "ambar",
+      "cat": "SAHUMERIO AMBAR",
+      "subcat": "",
+      "img": "",
+      "brand": "AMBAR",
+      "catalogName": "SAHUMERIO AMBAR MIX",
+      "stock": 20
     }
   ]
 }
